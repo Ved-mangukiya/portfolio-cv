@@ -996,17 +996,19 @@ $("#docs-demo-btn").addEventListener("click", () => {
    NAV / SCROLL / MOTION
    ============================================================ */
 const initSmoothScroll = () => {
+  // Lenis only on desktop pointer devices — touch already feels native
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduceMotion || !finePointer) return;
 
-  lenis = new Lenis({ 
-    duration: 1.2, 
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true, 
-    wheelMultiplier: 1.0,
-    touchMultiplier: 2.0,
-    infinite: false
+  lenis = new Lenis({
+    duration: 1.1,
+    easing: (t) => 1 - Math.pow(1 - t, 3),   // ease-out-cubic — natural deceleration
+    smoothWheel: true,
+    wheelMultiplier: 0.9,
+    infinite: false,
   });
+
+  // Sync Lenis with GSAP ticker (single RAF loop)
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -1034,46 +1036,84 @@ document.addEventListener("click", (event) => {
   scrollToTarget(target);
 });
 
+const settleReveal = (targets) => {
+  gsap.utils.toArray(targets).forEach((el) => {
+    el.style.removeProperty("opacity");
+    el.style.removeProperty("visibility");
+    el.style.removeProperty("transform");
+  });
+};
+
 const initMotion = () => {
   if (reduceMotion) return;
 
-  const hero = $(".hero");
+  const hero     = $(".hero");
   const heroItems = $$("[data-reveal]", hero);
-  const rest = $$("[data-reveal]").filter((el) => !hero.contains(el));
+  const rest      = $$("[data-reveal]").filter((el) => !hero.contains(el));
 
+  // ── Hero: fade in on load ──
   gsap.from(heroItems, {
-    y: 18,
-    autoAlpha: 0,
-    duration: 0.5,
-    stagger: 0.05,
-    ease: "power2.out",
-    clearProps: "transform",
+    y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: "power3.out",
+    clearProps: "transform,opacity,visibility",
+  });
+  // Safety net: ensure items are visible if tab was backgrounded
+  window.setTimeout(() => settleReveal(heroItems), 1500);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible")
+      window.setTimeout(() => settleReveal($$("[data-reveal]")), 500);
   });
 
-  // IntersectionObserver instead of ScrollTrigger.batch: content is never left
-  // hidden if a trigger misses (anchor jumps, hash loads, programmatic scroll).
   if (!("IntersectionObserver" in window)) return;
 
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        revealObserver.unobserve(entry.target);
-        gsap.fromTo(
-          entry.target,
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", clearProps: "transform" }
-        );
-      });
-    },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.01 }
-  );
-
+  // ── Scroll-reveal for every [data-reveal] outside the hero ──
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      revealObserver.unobserve(entry.target);
+      gsap.fromTo(entry.target,
+        { y: 28, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, ease: "power3.out",
+          clearProps: "transform,opacity,visibility",
+          onComplete: () => settleReveal(entry.target) }
+      );
+      window.setTimeout(() => settleReveal(entry.target), 1200);
+    });
+  }, { rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
   rest.forEach((el) => revealObserver.observe(el));
 
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  // ── Section headings: stagger eyebrow → h2 → sub ──
+  $$(".section__head").forEach((head) => {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        const els = [...entry.target.querySelectorAll(".eyebrow, h2, .section__sub")];
+        gsap.fromTo(els,
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out", clearProps: "transform" }
+        );
+      });
+    }, { threshold: 0.15 });
+    obs.observe(head);
+  });
+
+  // ── Skill cards bounce in ──
+  const skillsGrid = $("#skills-grid");
+  if (skillsGrid) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        gsap.fromTo($$(".skill-card", entry.target),
+          { y: 36, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: "back.out(1.2)", clearProps: "transform" }
+        );
+      });
+    }, { threshold: 0.04 });
+    obs.observe(skillsGrid);
   }
+
+  if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 };
 
 /* ============================================================
@@ -1109,13 +1149,10 @@ const initCounters = () => {
     .map((el) => {
       const end = Number.parseFloat(el.dataset.count);
       if (!Number.isFinite(end)) return null;
-      return {
-        el,
-        end,
+      return { el, end,
         decimals: Number(el.dataset.decimals || 0),
         prefix: el.dataset.prefix || "",
-        suffix: el.dataset.suffix || "",
-      };
+        suffix: el.dataset.suffix || "" };
     })
     .filter(Boolean);
 
@@ -1124,25 +1161,28 @@ const initCounters = () => {
     counter.el.innerHTML = `${counter.prefix}${value.toFixed(counter.decimals)}${plus}`;
   };
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        counters.forEach((counter) => {
-          const state = { value: 0 };
-          render(counter, 0);
-          gsap.to(state, {
-            value: counter.end,
-            duration: 1.1,
-            ease: "power2.out",
-            onUpdate: () => render(counter, state.value),
-          });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+
+      // Bounce the metric boxes in first
+      gsap.fromTo($$(".metric", entry.target),
+        { y: 20, opacity: 0, scale: 0.92 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.6)", clearProps: "transform" }
+      );
+
+      // Then roll the numbers up
+      counters.forEach((counter) => {
+        const state = { value: 0 };
+        render(counter, 0);
+        gsap.to(state, {
+          value: counter.end, duration: 1.4, ease: "power2.out",
+          onUpdate: () => render(counter, state.value),
         });
       });
-    },
-    { threshold: 0.35 }
-  );
+    });
+  }, { threshold: 0.35 });
 
   observer.observe(wrap);
 };
@@ -1191,12 +1231,20 @@ const hydrateMedia = (root = document) => {
 
     const holder = img.closest(".video-player-box, .post-card__media, .screen__btn");
     const reveal = () => {
+      if (img.classList.contains("is-failed")) return;
       img.classList.add("is-loaded");
       if (holder) holder.classList.add("is-loaded");
     };
 
-    if (img.complete && img.naturalWidth) reveal();
+    const settleIfReady = () => {
+      if (img.complete && img.naturalWidth > 0) reveal();
+    };
+
+    settleIfReady();
     img.addEventListener("load", reveal, { once: true });
+    if (typeof img.decode === "function") img.decode().then(reveal).catch(() => {});
+    requestAnimationFrame(settleIfReady);
+    window.setTimeout(settleIfReady, 1500);
 
     let triedFallback = false;
     img.addEventListener("error", () => {

@@ -32,11 +32,12 @@ export const ui = {
   "idcard.age": { en: "Age", gu: "ઉંમર" },
   "idcard.languages": { en: "Languages", gu: "ભાષાઓ" },
   "idcard.availability": { en: "Availability", gu: "ઉપલબ્ધતા" },
+  "idcard.study": { en: "17 · Pursuing BBA, SSASIT", gu: "17 · BBA ચાલુ, SSASIT" },
   "idcard.years": { en: "yrs", gu: "વર્ષ" },
 
   "metric.years": { en: "Years of computer experience", gu: "કમ્પ્યુટરનો અનુભવ (વર્ષ)" },
   "metric.wpm": { en: "WPM typing speed", gu: "WPM ટાઇપિંગ સ્પીડ" },
-  "metric.commerce": { en: "12th Commerce (H.S.C.)", gu: "12મું કોમર્સ (H.S.C.)" },
+  "metric.bba": { en: "Pursuing · 1st year", gu: "ચાલુ · પહેલું વર્ષ" },
   "metric.portfolio": { en: "Selected work samples", gu: "પસંદ કરેલા કામના નમૂના" },
   "metric.note": {
     en: "Selected portfolio pieces from many projects — 6 video edits and 6 design posts for real brands.",
