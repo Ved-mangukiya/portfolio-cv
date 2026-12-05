@@ -1081,7 +1081,7 @@ const initMotion = () => {
   }, { rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
   rest.forEach((el) => revealObserver.observe(el));
 
-  // ── Section headings: stagger eyebrow → h2 → sub ──
+  // ── Section headings: stagger eyebrow → h2 → sub + trigger underline ──
   $$(".section__head").forEach((head) => {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -1090,7 +1090,13 @@ const initMotion = () => {
         const els = [...entry.target.querySelectorAll(".eyebrow, h2, .section__sub")];
         gsap.fromTo(els,
           { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out", clearProps: "transform" }
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out", clearProps: "transform",
+            onComplete() {
+              // trigger underline draw after heading is in place
+              const h2 = entry.target.querySelector("h2");
+              if (h2) h2.classList.add("is-revealed");
+            }
+          }
         );
       });
     }, { threshold: 0.15 });

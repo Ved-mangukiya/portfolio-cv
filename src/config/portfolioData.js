@@ -282,29 +282,55 @@ export const skills = [
     id: "ops",
     icon: "clipboard-list",
     title: {
-      en: "E-Commerce, Office & Godown Operations",
-      gu: "E-Commerce, ઓફિસ અને ગોડાઉન ઓપરેશન્સ",
+      en: "Computer Operator & Data Entry",
+      gu: "કમ્પ્યુટર ઓપરેટર અને ડેટા એન્ટ્રી",
     },
     items: [
       {
-        en: "Product listing on Amazon, Flipkart and Meesho — explain the process once, and I will handle it myself.",
-        gu: "Amazon, Flipkart અને Meesho પર પ્રોડક્ટ લિસ્ટિંગ — એક વાર પ્રોસેસ સમજાવી દો, પછી હું જાતે સંભાળી લઈશ.",
+        en: "Data entry at ~70 WPM — accurate, fast, no shortcuts that cause recheck work.",
+        gu: "~70 WPM ડેટા એન્ટ્રી — ચોક્કસ, ઝડપ, recheck વગર.",
       },
       {
-        en: "7+ years of computer experience — Windows, file management and daily office work.",
-        gu: "7+ વર્ષનો કમ્પ્યુટર અનુભવ — Windows, ફાઇલ મેનેજમેન્ટ અને રોજનું ઓફિસ કામ.",
+        en: "7+ years on a computer — Windows, file management, printing, scanning and daily office tasks.",
+        gu: "7+ વર્ષ કમ્પ્યુટર — Windows, ફાઇલ, printing, scanning અને ઓફિસ કામ.",
       },
       {
-        en: "Data entry at ~70 WPM, order sheets, dispatch and stock updates.",
-        gu: "~70 WPM ની સ્પીડથી ડેટા એન્ટ્રી, ઓર્ડર શીટ, ડિસ્પેચ અને સ્ટોક અપડેટ.",
+        en: "MS Excel and Google Sheets — formulas, VLOOKUP, sorting, filtering and clean reports.",
+        gu: "MS Excel / Google Sheets — VLOOKUP, sorting, filtering, reports.",
       },
       {
-        en: "MS Excel and Google Sheets — formulas, sorting, filtering and clean reports.",
-        gu: "MS Excel અને Google Sheets — ફોર્મ્યુલા, સોર્ટિંગ, ફિલ્ટર અને ચોખ્ખા રિપોર્ટ.",
+        en: "MS Word — structured documents, letters, forms and basic billing or invoice work.",
+        gu: "MS Word — letters, forms, billing અને invoice.",
       },
       {
-        en: "Structured office documents in MS Word, basic billing and invoice work.",
-        gu: "MS Word માં વ્યવસ્થિત ઓફિસ ડોક્યુમેન્ટ્સ, બેઝિક બિલિંગ અને ઇન્વોઇસ કામ.",
+        en: "Quick learner — show me any new software or process once and I'll own it from day two.",
+        gu: "ઝડપ-શીખ — નવું software એક વાર બતાવો, બીજા દિવસથી સ્વતંત્ર.",
+      },
+    ],
+  },
+  {
+    id: "ecom",
+    icon: "layers",
+    title: {
+      en: "E-Commerce & Social Media Management",
+      gu: "E-Commerce અને સોશ્યલ મીડિયા",
+    },
+    items: [
+      {
+        en: "Product listing on Amazon, Flipkart and Meesho — titles, descriptions, pricing and images.",
+        gu: "Amazon, Flipkart, Meesho — title, description, pricing, images.",
+      },
+      {
+        en: "Order tracking, stock updates and godown dispatch sheets.",
+        gu: "Order tracking, stock updates, dispatch sheets.",
+      },
+      {
+        en: "Social media posting, caption writing and scheduling for Instagram and Facebook.",
+        gu: "Instagram / Facebook — posting, captions, scheduling.",
+      },
+      {
+        en: "Canva graphics for posts, stories, banners and promotions — fast turnaround.",
+        gu: "Canva — posts, stories, banners, promotions — ઝડ turnaround.",
       },
     ],
   },
@@ -312,21 +338,21 @@ export const skills = [
     id: "design",
     icon: "palette",
     title: {
-      en: "E-Commerce Image Editing & Brand Graphics",
-      gu: "E-Commerce ઈમેજ એડિટિંગ અને બ્રાન્ડ ગ્રાફિક્સ",
+      en: "Photo Editing & Brand Graphics",
+      gu: "ફોટો એડિટિંગ અને બ્રાન્ડ ગ્રાફિક્સ",
     },
     items: [
       {
-        en: "E-commerce product photo editing, background cleanup, colour correction and catalogue images.",
-        gu: "E-Commerce પ્રોડક્ટ ફોટો એડિટિંગ, બેકગ્રાઉન્ડ ક્લીનઅપ, કલર કરેક્શન અને કેટલોગ ઈમેજ.",
+        en: "E-commerce product photo editing — background removal, colour correction and catalogue-ready images.",
+        gu: "E-Commerce ફોટો — background removal, colour correction, catalogue images.",
       },
       {
-        en: "Canva work for Instagram posts, course posters, print-ready certificates and presentations.",
-        gu: "Canva દ્વારા Instagram પોસ્ટ્સ, કોર્સ પોસ્ટર, પ્રિન્ટ-રેડી સર્ટિફિકેટ અને પ્રેઝન્ટેશન.",
+        en: "Instagram posts, course posters, certificates and print-ready graphics in Canva.",
+        gu: "Instagram posts, posters, certificates — Canva.",
       },
       {
-        en: "Keeping a brand's visual look clean, professional and consistent.",
-        gu: "બ્રાન્ડનું વિઝ્યુઅલ લુક ક્લીન, પ્રોફેશનલ અને એકસરખું રાખવું.",
+        en: "Consistent brand visuals — same look across posts, banners and print.",
+        gu: "Consistent brand look — posts, banners, print.",
       },
     ],
   },
@@ -334,43 +360,21 @@ export const skills = [
     id: "video",
     icon: "clapperboard",
     title: {
-      en: "Programmatic Video Editing & Visual Work",
-      gu: "પ્રોગ્રામેટિક વિડિયો એડિટિંગ અને વિઝ્યુઅલ કામ",
+      en: "Video Editing & AI-Assisted Work",
+      gu: "વિડિયો એડિટિંગ અને AI-Assisted કામ",
     },
     items: [
       {
-        en: "Code-based 2D/3D motion and 60fps video edits — not ready-made AI slop.",
-        gu: "કોડિંગથી બનેલા 2D/3D મોશન અને 60fps વિડિયો એડિટ્સ — રેડીમેડ AI slop નહીં.",
+        en: "60fps promotional reels, explainer videos and social media cuts for real clients.",
+        gu: "60fps reels, explainer videos, social media cuts — real clients.",
       },
       {
-        en: "FPV-style promo reels and explainer videos for admissions campaigns and local brands.",
-        gu: "એડમિશન કેમ્પેન અને લોકલ બ્રાન્ડ્સ માટે FPV-સ્ટાઇલ પ્રોમો રીલ્સ અને એક્સપ્લેનર વિડિયો.",
+        en: "AI-assisted workflow: Claude, ChatGPT, Gemini and others for research, writing, formulas and code — all checked by hand.",
+        gu: "AI workflow: Claude, ChatGPT, Gemini — research, writing, formulas, code — સ બ જાતે ચેક.",
       },
       {
-        en: "Product and campus shoots — good framing, lighting and clean editing.",
-        gu: "પ્રોડક્ટ અને કેમ્પસ શૂટ — સારું ફ્રેમિંગ, લાઇટિંગ અને ક્લીન એડિટિંગ.",
-      },
-    ],
-  },
-  {
-    id: "web",
-    icon: "workflow",
-    title: {
-      en: "AI Workflows & Website Landing Pages",
-      gu: "AI વર્કફ્લો અને વેબસાઇટ લેન્ડિંગ પેજ",
-    },
-    items: [
-      {
-        en: "Daily work in ChatGPT, Gemini, Claude, Grok, Perplexity and Copilot — research, drafting, Excel formulas, image cleanup and code.",
-        gu: "ChatGPT, Gemini, Claude, Grok, Perplexity અને Copilot સાથે રોજનું કામ — રિસર્ચ, ડ્રાફ્ટિંગ, Excel ફોર્મ્યુલા, ઈમેજ ક્લીનઅપ અને કોડ.",
-      },
-      {
-        en: "Every AI output is checked and finished by hand — speed without copy-paste mistakes.",
-        gu: "AI નું દરેક આઉટપુટ જાતે ચેક અને ફાઇનલ કરું છું — ઝડપ, પણ કોપી-પેસ્ટ ભૂલો વગર.",
-      },
-      {
-        en: "Fast, mobile-friendly landing pages in HTML, CSS, JS and React.",
-        gu: "HTML, CSS, JS અને React માં ફાસ્ટ અને મોબાઇલ-ફ્રેન્ડલી લેન્ડિંગ પેજ.",
+        en: "Vibe coder — I describe what I need, AI helps build it, I test and ship it.",
+        gu: "Vibe coder — describe → AI build → test → ship.",
       },
     ],
   },
