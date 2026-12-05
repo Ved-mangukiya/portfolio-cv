@@ -999,7 +999,14 @@ const initSmoothScroll = () => {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduceMotion || !finePointer) return;
 
-  lenis = new Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.1 });
+  lenis = new Lenis({ 
+    duration: 1.2, 
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true, 
+    wheelMultiplier: 1.0,
+    touchMultiplier: 2.0,
+    infinite: false
+  });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
