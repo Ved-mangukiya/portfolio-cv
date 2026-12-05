@@ -19,8 +19,8 @@ export const ui = {
     gu: "E-Commerce અને ઓફિસ કમ્પ્યુટર ઓપરેટર · ઈમેજ અને વિડિયો એડિટર",
   },
   "hero.lead": {
-    en: "17-year-old computer operator from Katargam, Surat. I handle data entry at ~70 WPM, order sheets, stock management and e-commerce product image editing — and I also edit 60fps reels and brand posts. I use AI tools properly, so I can deliver full-time output on a part-time schedule.",
-    gu: "17 વર્ષનો કમ્પ્યુટર ઓપરેટર, કાતારગામ (સુરત). ~70 WPM ની સ્પીડથી ડેટા એન્ટ્રી, ઓર્ડર શીટ, સ્ટોક મેનેજમેન્ટ અને E-Commerce પ્રોડક્ટ ઈમેજ એડિટિંગ સંભાળું છું — સાથે 60fps રીલ્સ અને બ્રાન્ડ પોસ્ટ્સ પણ એડિટ કરું છું. AI ટૂલ્સ યોગ્ય રીતે વાપરવા આવડે છે, એટલે પાર્ટ-ટાઇમ શેડ્યૂલમાં પણ ફુલ-ટાઇમ જેટલું આઉટપુટ આપી શકું છું.",
+    en: "17-year-old computer operator from Katargam, Surat. I handle data entry at ~70 WPM, order sheets, stock management and e-commerce product image editing — and I also edit 60fps reels and brand posts. I'm not a traditional programmer — I'm AI-assisted: I use Claude, ChatGPT and other AI tools to speed up work, then I check and finish everything myself.",
+    gu: "17 વર્ષનો કમ્પ્યુટર ઓપરેટર, કાતારગામ (સુરત). ~70 WPM ની સ્પીડથી ડેટા એન્ટ્રી, ઓર્ડર શીટ, સ્ટોક મેનેજમેન્ટ અને E-Commerce પ્રોડક્ટ ઈમેજ એડિટિંગ સંભાળું છું — સાથે 60fps રીલ્સ અને બ્રાન્ડ પોસ્ટ્સ પણ એડિટ કરું છું. હું ટ્રેડિશનલ પ્રોગ્રામર નથી — AI ની મદદથી કામ કરું છું: Claude, ChatGPT જેવા AI ટૂલ્સ વાપરીને કામ ઝડપી કરું, પછી બધું જાતે ચેક અને ફાઇનલ કરું છું.",
   },
   "hero.whatsapp": { en: "Message on WhatsApp", gu: "WhatsApp કરો" },
   "hero.copyEmail": { en: "Copy email", gu: "ઈમેલ કોપી કરો" },
@@ -36,11 +36,11 @@ export const ui = {
 
   "metric.years": { en: "Years of computer experience", gu: "કમ્પ્યુટરનો અનુભવ (વર્ષ)" },
   "metric.wpm": { en: "WPM typing speed", gu: "WPM ટાઇપિંગ સ્પીડ" },
-  "metric.pr": { en: "12th percentile rank (PR)", gu: "12મા ધોરણની PR" },
-  "metric.edits": { en: "Edited videos", gu: "એડિટેડ વિડિયો" },
+  "metric.commerce": { en: "12th Commerce (H.S.C.)", gu: "12મું કોમર્સ (H.S.C.)" },
+  "metric.portfolio": { en: "Selected work samples", gu: "પસંદ કરેલા કામના નમૂના" },
   "metric.note": {
-    en: "6 videos and 6 design posts prepared for real campaigns and brands.",
-    gu: "રિયલ કેમ્પેન અને બ્રાન્ડ્સ માટે તૈયાર કરેલા 6 વિડિયો અને 6 ડિઝાઇન પોસ્ટ્સ.",
+    en: "Selected portfolio pieces from many projects — 6 video edits and 6 design posts for real brands.",
+    gu: "ઘણા પ્રોજેક્ટ્સમાંથી પસંદ કરેલા — રિયલ બ્રાન્ડ્સ માટે 6 વિડિયો એડિટ અને 6 ડિઝાઇન પોસ્ટ્સ.",
   },
 
   "tools.label": { en: "Daily tools", gu: "રોજના ટૂલ્સ" },
@@ -50,15 +50,15 @@ export const ui = {
     gu: "ફુલ-ટાઇમ આઉટપુટ, પાર્ટ-ટાઇમ કલાક",
   },
   "ai.pitchBody": {
-    en: "I know how AI actually works — research, drafting, formulas, image cleanup and code. It speeds up the first draft; I still check and finish every deliverable myself.",
-    gu: "AI કેવી રીતે કામ કરે છે એ મને ખબર છે — રિસર્ચ, ડ્રાફ્ટિંગ, ફોર્મ્યુલા, ઈમેજ ક્લીનઅપ અને કોડ. પહેલો ડ્રાફ્ટ ઝડપી બને છે, પણ દરેક કામ જાતે ચેક અને ફાઇનલ કરું છું.",
+    en: "I'm not a traditional coder — I'm AI-assisted. I use Claude, ChatGPT, Gemini and other AI tools to speed up research, drafting, formulas, and code. Then I check, test and finish everything myself to ensure quality.",
+    gu: "હું ટ્રેડિશનલ કોડર નથી — AI ની મદદથી કામ કરું છું. Claude, ChatGPT, Gemini જેવા AI ટૂલ્સથી રિસર્ચ, ડ્રાફ્ટ, ફોર્મ્યુલા અને કોડ ઝડપી કરું છું. પછી બધું જાતે ચેક, ટેસ્ટ અને ફાઇનલ કરું છું જેથી ક્વોલિટી સારી રહે.",
   },
 
   "work.eyebrow": { en: "01 / My work", gu: "01 / મારું કામ" },
   "work.title": { en: "Selected Work", gu: "મારું એડિટેડ કામ" },
   "work.sub": {
-    en: "Six edited videos and six brand posts made for real campaigns. Tap any card — the video plays right here.",
-    gu: "રિયલ કેમ્પેન માટે બનાવેલા 6 એડિટેડ વિડિયો અને 6 બ્રાન્ડ પોસ્ટ્સ. કોઈ પણ કાર્ડ પર ટેપ કરો, વિડિયો અહીં જ પ્લે થશે.",
+    en: "Selected work samples from many projects. Tap any video card — it plays instantly right here.",
+    gu: "ઘણા પ્રોજેક્ટ્સમાંથી પસંદ કરેલા નમૂના. કોઈ પણ વિડિયો કાર્ડ પર ટેપ કરો, તરત અહીં જ પ્લે થશે.",
   },
   "work.tabVideos": { en: "Edited videos", gu: "એડિટેડ વિડિયો" },
   "work.tabPosts": { en: "Posts & designs", gu: "પોસ્ટ્સ અને ડિઝાઇન" },
