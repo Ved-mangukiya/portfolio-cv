@@ -1,0 +1,22 @@
+{
+  "name": "ved-mangukiya-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mobile-first interactive portfolio, CV and print-ready A4 resume for Ved Mangukiya.",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js dev",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lucide": "^1.87.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}
