@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T13:43:02.696Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `d204929` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T15:04:28.794Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `ad517c3` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -9,14 +9,14 @@
 ## 1. DESIGN INTENT, RECENT UPGRADES & REVIEW BRIEF
 
 ### Recent Completed Upgrades (Included Verbatim Below)
-- **Part 1 Senior QA & Layout Fixes**: Fixed `.lg-surface--card` specificity overriding `position: absolute` on `.scroll-stamp`, `.idcard__glint`, and `.card-reg-marks`; removed legacy 2-col `!important` `.repo-grid` override so `>= 1024px` renders a true 3×2 symmetric grid; gated `VelocityTicker` RAF off-screen via `useInView` + `wrap(-50, 0, v)`; softened `WorkShowcase` horizontal rail clipping; tightened `ScrollInkText` contrast (`0.38` base opacity, `["start 94%", "end 76%"]`); converted `PrintCV` Capabilities to a 2-column `.p-skills-grid` (strict 2-page A4 fit); lazy-split `GithubShowcase` (`20.52 kB`) and `PrintCV` (`9.14 kB`) below 500 kB main chunk; deduplicated `.bg-stage` & switched `.hero__name` to warm archival ink.
-- **Part 2 Official Stage 03 Tool Logos**: Swapped in genuine official SVGs/PNGs in `public/logos/` (`ms-excel.svg`, `google-sheets.svg`, `ms-word.svg`, `ms-powerpoint.svg`, `google-drive.svg`, `canva.svg` from SVGL, `amazon.svg`, `flipkart.svg` from Simple Icons `#2874F0/#FFE500`, `meesho.png` from Wikimedia, `elevenlabs.svg`, `google-veo.png` directly from `flow.google.com`, `html5.svg`, `react.svg`, `vercel.svg`) powering the 2-column `.ai-tool-pucks` grid; removed `TallyPrime` cleanly across codebase.
-- **Mirrored-L (┘) AI Command Pipeline & Work Tab Pill Fix**: Redesigned `.ai-pipeline` on desktop (`>= 960px`) with exact `6 + 6 + (6 + 8)` parity—`01 · THINK` (6), `02 · BUILD` (6), and `03 · DELIVER` seamlessly split across the Col 3 vertical arm (first 6 office/design tools) and full-width Row 2 horizontal base (8 e-com/AI media/web tools in `4×2`) joined with opaque `#fffdf8` bridging and a 15px concave inner elbow fillet. Sized `.work-controls-row .tabs` to `fit-content` on `>= 640px` eliminating empty pill space.
-- **Human Signature (`VedSignature.jsx`) & Whisper `HandDoodle` Accents**: Traced Ved's 8-stroke `Ved. M..` fountain-pen signature with chronological playback + tap-to-replay on Contact and static compact mark in `PrintCV.jsx` footer; added `1.35px` `HandDoodle` ink arrow/oval/wave/sparkle accents; kept Rolldown vendor chunks cleanly split (`index 167.07 kB`, `motion-vendor 167.03 kB`, `react-vendor 218.35 kB`).
+- **Visual QA & Alignment Fixes**: Fixed Hero mobile `Ved Mangukiya.` spacing & optical baseline (`inline-flex; column-gap: 0.24em; align-items: baseline`); eliminated stray vertical grid/column hairlines from `.bg-grid`; fixed `eyebrow__num` visibility (`amount: 0.05`) & removed duplicate section underline under `Selected Work`; anchored `HandDoodle` oval/wave via `.doodle-anchor` (`preserveAspectRatio="none"`); removed `Sparkles` everywhere in favor of practical craft icons (`ShieldCheck`, `SlidersHorizontal`, `CheckCheck`).
+- **Mirrored-L (┘) AI Stack + Left-L (└) Background Interlock**: Aligned `01 · Think`, `02 · Build`, and `03 · Deliver` vertical arm flush at row top with uniform bordered `.ai-puck` tiles, solid `#fffdf8` cover bridging, crisp 18×18 SVG concave inner-elbow fillets, and a clean `4×2` horizontal wing below; mirrored the same Left-L (`└`) architecture on `04 / Background`.
+- **Official Brand SVGs, Natural EN/GU Copy & 3-Year GitHub Log**: Replaced duplicate Copilot in `01 · Think` with DeepSeek (`deepseek.svg`), refreshed Flipkart (`flipkart.svg`), Amazon (`amazon.svg`), Veo 3 (`google-veo.svg`), and dual Firebase + Vercel marks; rewrote EN/GU copy into grounded everyday speech without filler jargon; trimmed `githubRepos` to 4 flagship builds (`2×2`: `TheTradingFLoor`, `Apex-Tuition-ERP`, `ProjectUnifyX`, `dentaverse-web`); upgraded `GithubShowcase` to a combined 3-year (`2024–2026`, `651` contributions) heatmap with year filter selector.
+- **Procedural Web Audio & Haptic Engine (`src/utils/feedbackEngine.js`)**: Zero-dependency Web Audio synthesizer (`playHover`, `playTap`, `playSwitch`, `playModalOpen`, `playModalClose`, `playSuccess`, `playSignature`, `playChapterTick`, `playCarouselSnap`) paired with safe `navigator.vibrate()` haptics and an animated top-header toggle.
 
 ### Non-Negotiable Content & UX Invariants
-- **Removed Projects (DO NOT re-add)**: `BBA Exam Formatter` (`bba-exam-answer-formatter`), `Double Entry Explorer` (`double-entry-explorer`), `GTU Academic Dashboard` (`gtu-bba-academic-dashboard`).
-- **Preserve All Existing Portfolio Data**: 6 edited Google Drive videos, 6 brand posts (`1:1` square on desktop `3×2` + bounded spring Lightbox), Docs Formify showcase (+ 6 UI screens + local `.mp4` demo), `Landing pages & AI automations` + `Human-Checked AI Speed`, 353+ GitHub contribution heatmap (`Ved-mangukiya`) + 6 verified repos (`TheTradingFLoor`, `Apex-Tuition-ERP`, `ProjectUnifyX`, `UnifyX-Bill-Maker`, `dentaverse-web`, `portfolio-cv`), 6 Core Skills Dossiers, 6 AI Models + 6 AI IDEs (`pheralb/svgl` official SVGs) + 14 daily tools, Education (`BBA` + `95.31 PR` + English-medium), Languages, Work Style, Contact, bilingual `EN` / `ગુજરાતી` toggle, and 2-page A4 `@media print` CV.
+- **Excluded Items (DO NOT re-add)**: `BBA Exam Formatter`, `Double Entry Explorer`, `GTU Academic Dashboard`, `UnifyX-Bill-Maker`, `portfolio-cv` (in repos), `TallyPrime`, and `Sparkles`.
+- **Preserve Core Portfolio Data**: 6 edited Google Drive videos, 6 brand posts (`1:1` square on desktop `3×2` + bounded spring Lightbox), Docs Formify showcase (+ 6 UI screens + local `.mp4` demo), `Business websites & sheet automation` + `Fast Delivery, Clean Output`, 3-year GitHub heatmap (`2024–2026`) + 4 flagship repos (`2×2`), 6 Core Skills, 6 AI Models + 6 Code Editors + 14 daily tools, Education (`BBA` + `95.31 PR` + English-medium), Languages, Work Style, Contact + live `VedSignature`, EN/GU toggle, and 2-page A4 `@media print` CV.
 - **Visual Theme**: Warm archival vintage paper (`#f9f3e7` / `#faf4e8`), broadsheet serif (`Newsreader` + `Instrument Serif`) + `Plus Jakarta Sans` + `Noto Sans Gujarati` + `JetBrains Mono`, warm vellum Apple Liquid Glass panels, auto-sleeping 120fps `GlassCursor`.
 
 ---
@@ -26,8 +26,8 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `2.42s`)**: `dist/index.html` `2.67 kB`, `dist/assets/index-O2lJdXZp.css` `90.59 kB` (`18.89 kB` gzip), `dist/assets/index-CXxFNION.js` `167.07 kB` (`49.39 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/HeroGlassCanvas-yBd-lJfd.js` `27.38 kB`, `dist/assets/GithubShowcase-BDwqRHRu.js` `20.64 kB`, `dist/assets/PrintCV-D1Pq6rf4.js` `9.28 kB`
-- **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `365` daily entries from `2025-12-07` to `2026-12-06`, `total.lastYear = 353` (live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya?y=last`).
+- **Latest Vite Build Output (`vite build` in `10.63s`)**: `dist/index.html` `2.67 kB`, `dist/assets/index-AXKpgQMS.css` `92.60 kB` (`19.22 kB` gzip), `dist/assets/index-CuV-Mg24.js` `170.63 kB` (`50.93 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-mJaiDco6.js` `48.54 kB`, `dist/assets/HeroGlassCanvas-D9TGaX6_.js` `27.38 kB`, `dist/assets/PrintCV-hxIXNTAH.js` `9.31 kB`
+- **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `1096` daily entries across 3 years (`2024`: `5`, `2025`: `274`, `2026`: `372`, live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya`).
 
 ### Public Assets (`public/`)
 ```text
@@ -38,12 +38,14 @@ public/logos/antigravity.svg
 public/logos/canva.svg
 public/logos/claude.svg
 public/logos/cursor.svg
+public/logos/deepseek.svg
 public/logos/elevenlabs.svg
+public/logos/firebase.svg
 public/logos/flipkart.svg
 public/logos/githubcopilot.svg
 public/logos/google-drive.svg
 public/logos/google-sheets.svg
-public/logos/google-veo.png
+public/logos/google-veo.svg
 public/logos/googlegemini.svg
 public/logos/grok.svg
 public/logos/html5.svg
@@ -234,72 +236,70 @@ if (rootEl) {
 
 ````
 
-### File: `src/i18n.js` (241 lines, 19231 bytes)
+### File: `src/i18n.js` (231 lines, 17515 bytes)
 
 ````javascript
-/** UI copy in clear English (primary) and natural spoken Surat Gujarati (secondary). */
+/** UI copy in direct everyday English and crisp spoken Surat Gujarati. */
 export const ui = {
-  "a11y.skip": { en: "Skip to main content", gu: "સીધા મેઈન સેક્શન પર જાઓ" },
+  "a11y.skip": { en: "Skip to main content", gu: "સીધા મેઇન સેક્શન પર જાઓ" },
   "nav.work": { en: "Work", gu: "કામ" },
   "nav.skills": { en: "Skills", gu: "સ્કિલ્સ" },
   "nav.projects": { en: "Projects", gu: "પ્રોજેક્ટ્સ" },
   "nav.background": { en: "Background", gu: "બેકગ્રાઉન્ડ" },
   "nav.contact": { en: "Contact", gu: "સંપર્ક" },
-  "nav.cv": { en: "Download PDF", gu: "PDF ડાઉનલોડ કરો" },
+  "nav.cv": { en: "Download PDF", gu: "PDF ડાઉનલોડ" },
   "nav.videos": { en: "Videos", gu: "વિડિયો" },
   "nav.posts": { en: "Posts", gu: "પોસ્ટ્સ" },
 
   "hero.badge": {
     en: "Open to work · Surat, Gujarat",
-    gu: "કામ માટે ઉપલબ્ધ · સુરત, ગુજરાત",
+    gu: "કામ માટે તૈયાર · સુરત, ગુજરાત",
   },
   "hero.role": {
     en: "Computer Operator · Data Entry · Video & Photo Editor · Social Media",
-    gu: "કમ્પ્યુટર ઓપરેટર · ડેટા એન્ટ્રી · વિડિયો & ફોટો એડિટર · સોશ્યલ મીડિયા",
+    gu: "કમ્પ્યુટર ઓપરેટર · ડેટા એન્ટ્રી · વિડિયો અને ફોટો એડિટર · સોશ્યલ મીડિયા",
   },
   "hero.lead": {
-    en: "No formal work experience — but 7+ years on a computer, full English-medium schooling, and real-world execution. I know how AI actually works: I work daily with Antigravity, Claude Code, Cursor and top AI models as a vibe coder — pairing practical office, data-entry & editing skills with AI speed, and checking every deliverable by hand.",
-    gu: "ફોર્મલ કામનો અનુભવ નથી — પણ 7+ વર્ષ કમ્પ્યુટર પર, ઇંગ્લિશ મીડિયમ સ્કૂલ અને રિયલ-વર્લ્ડ કામની સમજ. AI કેવી રીતે કામ કરે છે એ હું જાણું છું: Antigravity, Claude Code, Cursor અને ટોપ AI મોડલ્સ સાથે vibe coder તરીકે કામ કરું છું — ઓફિસ, ડેટા એન્ટ્રી, ફોટો/વિડિયો એડિટિંગ અને AI સ્પીડ સાથે બધું જાતે ચેક કરીને ફાઇનલ કરું છું.",
+    en: "No prior office job yet — but 7+ years working daily on a computer, full English-medium schooling, and real client samples ready to inspect. I handle fast Excel & Google Sheets work, 60fps video edits, clean product graphics, and modern AI coding editors — reviewing every single file by hand before delivery.",
+    gu: "ઓફિસ જોબનો ફોર્મલ અનુભવ હજી નથી — પણ 7+ વર્ષથી રોજ કમ્પ્યુટર પર કામ, પૂરું સ્કૂલિંગ ઇંગ્લિશ મીડિયમમાં, અને રિયલ ક્લાયન્ટ સેમ્પલ્સ તૈયાર છે. Excel, Google Sheets, 60fps વિડિયો એડિટ, પ્રોડક્ટ ફોટોઝ અને AI કોડિંગ ટૂલ્સથી ફાસ્ટ કામ કરીને દરેક ફાઇલ જાતે ચેક કરી આપું છું.",
   },
   "hero.whatsapp": { en: "Message on WhatsApp", gu: "WhatsApp કરો" },
-  "hero.copyEmail": { en: "Copy email", gu: "ઈમેલ કોપી કરો" },
-  "hero.viewWork": { en: "View my work", gu: "મારું કામ જુઓ" },
+  "hero.copyEmail": { en: "Copy email", gu: "ઈમેલ કોપી" },
+  "hero.viewWork": { en: "View my work", gu: "કામ જુઓ" },
 
   "idcard.eyebrow": { en: "Profile / 2026", gu: "પ્રોફાઇલ / 2026" },
-  "idcard.status": { en: "Open to work", gu: "કામ માટે ઉપલબ્ધ" },
-  "idcard.based": { en: "Location", gu: "લોકેશન" },
+  "idcard.status": { en: "Open to work", gu: "કામ માટે તૈયાર" },
+  "idcard.based": { en: "Location", gu: "જગ્યા" },
   "idcard.age": { en: "Age", gu: "ઉંમર" },
-  "idcard.languages": { en: "Languages", gu: "ભાષાઓ" },
-  "idcard.availability": { en: "Availability", gu: "ઉપલબ્ધતા" },
+  "idcard.languages": { en: "Languages", gu: "ભાષા" },
+  "idcard.availability": { en: "Availability", gu: "સમય" },
   "idcard.years": { en: "yrs", gu: "વર્ષ" },
 
-  "metric.years": { en: "Years on a computer", gu: "કમ્પ્યુટર પર વર્ષ" },
+  "metric.years": { en: "Years on a computer", gu: "કમ્પ્યુટર અનુભવ" },
   "metric.wpm": { en: "WPM typing speed", gu: "WPM ટાઇપિંગ સ્પીડ" },
   "metric.commerce": { en: "12th Commerce H.S.C.", gu: "12મું કોમર્સ H.S.C." },
-  "metric.portfolio": { en: "Portfolio samples", gu: "પોર્ટફોલિયો નમૂના" },
+  "metric.portfolio": { en: "Work samples", gu: "રિયલ સેમ્પલ્સ" },
   "metric.note": {
-    en: "No formal experience — but hands-on skills built over 7 years, with real work samples to show.",
-    gu: "ફોર્મલ અનુભવ નથી — પણ 7 વર્ષ કમ્પ્યુટર પર કામ કર્યું છે, અને રિયલ કામના નમૂના બતાવવા છે.",
+    en: "No prior office title — just practical skills built over 7 years with real client work you can check right below.",
+    gu: "અગાઉ કોઈ ઓફિસ ટાઇટલ નથી — પણ 7 વર્ષમાં બનાવેલું રિયલ કામ અને ક્લાયન્ટ સેમ્પલ્સ નીચે જોઈ શકાય છે.",
   },
 
   "tools.label": { en: "Daily tools", gu: "રોજના ટૂલ્સ" },
-  "ai.label": { en: "AI ecosystem & IDEs", gu: "AI ઇકોસિસ્ટમ અને IDEs" },
-  "ai.modelsLabel": { en: "AI Companies & Models", gu: "AI કંપનીઓ અને મોડલ્સ" },
-  "ai.idesLabel": { en: "AI IDEs & Coding Agents", gu: "AI IDEs અને કોડિંગ એજન્ટ્સ" },
+  "ai.label": { en: "AI & software stack", gu: "AI અને સોફ્ટવેર સ્ટેક" },
   "ai.pitchTitle": {
-    en: "I know how AI works · Real-world vibe coder",
-    gu: "AI કેવી રીતે કામ કરે છે એ જાણું છું · Real-world vibe coder",
+    en: "Practical AI workflow · Built & tested by hand",
+    gu: "પ્રૅક્ટિકલ AI વર્કફ્લો · ફાસ્ટ સ્પીડ, મેન્યુઅલ ચેકિંગ",
   },
   "ai.pitchBody": {
-    en: "I understand how AI models, prompts, context and coding agents actually work — and I work hands-on with Antigravity, Claude Code, Cursor, Windsurf and other AI IDEs. I know how real-world business tasks work, so as a vibe coder I direct AI to build faster, then test, verify and finish every file, sheet and site myself.",
-    gu: "AI મોડલ્સ, પ્રોમ્પ્ટ, કોન્ટેક્સ્ટ અને કોડિંગ એજન્ટ્સ ખરેખર કેવી રીતે કામ કરે છે એ હું સમજું છું — Antigravity, Claude Code, Cursor, Windsurf જેવા AI IDEs પર રોજ કામ કરું છું. રિયલ-વર્લ્ડ બિઝનેસ અને ઓફિસની જરૂરિયાતો સમજું છું, એટલે vibe coder તરીકે AI થી ઝડપી કામ લઈને દરેક ફાઇલ, શીટ અને વેબસાઇટ જાતે ટેસ્ટ અને ફાઇનલ કરું છું.",
+    en: "I work daily across ChatGPT, Gemini, Claude, Antigravity, Cursor, Excel, and Google Sheets. Using AI tools cuts turnaround time in half, and I check every sheet, layout, and edit manually so the final output is ready to use straight away.",
+    gu: "હું રોજ ChatGPT, Gemini, Claude, Antigravity, Cursor, Excel અને Google Sheets પર કામ કરું છું. AI થી કામ ઝડપી થાય છે, અને દરેક શીટ, ડિઝાઇન કે વિડિયો જાતે ચેક કરીને સીધું વાપરી શકાય એવું આપું છું.",
   },
 
   "work.eyebrow": { en: "01 / My work", gu: "01 / મારું કામ" },
   "work.title": { en: "Selected Work", gu: "મારું એડિટેડ કામ" },
   "work.sub": {
-    en: "Real work samples — video edits and brand graphics made for actual clients. Tap any video to play right away.",
-    gu: "રિયલ ક્લાયન્ટ્સ માટે બનાવેલા — વિડિયો એડિટ્સ અને બ્રાન્ડ ગ્રાફિક્સ. કોઈ પણ વિડિયો પર ટેપ કરો, તરત પ્લે.",
+    en: "Video edits and product graphics made for real clients. Tap any video card to play.",
+    gu: "ક્લાયન્ટ્સ માટે બનાવેલા વિડિયો અને પોસ્ટર સેમ્પલ્સ. પ્લે કરવા કોઈ પણ વિડિયો પર ટેપ કરો.",
   },
   "work.swipe": { en: "Swipe to browse", gu: "વધુ જોવા સ્વાઇપ કરો" },
   "work.tabVideos": { en: "Video edits", gu: "વિડિયો એડિટ્સ" },
@@ -308,103 +308,95 @@ export const ui = {
   "work.watchLarger": { en: "Watch larger", gu: "મોટું જુઓ" },
   "work.openDrive": { en: "Open in Drive", gu: "Drive માં ખોલો" },
   "work.closePlayer": { en: "Close player", gu: "પ્લેયર બંધ કરો" },
-  "work.tapPost": { en: "Open image", gu: "ઇમેજ ખોલો" },
+  "work.tapPost": { en: "Open image", gu: "ફોટો ખોલો" },
 
   "skills.eyebrow": { en: "02 / Skills", gu: "02 / સ્કિલ્સ" },
-  "skills.title": { en: "What I Can Do", gu: "હું શું કરી શકું" },
+  "skills.title": { en: "What I Can Do", gu: "મારી સ્કિલ્સ" },
   "skills.sub": {
-    en: "No formal experience — but real, hands-on skills I've built over 7 years. Tell me what you need once, I'll handle it.",
-    gu: "ફોર્મલ અનુભવ નથી — પણ 7 વર્ષ કમ્પ્યુટર પર બનાવેલી રિયલ સ્કિલ્સ. એક વાર કહો, હું સંભાળી લઈશ.",
+    en: "Practical office, e-commerce, editing, and web skills built over 7 years. Explain your process once and I'll handle it.",
+    gu: "7 વર્ષમાં શીખેલું ઓફિસ, ઈ-કોમર્સ, એડિટિંગ અને વેબ કામ. પ્રોસેસ એક વાર સમજાવો, પછી નિયમિત સંભાળી લઈશ.",
   },
 
-  "projects.eyebrow": { en: "03 / Web & AI", gu: "03 / વેબ અને AI" },
-  "projects.title": { en: "Tools I Built With AI", gu: "AI સાથે બનાવેલા ટૂલ્સ" },
+  "projects.eyebrow": { en: "03 / Web & tools", gu: "03 / વેબ અને ટૂલ્સ" },
+  "projects.title": { en: "Tools I Built", gu: "મેં બનાવેલા ટૂલ્સ" },
   "projects.sub": {
-    en: "I'm a real-world vibe coder — I know how AI works and build functional web tools, landing pages and automations using Antigravity, Claude Code, Cursor & other AI IDEs.",
-    gu: "હું એક real-world vibe coder છું — AI કેવી રીતે કામ કરે છે એ સમજીને Antigravity, Claude Code, Cursor જેવા AI IDEs થી ઉપયોગી વેબ ટૂલ્સ, લેન્ડિંગ પેજ અને ઓટોમેશન બનાવું છું.",
+    en: "Functional browser tools, business landing pages, and small scripts built to solve real daily tasks cleanly.",
+    gu: "રોજના કામ સરળ બનાવવા માટે બનાવેલા બ્રાઉઝર ટૂલ્સ, બિઝનેસ પેજ અને નાના ઓટોમેશન.",
   },
-  "projects.docs.role": { en: "Creator · built with AI assistance", gu: "ક્રિએટર · AI ની મદદથી બનાવ્યું" },
+  "projects.docs.role": { en: "Creator · frontend build", gu: "ક્રિએટર · ફ્રન્ટએન્ડ" },
   "projects.docs.desc": {
-    en: "A fast, browser-based document tool for students and offices. No uploads needed — works instantly.",
-    gu: "સ્ટુડન્ટ્સ અને ઓફિસ માટે ઝડપ, બ્રાઉઝર-બેઝ્ડ ડોક્યુમેન્ટ ટૂલ. અપલોડ નહીં — તરત કામ.",
+    en: "A fast, browser-based document utility for students and cyber/office desks. Resizes photos and compresses PDFs locally.",
+    gu: "સ્ટુડન્ટ્સ અને ઓફિસ માટે ફાસ્ટ બ્રાઉઝર ટૂલ. ફોટો-સિગ્નેચર સાઇઝ અને PDF કમ્પ્રેશન સીધું બ્રાઉઝરમાં થાય છે.",
   },
   "projects.docs.f1": {
-    en: "2,000+ application forms and portal links",
-    gu: "2,000+ એપ્લિકેશન ફોર્મ અને પોર્ટલ લિંક્સ",
+    en: "2,000+ application forms and official portal links",
+    gu: "2,000+ ફોર્મ ગાઇડ્સ અને ઓફિશિયલ લિંક્સ",
   },
   "projects.docs.f2": {
     en: "In-browser photo and signature resizing to exact KB limits",
-    gu: "બ્રાઉઝરમાં ફોટો/સિગ્નેચર resize — ચોક્કસ KB સાઇઝ",
+    gu: "ચોક્કસ KB સાઇઝ મુજબ ફોટો/સહી રિસાઇઝ",
   },
   "projects.docs.f3": {
-    en: "Fast PDF compression — no cloud upload needed",
-    gu: "ઝડપી PDF compression — ક્લાઉડ અપલોડ વગર",
+    en: "Fast PDF compression — runs straight in your browser",
+    gu: "ઝડપી PDF કમ્પ્રેશન — સીધું બ્રાઉઝરમાં",
   },
   "projects.docs.visit": { en: "Visit live site", gu: "લાઇવ સાઇટ જુઓ" },
   "projects.docs.demo": { en: "Watch demo", gu: "ડેમો જુઓ" },
-  "projects.docs.screens": { en: "Inside the build — six screens", gu: "અંદરથી — છ સ્ક્રીન" },
+  "projects.docs.screens": { en: "Inside the app — six screens", gu: "એપના છ સ્ક્રીન્સ" },
   "projects.docs.swipe": { en: "Swipe to browse", gu: "સ્વાઇપ કરો" },
   "projects.land.title": {
-    en: "Landing pages & AI automations",
-    gu: "લેન્ડિંગ પેજ અને AI ઓટોમેશન",
+    en: "Business websites & sheet automation",
+    gu: "બિઝનેસ સાઇટ્સ અને શીટ ઓટોમેશન",
   },
   "projects.land.desc": {
-    en: "Mobile-first landing pages for local businesses, plus AI-assisted workflows for documents, PDFs and spreadsheets — all built as a vibe coder.",
-    gu: "લોકલ બિઝનેસ માટે મોબાઇલ-ફ્રેન્ડ્લી લેન્ડિંગ પેજ, ડોક્યુમેન્ટ, PDF અને Sheets ના AI-assisted workflows.",
+    en: "Clean, fast-loading pages for local shops and services, plus Excel and PDF helper workflows that save daily manual time.",
+    gu: "લોકલ બિઝનેસ માટે ફાસ્ટ વેબપેજ અને રોજિંદા Excel તથા PDF કામ માટે ઉપયોગી ઓટોમેશન.",
   },
   "projects.land.b1": {
-    en: "Mobile-first pages in HTML, CSS, JS and React — built with AI",
-    gu: "HTML, CSS, JS, React — AI ની મદદથી બિલ્ડ",
+    en: "Mobile-friendly pages built in HTML, CSS, JS, and React",
+    gu: "HTML, CSS, JS અને React પર મોબાઇલ-ફ્રેન્ડ્લી પેજ",
   },
   "projects.land.b2": {
-    en: "Document sorting and PDF batch processing workflows",
-    gu: "ડોક્યુમેન્ટ સોર્ટ અને PDF batch processing workflows",
+    en: "Batch PDF sorting, renaming, and compression helpers",
+    gu: "ફાસ્ટ PDF સોર્ટિંગ, રિનેમિંગ અને કમ્પ્રેશન",
   },
   "projects.land.b3": {
-    en: "Excel / Google Sheets reporting automations",
-    gu: "Excel / Sheets reporting automations",
+    en: "Automated Excel / Google Sheets cleanup and reporting",
+    gu: "Excel / Sheets રિપોર્ટિંગ અને ડેટા ક્લીનઅપ",
   },
   "projects.vibe.eyebrow": {
-    en: "Editorial dispatch · AI workflow",
-    gu: "AI વર્કફ્લો · ગુણવત્તા",
+    en: "WORKFLOW · QUALITY CONTROL",
+    gu: "કામની રીત · ક્વોલિટી",
   },
   "projects.vibe.title": {
-    en: "Human-Checked AI Speed",
-    gu: "AI સ્પીડ + જાતે ચેક કરેલી ક્વોલિટી",
+    en: "Fast Delivery, Clean Output",
+    gu: "ફાસ્ટ ડિલિવરી, ક્લીન ફાઇનલ કામ",
   },
   "projects.vibe.desc": {
-    en: "Why this works on real deadlines: I understand prompts, context windows and coding agents — so I ship 3× faster as a vibe coder, then manually audit every spreadsheet, design & layout.",
-    gu: "ડેડલાઇન પર ઝડપી અને ચોક્કસ કામ: હું પ્રોમ્પ્ટ્સ, કોન્ટેક્સ્ટ અને કોડિંગ એજન્ટ્સ સમજું છું — એટલે AI થી 3× ઝડપથી બનાવી, દરેક શીટ અને ડિઝાઇન જાતે ચેક કરું છું.",
+    en: "I use modern AI coding editors and automation tools to move quickly on tight deadlines, then inspect every formula, layout, and video frame manually before sending.",
+    gu: "ડેડલાઇન પર ઝડપી કામ માટે AI ટૂલ્સનો સારો ઉપયોગ કરું છું, અને મોકલતા પહેલા દરેક ફોર્મ્યુલા, ડિઝાઇન કે વિડિયો જાતે ચેક કરું છું.",
   },
   "projects.vibe.b1": {
-    en: "Antigravity, Claude Code, Cursor & Windsurf daily stack",
-    gu: "Antigravity, Claude Code, Cursor અને Windsurf રોજિંદા ટૂલ્સ",
+    en: "Daily hands-on work with Cursor, Claude Code & Antigravity",
+    gu: "Cursor, Claude Code અને Antigravity પર રોજ કામ",
   },
   "projects.vibe.b2": {
-    en: "Zero raw AI slop — tested cleanly on desktop & mobile",
-    gu: "કોઈ કાચું AI આઉટપુટ નહીં — ડેસ્કટોપ અને મોબાઇલ પર પૂર્ણ ટેસ્ટ",
+    en: "Clean, ready-to-use files — tested on both desktop and mobile",
+    gu: "ડેસ્કટોપ અને મોબાઇલ બંને પર ટેસ્ટ કરેલી ફાઇલ્સ",
   },
   "projects.vibe.b3": {
-    en: "Full ownership of files, formatting and deadlines",
-    gu: "ફાઇલ ફોર્મેટિંગ અને સમયસર ડિલિવરીની સંપૂર્ણ જવાબદારી",
+    en: "Full ownership of formatting, naming, and on-time handoff",
+    gu: "ફોર્મેટિંગ અને સમયસર કામ પૂરું કરવાની જવાબદારી",
   },
-  "stack.all": { en: "All Stack", gu: "બધો સ્ટેક" },
-  "stack.software": { en: "Daily Software", gu: "રોજિંદા ટૂલ્સ" },
-  "craft.tabAll": { en: "All Dossiers", gu: "બધા વિભાગો" },
-  "craft.tabSkills": { en: "Core Skills", gu: "મુખ્ય સ્કિલ્સ" },
-  "craft.tabBg": { en: "Background & Edu", gu: "અભ્યાસ અને રીત" },
-  "projects.catAll": { en: "All Builds", gu: "બધા પ્રોજેક્ટ્સ" },
-  "projects.catApps": { en: "Apps & AI", gu: "એપ્સ અને AI" },
-  "projects.catGh": { en: "GitHub & Code", gu: "GitHub અને કોડ" },
   "ai.stage1": { en: "01 · Think", gu: "01 · Think" },
-  "ai.stage1Sub": { en: "AI Brains & Models", gu: "AI બ્રેઇન્સ અને મોડલ્સ" },
+  "ai.stage1Sub": { en: "AI Models", gu: "AI મોડલ્સ" },
   "ai.stage2": { en: "02 · Build", gu: "02 · Build" },
-  "ai.stage2Sub": { en: "AI IDEs & Agents", gu: "AI IDEs અને એજન્ટ્સ" },
+  "ai.stage2Sub": { en: "Code Editors", gu: "કોડ એડિટર્સ" },
   "ai.stage3": { en: "03 · Deliver", gu: "03 · Deliver" },
-  "ai.stage3Sub": { en: "Office, E-Com & Design", gu: "ઓફિસ, ઈ-કોમર્સ અને ડિઝાઇન" },
-  "ai.verified": { en: "Checked by Ved", gu: "જાતે વેરિફાય કરેલું" },
-  "projects.gh.eyebrow": { en: "GitHub activity & real builds", gu: "GitHub એક્ટિવિટી અને રિયલ પ્રોજેક્ટ્સ" },
-  "projects.gh.title": { en: "Live GitHub Contributions & Repositories", gu: "લાઇવ GitHub યોગદાન અને રિપોઝિટરીઝ" },
+  "ai.stage3Sub": { en: "Office & Design", gu: "ઓફિસ અને ડિઝાઇન" },
+  "ai.verified": { en: "Reviewed by Ved", gu: "Ved દ્વારા ચેક કરેલું" },
+  "projects.gh.eyebrow": { en: "GitHub activity & code", gu: "GitHub એક્ટિવિટી અને કોડ" },
+  "projects.gh.title": { en: "3-Year Contribution Log & Repos", gu: "3 વર્ષનો GitHub ગ્રાફ અને પ્રોજેક્ટ્સ" },
   "projects.gh.viewProfile": { en: "View GitHub", gu: "GitHub જુઓ" },
   "projects.gh.less": { en: "Less", gu: "ઓછું" },
   "projects.gh.more": { en: "More", gu: "વધુ" },
@@ -412,47 +404,47 @@ export const ui = {
   "projects.gh.code": { en: "Repo", gu: "કોડ" },
 
   "background.eyebrow": { en: "04 / Background", gu: "04 / બેકગ્રાઉન્ડ" },
-  "background.title": { en: "Background & How I Work", gu: "પૃષ્ઠભૂ અને કામ કરવાની રીત" },
+  "background.title": { en: "Education & Work Style", gu: "અભ્યાસ અને કામ કરવાની રીત" },
   "background.sub": {
-    en: "No work experience yet — but 7 years of computer use, full English-medium schooling, and a quick-learner attitude that makes up for it.",
-    gu: "હજી ફોર્મલ અનુભવ નથી — પણ 7 વર્ષ કમ્પ્યુટર, ઇંગ્લિશ મીડિયમ અને ઝડપ શીખવાની ટેવ.",
+    en: "Currently pursuing BBA after scoring 95.31 PR in 12th Commerce (English medium), paired with 7 years of daily PC work.",
+    gu: "12th કોમર્સ (ઇંગ્લિશ મીડિયમ) માં 95.31 PR પછી અત્યારે BBA ચાલુ છે, અને 7 વર્ષનો કમ્પ્યુટર અનુભવ છે.",
   },
   "background.edu": { en: "Education", gu: "અભ્યાસ" },
   "background.lang": { en: "Languages", gu: "ભાષાઓ" },
-  "background.style": { en: "How I work", gu: "મારી કામ કરવાની રીત" },
+  "background.style": { en: "How I work", gu: "કામ કરવાની રીત" },
   "background.langEn": { en: "English", gu: "English" },
-  "background.langEnLevel": { en: "Fluent · full English-medium schooling", gu: "ફ્લુએન્ટ · ઇંગ્લિશ મીડિયમ" },
+  "background.langEnLevel": { en: "Fluent · English-medium school", gu: "ફ્લુએન્ટ · ઇંગ્લિશ મીડિયમ" },
   "background.langGu": { en: "Gujarati", gu: "ગુજરાતી" },
   "background.langGuLevel": { en: "Native · mother tongue", gu: "માતૃભાષા" },
   "background.langHi": { en: "Hindi", gu: "હિન્દી" },
-  "background.langHiLevel": { en: "Fluent", gu: "ફ્લુએન્ટ" },
+  "background.langHiLevel": { en: "Fluent · daily spoken", gu: "ફ્લુએન્ટ · રોજિંદી વાતચીત" },
   "background.style1": {
-    en: "Quick learner — show me a process once and I'll own it from day two.",
-    gu: "ઝડપ શીખનારો — એક વાર પ્રોસેસ બતાવો, બીજા દિવસથી હું સંભાળી લઉં.",
+    en: "Quick learner — explain a workflow once and I handle it smoothly from day two.",
+    gu: "ઝડપથી સમજી જાઉં — પ્રોસેસ એક વાર બતાવો એટલે બીજા દિવસથી જાતે ચાલે.",
   },
   "background.style2": {
-    en: "I keep files and sheets organised so you never have to follow up.",
-    gu: "ફાઇલ અને Sheets વ્યવ્સ્થિત રાખું — ફરી ચેક કરવા ન પડે.",
+    en: "Organised folders, sheets, and clear file names so you never have to double-check.",
+    gu: "ફોલ્ડર, Sheets અને ફાઇલના નામ વ્યવસ્થિત રાખું જેથી ફરી મહેનત ન પડે.",
   },
   "background.style3": {
-    en: "On time, every time — quality over speed, but I deliver both.",
-    gu: "સમયસર — ક્વોલિટી અને ઝડપ, બંને.",
+    en: "Reliable turnaround — fast delivery with careful checking before closing any task.",
+    gu: "સમયસર અને ચોક્કસ કામ — ફાઇલ મોકલતા પહેલા પૂરું ચેક.",
   },
 
   "contact.eyebrow": { en: "05 / Contact", gu: "05 / સંપર્ક" },
-  "contact.title": { en: "Let's Work Together", gu: "સાથે કામ કરીએ" },
+  "contact.title": { en: "Let's Work Together", gu: "કામ માટે સંપર્ક કરો" },
   "contact.lead": {
-    en: "I'm looking for a part-time or full-time role as a computer operator, data entry assistant, photo or video editor, or social media manager. No formal experience — but fast learner, 7 years on a computer, and I reply the same day.",
-    gu: "પાર્ટ-ટાઇમ અથવા ફુલ-ટાઇમ — કમ્પ્યુટર ઓપરેટર, ડેટા એન્ટ્રી, ફોટો/વિડિયો એડિટ અથવા સોશ્યલ મીડિયા — ગમે તે ક્ષેત્ર. ફોર્મલ અનુભવ નથી, પણ 7 વર્ષ કમ્પ્યુટર, ઝડપ, અને એ જ દિવસે reply.",
+    en: "Looking for part-time or full-time work as a computer operator, data entry assistant, video/photo editor, or social media handler in Surat. Message anytime — I reply quickly.",
+    gu: "સુરતમાં પાર્ટ-ટાઇમ અથવા ફુલ-ટાઇમ કમ્પ્યુટર ઓપરેટર, ડેટા એન્ટ્રી, વિડિયો/ફોટો એડિટર કે સોશ્યલ મીડિયા કામ માટે સંપર્ક કરી શકો છો. તરત જવાબ મળશે.",
   },
-  "contact.whatsapp": { en: "Message on WhatsApp", gu: "WhatsApp પર મેસેજ" },
+  "contact.whatsapp": { en: "Message on WhatsApp", gu: "WhatsApp મેસેજ કરો" },
   "contact.call": { en: "Call now", gu: "કૉલ કરો" },
   "contact.email": { en: "Email", gu: "ઈમેલ" },
   "contact.phone": { en: "Phone", gu: "ફોન" },
-  "contact.location": { en: "Location", gu: "લોકેશન" },
-  "contact.social": { en: "Find me online", gu: "ઓનલાઇન મળો" },
-  "contact.liveWork": { en: "Live work", gu: "લાઇવ કામ" },
-  "contact.drive": { en: "Full portfolio folder", gu: "આખું પોર્ટફોલિયો ફોલ્ડર" },
+  "contact.location": { en: "Location", gu: "જગ્યા" },
+  "contact.social": { en: "Links", gu: "લિંક્સ" },
+  "contact.liveWork": { en: "Live projects", gu: "લાઇવ પ્રોજેક્ટ્સ" },
+  "contact.drive": { en: "Edited work folder (Drive)", gu: "કામનું ફોલ્ડર (Drive)" },
   "contact.copy": { en: "Copy email", gu: "ઈમેલ કોપી" },
 
   "footer.rights": { en: "Ved Mangukiya · Katargam, Surat", gu: "Ved Mangukiya · કાતારગામ, સુરત" },
@@ -462,25 +454,25 @@ export const ui = {
   "modal.openDrive": { en: "Open in Drive", gu: "Drive માં ખોલો" },
   "modal.prev": { en: "Previous", gu: "પાછળ" },
   "modal.next": { en: "Next", gu: "આગળ" },
-  "modal.openOriginal": { en: "Open original in Drive", gu: "ઓરિજિનલ Drive માં ખોલો" },
+  "modal.openOriginal": { en: "Open original in Drive", gu: "ઓરિજિનલ Drive માં જુઓ" },
   "modal.openLive": { en: "Open live site", gu: "લાઇવ સાઇટ ખોલો" },
 
-  "load.video": { en: "Loading video…", gu: "વિડિયો લોડ…" },
-  "print.preparing": { en: "Preparing PDF…", gu: "PDF તૈયાર…" },
+  "load.video": { en: "Loading video…", gu: "વિડિયો લોડ થાય છે…" },
+  "print.preparing": { en: "Preparing PDF…", gu: "PDF તૈયાર થાય છે…" },
 
-  "toast.copied": { en: "Email copied!", gu: "ઈમેલ કોપી!" },
+  "toast.copied": { en: "Email copied!", gu: "ઈમેલ કોપી થઈ ગયો!" },
   "toast.copyFail": {
     en: "Copy failed — email: vedmangukiya05@gmail.com",
     gu: "કોપી ન થયું — vedmangukiya05@gmail.com",
   },
-  "toast.print": { en: "Preparing print-ready PDF…", gu: "PDF તૈયાર…" },
+  "toast.print": { en: "Preparing print-ready PDF…", gu: "પ્રિન્ટ PDF તૈયાર થાય છે…" },
 };
 
 export const t = (key, lang = "en") => ui[key]?.[lang] ?? ui[key]?.en ?? key;
 
 ````
 
-### File: `src/config/portfolioData.js` (571 lines, 29175 bytes)
+### File: `src/config/portfolioData.js` (552 lines, 27771 bytes)
 
 ````javascript
 /**
@@ -887,23 +879,23 @@ export const skills = [
   },
   {
     id: "ai",
-    icon: "workflow",
+    icon: "sliders",
     title: {
-      en: "AI Workflows & Rapid Automation",
-      gu: "AI વર્કફ્લો અને ઝડપી ઓટોમેશન",
+      en: "AI Workflows & Sheet Automation",
+      gu: "AI વર્કફ્લો અને શીટ ઓટોમેશન",
     },
     items: [
       {
-        en: "Hands-on AI agent direction across Antigravity, Claude Code, Cursor, ChatGPT and Gemini — turning specs into working builds.",
-        gu: "Antigravity, Claude Code, Cursor, ChatGPT અને Gemini સાથે સ્પેસિફિકેશનમાંથી ઝડપી વર્કિંગ ટૂલ્સ.",
+        en: "Daily hands-on work with Cursor, Claude Code, Antigravity, ChatGPT and Gemini to build practical scripts and web tools.",
+        gu: "Cursor, Claude Code, Antigravity, ChatGPT અને Gemini ની મદદથી ફાસ્ટ સ્ક્રિપ્ટ્સ અને વેબ ટૂલ્સ બિલ્ડ.",
       },
       {
         en: "Spreadsheet & document automation — Excel formulas, batch PDF renaming/stamping and automated reporting pipelines.",
-        gu: "Excel ફોર્મ્યુલા, બેચ PDF પ્રોસેસિંગ અને ઓટોમેટેડ રિપોર્ટિંગ પાઇપલાઇન્સ.",
+        gu: "Excel ફોર્મ્યુલા, બેચ PDF રિનેમિંગ અને ઓટોમેટેડ રિપોર્ટિંગ કામ.",
       },
       {
-        en: "Human-verified output — every AI-assisted spreadsheet, graphic or codebase is manually audited before shipping.",
-        gu: "Human-verified આઉટપુટ — દરેક શીટ, ગ્રાફિક અને કોડ જાતે ટેસ્ટ કરીને જ ફાઇનલ.",
+        en: "Checked before handoff — every spreadsheet formula, layout, and edit is manually reviewed before delivery.",
+        gu: "ફાઇનલ ચેક — મોકલતા પહેલા દરેક શીટ, ડિઝાઇન અને કોડ જાતે ટેસ્ટ કરેલો હોય છે.",
       },
     ],
   },
@@ -920,25 +912,32 @@ export const tools = [
   { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
   { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
   { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
-  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.png", brand: "#4285f4" },
+  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.svg", brand: "#4285f4" },
   { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
   { name: "React", category: "UI Apps", slug: "react", file: "react.svg", brand: "#0ea5e9" },
-  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", file: "vercel.svg", brand: "#1c1917" },
+  {
+    name: "Firebase & Vercel",
+    category: "Cloud Deploy",
+    slug: "vercel",
+    file: "vercel.svg",
+    dual: ["firebase.svg", "vercel.svg"],
+    brand: "#f59e0b",
+  },
 ];
 
 export const toolNames = tools.map((tool) => tool.name);
 
-/** Real AI models & companies used daily — official SVG brand marks. */
+/** Real AI models & companies used daily — official SVG brand marks (6 unique items). */
 export const aiTools = [
   { name: "ChatGPT", company: "OpenAI", slug: "openai", brand: "#10a37f" },
   { name: "Gemini", company: "Google", slug: "googlegemini", brand: "#4285f4" },
   { name: "Claude", company: "Anthropic", slug: "claude", brand: "#d97757" },
   { name: "Grok", company: "xAI", slug: "grok", brand: "#0f172a" },
   { name: "Perplexity", company: "Perplexity AI", slug: "perplexity", brand: "#1fb8cd" },
-  { name: "Copilot", company: "GitHub", slug: "githubcopilot", brand: "#6e40c9" },
+  { name: "DeepSeek", company: "DeepSeek AI", slug: "deepseek", brand: "#4d6bfe" },
 ];
 
-/** AI IDEs & coding agents used for vibe coding and real-world shipping. */
+/** AI IDEs & coding editors used daily for building and shipping. */
 export const aiIdes = [
   { name: "Antigravity", company: "Google DeepMind", slug: "antigravity", brand: "#3186ff", fullColor: true },
   { name: "Claude Code", company: "Anthropic", slug: "claude", brand: "#d97757" },
@@ -979,7 +978,7 @@ export const githubRepos = [
     tag: { en: "WebSocket · LAN", gu: "WebSocket · LAN" },
     description: {
       en: "100% offline-first LAN stock market championship simulator with real-time WebSocket order matching and circuit breakers.",
-      gu: "રીયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન-ફર્સ્ટ સ્ટોક માર્કેટ સિમ્યુલેટર.",
+      gu: "રિયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન સ્ટોક માર્કેટ સિમ્યુલેટર.",
     },
     language: "JavaScript",
     langColor: "#f1e05a",
@@ -1002,10 +1001,10 @@ export const githubRepos = [
   },
   {
     name: "ProjectUnifyX",
-    tag: { en: "All-in-One Hub", gu: "ઓલ-ઇન-વન હબ" },
+    tag: { en: "Web Utilities", gu: "વેબ યુટિલિટીઝ" },
     description: {
-      en: "Centralized student & developer workspace unifying curated web apps, utilities and project directories under one fast portal.",
-      gu: "એક જ ફાસ્ટ પોર્ટલ પર વેબ એપ્સ, યુટિલિટીઝ અને પ્રોજેક્ટ ડિરેક્ટરીઝને જોડતું સેન્ટ્રલાઇઝ્ડ વર્કસ્પેસ.",
+      en: "Centralized student & office workspace bringing useful browser utilities and project tools together under one clean portal.",
+      gu: "એક જ પોર્ટલ પર રોજિંદા ઉપયોગી બ્રાઉઝર ટૂલ્સ અને વેબ પ્રોજેક્ટ્સનો સેટ.",
     },
     language: "HTML",
     langColor: "#e34c26",
@@ -1014,43 +1013,17 @@ export const githubRepos = [
     live: "https://ved-mangukiya.github.io/ProjectUnifyX/",
   },
   {
-    name: "UnifyX-Bill-Maker",
-    tag: { en: "Billing · PDF", gu: "બિલિંગ · PDF" },
-    description: {
-      en: "Fast browser-based invoice & billing generator crafted for daily shopkeepers and office dispatch — clean print & PDF export.",
-      gu: "દૈનિક ઓફિસ અને બિઝનેસ બિલિંગ માટે ઝડપી બ્રાઉઝર ઇન્વોઇસ જનરેટર — પ્રિન્ટ અને PDF સપોર્ટ સાથે.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/UnifyX-Bill-Maker",
-    live: "",
-  },
-  {
     name: "dentaverse-web",
     tag: { en: "VR Health", gu: "VR હેલ્થ" },
     description: {
       en: "Dependency-free dental technology landing page featuring VR distraction therapy for patient care.",
-      gu: "ડેન્ટલ ટેક્નોલોજી માટે ઝડપી લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
+      gu: "ડેન્ટલ ટેક્નોલોજી માટે ફાસ્ટ લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
     },
     language: "HTML",
     langColor: "#e34c26",
     stars: 0,
     url: "https://github.com/Ved-mangukiya/dentaverse-web",
     live: "https://ved-mangukiya.github.io/dentaverse-web/",
-  },
-  {
-    name: "portfolio-cv",
-    tag: { en: "Interactive CV", gu: "ઇન્ટરેક્ટિવ CV" },
-    description: {
-      en: "Interactive portfolio & 2-page A4 print CV built with tactile archival surfaces, GPU scroll choreography and EN/GU UI.",
-      gu: "આર્કાઇવલ સપાટી, GPU સ્ક્રોલ એનિમેશન અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/portfolio-cv",
-    live: "https://portfolio-cv-six-rho.vercel.app",
   },
 ];
 
@@ -1145,7 +1118,219 @@ export function usePerformanceTier() {
 
 ````
 
-### File: `src/components/icons/TechIcons.jsx` (133 lines, 3794 bytes)
+### File: `src/utils/feedbackEngine.js` (207 lines, 6113 bytes)
+
+````javascript
+/**
+ * Zero-dependency Procedural Web Audio Synthesizer & Cross-Platform Haptic Engine.
+ * Synthesizes subtle tactile hardware ticks, ceramic switch pops, warm swells & fountain-pen grain.
+ */
+
+const STORAGE_KEY = "vm-sfx";
+let ctx = null;
+let lastHoverAt = 0;
+let listeners = new Set();
+let enabled = readInitialEnabled();
+
+function readInitialEnabled() {
+  if (typeof window === "undefined") return true;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "0") return false;
+    if (saved === "1") return true;
+  } catch {}
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getContext() {
+  if (typeof window === "undefined" || !enabled) return null;
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+  }
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(() => {});
+  }
+  return ctx;
+}
+
+export function primeAudioOnGesture() {
+  if (typeof window === "undefined") return () => {};
+  const wake = () => {
+    if (enabled) getContext();
+  };
+  window.addEventListener("pointerdown", wake, { once: true, passive: true });
+  window.addEventListener("keydown", wake, { once: true, passive: true });
+  return () => {
+    window.removeEventListener("pointerdown", wake);
+    window.removeEventListener("keydown", wake);
+  };
+}
+
+export function isSfxEnabled() {
+  return enabled;
+}
+
+export function setSfxEnabled(next) {
+  enabled = Boolean(next);
+  try {
+    localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
+  } catch {}
+  if (enabled) {
+    getContext();
+    playSwitch();
+  }
+  listeners.forEach((cb) => cb(enabled));
+}
+
+export function subscribeSfx(cb) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
+function haptic(pattern) {
+  if (!enabled || typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  try {
+    navigator.vibrate(pattern);
+  } catch {}
+}
+
+function playTone({
+  type = "sine",
+  freqStart = 440,
+  freqEnd = 440,
+  duration = 0.06,
+  gain = 0.06,
+  delay = 0,
+}) {
+  const c = getContext();
+  if (!c) return;
+  const now = c.currentTime + delay;
+  const osc = c.createOscillator();
+  const amp = c.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freqStart, now);
+  if (freqEnd !== freqStart) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
+  }
+  amp.gain.setValueAtTime(0.0001, now);
+  amp.gain.exponentialRampToValueAtTime(gain, now + Math.min(0.006, duration * 0.2));
+  amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(amp);
+  amp.connect(c.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.01);
+}
+
+export function playHover() {
+  if (!enabled) return;
+  const now = performance.now();
+  if (now - lastHoverAt < 45) return;
+  lastHoverAt = now;
+  const c = getContext();
+  if (!c) return;
+  const t = c.currentTime;
+  const osc = c.createOscillator();
+  const bp = c.createBiquadFilter();
+  const amp = c.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(2600, t);
+  bp.type = "bandpass";
+  bp.frequency.setValueAtTime(2600, t);
+  bp.Q.setValueAtTime(6, t);
+  amp.gain.setValueAtTime(0.0001, t);
+  amp.gain.exponentialRampToValueAtTime(0.025, t + 0.002);
+  amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.011);
+  osc.connect(bp);
+  bp.connect(amp);
+  amp.connect(c.destination);
+  osc.start(t);
+  osc.stop(t + 0.014);
+}
+
+export function playTap() {
+  if (!enabled) return;
+  playTone({ type: "sine", freqStart: 190, freqEnd: 58, duration: 0.036, gain: 0.09 });
+  playTone({ type: "triangle", freqStart: 3200, freqEnd: 1600, duration: 0.007, gain: 0.03 });
+  haptic(10);
+}
+
+export function playSwitch() {
+  if (!enabled) return;
+  playTone({ type: "sine", freqStart: 320, freqEnd: 520, duration: 0.055, gain: 0.075 });
+  haptic(12);
+}
+
+export function playModalOpen() {
+  if (!enabled) return;
+  playTone({ type: "triangle", freqStart: 140, freqEnd: 360, duration: 0.24, gain: 0.065 });
+  playTone({ type: "sine", freqStart: 210, freqEnd: 540, duration: 0.22, gain: 0.035, delay: 0.02 });
+  haptic([12, 28, 16]);
+}
+
+export function playModalClose() {
+  if (!enabled) return;
+  playTone({ type: "triangle", freqStart: 300, freqEnd: 110, duration: 0.14, gain: 0.06 });
+  haptic(8);
+}
+
+export function playSuccess() {
+  if (!enabled) return;
+  playTone({ type: "sine", freqStart: 1046.5, freqEnd: 1046.5, duration: 0.16, gain: 0.07 });
+  playTone({ type: "sine", freqStart: 1567.98, freqEnd: 1567.98, duration: 0.24, gain: 0.07, delay: 0.065 });
+  haptic([12, 35, 18]);
+}
+
+export function playSignature() {
+  if (!enabled) return;
+  const c = getContext();
+  if (!c) return;
+  // Soft paper-grain fountain noise + gentle ink-lift harmonic ping
+  const bursts = [0.05, 0.45, 0.95, 1.45, 2.08];
+  bursts.forEach((offset) => {
+    const dur = 0.22;
+    const len = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * 0.4;
+    }
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1900;
+    bp.Q.value = 2.4;
+    const amp = c.createGain();
+    const start = c.currentTime + offset;
+    amp.gain.setValueAtTime(0.0001, start);
+    amp.gain.exponentialRampToValueAtTime(0.022, start + 0.04);
+    amp.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    src.connect(bp);
+    bp.connect(amp);
+    amp.connect(c.destination);
+    src.start(start);
+  });
+  playTone({ type: "sine", freqStart: 1174, freqEnd: 1318, duration: 0.16, gain: 0.04, delay: 2.42 });
+  haptic([8, 40, 8, 40, 14]);
+}
+
+export function playChapterTick() {
+  if (!enabled) return;
+  playTone({ type: "triangle", freqStart: 1400, freqEnd: 1180, duration: 0.015, gain: 0.02 });
+  haptic(6);
+}
+
+export function playCarouselSnap() {
+  if (!enabled) return;
+  playTone({ type: "sine", freqStart: 880, freqEnd: 540, duration: 0.024, gain: 0.035 });
+  haptic(7);
+}
+
+````
+
+### File: `src/components/icons/TechIcons.jsx` (145 lines, 4016 bytes)
 
 ````jsx
 import {
@@ -1154,6 +1339,7 @@ import {
   BarChart2,
   Briefcase,
   Check,
+  CheckCheck,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -1168,6 +1354,7 @@ import {
   FileText,
   Film,
   FolderOpen,
+  Gauge,
   GitBranch,
   Globe,
   GraduationCap,
@@ -1184,10 +1371,14 @@ import {
   Play,
   Printer,
   Share2,
-  Sparkles,
+  ShieldCheck,
+  SlidersHorizontal,
   Star,
+  Terminal,
   Timer,
   UserCheck,
+  Volume2,
+  VolumeX,
   Workflow,
   X,
 } from "lucide-react";
@@ -1235,6 +1426,7 @@ const iconMap = {
   barChart: BarChart2,
   briefcase: Briefcase,
   check: Check,
+  checkCheck: CheckCheck,
   checkCircle: CheckCircle2,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
@@ -1251,6 +1443,7 @@ const iconMap = {
   fileText: FileText,
   film: Film,
   folderOpen: FolderOpen,
+  gauge: Gauge,
   gitBranch: GitBranch,
   github: GithubGlyph,
   globe: Globe,
@@ -1268,16 +1461,20 @@ const iconMap = {
   play: Play,
   printer: Printer,
   share: Share2,
-  sparkles: Sparkles,
+  shieldCheck: ShieldCheck,
+  sliders: SlidersHorizontal,
   star: Star,
+  terminal: Terminal,
   timer: Timer,
   userCheck: UserCheck,
+  volumeOn: Volume2,
+  volumeOff: VolumeX,
   workflow: Workflow,
   x: X,
 };
 
 export function ActionIcon({ name, size = 16, strokeWidth = 1.85, className = "" }) {
-  const Icon = iconMap[name] || Sparkles;
+  const Icon = iconMap[name] || Layers;
   return <Icon size={size} strokeWidth={strokeWidth} className={className} aria-hidden="true" />;
 }
 
@@ -1658,12 +1855,13 @@ export function LiquidChromeLogo({ size = 34 }) {
 
 ````
 
-### File: `src/components/brand/VedSignature.jsx` (152 lines, 4498 bytes)
+### File: `src/components/brand/VedSignature.jsx` (157 lines, 4654 bytes)
 
 ````jsx
 import { useState } from "react";
 import { motion } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
+import { playHover, playSignature } from "../../utils/feedbackEngine";
 
 const STROKES = [
   // 1. V + sweeping diagonal roof bar over "Ved"
@@ -1771,7 +1969,11 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
         className="ved-signature__btn"
         data-cursor="Sign"
         aria-label={lang === "gu" ? "Ved ની સહી ફરી જુઓ" : "Replay Ved's handwritten signature"}
-        onClick={() => setReplayCount((c) => c + 1)}
+        onClick={() => {
+          setReplayCount((c) => c + 1);
+          playSignature();
+        }}
+        onPointerEnter={playHover}
       >
         <svg key={replayCount} viewBox="0 0 600 300" width="210" height="105" fill="none">
           {STROKES.map((s, idx) =>
@@ -1889,7 +2091,7 @@ export function ShaderBackdrop() {
 
 ````
 
-### File: `src/components/motion/HandDoodle.jsx` (103 lines, 2710 bytes)
+### File: `src/components/motion/HandDoodle.jsx` (107 lines, 2871 bytes)
 
 ````jsx
 import { motion } from "motion/react";
@@ -1919,17 +2121,19 @@ export function HandDoodle({
   if (variant === "oval") {
     return (
       <svg
-        viewBox="0 0 180 48"
+        viewBox="0 0 180 54"
+        preserveAspectRatio="none"
         className={`doodle-oval ${className}`.trim()}
         fill="none"
         aria-hidden="true"
       >
         <motion.path
-          d="M16 25 C22 7, 148 5, 166 22 C178 36, 134 45, 78 44 C26 43, 6 33, 18 18"
+          d="M14 27 C18 7, 154 5, 169 24 C180 39, 134 50, 76 49 C22 48, 4 36, 16 19"
           stroke={color}
-          strokeWidth="1.35"
+          strokeWidth="1.45"
           strokeLinecap="round"
           strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
           {...drawProps}
         />
       </svg>
@@ -1939,18 +2143,20 @@ export function HandDoodle({
   if (variant === "wave") {
     return (
       <svg
-        viewBox="0 0 140 12"
-        width="126"
-        height="10"
+        viewBox="0 0 220 12"
+        width="100%"
+        height="11"
+        preserveAspectRatio="none"
         className={`doodle-wave ${className}`.trim()}
         fill="none"
         aria-hidden="true"
       >
         <motion.path
-          d="M2 7 C18 2, 34 11, 52 6 C70 1, 88 10, 108 5 C122 2, 131 6, 138 4"
+          d="M2 7 C28 2, 54 11, 82 6 C110 1, 138 10, 168 5 C190 2, 206 7, 218 4"
           stroke={color}
-          strokeWidth="1.45"
+          strokeWidth="1.75"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
           {...drawProps}
         />
       </svg>
@@ -1997,7 +2203,7 @@ export function HandDoodle({
 
 ````
 
-### File: `src/components/motion/ScrollStack.jsx` (396 lines, 13036 bytes)
+### File: `src/components/motion/ScrollStack.jsx` (399 lines, 13199 bytes)
 
 ````jsx
 import { createContext, useContext, useId, useRef } from "react";
@@ -2136,43 +2342,46 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null
         </motion.span>
       ) : null}
       <p className="eyebrow">
-        {numPart ? (
-          <span className="eyebrow__slot">
-            <motion.span
-              className="eyebrow__num"
-              initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
-              whileInView={{ y: "0%", opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {numPart}
-            </motion.span>
-            <span className="eyebrow__sep">/</span>
-            <span>{labelPart}</span>
-          </span>
-        ) : (
-          <span>{eyebrow}</span>
-        )}
+          {numPart ? (
+            <span className="eyebrow__slot">
+              <motion.span
+                className="eyebrow__num"
+                initial={reduceMotion ? false : { y: 12, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {numPart}
+              </motion.span>
+              <span className="eyebrow__sep">/</span>
+              <span>{labelPart}</span>
+            </span>
+          ) : (
+            <span>{eyebrow}</span>
+          )}
       </p>
       <div className="section__headrow">
-        <div className="section__title-wrap">
+        <div className={`section__title-wrap ${titleExtra ? "section__title-wrap--anchored" : ""}`.trim()}>
           <motion.h2
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.46, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
             {title}
           </motion.h2>
-          <motion.span
-            className="section__title-underline"
-            initial={reduceMotion ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          />
-          {titleExtra}
+          {titleExtra ? (
+            titleExtra
+          ) : (
+            <motion.span
+              className="section__title-underline"
+              initial={reduceMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+            />
+          )}
         </div>
         <motion.p
           className="section__sub"
@@ -2398,7 +2607,7 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
 
 ````
 
-### File: `src/components/sections/WorkShowcase.jsx` (556 lines, 21638 bytes)
+### File: `src/components/sections/WorkShowcase.jsx` (582 lines, 22454 bytes)
 
 ````jsx
 import { useEffect, useRef, useState } from "react";
@@ -2418,6 +2627,7 @@ import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
 import { HandDoodle } from "../motion/HandDoodle";
+import { playCarouselSnap, playHover, playModalOpen, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -2557,6 +2767,7 @@ export function WorkShowcase({
   const scrollRail = (ref, dir) => {
     const el = ref.current;
     if (!el) return;
+    playCarouselSnap();
     const step = (el.firstElementChild?.offsetWidth || 280) + 16;
     el.scrollBy({ left: dir * step * (window.innerWidth >= 900 ? 2 : 1), behavior: "smooth" });
   };
@@ -2568,16 +2779,21 @@ export function WorkShowcase({
       if (!el) return;
       const step = (el.firstElementChild?.offsetWidth || 260) + 16;
       const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / step)));
-      setter(idx);
+      setter((prev) => {
+        if (prev !== idx) playCarouselSnap();
+        return idx;
+      });
     });
   };
 
   const startVideo = (id) => {
     // On mobile/touch devices, open the sleek bounded Cinema Modal directly (1 tap, zero inline scroll trapping)
     if (isTouch || isMobile) {
+      playModalOpen();
       onOpenCinema(id);
       return;
     }
+    playTap();
     window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(id);
     setLoadedVideoId(null);
@@ -2618,7 +2834,12 @@ export function WorkShowcase({
               role="tab"
               aria-selected={activeTab === "videos"}
               aria-controls="panel-videos"
-              onClick={() => onTabChange("videos")}
+              onClick={() => {
+                if (activeTab !== "videos") {
+                  playSwitch();
+                  onTabChange("videos");
+                }
+              }}
             >
               {activeTab === "videos" ? (
                 <motion.span
@@ -2640,7 +2861,12 @@ export function WorkShowcase({
               aria-selected={activeTab === "posts"}
               aria-controls="panel-posts"
               tabIndex={activeTab === "posts" ? 0 : -1}
-              onClick={() => onTabChange("posts")}
+              onClick={() => {
+                if (activeTab !== "posts") {
+                  playSwitch();
+                  onTabChange("posts");
+                }
+              }}
             >
               {activeTab === "posts" ? (
                 <motion.span
@@ -2831,8 +3057,10 @@ export function WorkShowcase({
                             aria-label={`${t("work.watchLarger", lang)} — ${title}`}
                             onClick={() => {
                               stopInlineVideo();
+                              playModalOpen();
                               onOpenCinema(video.id);
                             }}
+                            onPointerEnter={playHover}
                           >
                             <ActionIcon name="expand" size={14} />
                             <span>{t("work.watchLarger", lang)}</span>
@@ -2863,12 +3091,15 @@ export function WorkShowcase({
                 <button
                   type="button"
                   className="work-peek-link"
-                  onClick={() => onTabChange("posts")}
+                  onClick={() => {
+                    playSwitch();
+                    onTabChange("posts");
+                  }}
                 >
                   <span>
                     {lang === "gu"
-                      ? `બધા ${posts.length} બ્રાન્ડ પોસ્ટ્સ અને ડિઝાઇન જુઓ`
-                      : `Also see ${posts.length} Brand Posts & Graphics`}
+                      ? `બધા ${posts.length} પોસ્ટર અને ડિઝાઇન જુઓ`
+                      : `Also see ${posts.length} Posts & Graphics`}
                   </span>
                   <ActionIcon name="arrow" size={13} />
                 </button>
@@ -2916,7 +3147,11 @@ export function WorkShowcase({
                         type="button"
                         data-cursor="Zoom"
                         aria-label={`${t("work.tapPost", lang)} — ${title}`}
-                        onClick={() => onOpenPost(index)}
+                        onPointerEnter={playHover}
+                        onClick={() => {
+                          playModalOpen();
+                          onOpenPost(index);
+                        }}
                       >
                         <SmartImage
                           src={asset(post.thumb)}
@@ -2959,7 +3194,7 @@ export function WorkShowcase({
 
 ````
 
-### File: `src/components/sections/GithubShowcase.jsx` (316 lines, 11819 bytes)
+### File: `src/components/sections/GithubShowcase.jsx` (423 lines, 15829 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -2969,8 +3204,15 @@ import { githubRepoCount, githubRepos, githubUsername, links } from "../../confi
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
+import { playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const YEAR_FILTERS = [
+  { id: "all", label: "All (3 Yrs)" },
+  { id: "2026", label: "2026" },
+  { id: "2025", label: "2025" },
+  { id: "2024", label: "2024" },
+];
 
 function formatTip(count, dateStr) {
   if (!dateStr) return "";
@@ -2986,16 +3228,17 @@ function formatTip(count, dateStr) {
 
 export function GithubShowcase({ lang }) {
   const [contribData, setContribData] = useState(githubContribSnapshot);
+  const [yearFilter, setYearFilter] = useState("all");
   const [animated, setAnimated] = useState(false);
   const [displayTotal, setDisplayTotal] = useState(0);
   const [tipText, setTipText] = useState("");
   const cardRef = useRef(null);
   const graphWrapRef = useRef(null);
 
-  // Silent background refresh from GitHub contributions API
+  // Silent background refresh of full multi-year GitHub history (2024-2026)
   useEffect(() => {
     let active = true;
-    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=last`)
+    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((live) => {
         if (active && live?.contributions?.length) {
@@ -3008,15 +3251,40 @@ export function GithubShowcase({ lang }) {
     };
   }, []);
 
-  const { weeks, months, total, peak } = useMemo(() => {
-    const days = contribData?.contributions || [];
-    if (!days.length) return { weeks: [], months: [], total: 0, peak: null };
+  const { weeks, months, yearMarks, total, peak } = useMemo(() => {
+    const raw = contribData?.contributions || [];
+    if (!raw.length) return { weeks: [], months: [], yearMarks: [], total: 0, peak: null };
+
+    const sorted = [...raw].sort((a, b) => a.date.localeCompare(b.date));
+    let filtered = sorted;
+
+    if (yearFilter === "all") {
+      // Combine 2024-2026 cleanly: start from first active month so no blank 2024 padding dominates, end at last real activity/today
+      const firstCommitIdx = sorted.findIndex((d) => d.count > 0 && d.date >= "2024-01-01");
+      let startDate = firstCommitIdx >= 0 ? sorted[firstCommitIdx].date.slice(0, 7) + "-01" : "2024-01-01";
+      const lastCommitIdx = sorted.findLastIndex((d) => d.count > 0);
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const endDate =
+        lastCommitIdx >= 0 && sorted[lastCommitIdx].date > todayIso
+          ? sorted[lastCommitIdx].date
+          : todayIso;
+      filtered = sorted.filter((d) => d.date >= startDate && d.date <= endDate);
+    } else {
+      filtered = sorted.filter((d) => d.date.startsWith(yearFilter));
+    }
+
+    if (!filtered.length) return { weeks: [], months: [], yearMarks: [], total: 0, peak: null };
 
     const totalCount =
-      contribData?.total?.lastYear ?? days.reduce((sum, day) => sum + (day.count || 0), 0);
-    const firstDate = new Date(`${days[0].date}T00:00:00Z`);
+      yearFilter === "all"
+        ? (contribData?.total?.["2024"] || 0) +
+          (contribData?.total?.["2025"] || 0) +
+          (contribData?.total?.["2026"] || 0)
+        : contribData?.total?.[yearFilter] ?? filtered.reduce((sum, day) => sum + (day.count || 0), 0);
+
+    const firstDate = new Date(`${filtered[0].date}T00:00:00Z`);
     const leadPad = firstDate.getUTCDay();
-    const padded = [...Array(leadPad).fill(null), ...days];
+    const padded = [...Array(leadPad).fill(null), ...filtered];
     const cols = [];
     for (let i = 0; i < padded.length; i += 7) {
       cols.push(padded.slice(i, i + 7));
@@ -3024,34 +3292,51 @@ export function GithubShowcase({ lang }) {
 
     let best = { count: -1, date: "" };
     let lastMonth = -1;
-    const monthLabels = cols.map((week) => {
+    let lastYear = "";
+    const monthLabels = [];
+    const yrMarks = [];
+
+    cols.forEach((week, colIdx) => {
       const firstReal = week.find(Boolean);
-      if (!firstReal) return "";
+      if (!firstReal) {
+        monthLabels.push("");
+        yrMarks.push("");
+        return;
+      }
+      const yr = firstReal.date.slice(0, 4);
       const m = new Date(`${firstReal.date}T00:00:00Z`).getUTCMonth();
+      if (yr !== lastYear) {
+        lastYear = yr;
+        yrMarks.push(yr);
+      } else {
+        yrMarks.push("");
+      }
       if (m !== lastMonth) {
         lastMonth = m;
-        return MONTH_NAMES[m];
+        monthLabels.push(MONTH_NAMES[m]);
+      } else {
+        monthLabels.push("");
       }
-      return "";
     });
 
-    days.forEach((day) => {
+    filtered.forEach((day) => {
       if (day.count > best.count) best = day;
     });
 
     return {
       weeks: cols,
       months: monthLabels,
+      yearMarks: yrMarks,
       total: totalCount,
       peak: best.date ? best : null,
     };
-  }, [contribData]);
+  }, [contribData, yearFilter]);
 
   useEffect(() => {
-    if (peak && !tipText) {
+    if (peak) {
       setTipText(`Tap or hover any day · Peak: ${formatTip(peak.count, peak.date)}`);
     }
-  }, [peak, tipText]);
+  }, [peak, yearFilter]);
 
   useEffect(() => {
     const el = cardRef.current;
@@ -3068,7 +3353,7 @@ export function GithubShowcase({ lang }) {
           setAnimated(true);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -3078,7 +3363,7 @@ export function GithubShowcase({ lang }) {
     if (!animated) return undefined;
     let frame = 0;
     const start = performance.now();
-    const duration = 1100;
+    const duration = 900;
     const tick = (now) => {
       const p = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -3096,7 +3381,7 @@ export function GithubShowcase({ lang }) {
         wrap.scrollLeft = wrap.scrollWidth;
       });
     }
-  }, [weeks.length]);
+  }, [weeks.length, yearFilter]);
 
   return (
     <div className="gh-showcase" id="github-showcase">
@@ -3111,14 +3396,14 @@ export function GithubShowcase({ lang }) {
             <div className="gh-card__titleblock">
               <div className="gh-card__eyebrow-row">
                 <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
-                <span className="plate-tag mono">PLATE 03 · GIT TELEMETRY</span>
+                <span className="plate-tag mono">PLATE 03 · GIT LOG</span>
               </div>
               <h3>{t("projects.gh.title", lang)}</h3>
             </div>
             <div className="gh-card__stats">
               <div className="gh-stat">
                 <strong id="gh-total-count">{animated ? displayTotal : total}</strong>
-                <span>contributions · 12 mo</span>
+                <span>{yearFilter === "all" ? "contributions · 2024–2026" : `contributions · ${yearFilter}`}</span>
               </div>
               <div className="gh-stat">
                 <strong id="gh-repo-count">{githubRepoCount}</strong>
@@ -3130,6 +3415,8 @@ export function GithubShowcase({ lang }) {
                 target="_blank"
                 rel="noopener"
                 data-cursor="GitHub"
+                onClick={playTap}
+                onPointerEnter={playHover}
               >
                 <span>{t("projects.gh.viewProfile", lang)}</span>
                 <ActionIcon name="arrow" size={14} />
@@ -3137,7 +3424,41 @@ export function GithubShowcase({ lang }) {
             </div>
           </div>
 
+          {/* Multi-year segmented selector (All 3 Yrs | 2026 | 2025 | 2024) */}
+          <div className="gh-years-bar">
+            <div className="gh-year-pills" role="tablist" aria-label="Filter GitHub year">
+              {YEAR_FILTERS.map((yf) => (
+                <button
+                  key={yf.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={yearFilter === yf.id}
+                  className={`gh-year-pill mono ${yearFilter === yf.id ? "is-on" : ""}`}
+                  onClick={() => {
+                    if (yearFilter !== yf.id) {
+                      playSwitch();
+                      setYearFilter(yf.id);
+                    }
+                  }}
+                >
+                  {yf.label}
+                </button>
+              ))}
+            </div>
+            <span className="mono gh-year-breakdown">
+              2024: {contribData?.total?.["2024"] ?? 5} · 2025: {contribData?.total?.["2025"] ?? 274} · 2026:{" "}
+              {contribData?.total?.["2026"] ?? 372}
+            </span>
+          </div>
+
           <div className="gh-graph-wrap" ref={graphWrapRef}>
+            {yearFilter === "all" ? (
+              <div className="gh-years-row mono" aria-hidden="true">
+                {yearMarks.map((yr, idx) => (
+                  <span key={idx}>{yr}</span>
+                ))}
+              </div>
+            ) : null}
             <div className="gh-months" id="gh-months" aria-hidden="true">
               {months.map((label, idx) => (
                 <span key={idx}>{label}</span>
@@ -3145,7 +3466,7 @@ export function GithubShowcase({ lang }) {
             </div>
             <div className="gh-graph" id="gh-graph" role="grid" aria-label="GitHub contribution heatmap">
               {weeks.map((week, colIdx) => (
-                <div key={colIdx} className="gh-col" style={{ "--col": colIdx }}>
+                <div key={colIdx} className="gh-col" style={{ "--col": Math.min(colIdx, 52) }}>
                   {week.map((day, rowIdx) =>
                     day ? (
                       <button
@@ -3156,9 +3477,15 @@ export function GithubShowcase({ lang }) {
                         data-date={day.date}
                         data-count={day.count}
                         aria-label={formatTip(day.count, day.date)}
-                        onMouseEnter={() => setTipText(formatTip(day.count, day.date))}
+                        onMouseEnter={() => {
+                          playHover();
+                          setTipText(formatTip(day.count, day.date));
+                        }}
                         onFocus={() => setTipText(formatTip(day.count, day.date))}
-                        onClick={() => setTipText(formatTip(day.count, day.date))}
+                        onClick={() => {
+                          playTap();
+                          setTipText(formatTip(day.count, day.date));
+                        }}
                       />
                     ) : (
                       <span key={`pad-${colIdx}-${rowIdx}`} className="gh-day gh-day--pad" aria-hidden="true" />
@@ -3175,7 +3502,7 @@ export function GithubShowcase({ lang }) {
             </span>
             {peak ? (
               <span className="gh-peak-pill mono">
-                PEAK {peak.count} · {peak.date.slice(5)}
+                PEAK {peak.count} · {peak.date}
               </span>
             ) : null}
             <div className="gh-legend" aria-hidden="true">
@@ -3235,14 +3562,15 @@ export function GithubShowcase({ lang }) {
         </LiquidGlassSurface>
       </div>
 
+      {/* Exact Symmetric 2x2 Flagship Repository Grid */}
       <div className="repo-grid" id="gh-repos">
         {githubRepos.map((repo, idx) => (
           <motion.div
             key={repo.name}
-            initial={{ opacity: 0, x: idx % 2 === 0 ? -18 : 18, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
-            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.14 }}
-            transition={{ type: "spring", stiffness: 210, damping: 24, delay: (idx % 3) * 0.05 }}
+            initial={{ opacity: 0, x: idx % 2 === 0 ? -16 : 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ type: "spring", stiffness: 210, damping: 24, delay: (idx % 2) * 0.06 }}
           >
             <LiquidGlassSurface as="article" variant="card" radius={20} className="repo-card glass-surface">
               <div className="repo-card__top">
@@ -3255,12 +3583,26 @@ export function GithubShowcase({ lang }) {
               <p className="repo-card__desc">{repo.description[lang] || repo.description.en}</p>
               <div className="repo-card__foot">
                 <div className="repo-card__links">
-                  <a href={repo.url} target="_blank" rel="noopener" data-cursor="Repo">
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener"
+                    data-cursor="Repo"
+                    onClick={playTap}
+                    onPointerEnter={playHover}
+                  >
                     <span>{t("projects.gh.code", lang)}</span>
                     <ActionIcon name="arrow" size={13} />
                   </a>
                   {repo.live ? (
-                    <a href={repo.live} target="_blank" rel="noopener" data-cursor="Live">
+                    <a
+                      href={repo.live}
+                      target="_blank"
+                      rel="noopener"
+                      data-cursor="Live"
+                      onClick={playTap}
+                      onPointerEnter={playHover}
+                    >
                       <span>{t("projects.gh.live", lang)}</span>
                       <ActionIcon name="external" size={13} />
                     </a>
@@ -3280,7 +3622,7 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (302 lines, 11181 bytes)
+### File: `src/components/sections/PrintCV.jsx` (302 lines, 11202 bytes)
 
 ````jsx
 import {
@@ -3341,8 +3683,8 @@ export function PrintCV() {
                 Also edits programmatic 60fps promo reels, e-commerce product images and social / print brand graphics.
               </p>
               <p className="p-copy p-copy--tight">
-                Knows how AI models &amp; agents actually work — works hands-on with Antigravity, Claude Code, Cursor
-                &amp; other AI IDEs as a real-world vibe coder.
+                Uses Cursor, Claude Code &amp; AI spreadsheet helpers to move faster on deadlines — every formula, graphic
+                and file is reviewed manually before sending.
               </p>
             </section>
 
@@ -3467,7 +3809,7 @@ export function PrintCV() {
                 ))}
               </ul>
               <p className="p-copy p-copy--tight">
-                Real-world vibe coder using Antigravity, Claude Code, Cursor &amp; top AI models — always verified by hand.
+                Daily hands-on workflow with Cursor, Claude Code, Antigravity &amp; ChatGPT — every output is tested manually.
               </p>
             </section>
 
@@ -3491,7 +3833,7 @@ export function PrintCV() {
               <ul className="p-style">
                 <li>Explain the process once — then I handle it regularly and responsibly.</li>
                 <li>Clean files and Excel sheets, so there is no repeat or recheck work.</li>
-                <li>Full-time output on a part-time schedule: AI speed, human-checked quality.</li>
+                <li>Full-time output on a part-time schedule — fast work reviewed manually before delivery.</li>
                 <li>On-time delivery with full attention to quality.</li>
               </ul>
             </section>
@@ -3587,7 +3929,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1868 lines, 76594 bytes)
+### File: `src/App.jsx` (1967 lines, 79700 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -3624,6 +3966,19 @@ import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
 import { VedSignature } from "./components/brand/VedSignature";
 import { HandDoodle } from "./components/motion/HandDoodle";
+import {
+  isSfxEnabled,
+  playChapterTick,
+  playHover,
+  playModalClose,
+  playModalOpen,
+  playSuccess,
+  playSwitch,
+  playTap,
+  primeAudioOnGesture,
+  setSfxEnabled,
+  subscribeSfx,
+} from "./utils/feedbackEngine";
 import {
   CinemaShutter,
   MagneticWrap,
@@ -3745,6 +4100,8 @@ export default function App() {
   const [copyFeedback, setCopyFeedback] = useState(false);
   const [suratClock, setSuratClock] = useState(formatSuratClock);
   const [scrollPct, setScrollPct] = useState(0);
+  const [sfxOn, setSfxOn] = useState(isSfxEnabled);
+  const hasInteractedScrollRef = useRef(false);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
@@ -3809,9 +4166,13 @@ export default function App() {
 
   useEffect(() => {
     const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
+    const unsub = subscribeSfx(setSfxOn);
+    const cleanupAudio = primeAudioOnGesture();
     return () => {
       window.clearInterval(id);
       window.clearTimeout(copyTimerRef.current);
+      unsub();
+      cleanupAudio();
     };
   }, []);
 
@@ -3839,7 +4200,16 @@ export default function App() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const ch = CHAPTERS.find((c) => c.id === entry.target.id);
-            if (ch) setActiveChapter((prev) => (prev === ch.tag ? prev : ch.tag));
+            if (ch) {
+              setActiveChapter((prev) => {
+                if (prev !== ch.tag) {
+                  if (hasInteractedScrollRef.current) playChapterTick();
+                  hasInteractedScrollRef.current = true;
+                  return ch.tag;
+                }
+                return prev;
+              });
+            }
           }
         }
       },
@@ -3905,16 +4275,19 @@ export default function App() {
     if (!cinemaState && !lightboxState) return undefined;
     const onKey = (e) => {
       if (e.key === "Escape") {
+        playModalClose();
         setCinemaState(null);
         setLightboxState(null);
         return;
       }
       if (lightboxState) {
         if (e.key === "ArrowLeft") {
+          playSwitch();
           setLightboxState((prev) =>
             prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
           );
         } else if (e.key === "ArrowRight") {
+          playSwitch();
           setLightboxState((prev) =>
             prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
           );
@@ -3928,6 +4301,7 @@ export default function App() {
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      playSuccess();
       setCopyFeedback(true);
       window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopyFeedback(false), 1800);
@@ -3939,6 +4313,7 @@ export default function App() {
 
   const handlePrintPDF = useCallback(async () => {
     if (printBusy) return;
+    playSuccess();
     setPrintBusy(true);
     showToast(t("toast.print", lang));
     setActivePlayingId(null);
@@ -4002,9 +4377,11 @@ export default function App() {
       }
       if (sectionMap[e.key]) {
         e.preventDefault();
+        playTap();
         scrollToSection(sectionMap[e.key]);
       } else if (e.key === "g" || e.key === "G") {
         e.preventDefault();
+        playSwitch();
         setLang((prev) => (prev === "en" ? "gu" : "en"));
       } else if (e.key === "p" || e.key === "P") {
         e.preventDefault();
@@ -4105,8 +4482,10 @@ export default function App() {
             <nav className="nav" aria-label="Primary">
               <a
                 href="#work"
+                onPointerEnter={playHover}
                 onClick={(e) => {
                   e.preventDefault();
+                  playTap();
                   scrollToSection("#work");
                 }}
               >
@@ -4114,8 +4493,10 @@ export default function App() {
               </a>
               <a
                 href="#skills"
+                onPointerEnter={playHover}
                 onClick={(e) => {
                   e.preventDefault();
+                  playTap();
                   scrollToSection("#skills");
                 }}
               >
@@ -4123,8 +4504,10 @@ export default function App() {
               </a>
               <a
                 href="#projects"
+                onPointerEnter={playHover}
                 onClick={(e) => {
                   e.preventDefault();
+                  playTap();
                   scrollToSection("#projects");
                 }}
               >
@@ -4132,8 +4515,10 @@ export default function App() {
               </a>
               <a
                 href="#background"
+                onPointerEnter={playHover}
                 onClick={(e) => {
                   e.preventDefault();
+                  playTap();
                   scrollToSection("#background");
                 }}
               >
@@ -4141,8 +4526,10 @@ export default function App() {
               </a>
               <a
                 href="#contact"
+                onPointerEnter={playHover}
                 onClick={(e) => {
                   e.preventDefault();
+                  playTap();
                   scrollToSection("#contact");
                 }}
               >
@@ -4151,12 +4538,33 @@ export default function App() {
             </nav>
 
             <div className="header__actions">
+              <button
+                type="button"
+                className={`sfx-toggle ${sfxOn ? "is-on" : ""}`}
+                aria-pressed={sfxOn}
+                aria-label={sfxOn ? "Mute sound & haptics" : "Enable sound & haptics"}
+                title={sfxOn ? "Sound & haptics: ON" : "Sound & haptics: OFF"}
+                onClick={() => setSfxEnabled(!sfxOn)}
+              >
+                {sfxOn ? (
+                  <span className="sfx-wave" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                ) : (
+                  <ActionIcon name="volumeOff" size={14} />
+                )}
+              </button>
               <div className="lang" role="group" aria-label="Language">
                 <button
                   className={`lang__btn ${lang === "en" ? "is-active" : ""}`}
                   type="button"
                   aria-pressed={lang === "en"}
-                  onClick={() => setLang("en")}
+                  onClick={() => {
+                    if (lang !== "en") playSwitch();
+                    setLang("en");
+                  }}
                 >
                   EN
                 </button>
@@ -4165,7 +4573,10 @@ export default function App() {
                   type="button"
                   aria-pressed={lang === "gu"}
                   lang="gu"
-                  onClick={() => setLang("gu")}
+                  onClick={() => {
+                    if (lang !== "gu") playSwitch();
+                    setLang("gu");
+                  }}
                 >
                   ગુજરાતી
                 </button>
@@ -4201,17 +4612,13 @@ export default function App() {
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="masthead-bar__vol">VOL. 01 · NO. 26 · {year}</span>
-                <span className="masthead-bar__title">THE SURAT PORTFOLIO DISPATCH</span>
+                <span className="masthead-bar__vol">VED MANGUKIYA · PORTFOLIO</span>
+                <span className="masthead-bar__title">KATARGAM, SURAT · GUJARAT</span>
                 <span className="masthead-bar__tags">
                   <span className="masthead-live" title="Surat IST local time">
                     <i className="masthead-live__dot" aria-hidden="true" />
-                    <span>SURAT · {suratClock} IST · ONLINE</span>
+                    <span>SURAT · {suratClock} IST · Available</span>
                   </span>
-                  <i className="ink-dot ink-dot--cobalt" />
-                  <i className="ink-dot ink-dot--coral" />
-                  <i className="ink-dot ink-dot--emerald" />
-                  <i className="ink-dot ink-dot--amber" />
                 </span>
               </motion.div>
             </div>
@@ -4241,7 +4648,7 @@ export default function App() {
                       animate={{ y: "0%", opacity: 1 }}
                       transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      Ved{" "}
+                      Ved
                     </motion.span>
                   </span>
                   <span className="hero__name-mask">
@@ -4419,20 +4826,20 @@ export default function App() {
                       <span className="ai-strip__label">{t("ai.label", lang)}</span>
                       <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                     </div>
-                    <div className="ai-verified-wrap">
+                    <div className="doodle-anchor ai-verified-wrap">
                       <HandDoodle variant="oval" color="var(--ink-emerald)" className="ai-verified-oval" />
                       <motion.span
                         className="ai-command__badge"
                         style={reduceMotion ? undefined : { scale: aiBadgeScale }}
                       >
-                        <ActionIcon name="checkCircle" size={14} />
+                        <ActionIcon name="checkCheck" size={14} />
                         <span>{t("ai.verified", lang)}</span>
                       </motion.span>
                     </div>
                   </div>
 
                   <div className="ai-pipeline">
-                    {/* Stage 01: AI Brains & Models (6 items: 2x3) */}
+                    {/* Stage 01: AI Models (6 unique items: 2x3) */}
                     <motion.div
                       className="ai-stage ai-stage--cobalt ai-stage--think"
                       style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
@@ -4448,6 +4855,7 @@ export default function App() {
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
+                            onPointerEnter={playHover}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${tool.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -4461,7 +4869,7 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 02: AI IDEs & Agents (6 items: 2x3) */}
+                    {/* Stage 02: Code Editors (6 items: 2x3) */}
                     <motion.div
                       className="ai-stage ai-stage--coral ai-stage--build"
                       style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
@@ -4477,6 +4885,7 @@ export default function App() {
                             className="ai-puck"
                             style={{ "--brand": ide.brand }}
                             whileTap={{ scale: 0.96 }}
+                            onPointerEnter={playHover}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${ide.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -4490,65 +4899,83 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 03 Upper Vertical Wing: First 6 core office & design tools (2x3 exact parity with 01 & 02) */}
+                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (identical .ai-puck framing as 01 & 02) */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
                       style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
                     >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
-                        <span className="ai-stage__sub">
-                          {lang === "gu" ? "ઓફિસ અને ડિઝાઇન" : "Office & Design"}
-                        </span>
+                        <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
                       </div>
-                      <ul className="ai-tool-pucks" id="tool-list">
+                      <ul className="ai-puck-grid" id="tool-list">
                         {tools.slice(0, 6).map((tool) => (
                           <motion.li
                             key={tool.name}
-                            className="ai-tool-puck"
+                            className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
+                            onPointerEnter={playHover}
                           >
-                            <span className="ai-tool-puck__icon">
-                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            <span className="ai-puck__icon">
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
                             </span>
-                            <span className="ai-tool-puck__meta">
+                            <span className="ai-puck__meta">
                               <strong>{tool.name}</strong>
                               <span>{tool.category}</span>
                             </span>
                           </motion.li>
                         ))}
                       </ul>
+                      <svg
+                        className="elbow-fillet elbow-fillet--right"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 18 18"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path d="M 18 0 L 18 18 L 0 18 A 18 18 0 0 0 18 0 Z" fill="#fffdf8" />
+                        <path d="M 18 0 A 18 18 0 0 1 0 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                      </svg>
                     </motion.div>
 
-                    {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): Remaining 8 tools (4x2 on desktop >=960px) */}
+                    {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): 8 tools in 4x2 grid */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-base"
-                      initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
+                      initial={reduceMotion ? false : { opacity: 0.65, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 0.1 }}
                       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="ai-stage__head ai-stage__head--base">
                         <span className="mono ai-stage__sub-kicker">
-                          {lang === "gu" ? "ઈ-કોમર્સ, AI મીડિયા અને વેબ ડિલિવરી" : "E-Commerce, AI Media & Web Delivery"}
+                          {lang === "gu" ? "ઈ-કોમર્સ, AI મીડિયા અને વેબ" : "E-Commerce, AI Media & Web"}
                         </span>
                         <span className="margin-callout margin-callout--inline">
-                          {lang === "gu" ? "જાતે ચેક કરેલું ✓" : "checked by hand, zero AI slop ✓"}
+                          {lang === "gu" ? "દરેક ફાઇલ જાતે ચેક કરેલી ✓" : "every file checked by hand ✓"}
                         </span>
                       </div>
-                      <ul className="ai-tool-pucks ai-tool-pucks--base" id="tool-list-ext">
+                      <ul className="ai-puck-grid ai-puck-grid--base" id="tool-list-ext">
                         {tools.slice(6).map((tool) => (
                           <motion.li
                             key={tool.name}
-                            className="ai-tool-puck"
+                            className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
+                            onPointerEnter={playHover}
                           >
-                            <span className="ai-tool-puck__icon">
-                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            <span className={`ai-puck__icon ${tool.dual ? "ai-puck__icon--dual" : ""}`}>
+                              {tool.dual ? (
+                                <>
+                                  <BrandLogo file={tool.dual[0]} size={15} className="ai-chip__logo" />
+                                  <BrandLogo file={tool.dual[1]} size={14} className="ai-chip__logo" />
+                                </>
+                              ) : (
+                                <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
+                              )}
                             </span>
-                            <span className="ai-tool-puck__meta">
+                            <span className="ai-puck__meta">
                               <strong>{tool.name}</strong>
                               <span>{tool.category}</span>
                             </span>
@@ -4598,13 +5025,12 @@ export default function App() {
 
           <VelocityTicker
             items={[
-              "60FPS REELS",
-              "7+ YRS PC",
-              "~70 WPM",
-              "95.31 PR",
-              "VIBE CODER",
-              "HUMAN-VERIFIED",
-              "SURAT",
+              "60FPS VIDEO EDITS",
+              "7+ YEARS ON PC",
+              "~70 WPM TYPING",
+              "95.31 PR COMMERCE",
+              "EXCEL & E-COMMERCE",
+              "KATARGAM, SURAT",
             ]}
           />
 
@@ -4632,7 +5058,7 @@ export default function App() {
                         </div>
                         <div>
                           <span className="skill-card__index">
-                            DOSSIER 0{index + 1} / 0{skills.length}
+                            0{index + 1} / 0{skills.length}
                           </span>
                           <h3>{skill.title[lang]}</h3>
                         </div>
@@ -4711,8 +5137,10 @@ export default function App() {
                         type="button"
                         id="docs-demo-btn"
                         data-cursor="Play"
+                        onPointerEnter={playHover}
                         onClick={() => {
                           setActivePlayingId(null);
+                          playModalOpen();
                           setCinemaState({ id: "docs-formify-demo", isDemo: true });
                         }}
                       >
@@ -4851,7 +5279,7 @@ export default function App() {
                     className="project-card glass-surface project-card--coral"
                   >
                     <div className="project-card__icon project-card__icon--coral">
-                      <ActionIcon name="sparkles" size={20} />
+                      <ActionIcon name="shieldCheck" size={20} />
                     </div>
                     <div className="project-card__body">
                       <span className="mono project-card__kicker">{t("projects.vibe.eyebrow", lang)}</span>
@@ -4893,95 +5321,94 @@ export default function App() {
                 sub={t("background.sub", lang)}
               />
 
-              <div className="background-grid">
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+              <div className="background-grid background-grid--L">
+                <LiquidGlassSurface
+                  variant="card"
+                  radius={22}
+                  className="panel glass-surface ink-card--amber panel--stamped bg-edu-arm"
                 >
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber panel--stamped">
-                    <ScrollStamp label="SSASIT · BBA · 2026" className="panel__stamp" />
-                    <h3 className="panel__title">
-                      <ActionIcon name="graduationCap" size={18} />
-                      <span>{t("background.edu", lang)}</span>
-                    </h3>
-                    <div className="timeline-wrap" ref={timelineWrapRef}>
-                      <motion.span
-                        className="timeline__beam"
-                        id="timeline-beam"
-                        style={reduceMotion ? undefined : { scaleY: beamScaleY }}
-                        aria-hidden="true"
-                      />
-                      <ol className="timeline" id="education-list">
-                        {education.map((item, idx) => (
-                          <motion.li
-                            key={item.id}
-                            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.25 }}
-                            transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                          >
-                            <h4>{item.degree[lang]}</h4>
-                            <span className="detail">{item.detail[lang]}</span>
-                            <p className="school">{item.school[lang]}</p>
-                          </motion.li>
-                        ))}
-                      </ol>
-                    </div>
-                  </LiquidGlassSurface>
-                </motion.div>
+                  <ScrollStamp label="SSASIT · BBA · 2026" className="panel__stamp" />
+                  <h3 className="panel__title">
+                    <ActionIcon name="graduationCap" size={18} />
+                    <span>{t("background.edu", lang)}</span>
+                  </h3>
+                  <div className="timeline-wrap" ref={timelineWrapRef}>
+                    <motion.span
+                      className="timeline__beam"
+                      id="timeline-beam"
+                      style={reduceMotion ? undefined : { scaleY: beamScaleY }}
+                      aria-hidden="true"
+                    />
+                    <ol className="timeline" id="education-list">
+                      {education.map((item, idx) => (
+                        <motion.li
+                          key={item.id}
+                          initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true, amount: 0.25 }}
+                          transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <h4>{item.degree[lang]}</h4>
+                          <span className="detail">{item.detail[lang]}</span>
+                          <p className="school">{item.school[lang]}</p>
+                        </motion.li>
+                      ))}
+                    </ol>
+                  </div>
+                  <svg
+                    className="elbow-fillet elbow-fillet--left"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M 0 0 L 0 18 L 18 18 A 18 18 0 0 1 0 0 Z" fill="#fffdf8" />
+                    <path d="M 0 0 A 18 18 0 0 0 18 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                  </svg>
+                </LiquidGlassSurface>
 
-                <motion.div
-                  className="background-side"
-                  style={{ perspective: 900 }}
-                  initial={reduceMotion ? false : { opacity: 0, y: 24, rotateX: 6 }}
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt">
-                    <h3 className="panel__title">
-                      <ActionIcon name="languages" size={18} />
-                      <span>{t("background.lang", lang)}</span>
-                    </h3>
-                    <ul className="lang-list">
-                      <li>
-                        <div>
-                          <strong>{t("background.langEn", lang)}</strong>
-                          <span>{t("background.langEnLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">C1</span>
-                      </li>
-                      <li>
-                        <div>
-                          <strong>{t("background.langGu", lang)}</strong>
-                          <span>{t("background.langGuLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">N</span>
-                      </li>
-                      <li>
-                        <div>
-                          <strong>{t("background.langHi", lang)}</strong>
-                          <span>{t("background.langHiLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">C1</span>
-                      </li>
-                    </ul>
-                  </LiquidGlassSurface>
+                <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt bg-lang-box">
+                  <h3 className="panel__title">
+                    <ActionIcon name="languages" size={18} />
+                    <span>{t("background.lang", lang)}</span>
+                  </h3>
+                  <ul className="lang-list">
+                    <li>
+                      <div>
+                        <strong>{t("background.langEn", lang)}</strong>
+                        <span>{t("background.langEnLevel", lang)}</span>
+                      </div>
+                      <span className="lang-tag">C1</span>
+                    </li>
+                    <li>
+                      <div>
+                        <strong>{t("background.langGu", lang)}</strong>
+                        <span>{t("background.langGuLevel", lang)}</span>
+                      </div>
+                      <span className="lang-tag">N</span>
+                    </li>
+                    <li>
+                      <div>
+                        <strong>{t("background.langHi", lang)}</strong>
+                        <span>{t("background.langHiLevel", lang)}</span>
+                      </div>
+                      <span className="lang-tag">C1</span>
+                    </li>
+                  </ul>
+                </LiquidGlassSurface>
 
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--emerald">
-                    <h3 className="panel__title">
-                      <ActionIcon name="timer" size={18} />
-                      <span>{t("background.style", lang)}</span>
-                    </h3>
-                    <ul className="style-list">
-                      <li>{t("background.style1", lang)}</li>
-                      <li>{t("background.style2", lang)}</li>
-                      <li>{t("background.style3", lang)}</li>
-                    </ul>
-                  </LiquidGlassSurface>
-                </motion.div>
+                <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--emerald bg-style-base">
+                  <h3 className="panel__title">
+                    <ActionIcon name="timer" size={18} />
+                    <span>{t("background.style", lang)}</span>
+                  </h3>
+                  <ul className="style-list style-list--row">
+                    <li>{t("background.style1", lang)}</li>
+                    <li>{t("background.style2", lang)}</li>
+                    <li>{t("background.style3", lang)}</li>
+                  </ul>
+                </LiquidGlassSurface>
               </div>
             </div>
           </section>
@@ -5234,7 +5661,10 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => {
-              if (e.target === e.currentTarget) setCinemaState(null);
+              if (e.target === e.currentTarget) {
+                playModalClose();
+                setCinemaState(null);
+              }
             }}
           >
             <motion.div
@@ -5251,7 +5681,10 @@ export default function App() {
                   type="button"
                   data-cursor="Close"
                   aria-label={t("modal.close", lang)}
-                  onClick={() => setCinemaState(null)}
+                  onClick={() => {
+                    playModalClose();
+                    setCinemaState(null);
+                  }}
                 >
                   <span>{t("modal.close", lang)}</span>
                   <ActionIcon name="x" size={16} />
@@ -5316,7 +5749,10 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => {
-              if (e.target === e.currentTarget) setLightboxState(null);
+              if (e.target === e.currentTarget) {
+                playModalClose();
+                setLightboxState(null);
+              }
             }}
           >
             <motion.div
@@ -5335,7 +5771,10 @@ export default function App() {
                   type="button"
                   data-cursor="Close"
                   aria-label={t("modal.close", lang)}
-                  onClick={() => setLightboxState(null)}
+                  onClick={() => {
+                    playModalClose();
+                    setLightboxState(null);
+                  }}
                 >
                   <span>{t("modal.close", lang)}</span>
                   <ActionIcon name="x" size={16} />
@@ -5371,13 +5810,14 @@ export default function App() {
                   type="button"
                   data-cursor="Prev"
                   aria-label={t("modal.prev", lang)}
-                  onClick={() =>
+                  onClick={() => {
+                    playSwitch();
                     setLightboxState((prev) =>
                       prev
                         ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
                         : null
-                    )
-                  }
+                    );
+                  }}
                 >
                   <ActionIcon name="chevronLeft" size={20} />
                 </button>
@@ -5400,11 +5840,12 @@ export default function App() {
                   type="button"
                   data-cursor="Next"
                   aria-label={t("modal.next", lang)}
-                  onClick={() =>
+                  onClick={() => {
+                    playSwitch();
                     setLightboxState((prev) =>
                       prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-                    )
-                  }
+                    );
+                  }}
                 >
                   <ActionIcon name="chevronRight" size={20} />
                 </button>
@@ -5460,7 +5901,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (5942 lines, 121771 bytes)
+### File: `src/styles/main.css` (6097 lines, 124345 bytes)
 
 ````css
 /* ============================================================
@@ -5548,47 +5989,25 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(64% 52% at 12% 10%, rgba(251, 191, 36, 0.24), transparent 68%),
-    radial-gradient(56% 52% at 88% 16%, rgba(251, 146, 60, 0.2), transparent 68%),
-    radial-gradient(60% 50% at 72% 84%, rgba(29, 78, 216, 0.12), transparent 68%),
-    radial-gradient(ellipse at center, transparent 56%, rgba(168, 139, 98, 0.22) 100%),
-    linear-gradient(180deg, #f7f0e2 0%, #fffdf8 52%, #f4ebd8 100%);
+    radial-gradient(64% 52% at 12% 10%, rgba(251, 191, 36, 0.22), transparent 68%),
+    radial-gradient(56% 52% at 88% 16%, rgba(251, 146, 60, 0.18), transparent 68%),
+    radial-gradient(60% 50% at 72% 84%, rgba(29, 78, 216, 0.11), transparent 68%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(168, 139, 98, 0.2) 100%),
+    linear-gradient(180deg, #f8f2e6 0%, #fffdf8 52%, #f4ebd8 100%);
 }
 
 .bg-grid {
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(rgba(52, 41, 28, 0.14) 0.85px, transparent 0.85px),
-    linear-gradient(to right, rgba(29, 78, 216, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 41, 28, 0.03) 1px, transparent 1px);
-  background-size: 18px 18px, 84px 84px, 84px 84px;
-  background-position: 0 0, 0 0, 0 0;
-}
-
-@media (min-width: 1200px) {
-  .bg-grid::before,
-  .bg-grid::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: min(var(--maxw), calc(100% - var(--gutter) * 2));
-    transform: translateX(-50%);
-    border-inline: 1px dashed rgba(52, 41, 28, 0.09);
-  }
-  .bg-grid::after {
-    width: 1px;
-    border-inline: 0;
-    background: rgba(52, 41, 28, 0.045);
-  }
+  background-image: radial-gradient(rgba(52, 41, 28, 0.085) 0.85px, transparent 0.85px);
+  background-size: 20px 20px;
+  background-position: 0 0;
 }
 
 .bg-noise {
   position: absolute;
   inset: 0;
-  opacity: 0.038;
+  opacity: 0.036;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -6225,14 +6644,18 @@ html.modal-open body {
 }
 
 .hero__name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.24em;
+  row-gap: 0.02em;
   margin-top: 20px;
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
-  font-size: clamp(2.75rem, 8.6vw, 5.2rem);
+  font-size: clamp(2.65rem, 8.2vw, 5.2rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.045em;
-  text-wrap: balance;
   color: var(--text);
   /* Warm archival ink shimmer sweep on load */
   background: linear-gradient(
@@ -6249,6 +6672,8 @@ html.modal-open body {
   animation: shimmer 3.5s linear 0.4s 1 forwards;
 }
 .hero__name-last {
+  font-size: 1.03em;
+  line-height: inherit;
   -webkit-text-fill-color: inherit;
 }
 .hero__name .dot {
@@ -8559,12 +8984,67 @@ html[data-lang="gu"] .post-card__cat {
   -webkit-overflow-scrolling: touch;
 }
 
+.gh-years-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.gh-year-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.gh-year-pill {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.gh-year-pill.is-on {
+  background: var(--text);
+  color: #fffdf8;
+}
+
+.gh-year-breakdown {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.gh-years-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 11px;
+  gap: 3px;
+  width: max-content;
+  min-width: 100%;
+  margin-bottom: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .gh-months {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(11px, 1fr);
+  grid-auto-columns: 11px;
   gap: 3px;
-  min-width: 640px;
+  width: max-content;
+  min-width: 100%;
   margin-bottom: 5px;
   font-family: var(--font-mono);
   font-size: 9px;
@@ -8574,9 +9054,10 @@ html[data-lang="gu"] .post-card__cat {
 .gh-graph {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(11px, 1fr);
+  grid-auto-columns: 11px;
   gap: 3px;
-  min-width: 640px;
+  width: max-content;
+  min-width: 100%;
 }
 
 .gh-col {
@@ -8659,7 +9140,7 @@ html[data-lang="gu"] .post-card__cat {
 .gh-legend i[data-level="3"] { background: #2563eb; }
 .gh-legend i[data-level="4"] { background: #1e40af; }
 
-/* Real GitHub repositories grid */
+/* Exact symmetric 2x2 Flagship Repositories Grid (>= 640px) */
 .repo-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -8669,13 +9150,6 @@ html[data-lang="gu"] .post-card__cat {
 @media (min-width: 640px) {
   .repo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .repo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 }
@@ -9258,15 +9732,25 @@ html:not([data-lang="gu"]) .hero__name-last {
   flex-wrap: wrap;
 }
 
-@media (min-width: 640px) and (max-width: 959px) {
-  .ai-tool-pucks--base {
+.elbow-fillet {
+  display: none;
+}
+
+.ai-puck-grid--base {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .ai-puck-grid--base {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 }
 
 /* Mirrored-L (┘) Desktop Bento Architecture (>= 960px):
-   Col 1 (Think: 6) | Col 2 (Build: 6) | Col 3 (Deliver Arm: 6)
-   Full-width Row 2 (Deliver Base: 8 in 4x2 grid) */
+   Exact flush top parity across 01 | 02 | 03 Arm, crisp SVG concave elbow & 4x2 horizontal base */
 @media (min-width: 960px) {
   .ai-pipeline {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -9277,12 +9761,16 @@ html:not([data-lang="gu"]) .hero__name-last {
 
   .ai-stage--think,
   .ai-stage--build {
+    margin-top: 0;
     margin-bottom: 14px;
   }
 
   .ai-stage--deliver-arm {
     grid-column: 3;
     grid-row: 1;
+    margin-top: 0;
+    margin-bottom: 0;
+    background: #fffdf8;
     border-bottom: 0;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
@@ -9291,12 +9779,12 @@ html:not([data-lang="gu"]) .hero__name-last {
     z-index: 2;
   }
 
-  /* Opaque cream bridge hiding top border of horizontal base under vertical arm */
+  /* Solid cover patch erasing horizontal top border cleanly under Col 3 arm */
   .ai-stage--deliver-arm::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 1px;
+    right: 1px;
     bottom: -2px;
     height: 4px;
     background: #fffdf8;
@@ -9304,38 +9792,33 @@ html:not([data-lang="gu"]) .hero__name-last {
     z-index: 3;
   }
 
-  /* Smooth 15px concave inner elbow curve where Build meets the Mirrored-L elbow */
-  .ai-stage--deliver-arm::before {
-    content: "";
+  .elbow-fillet--right {
+    display: block;
     position: absolute;
-    left: -15px;
-    bottom: -1px;
-    width: 15px;
-    height: 15px;
+    left: -18px;
+    bottom: 0;
     pointer-events: none;
-    z-index: 3;
-    background: radial-gradient(
-      circle at 0 0,
-      transparent 14px,
-      var(--line) 14.5px,
-      #fffdf8 15.5px
-    );
+    z-index: 4;
   }
 
   .ai-stage--deliver-base {
     grid-column: 1 / -1;
     grid-row: 2;
+    background: #fffdf8;
     border-top: 1px solid var(--line);
     border-top-right-radius: 0;
     margin-top: -1px;
     position: relative;
     z-index: 1;
   }
+}
 
-  .ai-tool-pucks--base {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
+.ai-puck__icon--dual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-inline: 2px;
 }
 
 .ai-puck-grid {
@@ -9515,31 +9998,81 @@ html:not([data-lang="gu"]) .hero__name-last {
   font-weight: 700;
 }
 
-/* 3-box Modular Math for #background: 2 side-by-side + 1 span full width on tablet, aligned stretch on desktop */
-@media (min-width: 600px) and (max-width: 899px) {
-  .background-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
-  }
-  .background-side {
-    display: contents;
-  }
-  .background-grid > div:first-child {
-    grid-column: 1 / -1;
-    order: 3;
-  }
+/* Architectural Left-L (└) Interlocking Grid for #background (mirrors Hero Right-L) */
+.background-grid--L {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.bg-edu-arm,
+.bg-lang-box,
+.bg-style-base {
+  background: #fffdf8;
+}
+
+.style-list--row {
+  display: grid;
+  gap: 10px 18px;
 }
 
 @media (min-width: 900px) {
-  .background-grid {
+  .background-grid--L {
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: 16px;
+    row-gap: 0;
     align-items: stretch;
   }
-  .background-grid > div,
-  .background-grid > div > .panel {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+
+  .bg-edu-arm {
+    grid-column: 1;
+    grid-row: 1;
+    border-bottom: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    padding-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .bg-edu-arm::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: -2px;
+    height: 4px;
+    background: #fffdf8;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .elbow-fillet--left {
+    display: block;
+    position: absolute;
+    right: -18px;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .bg-lang-box {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 16px;
+  }
+
+  .bg-style-base {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top-left-radius: 0 !important;
+    margin-top: -1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .style-list--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -10831,6 +11364,14 @@ html[data-lang="gu"] .doodle-note__text {
   }
 }
 
+/* Anchored Hand-Drawn Oval, Wave & Sound/Haptic Header Toggle */
+.doodle-anchor,
+.section__title-wrap--anchored {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
 .ai-verified-wrap {
   position: relative;
   display: inline-flex;
@@ -10840,17 +11381,72 @@ html[data-lang="gu"] .doodle-note__text {
 
 .ai-verified-oval {
   position: absolute;
-  inset: -9px -16px;
-  width: calc(100% + 32px);
-  height: calc(100% + 18px);
+  inset: -7px -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 14px);
   pointer-events: none;
-  opacity: 0.62;
+  opacity: 0.72;
 }
 
 .work-title-wave {
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
   display: block;
-  margin-top: 2px;
-  opacity: 0.72;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+/* Header Sound & Haptics Studio Toggle */
+.sfx-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.sfx-toggle.is-on {
+  color: var(--accent);
+  border-color: rgba(29, 78, 216, 0.28);
+  background: rgba(29, 78, 216, 0.08);
+}
+
+@media (hover: hover) {
+  .sfx-toggle:hover {
+    border-color: var(--accent);
+  }
+}
+
+.sfx-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+}
+
+.sfx-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: sfxEq 1.1s ease-in-out infinite;
+}
+
+.sfx-wave i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.sfx-wave i:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+.sfx-wave i:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+@keyframes sfxEq {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
 }
 
 .docs-doodle {
