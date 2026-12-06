@@ -5033,8 +5033,14 @@ html[data-lang="gu"] .margin-callout {
   width: 26px;
   height: 26px;
   border-radius: 8px;
+  overflow: hidden;
   background: color-mix(in srgb, var(--brand) 10%, #ffffff);
   border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+}
+
+.ai-tool-puck__icon img {
+  border-radius: 5px;
+  object-fit: contain;
 }
 
 .ai-tool-puck__meta {

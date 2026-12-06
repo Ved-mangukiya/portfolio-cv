@@ -910,7 +910,7 @@ export default function App() {
                             whileTap={{ scale: 0.96 }}
                           >
                             <span className="ai-tool-puck__icon">
-                              <BrandLogo file={`${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
                             </span>
                             <span className="ai-tool-puck__meta">
                               <strong>{tool.name}</strong>
