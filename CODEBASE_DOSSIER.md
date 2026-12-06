@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T15:22:31.814Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `fbee04e` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T15:26:07.678Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `75d2c34` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -11,7 +11,7 @@
 ### Recent Completed Upgrades (Included Verbatim Below)
 - **Visual QA & Alignment Fixes**: Fixed Hero mobile `Ved Mangukiya.` spacing & optical baseline (`inline-flex; column-gap: 0.24em; align-items: baseline`); eliminated stray vertical grid/column hairlines from `.bg-grid`; fixed `eyebrow__num` visibility (`amount: 0.05`) & removed duplicate section underline under `Selected Work`; anchored `HandDoodle` oval/wave via `.doodle-anchor` (`preserveAspectRatio="none"`); removed `Sparkles` everywhere in favor of practical craft icons (`ShieldCheck`, `SlidersHorizontal`, `CheckCheck`).
 - **Mirrored-L (┘) AI Stack + Left-L (└) Background Interlock**: Aligned `01 · Think`, `02 · Build`, and `03 · Deliver` vertical arm flush at row top with uniform bordered `.ai-puck` tiles, solid `#fffdf8` cover bridging, crisp 18×18 SVG concave inner-elbow fillets, and a clean `4×2` horizontal wing below; mirrored the same Left-L (`└`) architecture on `04 / Background`.
-- **Official Brand SVGs, Natural EN/GU Copy & 3-Year GitHub Log**: Replaced duplicate Copilot in `01 · Think` with DeepSeek (`deepseek.svg`), refreshed Flipkart (`flipkart.svg`), Amazon (`amazon.svg`), Veo 3 (`google-veo.svg`), and dual Firebase + Vercel marks; rewrote EN/GU copy into grounded everyday speech without filler jargon; trimmed `githubRepos` to 4 flagship builds (`2×2`: `TheTradingFLoor`, `Apex-Tuition-ERP`, `ProjectUnifyX`, `dentaverse-web`); upgraded `GithubShowcase` to a combined 3-year (`2024–2026`, `651` contributions) heatmap with year filter selector.
+- **Official Brand SVGs, Natural EN/GU Copy & 3-Year GitHub Log**: Replaced duplicate Copilot in `01 · Think` with DeepSeek (`deepseek.svg`), refreshed Flipkart (`flipkart.svg`), Amazon (`amazon.svg`), Veo 3 (`google-flow.webp` — official Google Flow icon), and dual Firebase + Vercel marks; rewrote EN/GU copy into grounded everyday speech without filler jargon; trimmed `githubRepos` to 4 flagship builds (`2×2`: `TheTradingFLoor`, `Apex-Tuition-ERP`, `ProjectUnifyX`, `dentaverse-web`); upgraded `GithubShowcase` to a combined 3-year (`2024–2026`, `651` contributions) heatmap with year filter selector.
 - **Procedural Web Audio & Haptic Engine (`src/utils/feedbackEngine.js`)**: Zero-dependency Web Audio synthesizer (`playHover`, `playTap`, `playSwitch`, `playModalOpen`, `playModalClose`, `playSuccess`, `playSignature`, `playChapterTick`, `playCarouselSnap`) paired with safe `navigator.vibrate()` haptics and an animated top-header toggle.
 
 ### Non-Negotiable Content & UX Invariants
@@ -28,9 +28,9 @@
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
 - **Latest Performance, Visual & Audio Upgrades (v5)**:
   - **Zero Scroll React Re-Renders**: Moved percentage counter to standalone DOM-ref `<ScrollRuler />`, moved mobile header hide/show to `#site-header` `classList.toggle`, cached `LiquidGlassSurface` `getBoundingClientRect()` on `pointerenter`, isolated mobile `ScrollStack` away from desktop `useScroll` hooks, and simplified `ScrollInkText` from 45 per-word scroll transforms to 1 GPU `motion.p` reveal.
-  - **Close-Up Visual Fixes**: Unclamped `.ai-verified-oval` (`max-width: none !important`) with symmetrical `viewBox="0 0 200 60"` path; removed `y` motion from `.ai-stage--deliver-arm` / `.ai-stage--deliver-base`, set `overflow: visible` + `:not(.elbow-fillet)` on `.lg-surface--card`, and unified SVG concave fillet `sweep-flag` directions on both L-seams (`#ai` Mirrored-`┘` and `#background` Left-`└`); replaced Google Veo icon with colorful V-ribbon mark (`public/logos/google-veo.svg`).
+  - **Close-Up Visual Fixes**: Unclamped `.ai-verified-oval` (`max-width: none !important`) with symmetrical `viewBox="0 0 200 60"` path; removed `y` motion from `.ai-stage--deliver-arm` / `.ai-stage--deliver-base`, set `overflow: visible` + `:not(.elbow-fillet)` on `.lg-surface--card`, and unified SVG concave fillet `sweep-flag` directions on both L-seams (`#ai` Mirrored-`┘` and `#background` Left-`└`); replaced Veo 3 mark with the official Google Flow app icon (`public/logos/google-flow.webp`).
   - **Studio Web Audio & Live Print CV**: Added shared `DynamicsCompressorNode`, pre-baked single noise buffer, pentatonic `playPuckHover`, `playHeatmapTone`, `playVideoStart`, auto-playing `VedSignature` ink scratch on `useInView`, and velocity-reactive scroll SFX (`initScrollSoundEngine`); converted `PrintCV.jsx` to 100% live data-driven output (`lang`, `portfolioData`, `i18n`, `githubRepos` `2×2`, live GitHub contribution stats); removed `findLastIndex` for ES2020 safety and pruned dead CSS rules/keyframes + redundant `Instrument Serif` Google Font link.
-- **Latest Vite Build Output (`vite build` in `1.98s`)**: `dist/index.html` `2.64 kB`, `dist/assets/index-DYshdF5v.css` `89.91 kB` (`18.70 kB` gzip), `dist/assets/index-TDfWzhAf.js` `174.20 kB` (`51.84 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-fyF1hRoa.js` `48.61 kB`, `dist/assets/HeroGlassCanvas-D21QMido.js` `27.38 kB`, `dist/assets/rolldown-runtime-BLXQ4ufn.js` `0.77 kB`, `dist/assets/PrintCV-Cfk_52yG.js` `0.12 kB`
+- **Latest Vite Build Output (`vite build` in `2.35s`)**: `dist/index.html` `2.64 kB`, `dist/assets/index-CkCYk17m.css` `89.96 kB` (`18.70 kB` gzip), `dist/assets/index-Bu20DE17.js` `174.20 kB` (`51.85 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-BmUrqGYT.js` `48.61 kB`, `dist/assets/HeroGlassCanvas-Zdq5W32e.js` `27.38 kB`, `dist/assets/rolldown-runtime-BLXQ4ufn.js` `0.77 kB`, `dist/assets/PrintCV-C8mP1E70.js` `0.12 kB`
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `1096` daily entries across 3 years (`2024`: `5`, `2025`: `274`, `2026`: `372`, live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya`).
 
 ### Public Assets (`public/`)
@@ -48,8 +48,8 @@ public/logos/firebase.svg
 public/logos/flipkart.svg
 public/logos/githubcopilot.svg
 public/logos/google-drive.svg
+public/logos/google-flow.webp
 public/logos/google-sheets.svg
-public/logos/google-veo.svg
 public/logos/googlegemini.svg
 public/logos/grok.svg
 public/logos/html5.svg
@@ -476,7 +476,7 @@ export const t = (key, lang = "en") => ui[key]?.[lang] ?? ui[key]?.en ?? key;
 
 ````
 
-### File: `src/config/portfolioData.js` (552 lines, 27771 bytes)
+### File: `src/config/portfolioData.js` (552 lines, 27770 bytes)
 
 ````javascript
 /**
@@ -916,7 +916,7 @@ export const tools = [
   { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
   { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
   { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
-  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.svg", brand: "#4285f4" },
+  { name: "Veo 3", category: "Google Flow", slug: "google-flow", file: "google-flow.webp", brand: "#4285f4" },
   { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
   { name: "React", category: "UI Apps", slug: "react", file: "react.svg", brand: "#0ea5e9" },
   {
@@ -6178,7 +6178,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (5938 lines, 120845 bytes)
+### File: `src/styles/main.css` (5943 lines, 120914 bytes)
 
 ````css
 /* ============================================================
@@ -10018,6 +10018,11 @@ html:not([data-lang="gu"]) .hero__name-last {
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--brand, #1d4ed8) 28%, transparent);
   background: linear-gradient(145deg, #fffdf8, color-mix(in srgb, var(--brand, #1d4ed8) 7%, #fffdf8));
+}
+
+.ai-puck__icon img {
+  border-radius: 5px;
+  object-fit: contain;
 }
 
 .ai-puck__meta {

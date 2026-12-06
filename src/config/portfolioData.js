@@ -435,7 +435,7 @@ export const tools = [
   { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
   { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
   { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
-  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.svg", brand: "#4285f4" },
+  { name: "Veo 3", category: "Google Flow", slug: "google-flow", file: "google-flow.webp", brand: "#4285f4" },
   { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
   { name: "React", category: "UI Apps", slug: "react", file: "react.svg", brand: "#0ea5e9" },
   {
