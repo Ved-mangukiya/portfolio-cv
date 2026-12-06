@@ -13,10 +13,13 @@ import {
 
 export function PrintCV() {
   const year = new Date().getFullYear();
-  const mergedAi = [
-    ...aiTools,
-    ...aiIdes.filter((ide) => !aiTools.some((tool) => tool.slug === ide.slug)),
-  ];
+  const seenAi = new Set();
+  const mergedAi = [...aiTools, ...aiIdes].filter((tool) => {
+    const key = `${tool.slug}-${tool.name}`;
+    if (seenAi.has(key)) return false;
+    seenAi.add(key);
+    return true;
+  });
 
   return (
     <div className="print-cv" id="print-cv" aria-hidden="true">

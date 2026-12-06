@@ -6,27 +6,27 @@ let opticalSeq = 0;
 const dispCache = new Map();
 
 function getQuantizedMap({ w, h, radius, depth, domeDepth, splay, glow, edgeHighlight, specularAngle }) {
-  const qw = Math.max(120, Math.round(w / 32) * 32);
-  const qh = Math.max(44, Math.round(h / 24) * 24);
+  const qw = Math.max(88, Math.round(w / 24) * 24);
+  const qh = Math.max(32, Math.round(h / 16) * 16);
   const qr = Math.min(Math.round(Math.min(qw, qh) / 2), Math.round(radius / 4) * 4);
   const key = `${qw}x${qh}-r${qr}-d${depth}`;
   if (dispCache.has(key)) return dispCache.get(key);
 
-  const mapSize = Math.min(180, Math.max(88, Math.round(Math.max(qw, qh) * 0.45)));
+  const mapSize = Math.min(160, Math.max(72, Math.round(Math.max(qw, qh) * 0.5)));
   const scale = mapSize / Math.max(qw, qh);
   const url = renderDisplacementMap({
     size: mapSize,
-    halfWidth: Math.max(12, (qw * scale) / 2),
-    halfHeight: Math.max(10, (qh * scale) / 2),
+    halfWidth: Math.max(10, (qw * scale) / 2),
+    halfHeight: Math.max(8, (qh * scale) / 2),
     radius: Math.max(6, qr * scale),
     depth,
     domeDepth,
     splay,
     glow,
-    glowSpread: 0.46,
+    glowSpread: 0.45,
     glowExponent: 2,
     edgeHighlight,
-    edgeWidth: 0.2,
+    edgeWidth: 0.22,
     edgeExponent: 2.2,
     specularAngle,
   });
@@ -35,10 +35,10 @@ function getQuantizedMap({ w, h, radius, depth, domeDepth, splay, glow, edgeHigh
 }
 
 /**
- * Optical Apple Liquid Glass surface:
- * - Single-pass convex squircle `feDisplacementMap` + saturation boost for silky 60/120fps scrolling
- *   on hero focal surfaces (`refract={true}`).
- * - Pointer-tracked 1px specular Fresnel bevel sheen on all cards with zero lag.
+ * Adaptive Optical Apple Liquid Glass Surface:
+ * - Cards/Panels run 120fps pure CSS warm vellum optical glass + multi-layer Fresnel bevels + pointer/scroll specular glare.
+ * - True SVG `<feDisplacementMap>` edge bending is gated strictly to `isChromiumDesktop && refract`
+ *   on small focal badges/pills so Safari/Firefox never lose blur and mobile stays 100% lag-free.
  */
 export function LiquidGlassSurface({
   as: Component = "div",
@@ -56,9 +56,9 @@ export function LiquidGlassSurface({
 }) {
   const [filterId] = useState(() => `lg-opt-${++opticalSeq}`);
   const hostRef = useRef(null);
-  const { tier, isTouch, reduceMotion } = usePerformanceTier();
+  const { isTouch, reduceMotion, isChromiumDesktop } = usePerformanceTier();
   const [box, setBox] = useState({ w: 0, h: 0 });
-  const canRefract = refract && !iframeSafe && !isTouch && !reduceMotion && tier === "high";
+  const canRefract = refract && !iframeSafe && isChromiumDesktop;
 
   useEffect(() => {
     const el = hostRef.current;
@@ -66,9 +66,9 @@ export function LiquidGlassSurface({
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      if (rect.width >= 40 && rect.height >= 28) {
+      if (rect.width >= 36 && rect.height >= 24) {
         setBox((prev) =>
-          Math.abs(prev.w - rect.width) > 24 || Math.abs(prev.h - rect.height) > 18
+          Math.abs(prev.w - rect.width) > 20 || Math.abs(prev.h - rect.height) > 16
             ? { w: rect.width, h: rect.height }
             : prev
         );
@@ -82,16 +82,16 @@ export function LiquidGlassSurface({
   }, [canRefract]);
 
   const dispUrl = useMemo(() => {
-    if (!canRefract || box.w < 40 || box.h < 28) return "";
+    if (!canRefract || box.w < 36 || box.h < 24) return "";
     return getQuantizedMap({
       w: box.w,
       h: box.h,
       radius,
-      depth: 0.34,
-      domeDepth: 0.08,
-      splay: 0.14,
-      glow: 0.2,
-      edgeHighlight: 0.72,
+      depth: 0.36,
+      domeDepth: 0.1,
+      splay: 0.16,
+      glow: 0.24,
+      edgeHighlight: 0.78,
       specularAngle: -0.68,
     });
   }, [canRefract, box.w, box.h, radius]);
@@ -113,7 +113,7 @@ export function LiquidGlassSurface({
   const handleLeave = (e) => {
     const el = hostRef.current;
     if (el) {
-      el.style.setProperty("--lg-mx", "30%");
+      el.style.setProperty("--lg-mx", "28%");
       el.style.setProperty("--lg-my", "14%");
     }
     onPointerLeave?.(e);
@@ -123,7 +123,7 @@ export function LiquidGlassSurface({
     if (!dispUrl) return style;
     return {
       ...style,
-      "--lg-backdrop-filter": `url(#${filterId}) blur(12px) saturate(180%) brightness(1.04)`,
+      "--lg-backdrop-filter": `url(#${filterId}) blur(10px) saturate(165%) brightness(1.03)`,
     };
   }, [dispUrl, filterId, style]);
 
@@ -164,7 +164,7 @@ export function LiquidGlassSurface({
                 yChannelSelector="G"
                 result="bent"
               />
-              <feColorMatrix in="bent" type="saturate" values="1.18" />
+              <feColorMatrix in="bent" type="saturate" values="1.15" />
             </filter>
           </defs>
         </svg>

@@ -7,10 +7,10 @@ const readCapabilities = () => {
       isTouch: false,
       isMobile: false,
       reduceMotion: false,
+      isChromiumDesktop: false,
       dpr: [1, 1.5],
       enableCursor: false,
-      enableFullShaders: true,
-      enable3D: true,
+      enableFullShaders: false,
     };
   }
 
@@ -19,16 +19,18 @@ const readCapabilities = () => {
   const isMobile = window.innerWidth < 768;
   const isTouch = !fineHover;
   const tier = reduceMotion || isMobile ? "balanced" : "high";
+  const ua = navigator.userAgent || "";
+  const isChromium = /Chrome|Chromium|Edg/i.test(ua) && !/OPR|SamsungBrowser/i.test(ua);
 
   return {
     tier,
     isTouch,
     isMobile,
     reduceMotion,
+    isChromiumDesktop: isChromium && fineHover && !isMobile && !reduceMotion,
     dpr: reduceMotion ? 1 : tier === "high" ? [1, 1.5] : [1, 1.2],
     enableCursor: fineHover && !isMobile && !reduceMotion,
-    enableFullShaders: !reduceMotion,
-    enable3D: !reduceMotion,
+    enableFullShaders: !reduceMotion && !isMobile && !isTouch,
   };
 };
 

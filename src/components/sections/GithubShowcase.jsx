@@ -139,7 +139,6 @@ export function GithubShowcase({ lang }) {
       <div ref={cardRef}>
         <LiquidGlassSurface
           variant="card"
-          refract
           radius={22}
           className={`gh-card glass-surface ${animated ? "is-animated" : ""}`}
         >

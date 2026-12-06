@@ -1,4 +1,4 @@
-import { Component, useEffect, useState } from "react";
+import { Component, useEffect, useRef, useState } from "react";
 import { MeshGradient } from "@paper-design/shaders-react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
@@ -18,12 +18,15 @@ class WebGLBoundary extends Component {
 }
 
 /**
- * Vintage archival paper + multi-ink WebGL MeshGradient backdrop.
- * Zero Three.js overhead; pauses when tab is inactive.
+ * Vintage archival paper + multi-ink atmospheric backdrop:
+ * - Desktop: MeshGradient paused automatically on background tabs and when hero scrolls offscreen.
+ * - Mobile / Touch / Reduced Motion: Lightweight 0%-WebGL pure CSS ambient wash fallback.
  */
 export function ShaderBackdrop() {
-  const { tier, enableFullShaders, reduceMotion } = usePerformanceTier();
+  const { enableFullShaders, reduceMotion } = usePerformanceTier();
   const [paused, setPaused] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
+  const hostRef = useRef(null);
 
   useEffect(() => {
     const onVis = () => setPaused(document.hidden);
@@ -31,21 +34,33 @@ export function ShaderBackdrop() {
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
+  useEffect(() => {
+    if (!enableFullShaders || typeof IntersectionObserver === "undefined") return undefined;
+    const heroEl = document.getElementById("top");
+    if (!heroEl) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0.02 }
+    );
+    io.observe(heroEl);
+    return () => io.disconnect();
+  }, [enableFullShaders]);
+
   if (!enableFullShaders || reduceMotion) {
-    return null;
+    return <div className="shader-backdrop shader-backdrop--css" aria-hidden="true" />;
   }
 
   return (
-    <div className="shader-backdrop" aria-hidden="true">
-      <WebGLBoundary fallback={null}>
+    <div ref={hostRef} className="shader-backdrop" aria-hidden="true">
+      <WebGLBoundary fallback={<div className="shader-backdrop shader-backdrop--css" />}>
         <MeshGradient
           style={{ width: "100%", height: "100%", display: "block" }}
           colors={["#faf3e6", "#fde68a", "#fed7aa", "#bfdbfe", "#bbf7d0"]}
-          distortion={0.42}
-          swirl={0.28}
-          grainMixer={0.2}
-          grainOverlay={0.06}
-          speed={paused ? 0 : tier === "high" ? 0.24 : 0.14}
+          distortion={0.4}
+          swirl={0.26}
+          grainMixer={0.18}
+          grainOverlay={0.05}
+          speed={!paused && heroVisible ? 0.24 : 0}
         />
       </WebGLBoundary>
     </div>

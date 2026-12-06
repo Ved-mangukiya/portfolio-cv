@@ -330,7 +330,7 @@ export const skills = [
       },
       {
         en: "Canva graphics for posts, stories, banners and promotions — fast turnaround.",
-        gu: "Canva — posts, stories, banners, promotions — ઝડ turnaround.",
+        gu: "Canva — posts, stories, banners, promotions — ઝડપી turnaround.",
       },
     ],
   },

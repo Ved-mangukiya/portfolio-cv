@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   asset,
   driveEmbed,
@@ -10,18 +10,42 @@ import {
   videos,
 } from "../../config/portfolioData";
 import { t } from "../../i18n";
+import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { ScrollChapterHeader } from "../motion/ScrollStack";
+import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
   return `${base}${base.includes("?") ? "&" : "?"}autoplay=1`;
 }
 
-function ImageWithDriveFallback({ src, srcSet, sizes, driveId, driveSize, width, height, alt, className }) {
+/**
+ * Kills the old 2.8s .js-fade delay and infinite shimmer loop by immediately tracking img decode/load.
+ */
+function SmartImage({
+  src,
+  srcSet,
+  sizes,
+  driveId,
+  driveSize,
+  width,
+  height,
+  alt,
+  className = "",
+  priority = false,
+}) {
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
   const [fallbackTried, setFallbackTried] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   const handleError = (e) => {
     if (!fallbackTried && driveId) {
@@ -31,6 +55,7 @@ function ImageWithDriveFallback({ src, srcSet, sizes, driveId, driveSize, width,
       return;
     }
     setFailed(true);
+    setLoaded(true);
   };
 
   if (failed) {
@@ -47,18 +72,23 @@ function ImageWithDriveFallback({ src, srcSet, sizes, driveId, driveSize, width,
   }
 
   return (
-    <img
-      src={src}
-      srcSet={fallbackTried ? undefined : srcSet}
-      sizes={fallbackTried ? undefined : sizes}
-      width={width}
-      height={height}
-      alt={alt}
-      className={`${className || ""} is-ready`.trim()}
-      loading="lazy"
-      decoding="async"
-      onError={handleError}
-    />
+    <div className={`media-frame ${loaded ? "is-loaded" : "is-loading"}`}>
+      <img
+        ref={imgRef}
+        src={src}
+        srcSet={fallbackTried ? undefined : srcSet}
+        sizes={fallbackTried ? undefined : sizes}
+        width={width}
+        height={height}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        className={`${className} ${loaded ? "is-img-ready" : "is-img-loading"}`.trim()}
+        onLoad={() => setLoaded(true)}
+        onError={handleError}
+      />
+    </div>
   );
 }
 
@@ -71,12 +101,22 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
+  const { isTouch, isMobile } = usePerformanceTier();
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
   const videoGridRef = useRef(null);
   const postGridRef = useRef(null);
   const sectionRef = useRef(null);
+  const frameTimerRef = useRef(0);
+  const scrollRafRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(frameTimerRef.current);
+      cancelAnimationFrame(scrollRafRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -84,6 +124,7 @@ export function WorkShowcase({
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting && activePlayingId) {
+          window.clearTimeout(frameTimerRef.current);
           setActivePlayingId(null);
           setLoadedVideoId(null);
         }
@@ -96,6 +137,7 @@ export function WorkShowcase({
 
   useEffect(() => {
     if (activeTab !== "videos" && activePlayingId) {
+      window.clearTimeout(frameTimerRef.current);
       setActivePlayingId(null);
       setLoadedVideoId(null);
     }
@@ -109,22 +151,32 @@ export function WorkShowcase({
   };
 
   const handleRailScroll = (ref, count, setter) => {
-    const el = ref.current;
-    if (!el) return;
-    const step = (el.firstElementChild?.offsetWidth || 260) + 16;
-    const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / step)));
-    setter(idx);
+    cancelAnimationFrame(scrollRafRef.current);
+    scrollRafRef.current = requestAnimationFrame(() => {
+      const el = ref.current;
+      if (!el) return;
+      const step = (el.firstElementChild?.offsetWidth || 260) + 16;
+      const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / step)));
+      setter(idx);
+    });
   };
 
-  const startInlineVideo = (id) => {
+  const startVideo = (id) => {
+    // On mobile/touch devices, open the sleek bounded Cinema Modal directly (1 tap, zero inline scroll trapping)
+    if (isTouch || isMobile) {
+      onOpenCinema(id);
+      return;
+    }
+    window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(id);
     setLoadedVideoId(null);
-    window.setTimeout(() => {
+    frameTimerRef.current = window.setTimeout(() => {
       setLoadedVideoId((curr) => (curr === null ? id : curr));
     }, 1500);
   };
 
   const stopInlineVideo = () => {
+    window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(null);
     setLoadedVideoId(null);
   };
@@ -216,236 +268,252 @@ export function WorkShowcase({
           </div>
         </div>
 
-        {/* Single compact horizontal filmstrip row for Videos (saves ~800px height while keeping all 6!) */}
-        <div
-          className="tabpanel"
-          id="panel-videos"
-          role="tabpanel"
-          aria-labelledby="tab-videos"
-          hidden={activeTab !== "videos"}
-        >
-          <div
-            className="video-grid video-grid--rail"
-            id="video-grid"
-            ref={videoGridRef}
-            onScroll={() => handleRailScroll(videoGridRef, videos.length, setActiveVideoDot)}
-          >
-            {videos.map((video, index) => {
-              const title = video.title[lang] || video.title.en;
-              const isPlaying = activePlayingId === video.id;
-              const isLoaded = isPlaying && loadedVideoId === video.id;
+        <AnimatePresence mode="wait">
+          {activeTab === "videos" ? (
+            <motion.div
+              key="panel-videos"
+              className="tabpanel"
+              id="panel-videos"
+              role="tabpanel"
+              aria-labelledby="tab-videos"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div
+                className="video-grid video-grid--rail"
+                id="video-grid"
+                ref={videoGridRef}
+                onScroll={() => handleRailScroll(videoGridRef, videos.length, setActiveVideoDot)}
+              >
+                {videos.map((video, index) => {
+                  const title = video.title[lang] || video.title.en;
+                  const isPlaying = activePlayingId === video.id;
+                  const isLoaded = isPlaying && loadedVideoId === video.id;
+                  const isActiveRail = index === activeVideoDot;
 
-              return (
-                <motion.article
-                  key={video.id}
-                  className="video-card lg-surface lg-surface--card"
-                  data-id={video.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{
-                    duration: 0.38,
-                    delay: Math.min(index * 0.04, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
+                  return (
+                    <motion.article
+                      key={video.id}
+                      className={`video-card lg-surface lg-surface--card ${isActiveRail ? "is-focused" : ""}`}
+                      data-id={video.id}
+                      whileTap={{ scale: 0.985 }}
+                    >
+                      <CinemaShutter className="video-media" radius={14}>
+                        <div
+                          className={`video-player-box ${isLoaded ? "is-frame-ready" : ""}`}
+                          data-player={video.id}
+                          data-state={isPlaying ? "playing" : "poster"}
+                          data-cursor={isPlaying ? "" : "Play"}
+                          onClick={(e) => {
+                            if (!isPlaying && !e.target.closest("a, button")) {
+                              startVideo(video.id);
+                            }
+                          }}
+                        >
+                          <SmartImage
+                            src={asset(video.poster)}
+                            driveId={video.driveId}
+                            driveSize={720}
+                            width={720}
+                            height={1280}
+                            priority={index < 2}
+                            alt={`Video poster — ${video.title.en}`}
+                            className="poster"
+                          />
+                          <span className="scrim" aria-hidden="true" />
+
+                          {isPlaying ? (
+                            <iframe
+                              className={`video-iframe ${isLoaded ? "is-loaded" : ""}`}
+                              src={getVideoUrl(video.driveId)}
+                              title={video.title.en}
+                              allow="autoplay; fullscreen; encrypted-media"
+                              allowFullScreen
+                              referrerPolicy="strict-origin-when-cross-origin"
+                              onLoad={() => setLoadedVideoId(video.id)}
+                            />
+                          ) : null}
+
+                          {!isPlaying ? (
+                            <button
+                              type="button"
+                              className="play-overlay"
+                              aria-label={`${t("work.play", lang)} — ${title}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                startVideo(video.id);
+                              }}
+                            >
+                              <span className="play-btn" aria-hidden="true">
+                                <ActionIcon name="play" size={20} />
+                              </span>
+                              <span className="play-caption">
+                                <strong>{t("work.play", lang)}</strong>
+                                <span>
+                                  {video.duration} · {video.fps}fps
+                                </span>
+                              </span>
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              className="player-close"
+                              aria-label={t("work.closePlayer", lang)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                stopInlineVideo();
+                              }}
+                            >
+                              <ActionIcon name="x" size={16} />
+                            </button>
+                          )}
+
+                          {isPlaying && !isLoaded ? (
+                            <div className="player-loading">{t("load.video", lang)}</div>
+                          ) : null}
+                        </div>
+                      </CinemaShutter>
+
+                      <div className="video-body">
+                        <div className="video-meta-row">
+                          <span className="video-cat">{video.category[lang] || video.category.en}</span>
+                          <span className="video-duration-pill">
+                            {video.duration} · {video.fps}fps
+                          </span>
+                        </div>
+                        <h3 className="video-title">{title}</h3>
+                        <p className="video-client">{video.client}</p>
+                        <p className="video-summary">{video.summary[lang] || video.summary.en}</p>
+
+                        <div className="video-actions">
+                          <button
+                            className="mini-btn"
+                            type="button"
+                            data-cursor="Watch"
+                            aria-label={`${t("work.watchLarger", lang)} — ${title}`}
+                            onClick={() => {
+                              stopInlineVideo();
+                              onOpenCinema(video.id);
+                            }}
+                          >
+                            <ActionIcon name="expand" size={14} />
+                            <span>{t("work.watchLarger", lang)}</span>
+                          </button>
+                          <a
+                            className="video-drive-link"
+                            href={driveView(video.driveId)}
+                            target="_blank"
+                            rel="noopener"
+                            aria-label={`${t("work.openDrive", lang)} — ${title}`}
+                          >
+                            <span>{t("work.openDrive", lang)}</span>
+                            <ActionIcon name="arrow" size={13} />
+                          </a>
+                        </div>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+
+              <div className="video-carousel-meta" id="video-carousel-meta">
+                <div className="video-dots" aria-hidden="true">
+                  {videos.map((v, i) => (
+                    <span key={v.id} className={i === activeVideoDot ? "is-on" : ""} />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="work-peek-link"
+                  onClick={() => onTabChange("posts")}
                 >
-                  <div className="video-media">
-                    <div
-                      className={`video-player-box ${isLoaded ? "is-frame-ready" : ""}`}
-                      data-player={video.id}
-                      data-state={isPlaying ? "playing" : "poster"}
-                      data-cursor={isPlaying ? "" : "Play"}
-                      onClick={(e) => {
-                        if (!isPlaying && !e.target.closest("a, button")) {
-                          startInlineVideo(video.id);
-                        }
+                  <span>
+                    {lang === "gu"
+                      ? `બધા ${posts.length} બ્રાન્ડ પોસ્ટ્સ અને ડિઝાઇન જુઓ`
+                      : `Also see ${posts.length} Brand Posts & Graphics`}
+                  </span>
+                  <ActionIcon name="arrow" size={13} />
+                </button>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="panel-posts"
+              className="tabpanel"
+              id="panel-posts"
+              role="tabpanel"
+              aria-labelledby="tab-posts"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div
+                className="post-grid post-grid--rail"
+                id="post-grid"
+                ref={postGridRef}
+                onScroll={() => handleRailScroll(postGridRef, posts.length, setActivePostDot)}
+              >
+                {posts.map((post, index) => {
+                  const title = post.title[lang] || post.title.en;
+                  const isLandscape = post.ratio === "landscape";
+                  return (
+                    <motion.article
+                      key={post.id}
+                      className="post-card lg-surface lg-surface--card"
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      whileTap={{ scale: 0.98 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      transition={{
+                        duration: 0.38,
+                        delay: (index % 3) * 0.05,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     >
-                      <ImageWithDriveFallback
-                        src={asset(video.poster)}
-                        driveId={video.driveId}
-                        driveSize={720}
-                        width={720}
-                        height={1280}
-                        alt={`Video poster — ${video.title.en}`}
-                        className="poster js-fade"
-                      />
-                      <span className="scrim" aria-hidden="true" />
-
-                      {isPlaying ? (
-                        <iframe
-                          className={`video-iframe ${isLoaded ? "is-loaded" : ""}`}
-                          src={getVideoUrl(video.driveId)}
-                          title={video.title.en}
-                          allow="autoplay; fullscreen; encrypted-media"
-                          allowFullScreen
-                          referrerPolicy="strict-origin-when-cross-origin"
-                          onLoad={() => setLoadedVideoId(video.id)}
-                        />
-                      ) : null}
-
-                      {!isPlaying ? (
-                        <button
-                          type="button"
-                          className="play-overlay"
-                          aria-label={`${t("work.play", lang)} — ${title}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            startInlineVideo(video.id);
-                          }}
-                        >
-                          <span className="play-btn" aria-hidden="true">
-                            <ActionIcon name="play" size={20} />
-                          </span>
-                          <span className="play-caption">
-                            <strong>{t("work.play", lang)}</strong>
-                            <span>
-                              {video.duration} · {video.fps}fps
-                            </span>
-                          </span>
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="player-close"
-                          aria-label={t("work.closePlayer", lang)}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            stopInlineVideo();
-                          }}
-                        >
-                          <ActionIcon name="x" size={16} />
-                        </button>
-                      )}
-
-                      {isPlaying && !isLoaded ? (
-                        <div className="player-loading">{t("load.video", lang)}</div>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  <div className="video-body">
-                    <div className="video-meta-row">
-                      <span className="video-cat">{video.category[lang] || video.category.en}</span>
-                      <span className="video-duration-pill">
-                        {video.duration} · {video.fps}fps
-                      </span>
-                    </div>
-                    <h3 className="video-title">{title}</h3>
-                    <p className="video-client">{video.client}</p>
-                    <p className="video-summary">{video.summary[lang] || video.summary.en}</p>
-
-                    <div className="video-actions">
                       <button
-                        className="mini-btn"
+                        className={`post-card__media ${post.fit === "contain" ? "is-contain" : ""}`}
                         type="button"
-                        data-cursor="Watch"
-                        aria-label={`${t("work.watchLarger", lang)} — ${title}`}
-                        onClick={() => {
-                          stopInlineVideo();
-                          onOpenCinema(video.id);
-                        }}
+                        data-cursor="Zoom"
+                        aria-label={`${t("work.tapPost", lang)} — ${title}`}
+                        onClick={() => onOpenPost(index)}
                       >
-                        <ActionIcon name="expand" size={14} />
-                        <span>{t("work.watchLarger", lang)}</span>
+                        <SmartImage
+                          src={asset(post.thumb)}
+                          srcSet={`${asset(post.thumb)} 600w, ${asset(post.image)} 1200w`}
+                          sizes="(min-width: 900px) 30vw, 66vw"
+                          driveId={post.driveId}
+                          driveSize={600}
+                          width={600}
+                          height={isLandscape ? 424 : 600}
+                          alt={post.title.en}
+                        />
+                        <span className="post-card__zoom" aria-hidden="true">
+                          <ActionIcon name="expand" size={14} />
+                        </span>
                       </button>
-                      <a
-                        className="video-drive-link"
-                        href={driveView(video.driveId)}
-                        target="_blank"
-                        rel="noopener"
-                        aria-label={`${t("work.openDrive", lang)} — ${title}`}
-                      >
-                        <span>{t("work.openDrive", lang)}</span>
-                        <ActionIcon name="arrow" size={13} />
-                      </a>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
+                      <div className="post-card__body">
+                        <span className="post-card__cat">{post.category[lang] || post.category.en}</span>
+                        <h3 className="post-card__title">{title}</h3>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
 
-          <div className="video-carousel-meta" id="video-carousel-meta" aria-hidden="true">
-            <div className="video-dots">
-              {videos.map((v, i) => (
-                <span key={v.id} className={i === activeVideoDot ? "is-on" : ""} />
-              ))}
-            </div>
-            <span className="video-swipe-hint">{t("work.swipe", lang)}</span>
-          </div>
-        </div>
-
-        {/* Single compact horizontal filmstrip row for Posts */}
-        <div
-          className="tabpanel"
-          id="panel-posts"
-          role="tabpanel"
-          aria-labelledby="tab-posts"
-          hidden={activeTab !== "posts"}
-        >
-          <div
-            className="post-grid post-grid--rail"
-            id="post-grid"
-            ref={postGridRef}
-            onScroll={() => handleRailScroll(postGridRef, posts.length, setActivePostDot)}
-          >
-            {posts.map((post, index) => {
-              const title = post.title[lang] || post.title.en;
-              const isLandscape = post.ratio === "landscape";
-              return (
-                <motion.article
-                  key={post.id}
-                  className="post-card lg-surface lg-surface--card"
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{
-                    duration: 0.36,
-                    delay: Math.min(index * 0.04, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <button
-                    className={`post-card__media ${post.fit === "contain" ? "is-contain" : ""}`}
-                    type="button"
-                    data-cursor="Zoom"
-                    aria-label={`${t("work.tapPost", lang)} — ${title}`}
-                    onClick={() => onOpenPost(index)}
-                  >
-                    <ImageWithDriveFallback
-                      src={asset(post.thumb)}
-                      srcSet={`${asset(post.thumb)} 600w, ${asset(post.image)} 1200w`}
-                      sizes="(min-width: 900px) 30vw, 66vw"
-                      driveId={post.driveId}
-                      driveSize={600}
-                      width={600}
-                      height={isLandscape ? 424 : 600}
-                      alt={post.title.en}
-                      className="js-fade"
-                    />
-                    <span className="post-card__zoom" aria-hidden="true">
-                      <ActionIcon name="expand" size={14} />
-                    </span>
-                  </button>
-                  <div className="post-card__body">
-                    <span className="post-card__cat">{post.category[lang] || post.category.en}</span>
-                    <h3 className="post-card__title">{title}</h3>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-
-          <div className="video-carousel-meta video-carousel-meta--mobile-only" aria-hidden="true">
-            <div className="video-dots">
-              {posts.map((p, i) => (
-                <span key={p.id} className={i === activePostDot ? "is-on" : ""} />
-              ))}
-            </div>
-            <span className="video-swipe-hint">{t("work.swipe", lang)}</span>
-          </div>
-        </div>
+              <div className="video-carousel-meta video-carousel-meta--mobile-only" aria-hidden="true">
+                <div className="video-dots">
+                  {posts.map((p, i) => (
+                    <span key={p.id} className={i === activePostDot ? "is-on" : ""} />
+                  ))}
+                </div>
+                <span className="video-swipe-hint">{t("work.swipe", lang)}</span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
