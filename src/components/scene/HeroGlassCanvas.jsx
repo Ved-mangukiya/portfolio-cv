@@ -19,44 +19,98 @@ class WebGLBoundary extends Component {
   }
 }
 
-const KEYFRAMES_DESKTOP = [
-  { p: 0.0, x: 0.76, y: 0.27, s: 1.0, over: false },
-  { p: 0.18, x: 0.13, y: 0.34, s: 0.86, over: true },
-  { p: 0.4, x: 0.85, y: 0.44, s: 0.94, over: false },
-  { p: 0.64, x: 0.8, y: 0.26, s: 0.78, over: true },
-  { p: 0.84, x: 0.15, y: 0.56, s: 0.9, over: false },
-  { p: 1.0, x: 0.78, y: 0.62, s: 0.82, over: true },
-];
+/**
+ * Intentionally anchors the 3D crystal to real layout landmarks so underlap/overlap
+ * aligns strictly with card shoulders, cross-seams, or open margin spaces — never arbitrary text occlusion.
+ */
+function resolveAnchorTarget(vw, vh, isMob, size) {
+  const specs = [
+    {
+      sel: "#top .idcard",
+      over: false,
+      dx: isMob ? 0.35 : 0.42,
+      dy: -0.34,
+      scale: isMob ? 0.86 : 1.0,
+    },
+    {
+      sel: "#work .section__head",
+      over: true,
+      dx: isMob ? 0.36 : 0.46,
+      dy: -0.1,
+      scale: isMob ? 0.72 : 0.78,
+    },
+    {
+      sel: "#skills .skills-grid",
+      over: false,
+      dx: 0.0,
+      dy: 0.0,
+      scale: isMob ? 0.88 : 0.98,
+    },
+    {
+      sel: "#projects .docs-card",
+      over: true,
+      dx: isMob ? 0.36 : 0.48,
+      dy: -0.38,
+      scale: isMob ? 0.7 : 0.76,
+    },
+    {
+      sel: "#background .background-grid",
+      over: false,
+      dx: isMob ? -0.32 : -0.44,
+      dy: 0.24,
+      scale: isMob ? 0.84 : 0.92,
+    },
+    {
+      sel: "#contact .contact__card",
+      over: true,
+      dx: isMob ? 0.36 : 0.45,
+      dy: 0.36,
+      scale: isMob ? 0.72 : 0.8,
+    },
+  ];
 
-const KEYFRAMES_MOBILE = [
-  { p: 0.0, x: 0.74, y: 0.28, s: 0.92, over: false },
-  { p: 0.22, x: 0.18, y: 0.38, s: 0.78, over: true },
-  { p: 0.48, x: 0.82, y: 0.48, s: 0.86, over: false },
-  { p: 0.72, x: 0.78, y: 0.26, s: 0.76, over: true },
-  { p: 1.0, x: 0.22, y: 0.62, s: 0.84, over: false },
-];
+  const centerScreenY = vh * 0.46;
+  const nodes = specs
+    .map((spec) => {
+      const el = document.querySelector(spec.sel);
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return null;
+      const anchorCenterY = r.top + r.height * 0.5;
+      const anchorX = Math.max(size * 0.35, Math.min(vw - size * 0.35, r.left + r.width * (0.5 + spec.dx)));
+      const anchorY = Math.max(size * 0.3, Math.min(vh - size * 0.3, r.top + r.height * (0.5 + spec.dy)));
+      return {
+        ...spec,
+        centerY: anchorCenterY,
+        x: anchorX - size * 0.5,
+        y: anchorY - size * 0.5,
+      };
+    })
+    .filter(Boolean);
 
-function sampleSpline(frames, p) {
-  if (p <= frames[0].p) return frames[0];
-  const last = frames[frames.length - 1];
-  if (p >= last.p) return last;
-  for (let i = 0; i < frames.length - 1; i++) {
-    const a = frames[i];
-    const b = frames[i + 1];
-    if (p >= a.p && p <= b.p) {
-      const span = b.p - a.p || 1;
-      const raw = (p - a.p) / span;
-      // Smoothstep easing between spline stops
+  if (!nodes.length) {
+    return { x: vw * 0.72 - size * 0.5, y: vh * 0.25 - size * 0.5, scale: 0.9, over: false };
+  }
+
+  // Pick segment around screen center and smoothly interpolate between consecutive landmarks
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const a = nodes[i];
+    const b = nodes[i + 1];
+    if (centerScreenY >= a.centerY && centerScreenY <= b.centerY) {
+      const span = b.centerY - a.centerY || 1;
+      const raw = (centerScreenY - a.centerY) / span;
       const u = raw * raw * (3 - 2 * raw);
       return {
         x: a.x + (b.x - a.x) * u,
         y: a.y + (b.y - a.y) * u,
-        s: a.s + (b.s - a.s) * u,
+        scale: a.scale + (b.scale - a.scale) * u,
         over: raw < 0.5 ? a.over : b.over,
       };
     }
   }
-  return last;
+
+  const chosen = centerScreenY < nodes[0].centerY ? nodes[0] : nodes[nodes.length - 1];
+  return { x: chosen.x, y: chosen.y, scale: chosen.scale, over: chosen.over };
 }
 
 function GlassPrismCluster({ pointerRef, scrollRef, reduced, tier }) {
@@ -72,8 +126,8 @@ function GlassPrismCluster({ pointerRef, scrollRef, reduced, tier }) {
     const py = pointerRef.current?.y ?? 0;
     const sp = scrollRef.current ?? 0;
 
-    const targetY = px * 0.42 + sp * Math.PI * 2.2 + Math.sin(t * 0.35) * 0.22;
-    const targetX = -py * 0.28 + Math.sin(sp * Math.PI * 3.0) * 0.4 + Math.cos(t * 0.28) * 0.12;
+    const targetY = px * 0.38 + sp * Math.PI * 2.4 + Math.sin(t * 0.35) * 0.2;
+    const targetX = -py * 0.25 + Math.sin(sp * Math.PI * 3.0) * 0.38 + Math.cos(t * 0.28) * 0.1;
     const damp = Math.min(1, delta * 4.5);
 
     groupRef.current.rotation.y += (targetY - groupRef.current.rotation.y) * damp;
@@ -81,49 +135,49 @@ function GlassPrismCluster({ pointerRef, scrollRef, reduced, tier }) {
 
     if (ringRef.current) {
       ringRef.current.rotation.z += delta * 0.24;
-      ringRef.current.rotation.x = Math.PI * 0.36 + Math.sin(t * 0.4 + sp * 4.0) * 0.18;
+      ringRef.current.rotation.x = Math.PI * 0.36 + Math.sin(t * 0.4 + sp * 4.0) * 0.16;
     }
   });
 
   return (
     <group ref={groupRef}>
-      <Float speed={reduced ? 0 : 1.25} rotationIntensity={0.2} floatIntensity={0.3}>
-        <RoundedBox args={[2.05, 2.05, 0.54]} radius={0.34} smoothness={4}>
+      <Float speed={reduced ? 0 : 1.25} rotationIntensity={0.18} floatIntensity={0.28}>
+        <RoundedBox args={[2.0, 2.0, 0.52]} radius={0.34} smoothness={4}>
           <MeshTransmissionMaterial
             transmission={0.94}
             ior={1.48}
             thickness={1.1}
-            chromaticAberration={0.05}
+            chromaticAberration={0.06}
             roughness={0.04}
             distortion={0.07}
             distortionScale={0.2}
-            temporalDistortion={0.06}
+            temporalDistortion={0.05}
             resolution={res}
             samples={samples}
-            color="#f8fafc"
-            attenuationColor="#bfdbfe"
-            attenuationDistance={2.2}
+            color="#fffdfa"
+            attenuationColor="#93c5fd"
+            attenuationDistance={2.1}
           />
         </RoundedBox>
 
-        <mesh rotation={[0.4, 0.5, 0]}>
-          <octahedronGeometry args={[0.5, 0]} />
-          <meshStandardMaterial color="#2563eb" metalness={0.86} roughness={0.14} />
+        <mesh rotation={[0.42, 0.5, 0]}>
+          <octahedronGeometry args={[0.48, 0]} />
+          <meshStandardMaterial color="#1d4ed8" metalness={0.84} roughness={0.16} />
         </mesh>
 
         <mesh ref={ringRef} rotation={[Math.PI * 0.36, 0.2, 0]}>
-          <torusGeometry args={[1.52, 0.105, 24, 56]} />
+          <torusGeometry args={[1.48, 0.1, 24, 56]} />
           <MeshTransmissionMaterial
             transmission={0.9}
             ior={1.45}
             thickness={0.55}
-            chromaticAberration={0.035}
+            chromaticAberration={0.04}
             roughness={0.06}
             resolution={res}
             samples={samples}
-            color="#eff6ff"
-            attenuationColor="#93c5fd"
-            attenuationDistance={1.8}
+            color="#fff7ed"
+            attenuationColor="#fb923c"
+            attenuationDistance={1.9}
           />
         </mesh>
       </Float>
@@ -132,8 +186,7 @@ function GlassPrismCluster({ pointerRef, scrollRef, reduced, tier }) {
 }
 
 /**
- * Calm alabaster/sky WebGL MeshGradient ambient lighting layer.
- * Pauses on background tab visibility for zero battery waste.
+ * Editorial warm-paper + multi-ink WebGL MeshGradient backdrop.
  */
 export function ShaderBackdrop() {
   const { tier, enableFullShaders, reduceMotion } = usePerformanceTier();
@@ -154,12 +207,12 @@ export function ShaderBackdrop() {
       <WebGLBoundary fallback={null}>
         <MeshGradient
           style={{ width: "100%", height: "100%", display: "block" }}
-          colors={["#ffffff", "#dbeafe", "#eff6ff", "#93c5fd", "#e0e7ff"]}
-          distortion={0.44}
-          swirl={0.28}
-          grainMixer={0.12}
-          grainOverlay={0.04}
-          speed={paused ? 0 : tier === "high" ? 0.28 : 0.16}
+          colors={["#fffdfa", "#dbeafe", "#ffedd5", "#d1fae5", "#e0e7ff"]}
+          distortion={0.4}
+          swirl={0.26}
+          grainMixer={0.16}
+          grainOverlay={0.055}
+          speed={paused ? 0 : tier === "high" ? 0.25 : 0.14}
         />
       </WebGLBoundary>
     </div>
@@ -167,8 +220,8 @@ export function ShaderBackdrop() {
 }
 
 /**
- * Fixed GPU-composited 3D glass prism that orbits across the page with scroll,
- * alternating cleanly between underlapping glass cards (z-index: 1) and overlapping margins (z-index: 6).
+ * Fixed DOM-anchored 3D glass prism synchronized cleanly to page landmarks.
+ * Alternates underlap (z-index: 1 behind .site) and overlap (z-index: 6 on corners/margins).
  */
 export function HeroGlassSculpture() {
   const { dpr, tier, isMobile, enable3D, reduceMotion } = usePerformanceTier();
@@ -204,31 +257,31 @@ export function HeroGlassSculpture() {
     };
 
     const tick = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       const rawP = Math.max(0, Math.min(1, window.scrollY / maxScroll));
       currentP += (rawP - currentP) * 0.12;
       scrollRef.current = currentP;
 
-      const frames = window.innerWidth < 768 ? KEYFRAMES_MOBILE : KEYFRAMES_DESKTOP;
-      const sample = sampleSpline(frames, currentP);
-      const size = window.innerWidth < 768 ? 230 : 380;
-      const targetX = window.innerWidth * sample.x - size * 0.5;
-      const targetY = window.innerHeight * sample.y - size * 0.5;
+      const isMob = vw < 768;
+      const size = isMob ? 220 : 350;
+      const target = resolveAnchorTarget(vw, vh, isMob, size);
 
       if (!initialized) {
-        currentX = targetX;
-        currentY = targetY;
-        currentS = sample.s;
+        currentX = target.x;
+        currentY = target.y;
+        currentS = target.scale;
         initialized = true;
       } else {
-        currentX += (targetX - currentX) * 0.14;
-        currentY += (targetY - currentY) * 0.14;
-        currentS += (sample.s - currentS) * 0.14;
+        currentX += (target.x - currentX) * 0.14;
+        currentY += (target.y - currentY) * 0.14;
+        currentS += (target.scale - currentS) * 0.14;
       }
 
-      if (sample.over !== lastOver) {
-        lastOver = sample.over;
-        node.classList.toggle("is-over", sample.over);
+      if (target.over !== lastOver) {
+        lastOver = target.over;
+        node.classList.toggle("is-over", target.over);
       }
 
       node.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0) scale(${currentS.toFixed(3)})`;
@@ -260,34 +313,35 @@ export function HeroGlassSculpture() {
             gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           >
             <ambientLight intensity={1.1} />
-            <directionalLight position={[4, 6, 5]} intensity={1.8} color="#ffffff" />
-            <directionalLight position={[-5, -3, 3]} intensity={0.9} color="#60a5fa" />
+            <directionalLight position={[4, 6, 5]} intensity={1.85} color="#ffffff" />
+            <directionalLight position={[-5, -3, 3]} intensity={1.0} color="#60a5fa" />
+            <directionalLight position={[3, -4, 2]} intensity={0.65} color="#fb923c" />
             <Environment resolution={96}>
               <Lightformer
                 form="rect"
                 intensity={2.4}
-                color="#ffffff"
+                color="#fffdfa"
                 position={[0, 4, 3]}
                 scale={[8, 2, 1]}
               />
               <Lightformer
                 form="rect"
                 intensity={2.2}
-                color="#3b82f6"
+                color="#2563eb"
                 position={[-4, 1, 2]}
                 scale={[3, 6, 1]}
               />
               <Lightformer
                 form="rect"
-                intensity={1.8}
-                color="#818cf8"
+                intensity={1.9}
+                color="#ea580c"
                 position={[4, -1, 2]}
                 scale={[3, 6, 1]}
               />
               <Lightformer
                 form="ring"
-                intensity={1.6}
-                color="#bfdbfe"
+                intensity={1.5}
+                color="#10b981"
                 position={[0, 0, -4]}
                 scale={[5, 5, 1]}
               />

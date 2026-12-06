@@ -125,6 +125,30 @@ export const ui = {
     en: "Excel / Google Sheets reporting automations",
     gu: "Excel / Sheets reporting automations",
   },
+  "projects.vibe.eyebrow": {
+    en: "Editorial dispatch · AI workflow",
+    gu: "AI વર્કફ્લો · ગુણવત્તા",
+  },
+  "projects.vibe.title": {
+    en: "Human-Checked AI Speed",
+    gu: "AI સ્પીડ + જાતે ચેક કરેલી ક્વોલિટી",
+  },
+  "projects.vibe.desc": {
+    en: "Why this works on real deadlines: I understand prompts, context windows and coding agents — so I ship 3× faster as a vibe coder, then manually audit every spreadsheet, design & layout.",
+    gu: "ડેડલાઇન પર ઝડપી અને ચોક્કસ કામ: હું પ્રોમ્પ્ટ્સ, કોન્ટેક્સ્ટ અને કોડિંગ એજન્ટ્સ સમજું છું — એટલે AI થી 3× ઝડપથી બનાવી, દરેક શીટ અને ડિઝાઇન જાતે ચેક કરું છું.",
+  },
+  "projects.vibe.b1": {
+    en: "Antigravity, Claude Code, Cursor & Windsurf daily stack",
+    gu: "Antigravity, Claude Code, Cursor અને Windsurf રોજિંદા ટૂલ્સ",
+  },
+  "projects.vibe.b2": {
+    en: "Zero raw AI slop — tested cleanly on desktop & mobile",
+    gu: "કોઈ કાચું AI આઉટપુટ નહીં — ડેસ્કટોપ અને મોબાઇલ પર પૂર્ણ ટેસ્ટ",
+  },
+  "projects.vibe.b3": {
+    en: "Full ownership of files, formatting and deadlines",
+    gu: "ફાઇલ ફોર્મેટિંગ અને સમયસર ડિલિવરીની સંપૂર્ણ જવાબદારી",
+  },
   "projects.gh.eyebrow": { en: "GitHub activity & real builds", gu: "GitHub એક્ટિવિટી અને રિયલ પ્રોજેક્ટ્સ" },
   "projects.gh.title": { en: "Live GitHub Contributions & Repositories", gu: "લાઇવ GitHub યોગદાન અને રિપોઝિટરીઝ" },
   "projects.gh.viewProfile": { en: "View GitHub", gu: "GitHub જુઓ" },

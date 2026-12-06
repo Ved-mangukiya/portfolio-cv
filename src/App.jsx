@@ -427,6 +427,20 @@ export default function App() {
         <main id="main">
           {/* ============================== HERO ============================== */}
           <section className="hero" id="top">
+            <div className="container">
+              <div className="masthead-bar" aria-label="Edition header">
+                <span className="masthead-bar__vol">VOL. 01 · NO. 26</span>
+                <span className="masthead-bar__title">THE SURAT PORTFOLIO DISPATCH</span>
+                <span className="masthead-bar__tags">
+                  <i className="ink-dot ink-dot--cobalt" />
+                  <i className="ink-dot ink-dot--coral" />
+                  <i className="ink-dot ink-dot--emerald" />
+                  <i className="ink-dot ink-dot--amber" />
+                  <span>{year} EDITION</span>
+                </span>
+              </div>
+            </div>
+
             <div className="container hero__grid">
               <motion.div
                 className="hero__copy"
@@ -827,34 +841,66 @@ export default function App() {
                 </div>
               </div>
 
-              <LiquidGlassSurface
-                as="article"
-                variant="card"
-                radius={22}
-                className="project-card glass-surface"
-              >
-                <div className="project-card__icon">
-                  <ActionIcon name="workflow" size={20} />
-                </div>
-                <div className="project-card__body">
-                  <h3>{t("projects.land.title", lang)}</h3>
-                  <p>{t("projects.land.desc", lang)}</p>
-                  <ul className="project-card__list">
-                    <li>
-                      <ActionIcon name="check" size={15} />
-                      <span>{t("projects.land.b1", lang)}</span>
-                    </li>
-                    <li>
-                      <ActionIcon name="check" size={15} />
-                      <span>{t("projects.land.b2", lang)}</span>
-                    </li>
-                    <li>
-                      <ActionIcon name="check" size={15} />
-                      <span>{t("projects.land.b3", lang)}</span>
-                    </li>
-                  </ul>
-                </div>
-              </LiquidGlassSurface>
+              <div className="projects-bento">
+                <LiquidGlassSurface
+                  as="article"
+                  variant="card"
+                  radius={22}
+                  className="project-card glass-surface project-card--cobalt"
+                >
+                  <div className="project-card__icon">
+                    <ActionIcon name="workflow" size={20} />
+                  </div>
+                  <div className="project-card__body">
+                    <h3>{t("projects.land.title", lang)}</h3>
+                    <p>{t("projects.land.desc", lang)}</p>
+                    <ul className="project-card__list">
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.land.b1", lang)}</span>
+                      </li>
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.land.b2", lang)}</span>
+                      </li>
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.land.b3", lang)}</span>
+                      </li>
+                    </ul>
+                  </div>
+                </LiquidGlassSurface>
+
+                <LiquidGlassSurface
+                  as="article"
+                  variant="card"
+                  radius={22}
+                  className="project-card glass-surface project-card--coral"
+                >
+                  <div className="project-card__icon project-card__icon--coral">
+                    <ActionIcon name="sparkles" size={20} />
+                  </div>
+                  <div className="project-card__body">
+                    <span className="mono project-card__kicker">{t("projects.vibe.eyebrow", lang)}</span>
+                    <h3>{t("projects.vibe.title", lang)}</h3>
+                    <p>{t("projects.vibe.desc", lang)}</p>
+                    <ul className="project-card__list">
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.vibe.b1", lang)}</span>
+                      </li>
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.vibe.b2", lang)}</span>
+                      </li>
+                      <li>
+                        <ActionIcon name="check" size={15} />
+                        <span>{t("projects.vibe.b3", lang)}</span>
+                      </li>
+                    </ul>
+                  </div>
+                </LiquidGlassSurface>
+              </div>
 
               <GithubShowcase lang={lang} />
             </div>
