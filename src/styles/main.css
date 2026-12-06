@@ -3805,36 +3805,6 @@ html[data-lang="gu"] .post-card__cat {
   min-width: 0;
 }
 
-.hero-3d-orbit {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 350px;
-  height: 350px;
-  z-index: 1;
-  pointer-events: none;
-  will-change: transform;
-  transform-origin: center center;
-  opacity: 0.92;
-  transition: opacity 0.35s var(--ease);
-}
-
-.hero-3d-orbit.is-over {
-  z-index: 6;
-  opacity: 0.88;
-}
-
-@media (max-width: 767px) {
-  .hero-3d-orbit {
-    width: 220px;
-    height: 220px;
-    opacity: 0.8;
-  }
-  .hero-3d-orbit.is-over {
-    opacity: 0.76;
-  }
-}
-
 /* Editorial Broadsheet Masthead Ribbon & Newspaper Typography */
 .masthead-bar {
   display: flex;
@@ -4070,47 +4040,46 @@ html.has-glass-cursor .video-player-box * {
   cursor: auto !important;
 }
 
-/* Desktop-only Apple Liquid Glass refractive cursor */
+/* Desktop-only silky 120fps Apple Liquid Glass cursor (transform + opacity only, zero layout reflow) */
 .glass-cursor {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 120;
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.68), rgba(219, 234, 254, 0.3));
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 2px rgba(37, 99, 235, 0.2),
-    0 8px 22px -10px rgba(15, 23, 42, 0.32);
-  -webkit-backdrop-filter: var(--lg-cursor-filter);
-  backdrop-filter: var(--lg-cursor-filter);
-  transition:
-    width 0.2s var(--ease),
-    height 0.2s var(--ease),
-    opacity 0.18s var(--ease),
-    background 0.2s var(--ease);
+  transition: opacity 0.16s var(--ease);
   will-change: transform;
 }
 
+.glass-cursor__ring {
+  grid-area: 1 / 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.58), rgba(219, 234, 254, 0.24));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(29, 78, 216, 0.18),
+    0 8px 20px -10px rgba(28, 25, 23, 0.28);
+  -webkit-backdrop-filter: blur(8px) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(8px) saturate(175%) brightness(1.04);
+  transition: transform 0.2s var(--ease), opacity 0.16s var(--ease);
+}
+
 .glass-cursor__core {
+  grid-area: 1 / 1;
   width: 5px;
   height: 5px;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
-  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
-}
-
-.glass-cursor[data-mode="pill"] .glass-cursor__core {
-  display: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+  transition: transform 0.16s var(--ease), opacity 0.14s var(--ease);
 }
 
 .glass-cursor.is-visible {
@@ -4121,22 +4090,42 @@ html.has-glass-cursor .video-player-box * {
   opacity: 0 !important;
 }
 
-.glass-cursor[data-mode="pill"] {
-  width: auto;
-  min-width: 64px;
-  height: 30px;
-  padding: 0 12px;
-  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(219, 234, 254, 0.62));
+.glass-cursor[data-mode="pill"] .glass-cursor__ring {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+.glass-cursor[data-mode="pill"] .glass-cursor__core {
+  opacity: 0;
+  transform: scale(0.4);
 }
 
 .glass-cursor__label {
+  grid-area: 1 / 1;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 253, 248, 0.94), rgba(219, 234, 254, 0.72));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    0 10px 24px -8px rgba(28, 25, 23, 0.3);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #0f172a;
+  color: #1c1917;
   white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.16s var(--ease), transform 0.2s var(--ease);
+}
+
+.glass-cursor[data-mode="pill"] .glass-cursor__label {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Framer Motion tab pill */
@@ -4461,23 +4450,38 @@ body {
 .ink-card--emerald { border-top: 3px solid var(--ink-emerald) !important; }
 .ink-card--amber { border-top: 3px solid var(--ink-amber) !important; }
 
-/* Sticky Scroll-Stacking Deck (02 / Craft & Dossiers) */
+/* Sticky Scroll-Stacking Deck (02 / Craft & Dossiers — mobile & desktop safe) */
+.section,
+.section > .container {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
 .stack-deck {
   position: relative;
   display: grid;
-  gap: 18px;
-  padding-bottom: 24px;
+  gap: 20px;
+  padding-bottom: 42px;
 }
 
 .stack-slot {
   position: sticky;
-  top: var(--stack-top, 84px);
+  top: var(--stack-top, 82px);
   z-index: calc(10 + var(--stack-index, 0));
 }
 
 .stack-slot__motion {
   transform-origin: top center;
-  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .stack-deck {
+    gap: 16px;
+    padding-bottom: 32px;
+  }
+  .stack-deck .skill-card {
+    padding: 18px;
+  }
 }
 
 .stack-deck .skill-card {
@@ -4794,19 +4798,6 @@ body {
   }
   .lightbox__panel--card .lightbox__stage img {
     max-height: calc(46dvh - 24px);
-  }
-}
-
-/* Keep hero 3D crystal comfortably proportioned in generous margin box (zero edge clipping) */
-.hero-3d-orbit {
-  width: 420px;
-  height: 420px;
-}
-
-@media (max-width: 767px) {
-  .hero-3d-orbit {
-    width: 260px;
-    height: 260px;
   }
 }
 

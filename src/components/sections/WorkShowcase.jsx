@@ -12,6 +12,7 @@ import {
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
+import { ScrollChapterHeader } from "../motion/ScrollStack";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -131,15 +132,11 @@ export function WorkShowcase({
   return (
     <section className="section" id="work" ref={sectionRef}>
       <div className="container">
-        <header className="section__head">
-          <p className="eyebrow">
-            <span>{t("work.eyebrow", lang)}</span>
-          </p>
-          <div className="section__headrow">
-            <h2>{t("work.title", lang)}</h2>
-            <p className="section__sub">{t("work.sub", lang)}</p>
-          </div>
-        </header>
+        <ScrollChapterHeader
+          eyebrow={t("work.eyebrow", lang)}
+          title={t("work.title", lang)}
+          sub={t("work.sub", lang)}
+        />
 
         <div className="work-controls-row">
           <LiquidGlassSurface

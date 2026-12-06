@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from "motion/react";
 import {
   aiIdes,
   aiTools,
@@ -22,16 +22,19 @@ import { ActionIcon, BrandLogo } from "./components/icons/TechIcons";
 import { LiquidGlassSurface } from "./components/glass/LiquidGlassSurface";
 import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
-import { ScrollInkRule, ScrollStackItem } from "./components/motion/ScrollStack";
+import {
+  ScrollChapterHeader,
+  ScrollInkRule,
+  ScrollParallax,
+  ScrollStackDeck,
+  ScrollStackItem,
+} from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
 import { GithubShowcase } from "./components/sections/GithubShowcase";
 import { PrintCV } from "./components/sections/PrintCV";
 
 const ShaderBackdrop = lazy(() =>
   import("./components/scene/HeroGlassCanvas").then((m) => ({ default: m.ShaderBackdrop }))
-);
-const HeroGlassSculpture = lazy(() =>
-  import("./components/scene/HeroGlassCanvas").then((m) => ({ default: m.HeroGlassSculpture }))
 );
 
 function readInitialLang() {
@@ -95,6 +98,8 @@ export default function App() {
   const { reduceMotion, isTouch } = usePerformanceTier();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+  const orbOneY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 140]);
 
   const screensRailRef = useRef(null);
   const timelineWrapRef = useRef(null);
@@ -286,14 +291,9 @@ export default function App() {
         </Suspense>
         <div className="bg-grid" />
         <div className="bg-noise" />
-        <div className="bg-orb bg-orb--one" />
-        <div className="bg-orb bg-orb--two" />
+        <motion.div className="bg-orb bg-orb--one" style={reduceMotion ? undefined : { y: orbOneY }} />
+        <motion.div className="bg-orb bg-orb--two" style={reduceMotion ? undefined : { y: orbTwoY }} />
       </div>
-
-      {/* Scroll-choreographed 3D crystal orbiting smoothly with section landmarks */}
-      <Suspense fallback={null}>
-        <HeroGlassSculpture />
-      </Suspense>
 
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
 
@@ -678,17 +678,12 @@ export default function App() {
           {/* ============== 02 / CAPABILITIES & BACKGROUND (CATEGORIZED + SCROLL-STACKING) ============== */}
           <section className="section section--alt" id="craft">
             <div className="container">
-              <header className="section__head" id="skills">
-                <p className="eyebrow">
-                  <span>{craftTab === "skills" ? t("skills.eyebrow", lang) : t("background.eyebrow", lang)}</span>
-                </p>
-                <div className="section__headrow">
-                  <h2>{craftTab === "skills" ? t("skills.title", lang) : t("background.title", lang)}</h2>
-                  <p className="section__sub">
-                    {craftTab === "skills" ? t("skills.sub", lang) : t("background.sub", lang)}
-                  </p>
-                </div>
-              </header>
+              <ScrollChapterHeader
+                id="skills"
+                eyebrow={craftTab === "skills" ? t("skills.eyebrow", lang) : t("background.eyebrow", lang)}
+                title={craftTab === "skills" ? t("skills.title", lang) : t("background.title", lang)}
+                sub={craftTab === "skills" ? t("skills.sub", lang) : t("background.sub", lang)}
+              />
 
               <div className="cat-pills cat-pills--section" role="tablist" aria-label="Capability categories">
                 <button
@@ -716,7 +711,7 @@ export default function App() {
               </div>
 
               {craftTab === "skills" ? (
-                <div className="stack-deck" id="skills-grid">
+                <ScrollStackDeck id="skills-grid">
                   {skills.map((skill, index) => (
                     <ScrollStackItem key={skill.id} index={index} total={skills.length}>
                       <LiquidGlassSurface
@@ -742,9 +737,15 @@ export default function App() {
                       </LiquidGlassSurface>
                     </ScrollStackItem>
                   ))}
-                </div>
+                </ScrollStackDeck>
               ) : (
                 <div className="background-grid" id="background">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.14 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  >
                   <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber">
                     <h3 className="panel__title">
                       <ActionIcon name="graduationCap" size={18} />
@@ -768,8 +769,15 @@ export default function App() {
                       </ol>
                     </div>
                   </LiquidGlassSurface>
+                  </motion.div>
 
-                  <div className="background-side">
+                  <motion.div
+                    className="background-side"
+                    initial={{ opacity: 0, y: 22 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.14 }}
+                    transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  >
                     <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt">
                       <h3 className="panel__title">
                         <ActionIcon name="languages" size={18} />
@@ -811,7 +819,7 @@ export default function App() {
                         <li>{t("background.style3", lang)}</li>
                       </ul>
                     </LiquidGlassSurface>
-                  </div>
+                  </motion.div>
                 </div>
               )}
             </div>
@@ -822,15 +830,11 @@ export default function App() {
           {/* ============================== 03 / PROJECTS & GITHUB ============================== */}
           <section className="section" id="projects">
             <div className="container">
-              <header className="section__head">
-                <p className="eyebrow">
-                  <span>{t("projects.eyebrow", lang)}</span>
-                </p>
-                <div className="section__headrow">
-                  <h2>{t("projects.title", lang)}</h2>
-                  <p className="section__sub">{t("projects.sub", lang)}</p>
-                </div>
-              </header>
+              <ScrollChapterHeader
+                eyebrow={t("projects.eyebrow", lang)}
+                title={t("projects.title", lang)}
+                sub={t("projects.sub", lang)}
+              />
 
               <div className="cat-pills cat-pills--section" role="tablist" aria-label="Project categories">
                 <button
@@ -924,24 +928,26 @@ export default function App() {
                       </div>
                     </div>
 
-                    <figure className="browser">
-                      <div className="browser__bar" aria-hidden="true">
-                        <span className="browser__dots">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className="browser__url">docs-formify.vercel.app</span>
-                      </div>
-                      <img
-                        src={asset("portfolio/design/web-page-001-1400.webp")}
-                        width="800"
-                        height="523"
-                        alt="Docs Formify homepage with the built-in-browser document tool hero"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
+                    <ScrollParallax distance={14}>
+                      <figure className="browser">
+                        <div className="browser__bar" aria-hidden="true">
+                          <span className="browser__dots">
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          <span className="browser__url">docs-formify.vercel.app</span>
+                        </div>
+                        <img
+                          src={asset("portfolio/design/web-page-001-1400.webp")}
+                          width="800"
+                          height="523"
+                          alt="Docs Formify homepage with the built-in-browser document tool hero"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </figure>
+                    </ScrollParallax>
                   </LiquidGlassSurface>
 
                   <div className="screens-block">
@@ -974,7 +980,14 @@ export default function App() {
                     </div>
                     <div className="screens screens--rail" id="screens-grid" ref={screensRailRef}>
                       {webScreens.map((screen, index) => (
-                        <figure className="screen" key={screen.image}>
+                        <motion.figure
+                          className="screen"
+                          key={screen.image}
+                          initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                          viewport={{ once: true, amount: 0.14 }}
+                          transition={{ duration: 0.42, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                        >
                           <button
                             className="screen__btn"
                             type="button"
@@ -996,12 +1009,18 @@ export default function App() {
                               decoding="async"
                             />
                           </button>
-                        </figure>
+                        </motion.figure>
                       ))}
                     </div>
                   </div>
 
                   <div className="projects-bento">
+                    <motion.div
+                      initial={{ opacity: 0, y: 22 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.14 }}
+                      transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+                    >
                     <LiquidGlassSurface
                       as="article"
                       variant="card"
@@ -1030,7 +1049,14 @@ export default function App() {
                         </ul>
                       </div>
                     </LiquidGlassSurface>
+                    </motion.div>
 
+                    <motion.div
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.14 }}
+                      transition={{ duration: 0.46, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    >
                     <LiquidGlassSurface
                       as="article"
                       variant="card"
@@ -1060,6 +1086,7 @@ export default function App() {
                         </ul>
                       </div>
                     </LiquidGlassSurface>
+                    </motion.div>
                   </div>
                 </>
               ) : null}
@@ -1075,12 +1102,18 @@ export default function App() {
           {/* ============================== 04 / CONTACT ============================== */}
           <section className="section contact" id="contact">
             <div className="container">
-              <LiquidGlassSurface
-                variant="card"
-                refract
-                radius={26}
-                className="contact__card glass-surface"
+              <motion.div
+                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.16 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
               >
+                <LiquidGlassSurface
+                  variant="card"
+                  refract
+                  radius={26}
+                  className="contact__card glass-surface"
+                >
                 <p className="eyebrow">
                   <span>{t("contact.eyebrow", lang)}</span>
                 </p>
@@ -1211,6 +1244,7 @@ export default function App() {
                   </div>
                 </div>
               </LiquidGlassSurface>
+              </motion.div>
             </div>
           </section>
         </main>

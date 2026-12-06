@@ -1,40 +1,17 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { renderDisplacementMap } from "liquid-glass-web-react";
+import { useEffect, useRef, useState } from "react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
-let cursorSeq = 0;
-
 /**
- * Desktop-only optical Apple Liquid Glass Cursor.
- * Hides the native OS pointer cleanly across desktop pages (except native inputs & media iframes),
- * and runs exclusively via imperative requestAnimationFrame + translate3d for zero React re-renders.
+ * Desktop-only buttery 120fps Apple Liquid Glass Cursor.
+ * - Uses frame-rate-independent exponential damping (zero velocity oscillation / overshoot).
+ * - Animates purely on transform3d & opacity (zero CSS width/height layout reflows on hover).
+ * - Restores native cursor automatically over inputs, video players, and iframes.
  */
 export function GlassCursor() {
   const { enableCursor } = usePerformanceTier();
-  const [filterId] = useState(() => `lg-cursor-${++cursorSeq}`);
   const cursorRef = useRef(null);
   const labelRef = useRef(null);
   const [visible, setVisible] = useState(false);
-
-  const dispMapUrl = useMemo(() => {
-    if (!enableCursor) return "";
-    return renderDisplacementMap({
-      size: 96,
-      halfWidth: 40,
-      halfHeight: 40,
-      radius: 40,
-      depth: 0.4,
-      domeDepth: 0.14,
-      splay: 0.22,
-      glow: 0.34,
-      glowSpread: 0.42,
-      glowExponent: 2.1,
-      edgeHighlight: 0.9,
-      edgeWidth: 0.22,
-      edgeExponent: 2.0,
-      specularAngle: -0.78,
-    });
-  }, [enableCursor]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -52,8 +29,7 @@ export function GlassCursor() {
     let targetY = -120;
     let currentX = -120;
     let currentY = -120;
-    let velX = 0;
-    let velY = 0;
+    let lastTime = performance.now();
     let rafId = 0;
     let hasMoved = false;
     let activeLabel = "";
@@ -111,20 +87,19 @@ export function GlassCursor() {
       hasMoved = false;
     };
 
-    const step = () => {
-      const dx = targetX - currentX;
-      const dy = targetY - currentY;
-      velX = velX * 0.54 + dx * 0.28;
-      velY = velY * 0.54 + dy * 0.28;
-      currentX += velX;
-      currentY += velY;
+    const step = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
 
-      const speed = Math.min(16, Math.hypot(velX, velY));
-      const stretch = 1 + speed * 0.0075;
-      const scale = isPressed ? 0.86 : 1;
-      node.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(
-        1
-      )}px, 0) translate(-50%, -50%) scale(${(scale * stretch).toFixed(3)}, ${(scale / Math.sqrt(stretch)).toFixed(3)})`;
+      // Frame-rate independent critical damping factor: silky tracking with 0 overshoot
+      const factor = 1 - Math.exp(-26 * dt);
+      currentX += (targetX - currentX) * factor;
+      currentY += (targetY - currentY) * factor;
+
+      const scale = isPressed ? 0.88 : 1;
+      node.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(
+        2
+      )}px, 0) translate(-50%, -50%) scale(${scale})`;
 
       rafId = requestAnimationFrame(step);
     };
@@ -148,42 +123,18 @@ export function GlassCursor() {
   if (!enableCursor) return null;
 
   return (
-    <>
-      <svg className="lg-filter-host" aria-hidden="true" width="0" height="0">
-        <defs>
-          <filter id={filterId} colorInterpolationFilters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
-            <feImage
-              href={dispMapUrl}
-              x="0"
-              y="0"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="lensMap"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="lensMap"
-              scale="14"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        </defs>
-      </svg>
-      <div
-        ref={cursorRef}
-        className={`glass-cursor ${visible ? "is-visible" : ""}`}
-        style={{ "--lg-cursor-filter": `url(#${filterId}) blur(0.4px) saturate(165%) brightness(1.06)` }}
-        aria-hidden="true"
-        data-mode="lens"
-        data-interactive="0"
-        data-pressed="0"
-        data-suppressed="0"
-      >
-        <span className="glass-cursor__core" />
-        <span ref={labelRef} className="glass-cursor__label" />
-      </div>
-    </>
+    <div
+      ref={cursorRef}
+      className={`glass-cursor ${visible ? "is-visible" : ""}`}
+      aria-hidden="true"
+      data-mode="lens"
+      data-interactive="0"
+      data-pressed="0"
+      data-suppressed="0"
+    >
+      <span className="glass-cursor__ring" />
+      <span className="glass-cursor__core" />
+      <span ref={labelRef} className="glass-cursor__label" />
+    </div>
   );
 }
