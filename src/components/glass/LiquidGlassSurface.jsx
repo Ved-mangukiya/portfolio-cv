@@ -6,13 +6,13 @@ let opticalSeq = 0;
 const dispCache = new Map();
 
 function getQuantizedMap({ w, h, radius, depth, domeDepth, splay, glow, edgeHighlight, specularAngle }) {
-  const qw = Math.max(120, Math.round(w / 24) * 24);
-  const qh = Math.max(44, Math.round(h / 16) * 16);
-  const qr = Math.min(Math.round(Math.min(qw, qh) / 2), Math.round(radius / 2) * 2);
-  const key = `${qw}x${qh}-r${qr}-d${depth}-dd${domeDepth}`;
+  const qw = Math.max(120, Math.round(w / 32) * 32);
+  const qh = Math.max(44, Math.round(h / 24) * 24);
+  const qr = Math.min(Math.round(Math.min(qw, qh) / 2), Math.round(radius / 4) * 4);
+  const key = `${qw}x${qh}-r${qr}-d${depth}`;
   if (dispCache.has(key)) return dispCache.get(key);
 
-  const mapSize = Math.min(260, Math.max(96, Math.round(Math.max(qw, qh) * 0.65)));
+  const mapSize = Math.min(180, Math.max(88, Math.round(Math.max(qw, qh) * 0.45)));
   const scale = mapSize / Math.max(qw, qh);
   const url = renderDisplacementMap({
     size: mapSize,
@@ -23,7 +23,7 @@ function getQuantizedMap({ w, h, radius, depth, domeDepth, splay, glow, edgeHigh
     domeDepth,
     splay,
     glow,
-    glowSpread: 0.48,
+    glowSpread: 0.46,
     glowExponent: 2,
     edgeHighlight,
     edgeWidth: 0.2,
@@ -36,18 +36,17 @@ function getQuantizedMap({ w, h, radius, depth, domeDepth, splay, glow, edgeHigh
 
 /**
  * Optical Apple Liquid Glass surface:
- * - Renders convex squircle displacement + chromatic aberration filter via `liquid-glass-web-react`
- *   on desktop high-tier surfaces where iframe compositing is safe.
- * - Tracks pointer coordinates smoothly for angle-dependent 1px Fresnel specular rim lighting.
+ * - Single-pass convex squircle `feDisplacementMap` + saturation boost for silky 60/120fps scrolling
+ *   on hero focal surfaces (`refract={true}`).
+ * - Pointer-tracked 1px specular Fresnel bevel sheen on all cards with zero lag.
  */
 export function LiquidGlassSurface({
   as: Component = "div",
   variant = "card",
-  refract = true,
+  refract = false,
   iframeSafe = false,
   radius = 22,
-  strength = 11,
-  chromaticAberration = 2.5,
+  strength = 10,
   className = "",
   style,
   children,
@@ -69,7 +68,7 @@ export function LiquidGlassSurface({
       const rect = el.getBoundingClientRect();
       if (rect.width >= 40 && rect.height >= 28) {
         setBox((prev) =>
-          Math.abs(prev.w - rect.width) > 18 || Math.abs(prev.h - rect.height) > 12
+          Math.abs(prev.w - rect.width) > 24 || Math.abs(prev.h - rect.height) > 18
             ? { w: rect.width, h: rect.height }
             : prev
         );
@@ -91,7 +90,7 @@ export function LiquidGlassSurface({
       depth: 0.34,
       domeDepth: 0.08,
       splay: 0.14,
-      glow: 0.18,
+      glow: 0.2,
       edgeHighlight: 0.72,
       specularAngle: -0.68,
     });
@@ -114,7 +113,7 @@ export function LiquidGlassSurface({
   const handleLeave = (e) => {
     const el = hostRef.current;
     if (el) {
-      el.style.setProperty("--lg-mx", "32%");
+      el.style.setProperty("--lg-mx", "30%");
       el.style.setProperty("--lg-my", "14%");
     }
     onPointerLeave?.(e);
@@ -124,7 +123,7 @@ export function LiquidGlassSurface({
     if (!dispUrl) return style;
     return {
       ...style,
-      "--lg-backdrop-filter": `url(#${filterId}) blur(14px) saturate(185%) brightness(1.04)`,
+      "--lg-backdrop-filter": `url(#${filterId}) blur(12px) saturate(180%) brightness(1.04)`,
     };
   }, [dispUrl, filterId, style]);
 
@@ -160,47 +159,12 @@ export function LiquidGlassSurface({
               <feDisplacementMap
                 in="SourceGraphic"
                 in2="dispMap"
-                scale={strength + chromaticAberration}
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="redShift"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="dispMap"
                 scale={strength}
                 xChannelSelector="R"
                 yChannelSelector="G"
-                result="greenShift"
+                result="bent"
               />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="dispMap"
-                scale={Math.max(1, strength - chromaticAberration)}
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="blueShift"
-              />
-              <feColorMatrix
-                in="redShift"
-                type="matrix"
-                values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
-                result="rOnly"
-              />
-              <feColorMatrix
-                in="greenShift"
-                type="matrix"
-                values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
-                result="gOnly"
-              />
-              <feColorMatrix
-                in="blueShift"
-                type="matrix"
-                values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
-                result="bOnly"
-              />
-              <feBlend in="rOnly" in2="gOnly" mode="screen" result="rg" />
-              <feBlend in="rg" in2="bOnly" mode="screen" result="dispersed" />
+              <feColorMatrix in="bent" type="saturate" values="1.18" />
             </filter>
           </defs>
         </svg>

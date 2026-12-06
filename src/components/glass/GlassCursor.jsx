@@ -6,7 +6,8 @@ let cursorSeq = 0;
 
 /**
  * Desktop-only optical Apple Liquid Glass Cursor.
- * Runs exclusively via imperative requestAnimationFrame + transform3d (zero React re-renders).
+ * Hides the native OS pointer cleanly across desktop pages (except native inputs & media iframes),
+ * and runs exclusively via imperative requestAnimationFrame + translate3d for zero React re-renders.
  */
 export function GlassCursor() {
   const { enableCursor } = usePerformanceTier();
@@ -18,13 +19,13 @@ export function GlassCursor() {
   const dispMapUrl = useMemo(() => {
     if (!enableCursor) return "";
     return renderDisplacementMap({
-      size: 128,
-      halfWidth: 52,
-      halfHeight: 52,
-      radius: 52,
-      depth: 0.42,
+      size: 96,
+      halfWidth: 40,
+      halfHeight: 40,
+      radius: 40,
+      depth: 0.4,
       domeDepth: 0.14,
-      splay: 0.24,
+      splay: 0.22,
       glow: 0.34,
       glowSpread: 0.42,
       glowExponent: 2.1,
@@ -36,8 +37,13 @@ export function GlassCursor() {
   }, [enableCursor]);
 
   useEffect(() => {
-    if (!enableCursor) return undefined;
+    const root = document.documentElement;
+    if (!enableCursor) {
+      root.classList.remove("has-glass-cursor");
+      return undefined;
+    }
 
+    root.classList.add("has-glass-cursor");
     const node = cursorRef.current;
     const labelEl = labelRef.current;
     if (!node) return undefined;
@@ -108,13 +114,13 @@ export function GlassCursor() {
     const step = () => {
       const dx = targetX - currentX;
       const dy = targetY - currentY;
-      velX = velX * 0.56 + dx * 0.24;
-      velY = velY * 0.56 + dy * 0.24;
+      velX = velX * 0.54 + dx * 0.28;
+      velY = velY * 0.54 + dy * 0.28;
       currentX += velX;
       currentY += velY;
 
-      const speed = Math.min(18, Math.hypot(velX, velY));
-      const stretch = 1 + speed * 0.008;
+      const speed = Math.min(16, Math.hypot(velX, velY));
+      const stretch = 1 + speed * 0.0075;
       const scale = isPressed ? 0.86 : 1;
       node.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(
         1
@@ -130,6 +136,7 @@ export function GlassCursor() {
     rafId = requestAnimationFrame(step);
 
     return () => {
+      root.classList.remove("has-glass-cursor");
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
@@ -144,7 +151,7 @@ export function GlassCursor() {
     <>
       <svg className="lg-filter-host" aria-hidden="true" width="0" height="0">
         <defs>
-          <filter id={filterId} colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={filterId} colorInterpolationFilters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
             <feImage
               href={dispMapUrl}
               x="0"
@@ -157,7 +164,7 @@ export function GlassCursor() {
             <feDisplacementMap
               in="SourceGraphic"
               in2="lensMap"
-              scale="16"
+              scale="14"
               xChannelSelector="R"
               yChannelSelector="G"
             />
@@ -174,6 +181,7 @@ export function GlassCursor() {
         data-pressed="0"
         data-suppressed="0"
       >
+        <span className="glass-cursor__core" />
         <span ref={labelRef} className="glass-cursor__label" />
       </div>
     </>

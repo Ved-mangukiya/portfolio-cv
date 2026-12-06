@@ -122,14 +122,14 @@ export default function App() {
     } catch {}
   }, [lang]);
 
-  // Smooth Lenis scrolling on desktop / non-reduced-motion
+  // Smooth Lenis scrolling on desktop only (touchscreens use native hardware momentum)
   useEffect(() => {
-    if (reduceMotion) return undefined;
+    if (reduceMotion || isTouch) return undefined;
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 0.95,
+      lerp: 0.11,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
 
@@ -145,7 +145,7 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, isTouch]);
 
   // Scroll-driven laser timeline fill in Background / Education section
   useEffect(() => {
@@ -303,6 +303,11 @@ export default function App() {
         <div className="bg-orb bg-orb--one" />
         <div className="bg-orb bg-orb--two" />
       </div>
+
+      {/* Scroll-choreographed 3D glass prism orbiting between underlap & overlap layers */}
+      <Suspense fallback={null}>
+        <HeroGlassSculpture />
+      </Suspense>
 
       {/* Top scroll progress hairline */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
@@ -486,22 +491,12 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Suspense
-                  fallback={
-                    <div className="hero-3d-fallback" aria-hidden="true">
-                      <div className="hero-3d-fallback__orb" />
-                    </div>
-                  }
-                >
-                  <HeroGlassSculpture />
-                </Suspense>
-
                 <LiquidGlassSurface
                   as="aside"
                   variant="card"
+                  refract
                   radius={26}
                   strength={10}
-                  chromaticAberration={2.6}
                   className="idcard glass-surface"
                   aria-label="Profile summary"
                 >
@@ -576,6 +571,7 @@ export default function App() {
 
               <LiquidGlassSurface
                 variant="card"
+                refract
                 radius={24}
                 strength={9}
                 className="ai-strip ai-strip--3d glass-surface"
@@ -720,6 +716,7 @@ export default function App() {
               <LiquidGlassSurface
                 as="article"
                 variant="card"
+                refract
                 radius={24}
                 className="docs-card glass-surface"
               >
@@ -953,6 +950,7 @@ export default function App() {
             <div className="container">
               <LiquidGlassSurface
                 variant="card"
+                refract
                 radius={26}
                 className="contact__card glass-surface"
               >

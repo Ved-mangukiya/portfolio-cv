@@ -25,7 +25,7 @@ const readCapabilities = () => {
     isTouch,
     isMobile,
     reduceMotion,
-    dpr: reduceMotion ? 1 : tier === "high" ? [1, 1.75] : [1, 1.35],
+    dpr: reduceMotion ? 1 : tier === "high" ? [1, 1.5] : [1, 1.2],
     enableCursor: fineHover && !isMobile && !reduceMotion,
     enableFullShaders: !reduceMotion,
     enable3D: !reduceMotion,
