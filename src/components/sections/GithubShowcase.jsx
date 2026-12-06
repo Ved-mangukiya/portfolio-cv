@@ -222,10 +222,10 @@ export function GithubShowcase({ lang }) {
         {githubRepos.map((repo, idx) => (
           <motion.div
             key={repo.name}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: idx % 2 === 0 ? -18 : 18, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
             viewport={{ once: true, amount: 0.14 }}
-            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            transition={{ type: "spring", stiffness: 210, damping: 24, delay: (idx % 3) * 0.05 }}
           >
             <LiquidGlassSurface as="article" variant="card" radius={20} className="repo-card glass-surface">
               <div className="repo-card__top">
@@ -236,16 +236,21 @@ export function GithubShowcase({ lang }) {
                 </span>
               </div>
               <p className="repo-card__desc">{repo.description[lang] || repo.description.en}</p>
-              <div className="repo-card__links">
-                <a href={repo.url} target="_blank" rel="noopener" data-cursor="Repo">
-                  <span>{t("projects.gh.code", lang)}</span>
-                  <ActionIcon name="arrow" size={13} />
-                </a>
-                {repo.live ? (
-                  <a href={repo.live} target="_blank" rel="noopener" data-cursor="Live">
-                    <span>{t("projects.gh.live", lang)}</span>
-                    <ActionIcon name="external" size={13} />
+              <div className="repo-card__foot">
+                <div className="repo-card__links">
+                  <a href={repo.url} target="_blank" rel="noopener" data-cursor="Repo">
+                    <span>{t("projects.gh.code", lang)}</span>
+                    <ActionIcon name="arrow" size={13} />
                   </a>
+                  {repo.live ? (
+                    <a href={repo.live} target="_blank" rel="noopener" data-cursor="Live">
+                      <span>{t("projects.gh.live", lang)}</span>
+                      <ActionIcon name="external" size={13} />
+                    </a>
+                  ) : null}
+                </div>
+                {repo.tag ? (
+                  <span className="repo-card__tag mono">{repo.tag[lang] || repo.tag.en}</span>
                 ) : null}
               </div>
             </LiquidGlassSurface>

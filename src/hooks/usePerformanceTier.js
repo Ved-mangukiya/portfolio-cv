@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { createContext, createElement, useContext, useEffect, useState } from "react";
 
 const readCapabilities = () => {
   if (typeof window === "undefined") {
@@ -8,7 +8,6 @@ const readCapabilities = () => {
       isMobile: false,
       reduceMotion: false,
       isChromiumDesktop: false,
-      dpr: [1, 1.5],
       enableCursor: false,
       enableFullShaders: false,
     };
@@ -18,40 +17,67 @@ const readCapabilities = () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.innerWidth < 768;
   const isTouch = !fineHover;
-  const tier = reduceMotion || isMobile ? "balanced" : "high";
   const ua = navigator.userAgent || "";
   const isChromium = /Chrome|Chromium|Edg/i.test(ua) && !/OPR|SamsungBrowser/i.test(ua);
 
   return {
-    tier,
+    tier: reduceMotion || isMobile ? "balanced" : "high",
     isTouch,
     isMobile,
     reduceMotion,
     isChromiumDesktop: isChromium && fineHover && !isMobile && !reduceMotion,
-    dpr: reduceMotion ? 1 : tier === "high" ? [1, 1.5] : [1, 1.2],
     enableCursor: fineHover && !isMobile && !reduceMotion,
     enableFullShaders: !reduceMotion && !isMobile && !isTouch,
   };
 };
 
-export function usePerformanceTier() {
+const TierContext = createContext(null);
+
+/**
+ * Single root-level capability provider.
+ * Ignores mobile URL-bar height-only resizes so scrolling never triggers 45x re-renders.
+ */
+export function PerformanceTierProvider({ children }) {
   const [caps, setCaps] = useState(readCapabilities);
 
   useEffect(() => {
     const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastWidth = window.innerWidth;
 
-    const update = () => setCaps(readCapabilities());
-    mqHover.addEventListener("change", update);
-    mqMotion.addEventListener("change", update);
-    window.addEventListener("resize", update, { passive: true });
+    const sync = () => {
+      const next = readCapabilities();
+      setCaps((prev) =>
+        prev.isMobile === next.isMobile &&
+        prev.isTouch === next.isTouch &&
+        prev.reduceMotion === next.reduceMotion &&
+        prev.isChromiumDesktop === next.isChromiumDesktop &&
+        prev.enableCursor === next.enableCursor &&
+        prev.enableFullShaders === next.enableFullShaders
+          ? prev
+          : next
+      );
+    };
 
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      sync();
+    };
+
+    mqHover.addEventListener("change", sync);
+    mqMotion.addEventListener("change", sync);
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      mqHover.removeEventListener("change", update);
-      mqMotion.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
+      mqHover.removeEventListener("change", sync);
+      mqMotion.removeEventListener("change", sync);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
-  return caps;
+  return createElement(TierContext.Provider, { value: caps }, children);
+}
+
+export function usePerformanceTier() {
+  return useContext(TierContext) || readCapabilities();
 }

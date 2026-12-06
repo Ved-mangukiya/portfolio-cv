@@ -1,13 +1,17 @@
-import { createContext, useContext, useRef } from "react";
-import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { createContext, useContext, useId, useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
 const DeckContext = createContext(null);
 
-/**
- * Shared non-sticky ScrollStack deck wrapper.
- * Drives card depth cleanly from ONE shared scroll progress on the outer deck (zero sticky jitter).
- */
 export function ScrollStackDeck({ id, className = "", children }) {
   const deckRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -24,35 +28,29 @@ export function ScrollStackDeck({ id, className = "", children }) {
   );
 }
 
-/**
- * Adaptive Stack Card:
- * - Desktop (>= 768px): Sticky stacking with monotonic clamped stops (start < end < 1) + subtle depth dim veil.
- * - Mobile (< 768px): Unpinned cinematic 3D card entrance (whileInView) so tall cards never clip on short screens.
- */
-export function ScrollStackItem({ index = 0, total = 4, className = "", children }) {
+export function ScrollStackItem({ index = 0, total = 6, className = "", children }) {
   const deckProgress = useContext(DeckContext);
   const fallback = useMotionValue(0);
   const progress = deckProgress || fallback;
   const { reduceMotion, isMobile } = usePerformanceTier();
 
-  // Strictly monotonic clamped curve: avoids duplicate input points [0.75, 1, 1] on final card
   const start = Math.min(0.7, (index / Math.max(1, total)) * 0.78);
-  const end = Math.min(0.95, start + 0.25);
-  const targetScale = Math.max(0.92, 1 - (total - 1 - index) * 0.022);
-  const targetDim = index < total - 1 ? Math.min(0.14, (total - 1 - index) * 0.045) : 0;
+  const end = Math.min(0.95, start + 0.22);
+  const targetScale = Math.max(0.9, 1 - (total - 1 - index) * 0.018);
+  const targetDim = index < total - 1 ? Math.min(0.14, (total - 1 - index) * 0.035) : 0;
 
   const scale = useTransform(progress, [start, end, 1], [1, 1, targetScale]);
   const dimOpacity = useTransform(progress, [start, end, 1], [0, 0, targetDim]);
-  const topOffset = 84 + index * 13;
+  const topOffset = 78 + index * 11;
 
   if (isMobile) {
     return (
       <motion.div
         className={`stack-slot stack-slot--mobile ${className}`.trim()}
-        initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.96 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.14 }}
-        transition={{ duration: 0.45, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.42, delay: Math.min(index * 0.04, 0.16), ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>
@@ -81,9 +79,6 @@ export function ScrollStackItem({ index = 0, total = 4, className = "", children
   );
 }
 
-/**
- * Scroll-scrubbed horizontal ink divider between chapters.
- */
 export function ScrollInkRule({ className = "" }) {
   const ref = useRef(null);
   const { reduceMotion } = usePerformanceTier();
@@ -103,9 +98,6 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
-/**
- * Editorial section chapter header with rolling slot-machine section number and animated ink underline.
- */
 export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
@@ -173,9 +165,6 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   );
 }
 
-/**
- * Cinema Aperture / Shutter Reveal container for images/media frames.
- */
 export function CinemaShutter({ className = "", radius = 14, children }) {
   const { reduceMotion } = usePerformanceTier();
   if (reduceMotion) return <div className={className}>{children}</div>;
@@ -194,37 +183,146 @@ export function CinemaShutter({ className = "", radius = 14, children }) {
 }
 
 /**
- * Crisp GPU scroll-parallax wrapper for showcase cards / figures.
+ * Scroll-Scrubbed 3D Product-Stage Tilt-Up for Docs Formify Browser Frame (Apple product-style pitch).
  */
-export function ScrollParallax({ distance = 16, className = "", children }) {
+export function ScrollTiltStage({ className = "", children }) {
   const ref = useRef(null);
   const { reduceMotion, isMobile } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
+    offset: ["start 92%", "center 55%"],
+  });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [isMobile ? 8 : 14, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+
+  if (reduceMotion) return <div className={className}>{children}</div>;
+  return (
+    <div ref={ref} style={{ perspective: 1100 }} className={className}>
+      <motion.div style={{ rotateX, scale, y, transformOrigin: "center bottom" }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-Scrubbed Word-by-Word Ink Reveal (faded archival pencil -> sharp editorial charcoal).
+ */
+export function ScrollInkText({ text, className = "" }) {
+  const ref = useRef(null);
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 90%", "end 58%"],
+  });
+  const words = String(text || "").split(" ");
+
+  if (reduceMotion) return <p className={className}>{text}</p>;
+  return (
+    <p ref={ref} className={className}>
+      {words.map((word, i) => {
+        const start = i / Math.max(1, words.length);
+        const end = Math.min(1, start + 1 / Math.max(1, words.length));
+        return (
+          <InkWord key={i} progress={scrollYProgress} range={[start, end]}>
+            {word}
+          </InkWord>
+        );
+      })}
+    </p>
+  );
+}
+
+function InkWord({ children, progress, range }) {
+  const opacity = useTransform(progress, range, [0.24, 1]);
+  return (
+    <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
+      {children}
+    </motion.span>
+  );
+}
+
+/**
+ * Scroll-Velocity Editorial Broadsheet Ticker (accelerates on fast scroll, reverses direction when scrolling up).
+ */
+export function VelocityTicker({ items }) {
+  const { reduceMotion } = usePerformanceTier();
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const velocity = useVelocity(scrollY);
+  const smoothVel = useSpring(velocity, { damping: 50, stiffness: 350 });
+  const velFactor = useTransform(smoothVel, [-1500, 0, 1500], [-3.2, 0, 3.2]);
+  const x = useTransform(baseX, (v) => `${((v % 50) - 50) % 50}%`);
+
+  useAnimationFrame((_, delta) => {
+    if (reduceMotion) return;
+    const moveBy = -0.0022 * delta * (1 + velFactor.get());
+    baseX.set(baseX.get() + moveBy);
+  });
+
+  return (
+    <div className="velocity-ticker" aria-hidden="true">
+      <motion.div className="velocity-ticker__track" style={reduceMotion ? undefined : { x }}>
+        {[...items, ...items].map((txt, i) => (
+          <span key={i} className="velocity-ticker__item">
+            {txt} <i className="ticker-diamond">◆</i>
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Rotating Archival Wax/Ink Seal scrubbed cleanly to scroll progress.
+ */
+export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "" }) {
+  const ref = useRef(null);
+  const pathId = useId();
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
     offset: ["start end", "end start"],
   });
-  const range = isMobile ? distance * 0.4 : distance;
-  const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [-22, 28]);
 
   return (
     <motion.div
       ref={ref}
-      className={className}
-      style={reduceMotion ? undefined : { y }}
+      className={`scroll-stamp ${className}`.trim()}
+      style={reduceMotion ? undefined : { rotate }}
+      aria-hidden="true"
     >
-      {children}
+      <svg viewBox="0 0 100 100" width="76" height="76">
+        <defs>
+          <path id={pathId} d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
+        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+        <text fontSize="8.4" fontWeight="700" letterSpacing="2.3" fill="currentColor">
+          <textPath href={`#${pathId}`} startOffset="0%">
+            {label} ·
+          </textPath>
+        </text>
+        <text x="50" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor">
+          ✓
+        </text>
+      </svg>
     </motion.div>
   );
 }
 
 /**
- * Magnetic spring wrapper for key desktop CTAs + haptic press on touch.
+ * True-spring Magnetic CTA wrapper on desktop + haptic tap press on mobile.
  */
 export function MagneticWrap({ className = "", strength = 5, children }) {
   const ref = useRef(null);
   const { isTouch, reduceMotion } = usePerformanceTier();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, { stiffness: 280, damping: 18, mass: 0.4 });
+  const y = useSpring(rawY, { stiffness: 280, damping: 18, mass: 0.4 });
 
   if (reduceMotion) return <div className={className}>{children}</div>;
 
@@ -234,7 +332,6 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
       className={`magnetic-wrap ${className}`.trim()}
       style={isTouch ? undefined : { x, y }}
       whileTap={{ scale: 0.96 }}
-      transition={{ type: "spring", stiffness: 420, damping: 24 }}
       onPointerMove={
         isTouch
           ? undefined
@@ -243,16 +340,16 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
               if (!r) return;
               const rx = ((e.clientX - r.left) / r.width - 0.5) * 2 * strength;
               const ry = ((e.clientY - r.top) / r.height - 0.5) * 2 * strength;
-              x.set(rx);
-              y.set(ry);
+              rawX.set(rx);
+              rawY.set(ry);
             }
       }
       onPointerLeave={
         isTouch
           ? undefined
           : () => {
-              x.set(0);
-              y.set(0);
+              rawX.set(0);
+              rawY.set(0);
             }
       }
     >

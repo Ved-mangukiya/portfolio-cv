@@ -35,9 +35,12 @@ import {
   MagneticWrap,
   ScrollChapterHeader,
   ScrollInkRule,
-  ScrollParallax,
+  ScrollInkText,
   ScrollStackDeck,
   ScrollStackItem,
+  ScrollStamp,
+  ScrollTiltStage,
+  VelocityTicker,
 } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
 import { GithubShowcase } from "./components/sections/GithubShowcase";
@@ -131,21 +134,32 @@ export default function App() {
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
-  // Scroll-scrubbed parallax layers (zero Three.js, pure GPU compositor transforms)
+  // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
   const heroCopyOpacity = useTransform(scrollY, [0, 520], [1, 0.85]);
   const idCardY = useTransform(scrollY, [0, 520], [0, 18]);
-  const bgGridY = useTransform(scrollYProgress, [0, 1], [0, -34]);
   const orbOneY = useTransform(scrollYProgress, [0, 1], [0, -110]);
   const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   const siteRef = useRef(null);
+  const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
-  const timelineBeamRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
   const dragStartXRef = useRef(null);
   const lastScrollYRef = useRef(0);
+
+  const { scrollYProgress: beamRaw } = useScroll({
+    target: timelineWrapRef,
+    offset: ["start 78%", "end 65%"],
+  });
+  const beamScaleY = useSpring(beamRaw, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  const { scrollYProgress: aiSignalRaw } = useScroll({
+    target: aiCmdRef,
+    offset: ["start 88%", "end 45%"],
+  });
+  const aiSignalPath = useSpring(aiSignalRaw, { stiffness: 160, damping: 26, restDelta: 0.001 });
 
   const year = new Date().getFullYear();
 
@@ -154,13 +168,6 @@ export default function App() {
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
   }, []);
-
-  // Sync mobile specular glass glare & chapter indicator pill once per scroll tick
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (siteRef.current) {
-      siteRef.current.style.setProperty("--scroll-glare-y", `${(12 + latest * 74).toFixed(1)}%`);
-    }
-  });
 
   useMotionValueEvent(scrollY, "change", (y) => {
     // Auto-hide header on mobile downward scroll (>100px) to reclaim viewport space
@@ -178,22 +185,25 @@ export default function App() {
     lastScrollYRef.current = y;
   });
 
-  // Update active timeline chapter indicator cleanly via scroll checkpoints
+  // Update active timeline chapter indicator cleanly via IntersectionObserver (zero scroll reflows)
   useEffect(() => {
-    const checkChapter = () => {
-      const mid = window.innerHeight * 0.42;
-      let current = CHAPTERS[0].tag;
-      for (const ch of CHAPTERS) {
-        const el = document.getElementById(ch.id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= mid) current = ch.tag;
-      }
-      setActiveChapter((prev) => (prev === current ? prev : current));
-    };
-    checkChapter();
-    window.addEventListener("scroll", checkChapter, { passive: true });
-    return () => window.removeEventListener("scroll", checkChapter);
+    if (!("IntersectionObserver" in window)) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const ch = CHAPTERS.find((c) => c.id === entry.target.id);
+            if (ch) setActiveChapter((prev) => (prev === ch.tag ? prev : ch.tag));
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    CHAPTERS.forEach((ch) => {
+      const el = document.getElementById(ch.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -227,28 +237,6 @@ export default function App() {
       lenisRef.current = null;
     };
   }, [reduceMotion, isTouch]);
-
-  useEffect(() => {
-    const updateBeam = () => {
-      const wrap = timelineWrapRef.current;
-      const beam = timelineBeamRef.current;
-      if (!wrap || !beam) return;
-      const rect = wrap.getBoundingClientRect();
-      const viewH = window.innerHeight;
-      const progress = Math.max(
-        0,
-        Math.min(1, (viewH * 0.72 - rect.top) / Math.max(120, rect.height))
-      );
-      beam.style.transform = `scaleY(${progress.toFixed(3)})`;
-    };
-    updateBeam();
-    window.addEventListener("scroll", updateBeam, { passive: true });
-    window.addEventListener("resize", updateBeam, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateBeam);
-      window.removeEventListener("resize", updateBeam);
-    };
-  }, []);
 
   // Lock body scroll properly on mobile & desktop (matching CSS html.modal-open rule)
   const isModalOpen = Boolean(cinemaState || lightboxState);
@@ -358,7 +346,7 @@ export default function App() {
       : videos.find((v) => v.id === cinemaState?.id) || null;
 
   const currentLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
-  const inkAccents = ["cobalt", "coral", "emerald", "amber"];
+  const inkAccents = ["cobalt", "coral", "emerald", "amber", "violet", "teal"];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -368,10 +356,10 @@ export default function App() {
         <Suspense fallback={<div className="shader-backdrop shader-backdrop--css" />}>
           <ShaderBackdrop />
         </Suspense>
-        <motion.div className="bg-grid" style={reduceMotion ? undefined : { y: bgGridY }} />
+        <div className="bg-grid" />
         <div className="bg-noise" />
-        <motion.div className="bg-orb bg-orb--one" style={reduceMotion ? undefined : { y: orbOneY }} />
-        <motion.div className="bg-orb bg-orb--two" style={reduceMotion ? undefined : { y: orbTwoY }} />
+        <motion.div className="bg-orb bg-orb--one" style={reduceMotion || isMobile ? undefined : { y: orbOneY }} />
+        <motion.div className="bg-orb bg-orb--two" style={reduceMotion || isMobile ? undefined : { y: orbTwoY }} />
       </div>
 
       {/* Premiere-style floating timeline chapter pill + hairline progress bar */}
@@ -709,7 +697,7 @@ export default function App() {
             </div>
 
             {/* 3-Stage Glanceable AI Command Pipeline (zero click-tax tabs, zero duplicate marquee!) */}
-            <div className="container">
+            <div className="container" ref={aiCmdRef}>
               <motion.div
                 initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -799,13 +787,20 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Animated Signal Flow Line */}
-                  <div className="ai-signal-bar" aria-hidden="true">
-                    <svg className="ai-signal-svg" viewBox="0 0 800 18" preserveAspectRatio="none">
+                  {/* Animated Signal Flow Line (scrubbed to viewport scroll progress) */}
+                  <div className="ai-signal-bar">
+                    <svg className="ai-signal-svg" viewBox="0 0 800 18" preserveAspectRatio="none" aria-hidden="true">
                       <line x1="0" y1="9" x2="800" y2="9" className="ai-signal-track" />
-                      <line x1="0" y1="9" x2="800" y2="9" className="ai-signal-pulse" />
+                      <motion.line
+                        x1="0"
+                        y1="9"
+                        x2="800"
+                        y2="9"
+                        className="ai-signal-pulse"
+                        style={reduceMotion ? undefined : { pathLength: aiSignalPath }}
+                      />
                     </svg>
-                    <span className="ai-signal-note">{t("ai.pitchBody", lang)}</span>
+                    <ScrollInkText text={t("ai.pitchBody", lang)} className="ai-signal-note" />
                   </div>
                 </LiquidGlassSurface>
               </motion.div>
@@ -830,7 +825,17 @@ export default function App() {
             }
           />
 
-          <ScrollInkRule />
+          <VelocityTicker
+            items={[
+              "60FPS REELS",
+              "7+ YRS PC",
+              "~70 WPM",
+              "95.31 PR",
+              "VIBE CODER",
+              "HUMAN-VERIFIED",
+              "SURAT",
+            ]}
+          />
 
           {/* ============== 02 / CORE SKILLS (STICKY STACK ON PC, SLIDE CARDS ON MOBILE) ============== */}
           <section className="section section--alt" id="skills">
@@ -855,7 +860,9 @@ export default function App() {
                           <ActionIcon name={skill.icon} size={20} />
                         </div>
                         <div>
-                          <span className="skill-card__index">DOSSIER 0{index + 1} / 04</span>
+                          <span className="skill-card__index">
+                            DOSSIER 0{index + 1} / 0{skills.length}
+                          </span>
                           <h3>{skill.title[lang]}</h3>
                         </div>
                       </div>
@@ -943,7 +950,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <ScrollParallax distance={14}>
+                <ScrollTiltStage>
                   <CinemaShutter radius={14}>
                     <figure className="browser">
                       <div className="browser__bar" aria-hidden="true">
@@ -964,7 +971,7 @@ export default function App() {
                       />
                     </figure>
                   </CinemaShutter>
-                </ScrollParallax>
+                </ScrollTiltStage>
               </LiquidGlassSurface>
 
               <div className="screens-block">
@@ -1108,16 +1115,17 @@ export default function App() {
                   viewport={{ once: true, amount: 0.14 }}
                   transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber">
+                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber panel--stamped">
+                    <ScrollStamp label="SSASIT · BBA · 2026" className="panel__stamp" />
                     <h3 className="panel__title">
                       <ActionIcon name="graduationCap" size={18} />
                       <span>{t("background.edu", lang)}</span>
                     </h3>
                     <div className="timeline-wrap" ref={timelineWrapRef}>
-                      <span
+                      <motion.span
                         className="timeline__beam"
                         id="timeline-beam"
-                        ref={timelineBeamRef}
+                        style={reduceMotion ? undefined : { scaleY: beamScaleY }}
                         aria-hidden="true"
                       />
                       <ol className="timeline" id="education-list">
@@ -1202,6 +1210,7 @@ export default function App() {
                   radius={26}
                   className="contact__card glass-surface"
                 >
+                  <ScrollStamp label="OPEN TO WORK · SURAT" className="contact__stamp" />
                   <p className="eyebrow">
                     <span>{t("contact.eyebrow", lang)}</span>
                   </p>

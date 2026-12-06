@@ -299,8 +299,8 @@ export const skills = [
         gu: "MS Excel / Google Sheets — VLOOKUP, sorting, filtering, reports.",
       },
       {
-        en: "MS Word — structured documents, letters, forms and basic billing or invoice work.",
-        gu: "MS Word — letters, forms, billing અને invoice.",
+        en: "MS Word & TallyPrime — structured documents, letters, vouchers, basic billing and invoice work.",
+        gu: "MS Word અને TallyPrime — letters, vouchers, billing અને invoice.",
       },
       {
         en: "Quick learner — show me any new software or process once and I'll own it from day two.",
@@ -360,21 +360,65 @@ export const skills = [
     id: "video",
     icon: "clapperboard",
     title: {
-      en: "Video Editing & AI-Assisted Work",
-      gu: "વિડિયો એડિટિંગ અને AI-Assisted કામ",
+      en: "60fps Video, Motion & Voiceovers",
+      gu: "60fps વિડિયો, મોશન અને વોઇસઓવર",
     },
     items: [
       {
-        en: "60fps promotional reels, explainer videos and social media cuts for real clients.",
-        gu: "60fps reels, explainer videos, social media cuts — real clients.",
+        en: "60fps promotional reels, product teasers and social cuts tailored for Instagram Reels and Shorts.",
+        gu: "Instagram Reels અને Shorts માટે 60fps પ્રમોશનલ રીલ્સ, પ્રોડક્ટ ટીઝર્સ અને સોશિયલ કટ્સ.",
       },
       {
-        en: "AI-assisted workflow: I know how AI models & agents work — using Claude, ChatGPT, Gemini, Antigravity, Claude Code and Cursor for research, Excel formulas, graphics and code, all verified by hand.",
-        gu: "AI-assisted workflow: AI મોડલ્સ અને એજન્ટ્સ કેવી રીતે કામ કરે છે એ સમજું છું — Claude, ChatGPT, Gemini, Antigravity, Claude Code અને Cursor થી રિસર્ચ, Excel ફોર્મ્યુલા, ગ્રાફિક્સ અને કોડ — બધું જાતે ચેક કરીને ફાઇનલ.",
+        en: "AI-native media pipeline — combining Google Veo 3, Flow and ElevenLabs voiceovers with crisp kinetic typography.",
+        gu: "Google Veo 3, Flow અને ElevenLabs વોઇસઓવર સાથે શાર્પ કાઇનેટિક ટાઇપોગ્રાફી અને પ્રોડક્શન.",
       },
       {
-        en: "Real-world vibe coder — I understand practical business & office needs, direct AI agents to build tools fast, test every edge case and ship production results.",
-        gu: "Real-world vibe coder — ઓફિસ અને બિઝનેસનું રિયલ કામ સમજીને AI એજન્ટ્સ પાસેથી ઝડપી ટૂલ્સ બનાવડાવું, દરેક વસ્તુ ટેસ્ટ કરીને લાઇવ કરું.",
+        en: "Frame-paced timing — beat-synced transitions, audio ducking and high-retention pacing exported cleanly in HD.",
+        gu: "બીટ-સિંક્ડ ટ્રાન્ઝિશન, ક્લીન ઓડિયો મિક્સિંગ અને હાઇ-રિટેન્શન 60fps HD એક્સપોર્ટ.",
+      },
+    ],
+  },
+  {
+    id: "web",
+    icon: "code",
+    title: {
+      en: "Web Development & Interactive UI",
+      gu: "વેબ ડેવલપમેન્ટ અને ઇન્ટરેક્ટિવ UI",
+    },
+    items: [
+      {
+        en: "Responsive HTML, CSS, JavaScript and React sites built with smooth motion, clean typography and fast load times.",
+        gu: "HTML, CSS, JS અને React પર સ્મૂધ મોશન, ક્લીન ટાઇપોગ્રાફી અને ઝડપી લોડિંગવાળી રિસ્પોન્સિવ સાઇટ્સ.",
+      },
+      {
+        en: "Client-side web utilities — PDF compression, image/signature resizing and offline-capable browser tools deployed on Vercel.",
+        gu: "PDF કમ્પ્રેશન, ઇમેજ રિસાઇઝિંગ અને બ્રાઉઝર ટૂલ્સ — સીધા Vercel પર લાઇવ.",
+      },
+      {
+        en: "Real-world shipping — from domain setup and bilingual EN/GU UIs to zero-lag mobile interaction.",
+        gu: "ડોમેન સેટઅપ અને EN/GU બાયલિંગ્યુઅલ UI થી ઝીરો-લેગ મોબાઇલ એક્સપિરિયન્સ સુધી સંપૂર્ણ ડિલિવરી.",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    icon: "workflow",
+    title: {
+      en: "AI Workflows & Rapid Automation",
+      gu: "AI વર્કફ્લો અને ઝડપી ઓટોમેશન",
+    },
+    items: [
+      {
+        en: "Hands-on AI agent direction across Antigravity, Claude Code, Cursor, ChatGPT and Gemini — turning specs into working builds.",
+        gu: "Antigravity, Claude Code, Cursor, ChatGPT અને Gemini સાથે સ્પેસિફિકેશનમાંથી ઝડપી વર્કિંગ ટૂલ્સ.",
+      },
+      {
+        en: "Spreadsheet & document automation — Excel formulas, batch PDF renaming/stamping and automated reporting pipelines.",
+        gu: "Excel ફોર્મ્યુલા, બેચ PDF પ્રોસેસિંગ અને ઓટોમેટેડ રિપોર્ટિંગ પાઇપલાઇન્સ.",
+      },
+      {
+        en: "Human-verified output — every AI-assisted spreadsheet, graphic or codebase is manually audited before shipping.",
+        gu: "Human-verified આઉટપુટ — દરેક શીટ, ગ્રાફિક અને કોડ જાતે ટેસ્ટ કરીને જ ફાઇનલ.",
       },
     ],
   },
@@ -384,12 +428,17 @@ export const tools = [
   "MS Excel",
   "Google Sheets",
   "MS Word",
+  "PowerPoint",
+  "TallyPrime",
   "Canva",
   "Amazon Seller",
   "Flipkart",
   "Meesho",
+  "ElevenLabs",
+  "Veo 3 / Flow",
   "HTML / CSS / JS",
   "React",
+  "Firebase & Vercel",
 ];
 
 /** Real AI models & companies used daily — official SVG brand marks. */
@@ -440,6 +489,7 @@ export const githubRepoCount = 17;
 export const githubRepos = [
   {
     name: "TheTradingFLoor",
+    tag: { en: "WebSocket · LAN", gu: "WebSocket · LAN" },
     description: {
       en: "100% offline-first LAN stock market championship simulator with real-time WebSocket order matching and circuit breakers.",
       gu: "રીયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન-ફર્સ્ટ સ્ટોક માર્કેટ સિમ્યુલેટર.",
@@ -452,6 +502,7 @@ export const githubRepos = [
   },
   {
     name: "Apex-Tuition-ERP",
+    tag: { en: "Excel → PDF", gu: "Excel → PDF" },
     description: {
       en: "Free result card generator for Indian coaching classes — multi-board, Excel import, 6 templates & PDF export.",
       gu: "કોચિંગ ક્લાસીસ માટે Excel ઇમ્પોર્ટ અને PDF એક્સપોર્ટ સાથે રિઝલ્ટ કાર્ડ જનરેટર.",
@@ -463,7 +514,34 @@ export const githubRepos = [
     live: "",
   },
   {
+    name: "ProjectUnifyX",
+    tag: { en: "All-in-One Hub", gu: "ઓલ-ઇન-વન હબ" },
+    description: {
+      en: "Centralized student & developer workspace unifying curated web apps, utilities and project directories under one fast portal.",
+      gu: "એક જ ફાસ્ટ પોર્ટલ પર વેબ એપ્સ, યુટિલિટીઝ અને પ્રોજેક્ટ ડિરેક્ટરીઝને જોડતું સેન્ટ્રલાઇઝ્ડ વર્કસ્પેસ.",
+    },
+    language: "HTML",
+    langColor: "#e34c26",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/ProjectUnifyX",
+    live: "https://ved-mangukiya.github.io/ProjectUnifyX/",
+  },
+  {
+    name: "UnifyX-Bill-Maker",
+    tag: { en: "Billing · PDF", gu: "બિલિંગ · PDF" },
+    description: {
+      en: "Fast browser-based invoice & billing generator crafted for daily shopkeepers and office dispatch — clean print & PDF export.",
+      gu: "દૈનિક ઓફિસ અને બિઝનેસ બિલિંગ માટે ઝડપી બ્રાઉઝર ઇન્વોઇસ જનરેટર — પ્રિન્ટ અને PDF સપોર્ટ સાથે.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/UnifyX-Bill-Maker",
+    live: "",
+  },
+  {
     name: "dentaverse-web",
+    tag: { en: "VR Health", gu: "VR હેલ્થ" },
     description: {
       en: "Dependency-free dental technology landing page featuring VR distraction therapy for patient care.",
       gu: "ડેન્ટલ ટેક્નોલોજી માટે ઝડપી લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
@@ -476,9 +554,10 @@ export const githubRepos = [
   },
   {
     name: "portfolio-cv",
+    tag: { en: "Interactive CV", gu: "ઇન્ટરેક્ટિવ CV" },
     description: {
-      en: "Interactive portfolio & 2-page A4 print CV built with Liquid Glass optics, 3D WebGL shaders and bilingual EN/GU UI.",
-      gu: "Liquid Glass, 3D WebGL શેડર્સ અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
+      en: "Interactive portfolio & 2-page A4 print CV built with tactile archival surfaces, GPU scroll choreography and EN/GU UI.",
+      gu: "આર્કાઇવલ સપાટી, GPU સ્ક્રોલ એનિમેશન અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
     },
     language: "JavaScript",
     langColor: "#f1e05a",

@@ -3,9 +3,10 @@ import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
 /**
  * Desktop-only buttery 120fps Apple Liquid Glass Cursor.
- * - Uses frame-rate-independent exponential damping (zero velocity oscillation / overshoot).
- * - Animates purely on transform3d & opacity (zero CSS width/height layout reflows on hover).
- * - Restores native cursor automatically over inputs, video players, and iframes.
+ * - Uses frame-rate-independent exponential damping (1 - Math.exp(-26 * dt)).
+ * - Auto-sleeps the requestAnimationFrame loop when settled (< 0.1px) for zero idle CPU drain,
+ *   waking instantaneously on pointermove/pointerdown/pointerup.
+ * - Animates purely via transform3d & opacity (zero layout reflows).
  */
 export function GlassCursor() {
   const { enableCursor } = usePerformanceTier();
@@ -31,6 +32,7 @@ export function GlassCursor() {
     let currentY = -120;
     let lastTime = performance.now();
     let rafId = 0;
+    let running = false;
     let hasMoved = false;
     let activeLabel = "";
     let isPressed = false;
@@ -41,6 +43,41 @@ export function GlassCursor() {
       activeLabel = next;
       if (labelEl) labelEl.textContent = next;
       node.dataset.mode = next ? "pill" : "lens";
+    };
+
+    const wake = () => {
+      if (!running) {
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const step = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      const factor = 1 - Math.exp(-26 * dt);
+      currentX += dx * factor;
+      currentY += dy * factor;
+
+      const scale = isPressed ? 0.88 : 1;
+      node.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(
+        2
+      )}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      // Auto-sleep RAF cleanly when settled within 0.1px
+      if (Math.abs(targetX - currentX) < 0.1 && Math.abs(targetY - currentY) < 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+        running = false;
+        rafId = 0;
+        return;
+      }
+
+      rafId = requestAnimationFrame(step);
     };
 
     const onMove = (e) => {
@@ -72,43 +109,32 @@ export function GlassCursor() {
           node.dataset.interactive = tagged || interactive ? "1" : "0";
         }
       }
+
+      wake();
     };
 
     const onDown = () => {
       isPressed = true;
       node.dataset.pressed = "1";
+      wake();
     };
     const onUp = () => {
       isPressed = false;
       node.dataset.pressed = "0";
+      wake();
     };
     const onLeave = () => {
       setVisible(false);
       hasMoved = false;
-    };
-
-    const step = (now) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      // Frame-rate independent critical damping factor: silky tracking with 0 overshoot
-      const factor = 1 - Math.exp(-26 * dt);
-      currentX += (targetX - currentX) * factor;
-      currentY += (targetY - currentY) * factor;
-
-      const scale = isPressed ? 0.88 : 1;
-      node.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(
-        2
-      )}px, 0) translate(-50%, -50%) scale(${scale})`;
-
-      rafId = requestAnimationFrame(step);
+      running = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("mouseleave", onLeave);
-    rafId = requestAnimationFrame(step);
 
     return () => {
       root.classList.remove("has-glass-cursor");

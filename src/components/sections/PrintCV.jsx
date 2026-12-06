@@ -66,7 +66,7 @@ export function PrintCV() {
                 <div className="p-skill" key={skill.title.en}>
                   <h3>{skill.title.en}</h3>
                   <ul>
-                    {skill.items.map((item) => (
+                    {skill.items.slice(0, 3).map((item) => (
                       <li key={item.en}>{item.en}</li>
                     ))}
                   </ul>
@@ -165,7 +165,7 @@ export function PrintCV() {
               <h2>AI stack &amp; IDEs</h2>
               <ul className="p-ailist">
                 {mergedAi.map((tool) => (
-                  <li key={tool.slug}>
+                  <li key={`${tool.slug}-${tool.name}`}>
                     <img
                       data-src={asset(`logos/${tool.slug}.svg`)}
                       width="12"
