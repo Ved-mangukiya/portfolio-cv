@@ -195,7 +195,7 @@ export function WorkShowcase({
             </button>
           </LiquidGlassSurface>
 
-          <div className="rail-arrows" aria-label="Scroll items">
+          <div className={`rail-arrows ${activeTab === "posts" ? "rail-arrows--mobile-only" : ""}`} aria-label="Scroll items">
             <button
               type="button"
               className="icon-btn rail-arrow"
@@ -440,7 +440,7 @@ export function WorkShowcase({
             })}
           </div>
 
-          <div className="video-carousel-meta" aria-hidden="true">
+          <div className="video-carousel-meta video-carousel-meta--mobile-only" aria-hidden="true">
             <div className="video-dots">
               {posts.map((p, i) => (
                 <span key={p.id} className={i === activePostDot ? "is-on" : ""} />

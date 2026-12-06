@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import {
   aiIdes,
   aiTools,
@@ -96,9 +96,6 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
-  const cinemaDialogRef = useRef(null);
-  const lightboxDialogRef = useRef(null);
-  const lastFocusRef = useRef(null);
   const screensRailRef = useRef(null);
   const timelineWrapRef = useRef(null);
   const timelineBeamRef = useRef(null);
@@ -183,44 +180,30 @@ export default function App() {
     }
   }, [isModalOpen]);
 
+  // Escape & arrow keyboard controls for bounded Lightbox & Cinema overlays
   useEffect(() => {
-    const dlg = cinemaDialogRef.current;
-    if (!dlg) return;
-    if (cinemaState && !dlg.open) {
-      lastFocusRef.current = document.activeElement;
-      dlg.showModal();
-    } else if (!cinemaState && dlg.open) {
-      dlg.close();
-    }
-  }, [cinemaState]);
-
-  useEffect(() => {
-    const dlg = lightboxDialogRef.current;
-    if (!dlg) return;
-    if (lightboxState && !dlg.open) {
-      lastFocusRef.current = document.activeElement;
-      dlg.showModal();
-    } else if (!lightboxState && dlg.open) {
-      dlg.close();
-    }
-  }, [lightboxState]);
-
-  useEffect(() => {
-    if (!lightboxState) return undefined;
+    if (!cinemaState && !lightboxState) return undefined;
     const onKey = (e) => {
-      if (e.key === "ArrowLeft") {
-        setLightboxState((prev) =>
-          prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
-        );
-      } else if (e.key === "ArrowRight") {
-        setLightboxState((prev) =>
-          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-        );
+      if (e.key === "Escape") {
+        setCinemaState(null);
+        setLightboxState(null);
+        return;
+      }
+      if (lightboxState) {
+        if (e.key === "ArrowLeft") {
+          setLightboxState((prev) =>
+            prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+          );
+        } else if (e.key === "ArrowRight") {
+          setLightboxState((prev) =>
+            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+          );
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxState]);
+  }, [cinemaState, lightboxState]);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -1285,203 +1268,231 @@ export default function App() {
       </LiquidGlassSurface>
 
       {/* ============================== CINEMA MODAL ============================== */}
-      <dialog
-        ref={cinemaDialogRef}
-        className="modal modal--cinema"
-        id="cinema"
-        aria-labelledby="cinema-title"
-        onClose={() => {
-          setCinemaState(null);
-          if (lastFocusRef.current?.focus) {
-            lastFocusRef.current.focus({ preventScroll: true });
-          }
-        }}
-        onClick={(e) => {
-          if (e.target === cinemaDialogRef.current) setCinemaState(null);
-        }}
-      >
-        <div className="modal__panel">
-          <div className="modal__bar">
-            <span className="mono">{t("modal.nowPlaying", lang)}</span>
-            <button
-              className="icon-btn"
-              type="button"
-              aria-label={t("modal.close", lang)}
-              onClick={() => setCinemaState(null)}
-            >
-              <ActionIcon name="x" size={18} />
-            </button>
-          </div>
-          <div className="cinema__player" id="cinema-player">
-            {currentCinemaVideo?.isDemo ? (
-              <video
-                src={asset("portfolio/videos/docs-formify-demo.mp4")}
-                poster={asset("portfolio/videos/docs-formify-video.webp")}
-                controls
-                playsInline
-                preload="metadata"
-                style={{ width: "100%", height: "100%", objectFit: "contain", background: "#000", display: "block" }}
-              />
-            ) : currentCinemaVideo ? (
-              <iframe
-                src={driveEmbed(currentCinemaVideo.driveId)}
-                title={currentCinemaVideo.title[lang]}
-                allow="autoplay; fullscreen; encrypted-media"
-                allowFullScreen
-              />
-            ) : null}
-          </div>
-          <div className="cinema__meta">
-            <h3 id="cinema-title">{currentCinemaVideo ? currentCinemaVideo.title[lang] : "Video"}</h3>
-            <a
-              className="btn btn--ghost btn--sm"
-              id="cinema-link"
-              href={
-                currentCinemaVideo?.isDemo
-                  ? links.docsFormify
-                  : currentCinemaVideo
-                  ? driveView(currentCinemaVideo.driveId)
-                  : "#"
-              }
-              target="_blank"
-              rel="noopener"
-            >
-              <span>
-                {currentCinemaVideo?.isDemo ? t("modal.openLive", lang) : t("modal.openDrive", lang)}
-              </span>
-              <ActionIcon name="arrow" size={14} />
-            </a>
-          </div>
-        </div>
-      </dialog>
-
-      {/* ============================== LIGHTBOX ============================== */}
-      <dialog
-        ref={lightboxDialogRef}
-        className="modal modal--lightbox"
-        id="lightbox"
-        aria-labelledby="lightbox-title"
-        onClose={() => {
-          setLightboxState(null);
-          if (lastFocusRef.current?.focus) {
-            lastFocusRef.current.focus({ preventScroll: true });
-          }
-        }}
-        onClick={(e) => {
-          if (e.target === lightboxDialogRef.current) setLightboxState(null);
-        }}
-      >
-        <div className="lightbox__panel">
-          <div className="lightbox__bar">
-            <span className="mono" id="lightbox-counter">
-              {lightboxState ? `${lightboxState.index + 1} / ${lightboxState.items.length}` : ""}
-            </span>
-            <button
-              className="icon-btn"
-              type="button"
-              aria-label={t("modal.close", lang)}
-              onClick={() => setLightboxState(null)}
-            >
-              <ActionIcon name="x" size={18} />
-            </button>
-          </div>
-          <div
-            className="lightbox__stage"
-            id="lightbox-stage"
-            onPointerDown={(e) => {
-              dragStartXRef.current = e.clientX;
-            }}
-            onPointerUp={(e) => {
-              if (dragStartXRef.current === null || !lightboxState) return;
-              const diff = e.clientX - dragStartXRef.current;
-              dragStartXRef.current = null;
-              if (Math.abs(diff) > 42) {
-                setLightboxState((prev) =>
-                  prev
-                    ? {
-                        ...prev,
-                        index:
-                          diff < 0
-                            ? (prev.index + 1) % prev.items.length
-                            : (prev.index - 1 + prev.items.length) % prev.items.length,
-                      }
-                    : null
-                );
-              }
+      <AnimatePresence>
+        {cinemaState ? (
+          <motion.div
+            key="cinema-overlay"
+            className="modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cinema-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setCinemaState(null);
             }}
           >
-            <button
-              className="lightbox__nav lightbox__nav--prev"
-              type="button"
-              aria-label={t("modal.prev", lang)}
-              onClick={() =>
-                setLightboxState((prev) =>
-                  prev
-                    ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
-                    : null
-                )
-              }
+            <motion.div
+              className="modal__panel"
+              initial={{ opacity: 0, scale: 0.88, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 12 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
             >
-              <ActionIcon name="chevronLeft" size={20} />
-            </button>
-            {currentLightboxItem ? (
-              <img
-                id="lightbox-img"
-                src={asset(currentLightboxItem.image)}
-                alt={`${currentLightboxItem.title[lang]} — Ved Mangukiya`}
-                width="1200"
-                height="1200"
-                decoding="async"
-              />
-            ) : null}
-            <button
-              className="lightbox__nav lightbox__nav--next"
-              type="button"
-              aria-label={t("modal.next", lang)}
-              onClick={() =>
-                setLightboxState((prev) =>
-                  prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-                )
-              }
+              <div className="modal__bar">
+                <span className="mono">{t("modal.nowPlaying", lang)}</span>
+                <button
+                  className="modal-close-pill"
+                  type="button"
+                  data-cursor="Close"
+                  aria-label={t("modal.close", lang)}
+                  onClick={() => setCinemaState(null)}
+                >
+                  <span>{t("modal.close", lang)}</span>
+                  <ActionIcon name="x" size={16} />
+                </button>
+              </div>
+              <div className="cinema__player" id="cinema-player">
+                {currentCinemaVideo?.isDemo ? (
+                  <video
+                    src={asset("portfolio/videos/docs-formify-demo.mp4")}
+                    poster={asset("portfolio/videos/docs-formify-video.webp")}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    style={{ width: "100%", height: "100%", objectFit: "contain", background: "#000", display: "block" }}
+                  />
+                ) : currentCinemaVideo ? (
+                  <iframe
+                    src={driveEmbed(currentCinemaVideo.driveId)}
+                    title={currentCinemaVideo.title[lang]}
+                    allow="autoplay; fullscreen; encrypted-media"
+                    allowFullScreen
+                  />
+                ) : null}
+              </div>
+              <div className="cinema__meta">
+                <h3 id="cinema-title">{currentCinemaVideo ? currentCinemaVideo.title[lang] : "Video"}</h3>
+                <a
+                  className="btn btn--ghost btn--sm"
+                  id="cinema-link"
+                  href={
+                    currentCinemaVideo?.isDemo
+                      ? links.docsFormify
+                      : currentCinemaVideo
+                      ? driveView(currentCinemaVideo.driveId)
+                      : "#"
+                  }
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span>
+                    {currentCinemaVideo?.isDemo ? t("modal.openLive", lang) : t("modal.openDrive", lang)}
+                  </span>
+                  <ActionIcon name="arrow" size={14} />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* ============================== LIGHTBOX (BOUNDED EXPANDING SHOWCASE BOX) ============================== */}
+      <AnimatePresence>
+        {lightboxState ? (
+          <motion.div
+            key="lightbox-overlay"
+            className="modal-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxState(null);
+            }}
+          >
+            <motion.div
+              className="lightbox__panel lightbox__panel--card"
+              initial={{ opacity: 0, scale: 0.84, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.88, y: 14 }}
+              transition={{ type: "spring", stiffness: 360, damping: 28 }}
             >
-              <ActionIcon name="chevronRight" size={20} />
-            </button>
-          </div>
-          <div className="lightbox__meta">
-            <div>
-              <p className="kicker" id="lightbox-cat">
-                {lightboxState?.type === "posts"
-                  ? currentLightboxItem?.category[lang]
-                  : "Docs Formify"}
-              </p>
-              <h3 id="lightbox-title">{currentLightboxItem?.title[lang] || ""}</h3>
-              <p className="lightbox__desc" id="lightbox-desc">
-                {lightboxState?.type === "posts"
-                  ? currentLightboxItem?.summary[lang]
-                  : t("projects.docs.desc", lang)}
-              </p>
-            </div>
-            <a
-              className="btn btn--ghost btn--sm"
-              id="lightbox-link"
-              href={
-                lightboxState?.type === "posts" && currentLightboxItem
-                  ? driveView(currentLightboxItem.driveId)
-                  : links.docsFormify
-              }
-              target="_blank"
-              rel="noopener"
-            >
-              <span id="lightbox-link-label">
-                {lightboxState?.type === "posts"
-                  ? t("modal.openOriginal", lang)
-                  : t("modal.openLive", lang)}
-              </span>
-              <ActionIcon name="arrow" size={14} />
-            </a>
-          </div>
-        </div>
-      </dialog>
+              <div className="lightbox__bar">
+                <span className="mono lightbox__counter" id="lightbox-counter">
+                  {`${lightboxState.index + 1} / ${lightboxState.items.length}`}
+                </span>
+                <button
+                  className="modal-close-pill"
+                  type="button"
+                  data-cursor="Close"
+                  aria-label={t("modal.close", lang)}
+                  onClick={() => setLightboxState(null)}
+                >
+                  <span>{t("modal.close", lang)}</span>
+                  <ActionIcon name="x" size={16} />
+                </button>
+              </div>
+              <div
+                className="lightbox__stage"
+                id="lightbox-stage"
+                onPointerDown={(e) => {
+                  dragStartXRef.current = e.clientX;
+                }}
+                onPointerUp={(e) => {
+                  if (dragStartXRef.current === null || !lightboxState) return;
+                  const diff = e.clientX - dragStartXRef.current;
+                  dragStartXRef.current = null;
+                  if (Math.abs(diff) > 42) {
+                    setLightboxState((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            index:
+                              diff < 0
+                                ? (prev.index + 1) % prev.items.length
+                                : (prev.index - 1 + prev.items.length) % prev.items.length,
+                          }
+                        : null
+                    );
+                  }
+                }}
+              >
+                <button
+                  className="lightbox__nav lightbox__nav--prev"
+                  type="button"
+                  data-cursor="Prev"
+                  aria-label={t("modal.prev", lang)}
+                  onClick={() =>
+                    setLightboxState((prev) =>
+                      prev
+                        ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+                        : null
+                    )
+                  }
+                >
+                  <ActionIcon name="chevronLeft" size={20} />
+                </button>
+                {currentLightboxItem ? (
+                  <motion.img
+                    key={currentLightboxItem.image}
+                    id="lightbox-img"
+                    src={asset(currentLightboxItem.image)}
+                    alt={`${currentLightboxItem.title[lang]} — Ved Mangukiya`}
+                    width="1200"
+                    height="1200"
+                    decoding="async"
+                    initial={{ opacity: 0.4, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.22 }}
+                  />
+                ) : null}
+                <button
+                  className="lightbox__nav lightbox__nav--next"
+                  type="button"
+                  data-cursor="Next"
+                  aria-label={t("modal.next", lang)}
+                  onClick={() =>
+                    setLightboxState((prev) =>
+                      prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                    )
+                  }
+                >
+                  <ActionIcon name="chevronRight" size={20} />
+                </button>
+              </div>
+              <div className="lightbox__meta">
+                <div>
+                  <p className="kicker" id="lightbox-cat">
+                    {lightboxState?.type === "posts"
+                      ? currentLightboxItem?.category[lang]
+                      : "Docs Formify"}
+                  </p>
+                  <h3 id="lightbox-title">{currentLightboxItem?.title[lang] || ""}</h3>
+                  <p className="lightbox__desc" id="lightbox-desc">
+                    {lightboxState?.type === "posts"
+                      ? currentLightboxItem?.summary[lang]
+                      : t("projects.docs.desc", lang)}
+                  </p>
+                </div>
+                <a
+                  className="btn btn--primary btn--sm"
+                  id="lightbox-link"
+                  href={
+                    lightboxState?.type === "posts" && currentLightboxItem
+                      ? driveView(currentLightboxItem.driveId)
+                      : links.docsFormify
+                  }
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span id="lightbox-link-label">
+                    {lightboxState?.type === "posts"
+                      ? t("modal.openOriginal", lang)
+                      : t("modal.openLive", lang)}
+                  </span>
+                  <ActionIcon name="arrow" size={14} />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div className={`toast ${toastMsg ? "is-visible" : ""}`} id="toast" role="status" aria-live="polite">
         {toastMsg}

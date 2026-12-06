@@ -4601,15 +4601,33 @@ body {
 }
 
 @media (min-width: 760px) {
-  .video-grid--rail,
-  .post-grid--rail {
+  .video-grid--rail {
     grid-auto-columns: calc((100% - 28px) / 3) !important;
   }
+
+  /* On PC desktop: clean 3x2 grid for edited posts & Docs Formify screens (NO horizontal scrolling!) */
+  .post-grid--rail,
   .screens--rail {
-    grid-auto-columns: calc((100% - 28px) / 3) !important;
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-columns: auto !important;
+    gap: 16px !important;
+    overflow: visible !important;
+    padding: 4px 0 0 !important;
   }
+
+  .post-grid--rail .post-card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rail-arrows--mobile-only .rail-arrow,
+  .video-carousel-meta--mobile-only,
+  .screens-block__ctrls {
+    display: none !important;
+  }
+
   .video-carousel-meta {
-    display: flex !important;
+    display: flex;
   }
 }
 
@@ -4617,6 +4635,166 @@ body {
 .post-grid--rail .post-card,
 .screens--rail .screen {
   scroll-snap-align: start;
+}
+
+/* Bounded Lightbox & Cinema Overlay below GlassCursor (z-index: 110 < 120) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 28px);
+  background: rgba(28, 25, 23, 0.54);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.modal-overlay .modal__panel {
+  width: min(92vw, 460px);
+  height: min(86dvh, 780px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.72);
+}
+
+.modal-overlay .lightbox__panel--card {
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 760px);
+  max-height: min(86dvh, 720px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: 24px;
+  background: #fffdf8;
+  color: var(--text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 32px 84px -24px rgba(28, 25, 23, 0.5);
+}
+
+.lightbox__panel--card .lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  height: auto;
+  border-bottom: 1px solid var(--line);
+  background: #faf4e8;
+}
+
+.lightbox__counter {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.modal-close-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), transform 0.16s var(--ease);
+}
+
+.modal-overlay .modal__panel .modal-close-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+@media (hover: hover) {
+  .modal-close-pill:hover {
+    background: var(--text);
+    color: #fffdf8;
+    border-color: var(--text);
+  }
+  .modal-overlay .modal__panel .modal-close-pill:hover {
+    background: #ffffff;
+    color: #0f172a;
+  }
+}
+
+.lightbox__panel--card .lightbox__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  max-height: 52dvh;
+  padding: 16px 56px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, #ffffff 0%, #f4ecdc 100%);
+  overflow: hidden;
+}
+
+.lightbox__panel--card .lightbox__stage img {
+  max-width: 100%;
+  max-height: calc(52dvh - 32px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px -14px rgba(28, 25, 23, 0.28);
+}
+
+.lightbox__panel--card .lightbox__nav {
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: 0 6px 18px -6px rgba(28, 25, 23, 0.22);
+}
+
+.lightbox__panel--card .lightbox__nav--prev {
+  left: 12px;
+}
+
+.lightbox__panel--card .lightbox__nav--next {
+  right: 12px;
+}
+
+.lightbox__panel--card .lightbox__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.lightbox__panel--card .lightbox__meta h3 {
+  font-family: var(--font-editorial);
+  font-size: 18px;
+  color: var(--text);
+  margin: 2px 0 4px;
+}
+
+.lightbox__panel--card .lightbox__desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+@media (max-width: 639px) {
+  .lightbox__panel--card .lightbox__stage {
+    padding: 12px 14px;
+    max-height: 46dvh;
+  }
+  .lightbox__panel--card .lightbox__stage img {
+    max-height: calc(46dvh - 24px);
+  }
 }
 
 /* Keep hero 3D crystal comfortably proportioned in generous margin box (zero edge clipping) */
