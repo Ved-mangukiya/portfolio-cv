@@ -100,38 +100,47 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
+function ChapterWatermarkScrubbed({ numPart }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const wmX = useTransform(scrollYProgress, [0, 1], [32, -32]);
+  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
+
+  return (
+    <span ref={ref} className="section__watermark-anchor" aria-hidden="true">
+      <motion.span className="section__watermark" style={{ x: wmX, scale: wmScale }}>
+        {numPart}
+      </motion.span>
+    </span>
+  );
+}
+
 export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null }) {
-  const headRef = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
+  const { reduceMotion, isMobile } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
   const numPart = match ? match[1] : null;
   const labelPart = match ? match[2] : eyebrow;
 
-  const { scrollYProgress } = useScroll({
-    target: headRef,
-    offset: ["start end", "end start"],
-  });
-  const wmX = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
-
   return (
     <motion.header
-      ref={headRef}
       className="section__head"
       id={id}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
     >
       {numPart ? (
-        <motion.span
-          className="section__watermark"
-          style={reduceMotion ? undefined : { x: wmX, scale: wmScale }}
-          aria-hidden="true"
-        >
-          {numPart}
-        </motion.span>
+        reduceMotion || isMobile ? (
+          <span className="section__watermark" aria-hidden="true">
+            {numPart}
+          </span>
+        ) : (
+          <ChapterWatermarkScrubbed numPart={numPart} />
+        )
       ) : null}
       <p className="eyebrow">
           {numPart ? (
@@ -213,21 +222,16 @@ export function CinemaShutter({
   );
 }
 
-/**
- * Scroll-Scrubbed 3D Product-Stage Tilt-Up for Docs Formify Browser Frame (Apple product-style pitch).
- */
-export function ScrollTiltStage({ className = "", children }) {
+function TiltStageScrubbed({ className = "", children }) {
   const ref = useRef(null);
-  const { reduceMotion, isMobile } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 92%", "center 55%"],
   });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [isMobile ? 8 : 14, 0]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
 
-  if (reduceMotion) return <div className={className}>{children}</div>;
   return (
     <div ref={ref} style={{ perspective: 1100 }} className={className}>
       <motion.div style={{ rotateX, scale, y, transformOrigin: "center bottom" }}>
@@ -238,39 +242,44 @@ export function ScrollTiltStage({ className = "", children }) {
 }
 
 /**
- * Scroll-Scrubbed Word-by-Word Ink Reveal (faded archival pencil -> sharp editorial charcoal).
+ * Scroll-Scrubbed 3D Product-Stage Tilt-Up on desktop; lightweight whileInView entrance on mobile.
  */
-export function ScrollInkText({ text, className = "" }) {
-  const ref = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 94%", "end 76%"],
-  });
-  const words = String(text || "").split(" ");
-
-  if (reduceMotion) return <p className={className}>{text}</p>;
-  return (
-    <p ref={ref} className={className}>
-      {words.map((word, i) => {
-        const start = i / Math.max(1, words.length);
-        const end = Math.min(1, start + 1 / Math.max(1, words.length));
-        return (
-          <InkWord key={i} progress={scrollYProgress} range={[start, end]}>
-            {word}
-          </InkWord>
-        );
-      })}
-    </p>
-  );
+export function ScrollTiltStage({ className = "", children }) {
+  const { reduceMotion, isMobile } = usePerformanceTier();
+  if (reduceMotion) return <div className={className}>{children}</div>;
+  if (isMobile) {
+    return (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0.55, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+  return <TiltStageScrubbed className={className}>{children}</TiltStageScrubbed>;
 }
 
-function InkWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.38, 1]);
+/**
+ * Single crisp GPU text reveal (replaces 45 per-word scroll transform subscriptions).
+ */
+export function ScrollInkText({ text, className = "" }) {
+  const { reduceMotion } = usePerformanceTier();
+  if (reduceMotion) return <p className={className}>{text}</p>;
+
   return (
-    <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
-      {children}
-    </motion.span>
+    <motion.p
+      className={className}
+      initial={{ opacity: 0.35, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {text}
+    </motion.p>
   );
 }
 

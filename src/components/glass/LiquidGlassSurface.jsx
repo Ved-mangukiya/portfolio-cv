@@ -56,6 +56,7 @@ export function LiquidGlassSurface({
 }) {
   const [filterId] = useState(() => `lg-opt-${++opticalSeq}`);
   const hostRef = useRef(null);
+  const rectRef = useRef(null);
   const { isTouch, reduceMotion, isChromiumDesktop } = usePerformanceTier();
   const [box, setBox] = useState({ w: 0, h: 0 });
   const canRefract = refract && !iframeSafe && isChromiumDesktop;
@@ -96,10 +97,19 @@ export function LiquidGlassSurface({
     });
   }, [canRefract, box.w, box.h, radius]);
 
+  const handleEnter = (e) => {
+    const el = hostRef.current;
+    if (el && !isTouch && !reduceMotion) {
+      rectRef.current = el.getBoundingClientRect();
+    }
+    rest.onPointerEnter?.(e);
+  };
+
   const handleMove = (e) => {
     const el = hostRef.current;
     if (el && !isTouch && !reduceMotion) {
-      const rect = el.getBoundingClientRect();
+      const rect = rectRef.current || el.getBoundingClientRect();
+      rectRef.current = rect;
       if (rect.width > 0 && rect.height > 0) {
         const px = ((e.clientX - rect.left) / rect.width) * 100;
         const py = ((e.clientY - rect.top) / rect.height) * 100;
@@ -111,6 +121,7 @@ export function LiquidGlassSurface({
   };
 
   const handleLeave = (e) => {
+    rectRef.current = null;
     const el = hostRef.current;
     if (el) {
       el.style.setProperty("--lg-mx", "28%");
@@ -132,6 +143,7 @@ export function LiquidGlassSurface({
       ref={hostRef}
       className={`lg-surface lg-surface--${variant} ${dispUrl ? "lg-surface--optical" : ""} ${className}`.trim()}
       style={mergedStyle}
+      onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       {...rest}

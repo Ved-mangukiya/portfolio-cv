@@ -5,7 +5,7 @@ import { githubRepoCount, githubRepos, githubUsername, links } from "../../confi
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playHeatmapTone, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const YEAR_FILTERS = [
@@ -63,7 +63,13 @@ export function GithubShowcase({ lang }) {
       // Combine 2024-2026 cleanly: start from first active month so no blank 2024 padding dominates, end at last real activity/today
       const firstCommitIdx = sorted.findIndex((d) => d.count > 0 && d.date >= "2024-01-01");
       let startDate = firstCommitIdx >= 0 ? sorted[firstCommitIdx].date.slice(0, 7) + "-01" : "2024-01-01";
-      const lastCommitIdx = sorted.findLastIndex((d) => d.count > 0);
+      let lastCommitIdx = -1;
+      for (let i = sorted.length - 1; i >= 0; i -= 1) {
+        if (sorted[i].count > 0) {
+          lastCommitIdx = i;
+          break;
+        }
+      }
       const todayIso = new Date().toISOString().slice(0, 10);
       const endDate =
         lastCommitIdx >= 0 && sorted[lastCommitIdx].date > todayIso
@@ -217,7 +223,7 @@ export function GithubShowcase({ lang }) {
                 rel="noopener"
                 data-cursor="GitHub"
                 onClick={playTap}
-                onPointerEnter={playHover}
+                onPointerEnter={() => playHeatmapTone(3)}
               >
                 <span>{t("projects.gh.viewProfile", lang)}</span>
                 <ActionIcon name="arrow" size={14} />
@@ -279,7 +285,7 @@ export function GithubShowcase({ lang }) {
                         data-count={day.count}
                         aria-label={formatTip(day.count, day.date)}
                         onMouseEnter={() => {
-                          playHover();
+                          playHeatmapTone(day.level);
                           setTipText(formatTip(day.count, day.date));
                         }}
                         onFocus={() => setTipText(formatTip(day.count, day.date))}
@@ -390,7 +396,7 @@ export function GithubShowcase({ lang }) {
                     rel="noopener"
                     data-cursor="Repo"
                     onClick={playTap}
-                    onPointerEnter={playHover}
+                    onPointerEnter={() => playHeatmapTone(2)}
                   >
                     <span>{t("projects.gh.code", lang)}</span>
                     <ActionIcon name="arrow" size={13} />

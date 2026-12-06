@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { playHover, playSignature } from "../../utils/feedbackEngine";
 
@@ -72,11 +72,21 @@ const STROKES = [
 
 /**
  * Live stroke-by-stroke fountain-pen signature faithfully traced from Ved's digital signature ("Ved. M..").
- * Supports compact static mode for PrintCV footer.
+ * Auto-plays fountain-pen ink audio when scrolled into view + supports tap-to-replay.
  */
 export function VedSignature({ compact = false, className = "", lang = "en" }) {
   const [replayCount, setReplayCount] = useState(0);
+  const sigRef = useRef(null);
+  const playedAutoRef = useRef(false);
+  const inView = useInView(sigRef, { once: true, amount: 0.45 });
   const { reduceMotion } = usePerformanceTier();
+
+  useEffect(() => {
+    if (!compact && inView && !reduceMotion && !playedAutoRef.current) {
+      playedAutoRef.current = true;
+      playSignature();
+    }
+  }, [compact, inView, reduceMotion]);
 
   if (compact) {
     return (
@@ -103,17 +113,17 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
   }
 
   return (
-    <div className={`ved-signature ${className}`.trim()}>
+    <div ref={sigRef} className={`ved-signature ${className}`.trim()}>
       <button
         type="button"
         className="ved-signature__btn"
         data-cursor="Sign"
         aria-label={lang === "gu" ? "Ved ની સહી ફરી જુઓ" : "Replay Ved's handwritten signature"}
+        onPointerEnter={playHover}
         onClick={() => {
           setReplayCount((c) => c + 1);
           playSignature();
         }}
-        onPointerEnter={playHover}
       >
         <svg key={replayCount} viewBox="0 0 600 300" width="210" height="105" fill="none">
           {STROKES.map((s, idx) =>

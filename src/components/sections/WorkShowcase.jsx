@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   asset,
   driveEmbed,
@@ -15,7 +15,7 @@ import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
 import { HandDoodle } from "../motion/HandDoodle";
-import { playCarouselSnap, playHover, playModalOpen, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playCarouselSnap, playHover, playModalOpen, playSwitch, playVideoStart } from "../../utils/feedbackEngine";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -103,7 +103,7 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
-  const { isTouch, isMobile, reduceMotion } = usePerformanceTier();
+  const { isTouch, isMobile } = usePerformanceTier();
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
@@ -112,13 +112,6 @@ export function WorkShowcase({
   const sectionRef = useRef(null);
   const frameTimerRef = useRef(0);
   const scrollRafRef = useRef(0);
-
-  const { scrollYProgress: workScroll } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const topRowDriftX = useTransform(workScroll, [0, 1], [-14, 14]);
-  const botRowDriftX = useTransform(workScroll, [0, 1], [14, -14]);
 
   useEffect(() => {
     return () => {
@@ -181,7 +174,7 @@ export function WorkShowcase({
       onOpenCinema(id);
       return;
     }
-    playTap();
+    playVideoStart();
     window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(id);
     setLoadedVideoId(null);
@@ -514,12 +507,10 @@ export function WorkShowcase({
                 {posts.map((post, index) => {
                   const title = post.title[lang] || post.title.en;
                   const isLandscape = post.ratio === "landscape";
-                  const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? topRowDriftX : botRowDriftX) : undefined;
                   return (
                     <motion.article
                       key={post.id}
-                      className="post-card lg-surface lg-surface--card"
-                      style={rowDrift ? { x: rowDrift } : undefined}
+                      className={`post-card lg-surface lg-surface--card ${index % 3 === 1 ? "post-card--center" : ""}`.trim()}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       whileTap={{ scale: 0.98 }}

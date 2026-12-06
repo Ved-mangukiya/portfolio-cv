@@ -32,12 +32,15 @@ import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
 import { VedSignature } from "./components/brand/VedSignature";
 import { HandDoodle } from "./components/motion/HandDoodle";
+import { ScrollRuler } from "./components/motion/ScrollRuler";
 import {
+  initScrollSoundEngine,
   isSfxEnabled,
   playChapterTick,
   playHover,
   playModalClose,
   playModalOpen,
+  playPuckHover,
   playSuccess,
   playSwitch,
   playTap,
@@ -161,18 +164,15 @@ export default function App() {
   const [lightboxState, setLightboxState] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
   const [printBusy, setPrintBusy] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeChapter, setActiveChapter] = useState("00 · COVER");
   const [copyFeedback, setCopyFeedback] = useState(false);
   const [suratClock, setSuratClock] = useState(formatSuratClock);
-  const [scrollPct, setScrollPct] = useState(0);
   const [sfxOn, setSfxOn] = useState(isSfxEnabled);
   const hasInteractedScrollRef = useRef(false);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
-  const rulerPlayheadY = useTransform(scrollYProgress, [0, 1], [0, 128]);
 
   // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
@@ -182,9 +182,9 @@ export default function App() {
   const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   const siteRef = useRef(null);
+  const headerElRef = useRef(null);
   const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
-  const screensRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
   const copyTimerRef = useRef(0);
@@ -207,15 +207,7 @@ export default function App() {
   const aiStage2Op = useTransform(aiSignalRaw, [0.22, 0.55], [0.7, 1]);
   const aiStage2Y = useTransform(aiSignalRaw, [0.22, 0.55], [12, 0]);
   const aiStage3Op = useTransform(aiSignalRaw, [0.5, 0.85], [0.7, 1]);
-  const aiStage3Y = useTransform(aiSignalRaw, [0.5, 0.85], [14, 0]);
   const aiBadgeScale = useTransform(aiSignalRaw, [0.78, 0.92, 1], [1, 1.07, 1]);
-
-  const { scrollYProgress: screensScroll } = useScroll({
-    target: screensRef,
-    offset: ["start end", "end start"],
-  });
-  const screenTopDriftX = useTransform(screensScroll, [0, 1], [-14, 14]);
-  const screenBotDriftX = useTransform(screensScroll, [0, 1], [14, -14]);
 
   const year = new Date().getFullYear();
 
@@ -225,35 +217,34 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
   }, []);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const pct = Math.round(latest * 100);
-    setScrollPct((prev) => (prev === pct ? prev : pct));
-  });
-
   useEffect(() => {
     const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
     const unsub = subscribeSfx(setSfxOn);
     const cleanupAudio = primeAudioOnGesture();
+    const cleanupScrollSound = initScrollSoundEngine();
     return () => {
       window.clearInterval(id);
       window.clearTimeout(copyTimerRef.current);
       unsub();
       cleanupAudio();
+      cleanupScrollSound();
     };
   }, []);
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    // Auto-hide header on mobile downward scroll (>100px) to reclaim viewport space
+    // Auto-hide header on mobile downward scroll (>100px) via DOM classList (zero React re-renders)
+    const header = headerElRef.current || document.getElementById("site-header");
+    if (header && headerElRef.current !== header) headerElRef.current = header;
     if (isMobile) {
       const goingDown = y > lastScrollYRef.current + 6;
       const goingUp = y < lastScrollYRef.current - 6;
       if (y > 100 && goingDown) {
-        setHeaderHidden(true);
+        header?.classList.add("site-header--hidden");
       } else if (y < 60 || goingUp) {
-        setHeaderHidden(false);
+        header?.classList.remove("site-header--hidden");
       }
-    } else if (headerHidden) {
-      setHeaderHidden(false);
+    } else {
+      header?.classList.remove("site-header--hidden");
     }
     lastScrollYRef.current = y;
   });
@@ -269,7 +260,7 @@ export default function App() {
             if (ch) {
               setActiveChapter((prev) => {
                 if (prev !== ch.tag) {
-                  if (hasInteractedScrollRef.current) playChapterTick();
+                  if (hasInteractedScrollRef.current && window.scrollY > 80) playChapterTick();
                   hasInteractedScrollRef.current = true;
                   return ch.tag;
                 }
@@ -489,16 +480,7 @@ export default function App() {
 
       {/* Premiere-style floating timeline chapter pill + hairline progress bar + desktop ruler rail */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
-      <aside className="scroll-ruler" aria-hidden="true">
-        <div className="scroll-ruler__track">
-          <div className="scroll-ruler__ticks" />
-          <motion.span
-            className="scroll-ruler__playhead"
-            style={reduceMotion ? undefined : { y: rulerPlayheadY }}
-          />
-        </div>
-        <span className="scroll-ruler__pct mono">{String(scrollPct).padStart(2, "0")}%</span>
-      </aside>
+      <ScrollRuler scrollYProgress={scrollYProgress} reduceMotion={reduceMotion} />
       <div className="chapter-pill" aria-hidden="true">
         <span className="chapter-pill__dot" />
         <AnimatePresence mode="wait">
@@ -522,11 +504,10 @@ export default function App() {
 
         <LiquidGlassSurface
           as="header"
+          id="site-header"
           variant="bar"
           iframeSafe
-          className={`site-header glass-surface glass-surface--bar ${
-            headerHidden ? "site-header--hidden" : ""
-          }`}
+          className="site-header glass-surface glass-surface--bar"
         >
           <div className="container header__inner">
             <a
@@ -915,13 +896,13 @@ export default function App() {
                         <span className="ai-stage__sub">{t("ai.stage1Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="ai-list">
-                        {aiTools.map((tool) => (
+                        {aiTools.map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${tool.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -945,13 +926,13 @@ export default function App() {
                         <span className="ai-stage__sub">{t("ai.stage2Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="ide-list">
-                        {aiIdes.map((ide) => (
+                        {aiIdes.map((ide, index) => (
                           <motion.li
                             key={ide.name}
                             className="ai-puck"
                             style={{ "--brand": ide.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${ide.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -965,23 +946,23 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (identical .ai-puck framing as 01 & 02) */}
+                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (zero independent Y so L-seam never cracks) */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
-                      style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
+                      style={reduceMotion ? undefined : { opacity: aiStage3Op }}
                     >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="tool-list">
-                        {tools.slice(0, 6).map((tool) => (
+                        {tools.slice(0, 6).map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -1001,18 +982,18 @@ export default function App() {
                         fill="none"
                         aria-hidden="true"
                       >
-                        <path d="M 18 0 L 18 18 L 0 18 A 18 18 0 0 0 18 0 Z" fill="#fffdf8" />
-                        <path d="M 18 0 A 18 18 0 0 1 0 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                        <path d="M 18 0 A 18 18 0 0 1 0 18 L 18 18 Z" fill="#fffdf8" />
+                        <path d="M 17.5 0 A 17.5 17.5 0 0 1 0 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
                       </svg>
                     </motion.div>
 
                     {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): 8 tools in 4x2 grid */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-base"
-                      initial={reduceMotion ? false : { opacity: 0.65, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
+                      initial={reduceMotion ? false : { opacity: 0.7 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true, amount: 0.1 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="ai-stage__head ai-stage__head--base">
                         <span className="mono ai-stage__sub-kicker">
@@ -1023,13 +1004,13 @@ export default function App() {
                         </span>
                       </div>
                       <ul className="ai-puck-grid ai-puck-grid--base" id="tool-list-ext">
-                        {tools.slice(6).map((tool) => (
+                        {tools.slice(6).map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className={`ai-puck__icon ${tool.dual ? "ai-puck__icon--dual" : ""}`}>
                               {tool.dual ? (
@@ -1247,7 +1228,7 @@ export default function App() {
                 </ScrollTiltStage>
               </LiquidGlassSurface>
 
-              <div className="screens-block" ref={screensRef}>
+              <div className="screens-block">
                 <div className="screens-block__head">
                   <h3>{t("projects.docs.screens", lang)}</h3>
                   <span className="mono muted screens-block__hint">
@@ -1255,13 +1236,10 @@ export default function App() {
                   </span>
                 </div>
                 <div className="screens screens--rail" id="screens-grid">
-                  {webScreens.map((screen, index) => {
-                    const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? screenTopDriftX : screenBotDriftX) : undefined;
-                    return (
+                  {webScreens.map((screen, index) => (
                     <motion.figure
-                      className="screen"
+                      className={`screen ${index % 3 === 1 ? "screen--center" : ""}`}
                       key={screen.image}
-                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       whileTap={{ scale: 0.98 }}
@@ -1290,8 +1268,7 @@ export default function App() {
                         />
                       </button>
                     </motion.figure>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
 
@@ -1429,8 +1406,8 @@ export default function App() {
                     fill="none"
                     aria-hidden="true"
                   >
-                    <path d="M 0 0 L 0 18 L 18 18 A 18 18 0 0 1 0 0 Z" fill="#fffdf8" />
-                    <path d="M 0 0 A 18 18 0 0 0 18 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                    <path d="M 0 0 A 18 18 0 0 0 18 18 L 0 18 Z" fill="#fffdf8" />
+                    <path d="M 0.5 0 A 17.5 17.5 0 0 0 18 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
                   </svg>
                 </LiquidGlassSurface>
 
@@ -1553,7 +1530,6 @@ export default function App() {
 
                   <div className="contact__sig-row">
                     <VedSignature lang={lang} />
-                    <HandDoodle variant="sparkle" color="var(--ink-coral)" className="contact__sparkle" />
                   </div>
 
                   <div className="contact__links">
@@ -1959,7 +1935,7 @@ export default function App() {
       </div>
 
       <Suspense fallback={null}>
-        <PrintCV />
+        <PrintCV lang={lang} />
       </Suspense>
     </MotionConfig>
   );

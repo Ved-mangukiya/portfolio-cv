@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T15:04:28.794Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `ad517c3` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T15:22:31.814Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `fbee04e` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -26,7 +26,11 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `10.63s`)**: `dist/index.html` `2.67 kB`, `dist/assets/index-AXKpgQMS.css` `92.60 kB` (`19.22 kB` gzip), `dist/assets/index-CuV-Mg24.js` `170.63 kB` (`50.93 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-mJaiDco6.js` `48.54 kB`, `dist/assets/HeroGlassCanvas-D9TGaX6_.js` `27.38 kB`, `dist/assets/PrintCV-hxIXNTAH.js` `9.31 kB`
+- **Latest Performance, Visual & Audio Upgrades (v5)**:
+  - **Zero Scroll React Re-Renders**: Moved percentage counter to standalone DOM-ref `<ScrollRuler />`, moved mobile header hide/show to `#site-header` `classList.toggle`, cached `LiquidGlassSurface` `getBoundingClientRect()` on `pointerenter`, isolated mobile `ScrollStack` away from desktop `useScroll` hooks, and simplified `ScrollInkText` from 45 per-word scroll transforms to 1 GPU `motion.p` reveal.
+  - **Close-Up Visual Fixes**: Unclamped `.ai-verified-oval` (`max-width: none !important`) with symmetrical `viewBox="0 0 200 60"` path; removed `y` motion from `.ai-stage--deliver-arm` / `.ai-stage--deliver-base`, set `overflow: visible` + `:not(.elbow-fillet)` on `.lg-surface--card`, and unified SVG concave fillet `sweep-flag` directions on both L-seams (`#ai` Mirrored-`┘` and `#background` Left-`└`); replaced Google Veo icon with colorful V-ribbon mark (`public/logos/google-veo.svg`).
+  - **Studio Web Audio & Live Print CV**: Added shared `DynamicsCompressorNode`, pre-baked single noise buffer, pentatonic `playPuckHover`, `playHeatmapTone`, `playVideoStart`, auto-playing `VedSignature` ink scratch on `useInView`, and velocity-reactive scroll SFX (`initScrollSoundEngine`); converted `PrintCV.jsx` to 100% live data-driven output (`lang`, `portfolioData`, `i18n`, `githubRepos` `2×2`, live GitHub contribution stats); removed `findLastIndex` for ES2020 safety and pruned dead CSS rules/keyframes + redundant `Instrument Serif` Google Font link.
+- **Latest Vite Build Output (`vite build` in `1.98s`)**: `dist/index.html` `2.64 kB`, `dist/assets/index-DYshdF5v.css` `89.91 kB` (`18.70 kB` gzip), `dist/assets/index-TDfWzhAf.js` `174.20 kB` (`51.84 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-fyF1hRoa.js` `48.61 kB`, `dist/assets/HeroGlassCanvas-D21QMido.js` `27.38 kB`, `dist/assets/rolldown-runtime-BLXQ4ufn.js` `0.77 kB`, `dist/assets/PrintCV-Cfk_52yG.js` `0.12 kB`
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `1096` daily entries across 3 years (`2024`: `5`, `2025`: `274`, `2026`: `372`, live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya`).
 
 ### Public Assets (`public/`)
@@ -160,7 +164,7 @@ export default defineConfig({
 
 ````
 
-### File: `index.html` (49 lines, 2316 bytes)
+### File: `index.html` (49 lines, 2283 bytes)
 
 ````html
 <!doctype html>
@@ -190,7 +194,7 @@ export default defineConfig({
     <link rel="dns-prefetch" href="https://drive.google.com" />
     <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -1118,18 +1122,26 @@ export function usePerformanceTier() {
 
 ````
 
-### File: `src/utils/feedbackEngine.js` (207 lines, 6113 bytes)
+### File: `src/utils/feedbackEngine.js` (392 lines, 12488 bytes)
 
 ````javascript
 /**
- * Zero-dependency Procedural Web Audio Synthesizer & Cross-Platform Haptic Engine.
- * Synthesizes subtle tactile hardware ticks, ceramic switch pops, warm swells & fountain-pen grain.
+ * Studio-Grade Procedural Web Audio Synthesizer & Cross-Platform Haptic Engine.
+ * - Master DynamicsCompressorNode limiter + high-clarity hardware gain staging (0.10 - 0.28).
+ * - Pre-baked reusable 1.0s noise buffer (zero runtime GC allocation).
+ * - Pure ref-based velocity-reactive scroll audio (low / mid / fast flick) + zero React state.
  */
 
 const STORAGE_KEY = "vm-sfx";
+const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
 let ctx = null;
+let masterGain = null;
+let compressor = null;
+let noiseBuffer = null;
 let lastHoverAt = 0;
-let listeners = new Set();
+let lastPuckAt = 0;
+const listeners = new Set();
 let enabled = readInitialEnabled();
 
 function readInitialEnabled() {
@@ -1142,23 +1154,46 @@ function readInitialEnabled() {
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function getContext() {
+function getBus() {
   if (typeof window === "undefined" || !enabled) return null;
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
+    compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+    compressor.knee.setValueAtTime(18, ctx.currentTime);
+    compressor.ratio.setValueAtTime(4, ctx.currentTime);
+    compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+    compressor.release.setValueAtTime(0.16, ctx.currentTime);
+
+    masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.85, ctx.currentTime);
+    masterGain.connect(compressor);
+    compressor.connect(ctx.destination);
+
+    // Pre-bake 1.0s warm pink/white grain buffer once per session
+    const len = ctx.sampleRate;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0;
+    for (let i = 0; i < len; i += 1) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.86 * b0 + 0.14 * white;
+      data[i] = b0 * 1.8;
+    }
+    noiseBuffer = buf;
   }
   if (ctx.state === "suspended") {
     ctx.resume().catch(() => {});
   }
-  return ctx;
+  return { ctx, dest: masterGain };
 }
 
 export function primeAudioOnGesture() {
   if (typeof window === "undefined") return () => {};
   const wake = () => {
-    if (enabled) getContext();
+    if (enabled) getBus();
   };
   window.addEventListener("pointerdown", wake, { once: true, passive: true });
   window.addEventListener("keydown", wake, { once: true, passive: true });
@@ -1178,7 +1213,7 @@ export function setSfxEnabled(next) {
     localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
   } catch {}
   if (enabled) {
-    getContext();
+    getBus();
     playSwitch();
   }
   listeners.forEach((cb) => cb(enabled));
@@ -1201,11 +1236,12 @@ function playTone({
   freqStart = 440,
   freqEnd = 440,
   duration = 0.06,
-  gain = 0.06,
+  gain = 0.14,
   delay = 0,
 }) {
-  const c = getContext();
-  if (!c) return;
+  const bus = getBus();
+  if (!bus) return;
+  const { ctx: c, dest } = bus;
   const now = c.currentTime + delay;
   const osc = c.createOscillator();
   const amp = c.createGain();
@@ -1215,12 +1251,44 @@ function playTone({
     osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + duration);
   }
   amp.gain.setValueAtTime(0.0001, now);
-  amp.gain.exponentialRampToValueAtTime(gain, now + Math.min(0.006, duration * 0.2));
+  amp.gain.exponentialRampToValueAtTime(gain, now + Math.min(0.005, duration * 0.2));
   amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.connect(amp);
-  amp.connect(c.destination);
+  amp.connect(dest);
   osc.start(now);
-  osc.stop(now + duration + 0.01);
+  osc.stop(now + duration + 0.015);
+}
+
+function playNoiseBurst({
+  freqStart = 1800,
+  freqEnd = 1800,
+  q = 2.5,
+  duration = 0.06,
+  gain = 0.12,
+  delay = 0,
+}) {
+  const bus = getBus();
+  if (!bus || !noiseBuffer) return;
+  const { ctx: c, dest } = bus;
+  const now = c.currentTime + delay;
+  const src = c.createBufferSource();
+  src.buffer = noiseBuffer;
+  const bp = c.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.setValueAtTime(freqStart, now);
+  if (freqEnd !== freqStart) {
+    bp.frequency.exponentialRampToValueAtTime(Math.max(100, freqEnd), now + duration);
+  }
+  bp.Q.setValueAtTime(q, now);
+  const amp = c.createGain();
+  amp.gain.setValueAtTime(0.0001, now);
+  amp.gain.exponentialRampToValueAtTime(gain, now + Math.min(0.01, duration * 0.25));
+  amp.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  src.connect(bp);
+  bp.connect(amp);
+  amp.connect(dest);
+  const offset = Math.random() * Math.max(0.05, 0.9 - duration);
+  src.start(now, offset, duration + 0.02);
 }
 
 export function playHover() {
@@ -1228,104 +1296,225 @@ export function playHover() {
   const now = performance.now();
   if (now - lastHoverAt < 45) return;
   lastHoverAt = now;
-  const c = getContext();
-  if (!c) return;
+  const bus = getBus();
+  if (!bus) return;
+  const { ctx: c, dest } = bus;
   const t = c.currentTime;
   const osc = c.createOscillator();
   const bp = c.createBiquadFilter();
   const amp = c.createGain();
   osc.type = "triangle";
-  osc.frequency.setValueAtTime(2600, t);
+  osc.frequency.setValueAtTime(2400, t);
   bp.type = "bandpass";
-  bp.frequency.setValueAtTime(2600, t);
-  bp.Q.setValueAtTime(6, t);
+  bp.frequency.setValueAtTime(2400, t);
+  bp.Q.setValueAtTime(5.5, t);
   amp.gain.setValueAtTime(0.0001, t);
-  amp.gain.exponentialRampToValueAtTime(0.025, t + 0.002);
-  amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.011);
+  amp.gain.exponentialRampToValueAtTime(0.08, t + 0.002);
+  amp.gain.exponentialRampToValueAtTime(0.0001, t + 0.014);
   osc.connect(bp);
   bp.connect(amp);
-  amp.connect(c.destination);
+  amp.connect(dest);
   osc.start(t);
-  osc.stop(t + 0.014);
+  osc.stop(t + 0.018);
+}
+
+export function playPuckHover(index = 0) {
+  if (!enabled) return;
+  const now = performance.now();
+  if (now - lastPuckAt < 35) return;
+  lastPuckAt = now;
+  const freq = PENTATONIC[Math.abs(index) % PENTATONIC.length];
+  playTone({ type: "sine", freqStart: freq, freqEnd: freq * 1.004, duration: 0.05, gain: 0.1 });
+  playTone({ type: "triangle", freqStart: freq * 2, freqEnd: freq * 2, duration: 0.028, gain: 0.035 });
+}
+
+export function playHeatmapTone(level = 0) {
+  if (!enabled) return;
+  const now = performance.now();
+  if (now - lastHoverAt < 38) return;
+  lastHoverAt = now;
+  if (level <= 0) {
+    playTone({ type: "triangle", freqStart: 330, freqEnd: 290, duration: 0.024, gain: 0.07 });
+    return;
+  }
+  if (level === 1) {
+    playTone({ type: "sine", freqStart: 523.25, freqEnd: 523.25, duration: 0.045, gain: 0.1 });
+  } else if (level === 2) {
+    playTone({ type: "sine", freqStart: 659.25, freqEnd: 659.25, duration: 0.055, gain: 0.12 });
+  } else if (level === 3) {
+    playTone({ type: "sine", freqStart: 783.99, freqEnd: 783.99, duration: 0.065, gain: 0.14 });
+  } else {
+    playTone({ type: "sine", freqStart: 1046.5, freqEnd: 1046.5, duration: 0.09, gain: 0.15 });
+    playTone({ type: "sine", freqStart: 1567.98, freqEnd: 1567.98, duration: 0.11, gain: 0.08, delay: 0.02 });
+  }
 }
 
 export function playTap() {
   if (!enabled) return;
-  playTone({ type: "sine", freqStart: 190, freqEnd: 58, duration: 0.036, gain: 0.09 });
-  playTone({ type: "triangle", freqStart: 3200, freqEnd: 1600, duration: 0.007, gain: 0.03 });
-  haptic(10);
+  playTone({ type: "sine", freqStart: 210, freqEnd: 54, duration: 0.042, gain: 0.22 });
+  playTone({ type: "triangle", freqStart: 3600, freqEnd: 1800, duration: 0.008, gain: 0.09 });
+  haptic(12);
 }
 
 export function playSwitch() {
   if (!enabled) return;
-  playTone({ type: "sine", freqStart: 320, freqEnd: 520, duration: 0.055, gain: 0.075 });
-  haptic(12);
+  playTone({ type: "sine", freqStart: 360, freqEnd: 640, duration: 0.065, gain: 0.18 });
+  playTone({ type: "triangle", freqStart: 720, freqEnd: 960, duration: 0.04, gain: 0.07, delay: 0.015 });
+  haptic(14);
+}
+
+export function playVideoStart() {
+  if (!enabled) return;
+  playNoiseBurst({ freqStart: 2200, freqEnd: 1100, q: 2, duration: 0.032, gain: 0.18 });
+  playTone({ type: "sine", freqStart: 145, freqEnd: 72, duration: 0.08, gain: 0.22 });
+  haptic([10, 22, 16]);
 }
 
 export function playModalOpen() {
   if (!enabled) return;
-  playTone({ type: "triangle", freqStart: 140, freqEnd: 360, duration: 0.24, gain: 0.065 });
-  playTone({ type: "sine", freqStart: 210, freqEnd: 540, duration: 0.22, gain: 0.035, delay: 0.02 });
+  playTone({ type: "triangle", freqStart: 261.63, freqEnd: 261.63, duration: 0.24, gain: 0.14 });
+  playTone({ type: "triangle", freqStart: 392.0, freqEnd: 392.0, duration: 0.22, gain: 0.11, delay: 0.025 });
+  playTone({ type: "sine", freqStart: 587.33, freqEnd: 587.33, duration: 0.24, gain: 0.09, delay: 0.05 });
   haptic([12, 28, 16]);
 }
 
 export function playModalClose() {
   if (!enabled) return;
-  playTone({ type: "triangle", freqStart: 300, freqEnd: 110, duration: 0.14, gain: 0.06 });
+  playTone({ type: "triangle", freqStart: 340, freqEnd: 110, duration: 0.15, gain: 0.14 });
+  playNoiseBurst({ freqStart: 1600, freqEnd: 600, q: 1.8, duration: 0.08, gain: 0.07 });
   haptic(8);
 }
 
 export function playSuccess() {
   if (!enabled) return;
-  playTone({ type: "sine", freqStart: 1046.5, freqEnd: 1046.5, duration: 0.16, gain: 0.07 });
-  playTone({ type: "sine", freqStart: 1567.98, freqEnd: 1567.98, duration: 0.24, gain: 0.07, delay: 0.065 });
-  haptic([12, 35, 18]);
+  playTone({ type: "sine", freqStart: 1046.5, freqEnd: 1046.5, duration: 0.14, gain: 0.16 });
+  playTone({ type: "sine", freqStart: 1318.51, freqEnd: 1318.51, duration: 0.15, gain: 0.16, delay: 0.055 });
+  playTone({ type: "sine", freqStart: 1567.98, freqEnd: 1567.98, duration: 0.24, gain: 0.18, delay: 0.11 });
+  haptic([12, 30, 18]);
 }
 
 export function playSignature() {
   if (!enabled) return;
-  const c = getContext();
-  if (!c) return;
-  // Soft paper-grain fountain noise + gentle ink-lift harmonic ping
-  const bursts = [0.05, 0.45, 0.95, 1.45, 2.08];
-  bursts.forEach((offset) => {
-    const dur = 0.22;
-    const len = Math.floor(c.sampleRate * dur);
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * 0.4;
-    }
-    const src = c.createBufferSource();
-    src.buffer = buf;
-    const bp = c.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = 1900;
-    bp.Q.value = 2.4;
-    const amp = c.createGain();
-    const start = c.currentTime + offset;
-    amp.gain.setValueAtTime(0.0001, start);
-    amp.gain.exponentialRampToValueAtTime(0.022, start + 0.04);
-    amp.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-    src.connect(bp);
-    bp.connect(amp);
-    amp.connect(c.destination);
-    src.start(start);
+  // 8 paper-grain pen bursts matching exact VedSignature stroke timestamps
+  const strokes = [
+    { delay: 0.05, dur: 0.28, freq: 1850 },
+    { delay: 0.62, dur: 0.18, freq: 2100 },
+    { delay: 0.94, dur: 0.22, freq: 1950 },
+    { delay: 1.32, dur: 0.06, freq: 2400 },
+    { delay: 1.44, dur: 0.24, freq: 2050 },
+    { delay: 1.86, dur: 0.06, freq: 2400 },
+    { delay: 1.96, dur: 0.06, freq: 2450 },
+    { delay: 2.08, dur: 0.34, freq: 1750 },
+  ];
+  strokes.forEach((s) => {
+    playNoiseBurst({
+      freqStart: s.freq,
+      freqEnd: s.freq * 1.18,
+      q: 2.6,
+      duration: s.dur,
+      gain: 0.13,
+      delay: s.delay,
+    });
   });
-  playTone({ type: "sine", freqStart: 1174, freqEnd: 1318, duration: 0.16, gain: 0.04, delay: 2.42 });
-  haptic([8, 40, 8, 40, 14]);
+  playTone({ type: "sine", freqStart: 1174.66, freqEnd: 1318.51, duration: 0.18, gain: 0.1, delay: 2.45 });
+  haptic([8, 90, 10, 80, 8, 120, 14]);
 }
 
 export function playChapterTick() {
   if (!enabled) return;
-  playTone({ type: "triangle", freqStart: 1400, freqEnd: 1180, duration: 0.015, gain: 0.02 });
-  haptic(6);
+  playTone({ type: "triangle", freqStart: 1480, freqEnd: 980, duration: 0.018, gain: 0.12 });
+  playTone({ type: "sine", freqStart: 260, freqEnd: 140, duration: 0.025, gain: 0.12 });
+  haptic(8);
 }
 
 export function playCarouselSnap() {
   if (!enabled) return;
-  playTone({ type: "sine", freqStart: 880, freqEnd: 540, duration: 0.024, gain: 0.035 });
-  haptic(7);
+  playTone({ type: "sine", freqStart: 920, freqEnd: 480, duration: 0.026, gain: 0.15 });
+  haptic(9);
+}
+
+/**
+ * Pure ref-driven velocity-reactive scroll audio & haptic engine (zero React state).
+ */
+export function initScrollSoundEngine() {
+  if (typeof window === "undefined") return () => {};
+
+  let lastY = window.scrollY;
+  let lastTs = performance.now();
+  let accumDist = 0;
+  let lastTickAt = 0;
+  let lastHapticAt = 0;
+  let hasScrolledOnce = false;
+
+  const onScroll = () => {
+    if (!enabled || document.hidden) return;
+    const now = performance.now();
+    const y = window.scrollY;
+    const dt = now - lastTs;
+    const dy = Math.abs(y - lastY);
+    lastY = y;
+    lastTs = now;
+
+    // Ignore initial layout stabilization or idle resume jumps
+    if (!hasScrolledOnce) {
+      hasScrolledOnce = true;
+      return;
+    }
+    if (dt <= 0 || dt > 120 || dy < 1) {
+      accumDist = 0;
+      return;
+    }
+
+    const vel = (dy / dt) * 1000; // px per second
+    accumDist += dy;
+
+    if (vel < 80) return;
+
+    let stepPx = 115;
+    let minGapMs = 95;
+    let tier = "low";
+
+    if (vel > 1400) {
+      stepPx = 190;
+      minGapMs = 42;
+      tier = "high";
+    } else if (vel >= 450) {
+      stepPx = 150;
+      minGapMs = 65;
+      tier = "mid";
+    }
+
+    if (accumDist < stepPx || now - lastTickAt < minGapMs) return;
+    accumDist = 0;
+    lastTickAt = now;
+
+    if (tier === "low") {
+      const f = 420 + Math.min(120, ((vel - 80) / 370) * 120);
+      playTone({ type: "triangle", freqStart: f, freqEnd: f * 0.85, duration: 0.016, gain: 0.11 });
+      if (now - lastHapticAt >= 120) {
+        lastHapticAt = now;
+        haptic(5);
+      }
+    } else if (tier === "mid") {
+      const f = 640 + Math.min(340, ((vel - 450) / 950) * 340);
+      playTone({ type: "sine", freqStart: f, freqEnd: f * 0.92, duration: 0.018, gain: 0.14 });
+      if (now - lastHapticAt >= 100) {
+        lastHapticAt = now;
+        haptic(6);
+      }
+    } else {
+      const f = 1150 + Math.min(600, ((vel - 1400) / 1800) * 600);
+      playTone({ type: "sine", freqStart: f, freqEnd: f * 0.88, duration: 0.02, gain: 0.15 });
+      playNoiseBurst({ freqStart: 1200, freqEnd: 2600, q: 2.2, duration: 0.055, gain: 0.13 });
+      if (now - lastHapticAt >= 90) {
+        lastHapticAt = now;
+        haptic(8);
+      }
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
 }
 
 ````
@@ -1480,7 +1669,7 @@ export function ActionIcon({ name, size = 16, strokeWidth = 1.85, className = ""
 
 ````
 
-### File: `src/components/glass/LiquidGlassSurface.jsx` (176 lines, 5231 bytes)
+### File: `src/components/glass/LiquidGlassSurface.jsx` (188 lines, 5575 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -1541,6 +1730,7 @@ export function LiquidGlassSurface({
 }) {
   const [filterId] = useState(() => `lg-opt-${++opticalSeq}`);
   const hostRef = useRef(null);
+  const rectRef = useRef(null);
   const { isTouch, reduceMotion, isChromiumDesktop } = usePerformanceTier();
   const [box, setBox] = useState({ w: 0, h: 0 });
   const canRefract = refract && !iframeSafe && isChromiumDesktop;
@@ -1581,10 +1771,19 @@ export function LiquidGlassSurface({
     });
   }, [canRefract, box.w, box.h, radius]);
 
+  const handleEnter = (e) => {
+    const el = hostRef.current;
+    if (el && !isTouch && !reduceMotion) {
+      rectRef.current = el.getBoundingClientRect();
+    }
+    rest.onPointerEnter?.(e);
+  };
+
   const handleMove = (e) => {
     const el = hostRef.current;
     if (el && !isTouch && !reduceMotion) {
-      const rect = el.getBoundingClientRect();
+      const rect = rectRef.current || el.getBoundingClientRect();
+      rectRef.current = rect;
       if (rect.width > 0 && rect.height > 0) {
         const px = ((e.clientX - rect.left) / rect.width) * 100;
         const py = ((e.clientY - rect.top) / rect.height) * 100;
@@ -1596,6 +1795,7 @@ export function LiquidGlassSurface({
   };
 
   const handleLeave = (e) => {
+    rectRef.current = null;
     const el = hostRef.current;
     if (el) {
       el.style.setProperty("--lg-mx", "28%");
@@ -1617,6 +1817,7 @@ export function LiquidGlassSurface({
       ref={hostRef}
       className={`lg-surface lg-surface--${variant} ${dispUrl ? "lg-surface--optical" : ""} ${className}`.trim()}
       style={mergedStyle}
+      onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       {...rest}
@@ -1855,11 +2056,11 @@ export function LiquidChromeLogo({ size = 34 }) {
 
 ````
 
-### File: `src/components/brand/VedSignature.jsx` (157 lines, 4654 bytes)
+### File: `src/components/brand/VedSignature.jsx` (167 lines, 5066 bytes)
 
 ````jsx
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { playHover, playSignature } from "../../utils/feedbackEngine";
 
@@ -1932,11 +2133,21 @@ const STROKES = [
 
 /**
  * Live stroke-by-stroke fountain-pen signature faithfully traced from Ved's digital signature ("Ved. M..").
- * Supports compact static mode for PrintCV footer.
+ * Auto-plays fountain-pen ink audio when scrolled into view + supports tap-to-replay.
  */
 export function VedSignature({ compact = false, className = "", lang = "en" }) {
   const [replayCount, setReplayCount] = useState(0);
+  const sigRef = useRef(null);
+  const playedAutoRef = useRef(false);
+  const inView = useInView(sigRef, { once: true, amount: 0.45 });
   const { reduceMotion } = usePerformanceTier();
+
+  useEffect(() => {
+    if (!compact && inView && !reduceMotion && !playedAutoRef.current) {
+      playedAutoRef.current = true;
+      playSignature();
+    }
+  }, [compact, inView, reduceMotion]);
 
   if (compact) {
     return (
@@ -1963,17 +2174,17 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
   }
 
   return (
-    <div className={`ved-signature ${className}`.trim()}>
+    <div ref={sigRef} className={`ved-signature ${className}`.trim()}>
       <button
         type="button"
         className="ved-signature__btn"
         data-cursor="Sign"
         aria-label={lang === "gu" ? "Ved ની સહી ફરી જુઓ" : "Replay Ved's handwritten signature"}
+        onPointerEnter={playHover}
         onClick={() => {
           setReplayCount((c) => c + 1);
           playSignature();
         }}
-        onPointerEnter={playHover}
       >
         <svg key={replayCount} viewBox="0 0 600 300" width="210" height="105" fill="none">
           {STROKES.map((s, idx) =>
@@ -2091,7 +2302,7 @@ export function ShaderBackdrop() {
 
 ````
 
-### File: `src/components/motion/HandDoodle.jsx` (107 lines, 2871 bytes)
+### File: `src/components/motion/HandDoodle.jsx` (86 lines, 2403 bytes)
 
 ````jsx
 import { motion } from "motion/react";
@@ -2121,16 +2332,16 @@ export function HandDoodle({
   if (variant === "oval") {
     return (
       <svg
-        viewBox="0 0 180 54"
+        viewBox="0 0 200 60"
         preserveAspectRatio="none"
         className={`doodle-oval ${className}`.trim()}
         fill="none"
         aria-hidden="true"
       >
         <motion.path
-          d="M14 27 C18 7, 154 5, 169 24 C180 39, 134 50, 76 49 C22 48, 4 36, 16 19"
+          d="M 18 14 C 52 3, 152 3, 184 16 C 198 24, 196 42, 178 49 C 142 58, 56 58, 20 48 C 4 42, 3 22, 24 12"
           stroke={color}
-          strokeWidth="1.45"
+          strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
@@ -2163,27 +2374,6 @@ export function HandDoodle({
     );
   }
 
-  if (variant === "sparkle") {
-    return (
-      <svg
-        viewBox="0 0 28 28"
-        width="22"
-        height="22"
-        className={`doodle-sparkle ${className}`.trim()}
-        fill="none"
-        aria-hidden="true"
-      >
-        <motion.path
-          d="M14 3 C14 10, 14 18, 14 25 M4 14 C10 14, 18 14, 24 14 M8 8 L20 20 M20 8 L8 20"
-          stroke={color}
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          {...drawProps}
-        />
-      </svg>
-    );
-  }
-
   return (
     <span className={`doodle-note ${className}`.trim()} style={{ color }} aria-hidden="true">
       <svg viewBox="0 0 36 22" width="30" height="18" fill="none">
@@ -2203,7 +2393,53 @@ export function HandDoodle({
 
 ````
 
-### File: `src/components/motion/ScrollStack.jsx` (399 lines, 13199 bytes)
+### File: `src/components/motion/ScrollRuler.jsx` (41 lines, 1330 bytes)
+
+````jsx
+import { useEffect, useRef } from "react";
+import { motion, useMotionValueEvent, useTransform } from "motion/react";
+
+/**
+ * Isolated editorial right-edge Scroll Ruler (`>= 1280px` desktop).
+ * Updates DOM `textContent` directly via `useMotionValueEvent` — ZERO React state or re-renders on scroll.
+ */
+export function ScrollRuler({ scrollYProgress, reduceMotion }) {
+  const pctRef = useRef(null);
+  const lastPctRef = useRef(-1);
+  const playheadY = useTransform(scrollYProgress, [0, 1], [0, 128]);
+
+  useEffect(() => {
+    if (pctRef.current) pctRef.current.textContent = "00%";
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const pct = Math.min(100, Math.max(0, Math.round(latest * 100)));
+    if (pct === lastPctRef.current) return;
+    lastPctRef.current = pct;
+    if (pctRef.current) {
+      pctRef.current.textContent = `${String(pct).padStart(2, "0")}%`;
+    }
+  });
+
+  return (
+    <aside className="scroll-ruler" aria-hidden="true">
+      <div className="scroll-ruler__track">
+        <div className="scroll-ruler__ticks" />
+        <motion.span
+          className="scroll-ruler__playhead"
+          style={reduceMotion ? undefined : { y: playheadY }}
+        />
+      </div>
+      <span ref={pctRef} className="scroll-ruler__pct mono">
+        00%
+      </span>
+    </aside>
+  );
+}
+
+````
+
+### File: `src/components/motion/ScrollStack.jsx` (408 lines, 13406 bytes)
 
 ````jsx
 import { createContext, useContext, useId, useRef } from "react";
@@ -2308,38 +2544,47 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
+function ChapterWatermarkScrubbed({ numPart }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const wmX = useTransform(scrollYProgress, [0, 1], [32, -32]);
+  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
+
+  return (
+    <span ref={ref} className="section__watermark-anchor" aria-hidden="true">
+      <motion.span className="section__watermark" style={{ x: wmX, scale: wmScale }}>
+        {numPart}
+      </motion.span>
+    </span>
+  );
+}
+
 export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null }) {
-  const headRef = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
+  const { reduceMotion, isMobile } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
   const numPart = match ? match[1] : null;
   const labelPart = match ? match[2] : eyebrow;
 
-  const { scrollYProgress } = useScroll({
-    target: headRef,
-    offset: ["start end", "end start"],
-  });
-  const wmX = useTransform(scrollYProgress, [0, 1], [36, -36]);
-  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
-
   return (
     <motion.header
-      ref={headRef}
       className="section__head"
       id={id}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
     >
       {numPart ? (
-        <motion.span
-          className="section__watermark"
-          style={reduceMotion ? undefined : { x: wmX, scale: wmScale }}
-          aria-hidden="true"
-        >
-          {numPart}
-        </motion.span>
+        reduceMotion || isMobile ? (
+          <span className="section__watermark" aria-hidden="true">
+            {numPart}
+          </span>
+        ) : (
+          <ChapterWatermarkScrubbed numPart={numPart} />
+        )
       ) : null}
       <p className="eyebrow">
           {numPart ? (
@@ -2421,21 +2666,16 @@ export function CinemaShutter({
   );
 }
 
-/**
- * Scroll-Scrubbed 3D Product-Stage Tilt-Up for Docs Formify Browser Frame (Apple product-style pitch).
- */
-export function ScrollTiltStage({ className = "", children }) {
+function TiltStageScrubbed({ className = "", children }) {
   const ref = useRef(null);
-  const { reduceMotion, isMobile } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 92%", "center 55%"],
   });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [isMobile ? 8 : 14, 0]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [14, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
 
-  if (reduceMotion) return <div className={className}>{children}</div>;
   return (
     <div ref={ref} style={{ perspective: 1100 }} className={className}>
       <motion.div style={{ rotateX, scale, y, transformOrigin: "center bottom" }}>
@@ -2446,39 +2686,44 @@ export function ScrollTiltStage({ className = "", children }) {
 }
 
 /**
- * Scroll-Scrubbed Word-by-Word Ink Reveal (faded archival pencil -> sharp editorial charcoal).
+ * Scroll-Scrubbed 3D Product-Stage Tilt-Up on desktop; lightweight whileInView entrance on mobile.
  */
-export function ScrollInkText({ text, className = "" }) {
-  const ref = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 94%", "end 76%"],
-  });
-  const words = String(text || "").split(" ");
-
-  if (reduceMotion) return <p className={className}>{text}</p>;
-  return (
-    <p ref={ref} className={className}>
-      {words.map((word, i) => {
-        const start = i / Math.max(1, words.length);
-        const end = Math.min(1, start + 1 / Math.max(1, words.length));
-        return (
-          <InkWord key={i} progress={scrollYProgress} range={[start, end]}>
-            {word}
-          </InkWord>
-        );
-      })}
-    </p>
-  );
+export function ScrollTiltStage({ className = "", children }) {
+  const { reduceMotion, isMobile } = usePerformanceTier();
+  if (reduceMotion) return <div className={className}>{children}</div>;
+  if (isMobile) {
+    return (
+      <motion.div
+        className={className}
+        initial={{ opacity: 0.55, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+  return <TiltStageScrubbed className={className}>{children}</TiltStageScrubbed>;
 }
 
-function InkWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.38, 1]);
+/**
+ * Single crisp GPU text reveal (replaces 45 per-word scroll transform subscriptions).
+ */
+export function ScrollInkText({ text, className = "" }) {
+  const { reduceMotion } = usePerformanceTier();
+  if (reduceMotion) return <p className={className}>{text}</p>;
+
   return (
-    <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
-      {children}
-    </motion.span>
+    <motion.p
+      className={className}
+      initial={{ opacity: 0.35, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {text}
+    </motion.p>
   );
 }
 
@@ -2607,11 +2852,11 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
 
 ````
 
-### File: `src/components/sections/WorkShowcase.jsx` (582 lines, 22454 bytes)
+### File: `src/components/sections/WorkShowcase.jsx` (573 lines, 22035 bytes)
 
 ````jsx
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   asset,
   driveEmbed,
@@ -2627,7 +2872,7 @@ import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
 import { HandDoodle } from "../motion/HandDoodle";
-import { playCarouselSnap, playHover, playModalOpen, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playCarouselSnap, playHover, playModalOpen, playSwitch, playVideoStart } from "../../utils/feedbackEngine";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -2715,7 +2960,7 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
-  const { isTouch, isMobile, reduceMotion } = usePerformanceTier();
+  const { isTouch, isMobile } = usePerformanceTier();
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
@@ -2724,13 +2969,6 @@ export function WorkShowcase({
   const sectionRef = useRef(null);
   const frameTimerRef = useRef(0);
   const scrollRafRef = useRef(0);
-
-  const { scrollYProgress: workScroll } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const topRowDriftX = useTransform(workScroll, [0, 1], [-14, 14]);
-  const botRowDriftX = useTransform(workScroll, [0, 1], [14, -14]);
 
   useEffect(() => {
     return () => {
@@ -2793,7 +3031,7 @@ export function WorkShowcase({
       onOpenCinema(id);
       return;
     }
-    playTap();
+    playVideoStart();
     window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(id);
     setLoadedVideoId(null);
@@ -3126,12 +3364,10 @@ export function WorkShowcase({
                 {posts.map((post, index) => {
                   const title = post.title[lang] || post.title.en;
                   const isLandscape = post.ratio === "landscape";
-                  const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? topRowDriftX : botRowDriftX) : undefined;
                   return (
                     <motion.article
                       key={post.id}
-                      className="post-card lg-surface lg-surface--card"
-                      style={rowDrift ? { x: rowDrift } : undefined}
+                      className={`post-card lg-surface lg-surface--card ${index % 3 === 1 ? "post-card--center" : ""}`.trim()}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       whileTap={{ scale: 0.98 }}
@@ -3194,7 +3430,7 @@ export function WorkShowcase({
 
 ````
 
-### File: `src/components/sections/GithubShowcase.jsx` (423 lines, 15829 bytes)
+### File: `src/components/sections/GithubShowcase.jsx` (429 lines, 15995 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -3204,7 +3440,7 @@ import { githubRepoCount, githubRepos, githubUsername, links } from "../../confi
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playHeatmapTone, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const YEAR_FILTERS = [
@@ -3262,7 +3498,13 @@ export function GithubShowcase({ lang }) {
       // Combine 2024-2026 cleanly: start from first active month so no blank 2024 padding dominates, end at last real activity/today
       const firstCommitIdx = sorted.findIndex((d) => d.count > 0 && d.date >= "2024-01-01");
       let startDate = firstCommitIdx >= 0 ? sorted[firstCommitIdx].date.slice(0, 7) + "-01" : "2024-01-01";
-      const lastCommitIdx = sorted.findLastIndex((d) => d.count > 0);
+      let lastCommitIdx = -1;
+      for (let i = sorted.length - 1; i >= 0; i -= 1) {
+        if (sorted[i].count > 0) {
+          lastCommitIdx = i;
+          break;
+        }
+      }
       const todayIso = new Date().toISOString().slice(0, 10);
       const endDate =
         lastCommitIdx >= 0 && sorted[lastCommitIdx].date > todayIso
@@ -3416,7 +3658,7 @@ export function GithubShowcase({ lang }) {
                 rel="noopener"
                 data-cursor="GitHub"
                 onClick={playTap}
-                onPointerEnter={playHover}
+                onPointerEnter={() => playHeatmapTone(3)}
               >
                 <span>{t("projects.gh.viewProfile", lang)}</span>
                 <ActionIcon name="arrow" size={14} />
@@ -3478,7 +3720,7 @@ export function GithubShowcase({ lang }) {
                         data-count={day.count}
                         aria-label={formatTip(day.count, day.date)}
                         onMouseEnter={() => {
-                          playHover();
+                          playHeatmapTone(day.level);
                           setTipText(formatTip(day.count, day.date));
                         }}
                         onFocus={() => setTipText(formatTip(day.count, day.date))}
@@ -3589,7 +3831,7 @@ export function GithubShowcase({ lang }) {
                     rel="noopener"
                     data-cursor="Repo"
                     onClick={playTap}
-                    onPointerEnter={playHover}
+                    onPointerEnter={() => playHeatmapTone(2)}
                   >
                     <span>{t("projects.gh.code", lang)}</span>
                     <ActionIcon name="arrow" size={13} />
@@ -3622,81 +3864,140 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (302 lines, 11202 bytes)
+### File: `src/components/sections/PrintCV.jsx` (361 lines, 12744 bytes)
 
 ````jsx
+import { useEffect, useState } from "react";
 import {
   aiIdes,
   aiTools,
   asset,
+  driveFolder,
   driveView,
+  education,
+  githubRepoCount,
+  githubRepos,
+  githubUsername,
   links,
   posts,
   profile,
   skills,
-  toolNames,
+  tools,
   videos,
 } from "../../config/portfolioData";
+import contribSnapshot from "../../config/githubContribSnapshot.json";
+import { t } from "../../i18n";
 import { VedSignature } from "../brand/VedSignature";
 
-export function PrintCV() {
-  const year = new Date().getFullYear();
-  const seenAi = new Set();
-  const mergedAi = [...aiTools, ...aiIdes].filter((tool) => {
-    const key = `${tool.slug}-${tool.name}`;
-    if (seenAi.has(key)) return false;
-    seenAi.add(key);
-    return true;
+const cleanUrl = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+export default function PrintCV({ lang = "en" }) {
+  const [contribData, setContribData] = useState(contribSnapshot);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.total && Array.isArray(data?.contributions)) {
+          setContribData(data);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to bundled snapshot for offline print safety
+      });
+    return () => controller.abort();
+  }, []);
+
+  const totalCommits = Object.values(contribData?.total || {}).reduce(
+    (sum, n) => sum + Number(n || 0),
+    0
+  );
+
+  const mergedStack = [];
+  const seen = new Set();
+  for (const item of [...aiTools, ...aiIdes, ...tools]) {
+    if (!item?.name || seen.has(item.name)) continue;
+    seen.add(item.name);
+    mergedStack.push(item);
+  }
+
+  const locationText =
+    typeof profile.location === "string"
+      ? profile.location
+      : profile.location?.[lang] || profile.location?.en || "Surat, Gujarat";
+  const availabilityText = profile.availability?.[lang] || profile.availability?.en || "";
+  const languagesText = profile.languages?.[lang] || profile.languages?.en || "";
+  const isGu = lang === "gu";
+
+  const generatedLabel = new Date().toLocaleDateString(isGu ? "gu-IN" : "en-IN", {
+    month: "short",
+    year: "numeric",
   });
 
+  const metricItems = [
+    {
+      value: "7+",
+      label: t("metric.years", lang),
+    },
+    {
+      value: "~70",
+      label: t("metric.wpm", lang),
+    },
+    {
+      value: "95.31",
+      label: t("metric.commerce", lang),
+    },
+    {
+      value: `${githubRepoCount} · ${totalCommits}+`,
+      label: isGu ? "GitHub રિપો · કમિટ્સ" : "GitHub Repos · Commits",
+    },
+  ];
+
   return (
-    <div className="print-cv" id="print-cv" aria-hidden="true">
+    <div id="print-cv" className="print-cv" aria-hidden="true">
+      {/* ==================== PAGE 1 : A4 RÉSUMÉ ==================== */}
       <article className="p-page p-page--one">
         <header className="p-head">
           <div className="p-head__main">
-            <h1>Ved Mangukiya</h1>
-            <p className="p-role">{profile.headline}</p>
+            <h1>{profile.name}</h1>
+            <p className="p-role">{t("hero.role", lang)}</p>
           </div>
           <div className="p-head__contact">
-            <p>Katargam, Surat, Gujarat · 17 years</p>
+            <p>{locationText}</p>
             <p>
               <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
               <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
             </p>
             <p>
-              <a href={links.linkedin}>linkedin.com/in/ved-mangukiya</a> ·{" "}
-              <a href={links.github}>github.com/ved-mangukiya</a>
-              <br />
-              <a href={links.instagram}>instagram.com/ved_mangukiya08</a> ·{" "}
-              <a href={links.x}>x.com/Mangukiya_Ved01</a>
+              <a href={links.linkedin}>{cleanUrl(links.linkedin)}</a> ·{" "}
+              <a href={links.github}>{cleanUrl(links.github)}</a>
+            </p>
+            <p>
+              <a href={links.instagram}>{cleanUrl(links.instagram)}</a> ·{" "}
+              <a href={links.x}>{cleanUrl(links.x)}</a>
             </p>
           </div>
         </header>
 
         <div className="p-grid">
-          <div className="p-main">
+          <div className="p-col--main">
             <section className="p-section">
-              <h2>Profile</h2>
-              <p className="p-copy">
-                17-year-old BBA first-year student in Surat with 7+ years of hands-on computer experience. Fast, accurate
-                data entry (~70 WPM), clean Excel / Google Sheets reporting and reliable e-commerce back-office support.
-                Also edits programmatic 60fps promo reels, e-commerce product images and social / print brand graphics.
-              </p>
-              <p className="p-copy p-copy--tight">
-                Uses Cursor, Claude Code &amp; AI spreadsheet helpers to move faster on deadlines — every formula, graphic
-                and file is reviewed manually before sending.
-              </p>
+              <h2>{isGu ? "પ્રોફાઇલ" : "Profile"}</h2>
+              <p className="p-copy">{t("hero.lead", lang)}</p>
             </section>
 
             <section className="p-section">
-              <h2>Capabilities</h2>
+              <h2>{isGu ? "મુખ્ય સ્કિલ્સ" : "Core Skills"}</h2>
               <div className="p-skills-grid">
                 {skills.map((skill) => (
-                  <div className="p-skill" key={skill.title.en}>
-                    <h3>{skill.title.en}</h3>
+                  <div key={skill.id} className="p-skill">
+                    <h3>{skill.title?.[lang] || skill.title?.en}</h3>
                     <ul>
-                      {skill.items.slice(0, 2).map((item) => (
-                        <li key={item.en}>{item.en}</li>
+                      {skill.items.slice(0, 3).map((item, idx) => (
+                        <li key={idx}>{item?.[lang] || item?.en}</li>
                       ))}
                     </ul>
                   </div>
@@ -3705,161 +4006,146 @@ export function PrintCV() {
             </section>
 
             <section className="p-section">
-              <h2>Selected projects</h2>
+              <h2>{t("projects.eyebrow", lang)} — {t("projects.title", lang)}</h2>
               <div className="p-project">
-                <strong>Docs Formify — Creator &amp; frontend developer</strong>
-                <p>
-                  Client-side document platform: 2,000+ application forms, in-browser photo / signature resizing and PDF
-                  compression. <a href={links.docsFormify}>docs-formify.vercel.app</a>
-                </p>
+                <strong>Docs Formify — {t("projects.docs.role", lang)}</strong>
+                <span>
+                  {t("projects.docs.desc", lang)}{" "}
+                  <a href={links.docsFormify}>{cleanUrl(links.docsFormify)}</a>
+                </span>
               </div>
-              <div className="p-project">
-                <strong>Landing pages &amp; AI automation</strong>
-                <p>
-                  Fast website landing pages for local businesses; AI workflows for document sorting, PDF batch processing
-                  and Excel / Sheets reporting.
-                </p>
+
+              <div className="p-repogrid">
+                {githubRepos.map((repo) => (
+                  <div key={repo.name} className="p-repo">
+                    <div className="p-repo__top">
+                      <strong>{repo.name}</strong>
+                      <span>{repo.tag?.[lang] || repo.tag?.en}</span>
+                    </div>
+                    <p>{repo.description?.[lang] || repo.description?.en}</p>
+                    <a href={repo.live || repo.url}>{cleanUrl(repo.live || repo.url)}</a>
+                  </div>
+                ))}
               </div>
             </section>
 
             <section className="p-section">
-              <h2>Education</h2>
-              <div className="p-edu">
-                <strong>Bachelor of Business Administration (BBA) — 1st year, pursuing</strong>
-                <span>Shree Swami Aatmanand Saraswati Institute of Technology (SSASIT), Surat · GTU</span>
-              </div>
-              <div className="p-edu">
-                <strong>12th Commerce (H.S.C.) — GSEB · 95.31 Percentile Rank (PR)</strong>
-                <span>Completed full schooling in English medium</span>
-              </div>
+              <h2>{t("background.edu", lang)}</h2>
+              {education.map((edu) => (
+                <div key={edu.id} className="p-edu">
+                  <strong>
+                    {edu.degree?.[lang] || edu.degree?.en} ({edu.detail?.[lang] || edu.detail?.en})
+                  </strong>
+                  <span>{edu.school?.[lang] || edu.school?.en}</span>
+                </div>
+              ))}
             </section>
           </div>
 
-          <aside className="p-side">
+          <aside className="p-col--side">
             <section className="p-section">
-              <h2>Details</h2>
+              <h2>{isGu ? "વ્યક્તિગત વિગતો" : "Personal Details"}</h2>
               <dl className="p-details">
                 <div>
-                  <dt>Age</dt>
-                  <dd>17</dd>
+                  <dt>{t("idcard.based", lang)}</dt>
+                  <dd>{locationText}</dd>
                 </div>
                 <div>
-                  <dt>Location</dt>
-                  <dd>Katargam, Surat, Gujarat</dd>
-                </div>
-                <div>
-                  <dt>Availability</dt>
-                  <dd>Part-time schedule · full-time output · Surat (office)</dd>
-                </div>
-                <div>
-                  <dt>Languages</dt>
+                  <dt>{t("idcard.age", lang)}</dt>
                   <dd>
-                    English (fluent, school language)
-                    <br />
-                    Gujarati (native)
-                    <br />
-                    Hindi (fluent)
+                    {profile.age} {t("idcard.years", lang)}
                   </dd>
+                </div>
+                <div>
+                  <dt>{t("idcard.languages", lang)}</dt>
+                  <dd>{languagesText}</dd>
+                </div>
+                <div>
+                  <dt>{t("idcard.availability", lang)}</dt>
+                  <dd>{availabilityText}</dd>
                 </div>
               </dl>
             </section>
 
             <section className="p-section">
-              <h2>Core metrics</h2>
+              <h2>{isGu ? "મુખ્ય આંકડા" : "Key Numbers"}</h2>
               <div className="p-metrics">
-                <div>
-                  <strong>7+</strong>
-                  <span>years of computer experience</span>
-                </div>
-                <div>
-                  <strong>~70</strong>
-                  <span>WPM typing speed</span>
-                </div>
-                <div>
-                  <strong>95.31</strong>
-                  <span>12th percentile rank (PR)</span>
-                </div>
-                <div>
-                  <strong>{videos.length}</strong>
-                  <span>edited videos</span>
-                </div>
+                {metricItems.map((m) => (
+                  <div key={m.label}>
+                    <strong>{m.value}</strong>
+                    <span>{m.label}</span>
+                  </div>
+                ))}
               </div>
             </section>
 
             <section className="p-section">
-              <h2>Tools</h2>
-              <p className="p-copy p-copy--tight">{toolNames.join(" · ")}</p>
-            </section>
-
-            <section className="p-section">
-              <h2>AI stack &amp; IDEs</h2>
+              <h2>{t("ai.label", lang)}</h2>
               <ul className="p-ailist">
-                {mergedAi.map((tool) => (
-                  <li key={`${tool.slug}-${tool.name}`}>
-                    <img
-                      data-src={asset(`logos/${tool.slug}.svg`)}
-                      width="12"
-                      height="12"
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {tool.name}
+                {mergedStack.map((item) => (
+                  <li key={item.name}>
+                    {item.logo ? <img src={asset(item.logo)} alt="" /> : null}
+                    <span>{item.name}</span>
                   </li>
                 ))}
               </ul>
-              <p className="p-copy p-copy--tight">
-                Daily hands-on workflow with Cursor, Claude Code, Antigravity &amp; ChatGPT — every output is tested manually.
-              </p>
             </section>
 
             <section className="p-section">
-              <h2>Portfolio links</h2>
-              <ul className="p-linklist">
-                <li>
-                  <a href={links.drive}>Full edited-work folder (Google Drive)</a>
-                </li>
-                <li>
-                  <a href={links.docsFormify}>docs-formify.vercel.app</a>
-                </li>
-                <li>
-                  <a href={links.projectHub}>unifyxproject.netlify.app</a>
-                </li>
+              <h2>{t("background.style", lang)}</h2>
+              <ul className="p-style">
+                <li>{t("background.style1", lang)}</li>
+                <li>{t("background.style2", lang)}</li>
+                <li>{t("background.style3", lang)}</li>
               </ul>
             </section>
 
             <section className="p-section">
-              <h2>Work style</h2>
-              <ul className="p-style">
-                <li>Explain the process once — then I handle it regularly and responsibly.</li>
-                <li>Clean files and Excel sheets, so there is no repeat or recheck work.</li>
-                <li>Full-time output on a part-time schedule — fast work reviewed manually before delivery.</li>
-                <li>On-time delivery with full attention to quality.</li>
+              <h2>{t("contact.social", lang)}</h2>
+              <ul className="p-linklist">
+                <li>
+                  <a href={links.drive}>{t("contact.drive", lang)}</a>
+                </li>
+                <li>
+                  <a href={links.docsFormify}>Docs Formify — {cleanUrl(links.docsFormify)}</a>
+                </li>
+                <li>
+                  <a href={links.github}>GitHub — github.com/{githubUsername}</a>
+                </li>
+                <li>
+                  <a href={links.projectHub}>Project Hub — {cleanUrl(links.projectHub)}</a>
+                </li>
               </ul>
             </section>
           </aside>
         </div>
 
         <footer className="p-foot">
-          <span>
-            Ved Mangukiya · <a href={profile.phoneHref}>{profile.phoneDisplay}</a> ·{" "}
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </span>
           <span className="p-foot__sig">
             <VedSignature compact />
-            <span>Portfolio CV · {year}</span>
+            <span>
+              {profile.name} · <a href={profile.phoneHref}>{profile.phoneDisplay}</a> ·{" "}
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </span>
+          </span>
+          <span>
+            {locationText} · {generatedLabel}
           </span>
         </footer>
       </article>
 
+      {/* ==================== PAGE 2 : CLIENT WORK SAMPLES ==================== */}
       <article className="p-page p-page--two">
         <header className="p-pagehead">
           <div>
-            <span className="p-kicker">Portfolio</span>
-            <h2>Verified Video Edits &amp; Design Portfolio</h2>
+            <p className="p-kicker">{t("work.eyebrow", lang)} — {profile.name}</p>
+            <h2>
+              {t("work.title", lang)} ({videos.length}{" "}
+              {isGu ? "વિડિયો" : "Videos"} · {posts.length} {isGu ? "ડિઝાઇન્સ" : "Designs"})
+            </h2>
           </div>
           <p>
-            Ved Mangukiya · <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
+            {profile.name} · <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
             <br />
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
@@ -3867,50 +4153,57 @@ export function PrintCV() {
 
         <section className="p-sec">
           <h3 className="p-h3">
-            Selected edited videos <span>{videos.length}</span>
+            {t("nav.videos", lang)} <span>{String(videos.length).padStart(2, "0")}</span>
           </h3>
           <ol className="p-videos">
-            {videos.map((video, index) => {
-              const url = driveView(video.driveId);
+            {videos.map((v, i) => {
+              const title = v.title?.[lang] || v.title?.en;
+              const category = v.category?.[lang] || v.category?.en;
+              const summary = v.summary?.[lang] || v.summary?.en;
               return (
-                <li className="p-video" key={video.id}>
-                  <span className="p-video__num">{String(index + 1).padStart(2, "0")}</span>
+                <li key={v.id} className="p-video">
+                  <span className="p-video__num">{String(i + 1).padStart(2, "0")}</span>
                   <div className="p-video__body">
-                    <strong>{video.title.en}</strong>
+                    <strong>{title}</strong>
                     <span className="p-video__meta">
-                      {video.client} · {video.duration} · {video.fps}fps · {video.category.en}
+                      {v.client} · {category} · {v.duration} ({v.fps}fps) — {summary}
                     </span>
-                    <a href={url}>{url.replace("https://", "")}</a>
+                    <a href={driveView(v.driveId)}>{driveView(v.driveId)}</a>
                   </div>
                 </li>
               );
             })}
           </ol>
           <p className="p-folder">
-            Full folder: <a href={links.drive}>{links.drive.replace("https://", "")}</a>
+            {t("contact.drive", lang)}:{" "}
+            <a href={driveFolder}>{cleanUrl(driveFolder)}</a>
           </p>
         </section>
 
         <section className="p-sec">
-          <h3 className="p-h3">Edited posts, photos &amp; certificate</h3>
+          <h3 className="p-h3">
+            {t("nav.posts", lang)} <span>{String(posts.length).padStart(2, "0")}</span>
+          </h3>
           <div className="p-postgrid">
-            {posts.map((post) => {
-              const url = driveView(post.driveId);
+            {posts.map((p) => {
+              const title = p.title?.[lang] || p.title?.en;
+              const category = p.category?.[lang] || p.category?.en;
               return (
-                <figure className="p-post" key={post.id}>
+                <figure key={p.id} className="p-post">
                   <div className="p-post__frame">
                     <img
                       className="print-portfolio-img"
-                      data-src={asset(post.image)}
-                      alt={post.title.en}
-                      loading="lazy"
-                      decoding="async"
+                      src={asset(p.thumb || p.image)}
+                      alt={title}
+                      loading="eager"
                     />
                   </div>
                   <figcaption>
-                    <strong>{post.title.en}</strong>
-                    <span>{post.category.en}</span>
-                    <a href={url}>Open in Drive ↗</a>
+                    <strong>{title}</strong>
+                    <span>{category}</span>
+                    <a href={driveView(p.driveId)}>
+                      {isGu ? "Drive માં જુઓ" : "View in Drive"}
+                    </a>
                   </figcaption>
                 </figure>
               );
@@ -3919,8 +4212,16 @@ export function PrintCV() {
         </section>
 
         <footer className="p-foot">
-          <span>All links are clickable in this PDF.</span>
-          <span>Ved Mangukiya · Katargam, Surat · {year}</span>
+          <span className="p-foot__sig">
+            <VedSignature compact />
+            <span>
+              {t("contact.drive", lang)}:{" "}
+              <a href={links.drive}>{cleanUrl(links.drive)}</a>
+            </span>
+          </span>
+          <span>
+            {profile.name} · {locationText}
+          </span>
         </footer>
       </article>
     </div>
@@ -3929,7 +4230,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1967 lines, 79700 bytes)
+### File: `src/App.jsx` (1943 lines, 78815 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -3966,12 +4267,15 @@ import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
 import { VedSignature } from "./components/brand/VedSignature";
 import { HandDoodle } from "./components/motion/HandDoodle";
+import { ScrollRuler } from "./components/motion/ScrollRuler";
 import {
+  initScrollSoundEngine,
   isSfxEnabled,
   playChapterTick,
   playHover,
   playModalClose,
   playModalOpen,
+  playPuckHover,
   playSuccess,
   playSwitch,
   playTap,
@@ -4095,18 +4399,15 @@ export default function App() {
   const [lightboxState, setLightboxState] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
   const [printBusy, setPrintBusy] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeChapter, setActiveChapter] = useState("00 · COVER");
   const [copyFeedback, setCopyFeedback] = useState(false);
   const [suratClock, setSuratClock] = useState(formatSuratClock);
-  const [scrollPct, setScrollPct] = useState(0);
   const [sfxOn, setSfxOn] = useState(isSfxEnabled);
   const hasInteractedScrollRef = useRef(false);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
-  const rulerPlayheadY = useTransform(scrollYProgress, [0, 1], [0, 128]);
 
   // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
@@ -4116,9 +4417,9 @@ export default function App() {
   const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   const siteRef = useRef(null);
+  const headerElRef = useRef(null);
   const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
-  const screensRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
   const copyTimerRef = useRef(0);
@@ -4141,15 +4442,7 @@ export default function App() {
   const aiStage2Op = useTransform(aiSignalRaw, [0.22, 0.55], [0.7, 1]);
   const aiStage2Y = useTransform(aiSignalRaw, [0.22, 0.55], [12, 0]);
   const aiStage3Op = useTransform(aiSignalRaw, [0.5, 0.85], [0.7, 1]);
-  const aiStage3Y = useTransform(aiSignalRaw, [0.5, 0.85], [14, 0]);
   const aiBadgeScale = useTransform(aiSignalRaw, [0.78, 0.92, 1], [1, 1.07, 1]);
-
-  const { scrollYProgress: screensScroll } = useScroll({
-    target: screensRef,
-    offset: ["start end", "end start"],
-  });
-  const screenTopDriftX = useTransform(screensScroll, [0, 1], [-14, 14]);
-  const screenBotDriftX = useTransform(screensScroll, [0, 1], [14, -14]);
 
   const year = new Date().getFullYear();
 
@@ -4159,35 +4452,34 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
   }, []);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const pct = Math.round(latest * 100);
-    setScrollPct((prev) => (prev === pct ? prev : pct));
-  });
-
   useEffect(() => {
     const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
     const unsub = subscribeSfx(setSfxOn);
     const cleanupAudio = primeAudioOnGesture();
+    const cleanupScrollSound = initScrollSoundEngine();
     return () => {
       window.clearInterval(id);
       window.clearTimeout(copyTimerRef.current);
       unsub();
       cleanupAudio();
+      cleanupScrollSound();
     };
   }, []);
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    // Auto-hide header on mobile downward scroll (>100px) to reclaim viewport space
+    // Auto-hide header on mobile downward scroll (>100px) via DOM classList (zero React re-renders)
+    const header = headerElRef.current || document.getElementById("site-header");
+    if (header && headerElRef.current !== header) headerElRef.current = header;
     if (isMobile) {
       const goingDown = y > lastScrollYRef.current + 6;
       const goingUp = y < lastScrollYRef.current - 6;
       if (y > 100 && goingDown) {
-        setHeaderHidden(true);
+        header?.classList.add("site-header--hidden");
       } else if (y < 60 || goingUp) {
-        setHeaderHidden(false);
+        header?.classList.remove("site-header--hidden");
       }
-    } else if (headerHidden) {
-      setHeaderHidden(false);
+    } else {
+      header?.classList.remove("site-header--hidden");
     }
     lastScrollYRef.current = y;
   });
@@ -4203,7 +4495,7 @@ export default function App() {
             if (ch) {
               setActiveChapter((prev) => {
                 if (prev !== ch.tag) {
-                  if (hasInteractedScrollRef.current) playChapterTick();
+                  if (hasInteractedScrollRef.current && window.scrollY > 80) playChapterTick();
                   hasInteractedScrollRef.current = true;
                   return ch.tag;
                 }
@@ -4423,16 +4715,7 @@ export default function App() {
 
       {/* Premiere-style floating timeline chapter pill + hairline progress bar + desktop ruler rail */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
-      <aside className="scroll-ruler" aria-hidden="true">
-        <div className="scroll-ruler__track">
-          <div className="scroll-ruler__ticks" />
-          <motion.span
-            className="scroll-ruler__playhead"
-            style={reduceMotion ? undefined : { y: rulerPlayheadY }}
-          />
-        </div>
-        <span className="scroll-ruler__pct mono">{String(scrollPct).padStart(2, "0")}%</span>
-      </aside>
+      <ScrollRuler scrollYProgress={scrollYProgress} reduceMotion={reduceMotion} />
       <div className="chapter-pill" aria-hidden="true">
         <span className="chapter-pill__dot" />
         <AnimatePresence mode="wait">
@@ -4456,11 +4739,10 @@ export default function App() {
 
         <LiquidGlassSurface
           as="header"
+          id="site-header"
           variant="bar"
           iframeSafe
-          className={`site-header glass-surface glass-surface--bar ${
-            headerHidden ? "site-header--hidden" : ""
-          }`}
+          className="site-header glass-surface glass-surface--bar"
         >
           <div className="container header__inner">
             <a
@@ -4849,13 +5131,13 @@ export default function App() {
                         <span className="ai-stage__sub">{t("ai.stage1Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="ai-list">
-                        {aiTools.map((tool) => (
+                        {aiTools.map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${tool.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -4879,13 +5161,13 @@ export default function App() {
                         <span className="ai-stage__sub">{t("ai.stage2Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="ide-list">
-                        {aiIdes.map((ide) => (
+                        {aiIdes.map((ide, index) => (
                           <motion.li
                             key={ide.name}
                             className="ai-puck"
                             style={{ "--brand": ide.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={`${ide.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -4899,23 +5181,23 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (identical .ai-puck framing as 01 & 02) */}
+                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (zero independent Y so L-seam never cracks) */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
-                      style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
+                      style={reduceMotion ? undefined : { opacity: aiStage3Op }}
                     >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
                       </div>
                       <ul className="ai-puck-grid" id="tool-list">
-                        {tools.slice(0, 6).map((tool) => (
+                        {tools.slice(0, 6).map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className="ai-puck__icon">
                               <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
@@ -4935,18 +5217,18 @@ export default function App() {
                         fill="none"
                         aria-hidden="true"
                       >
-                        <path d="M 18 0 L 18 18 L 0 18 A 18 18 0 0 0 18 0 Z" fill="#fffdf8" />
-                        <path d="M 18 0 A 18 18 0 0 1 0 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                        <path d="M 18 0 A 18 18 0 0 1 0 18 L 18 18 Z" fill="#fffdf8" />
+                        <path d="M 17.5 0 A 17.5 17.5 0 0 1 0 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
                       </svg>
                     </motion.div>
 
                     {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): 8 tools in 4x2 grid */}
                     <motion.div
                       className="ai-stage ai-stage--emerald ai-stage--deliver-base"
-                      initial={reduceMotion ? false : { opacity: 0.65, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
+                      initial={reduceMotion ? false : { opacity: 0.7 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true, amount: 0.1 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <div className="ai-stage__head ai-stage__head--base">
                         <span className="mono ai-stage__sub-kicker">
@@ -4957,13 +5239,13 @@ export default function App() {
                         </span>
                       </div>
                       <ul className="ai-puck-grid ai-puck-grid--base" id="tool-list-ext">
-                        {tools.slice(6).map((tool) => (
+                        {tools.slice(6).map((tool, index) => (
                           <motion.li
                             key={tool.name}
                             className="ai-puck"
                             style={{ "--brand": tool.brand }}
                             whileTap={{ scale: 0.96 }}
-                            onPointerEnter={playHover}
+                            onPointerEnter={() => playPuckHover(index)}
                           >
                             <span className={`ai-puck__icon ${tool.dual ? "ai-puck__icon--dual" : ""}`}>
                               {tool.dual ? (
@@ -5181,7 +5463,7 @@ export default function App() {
                 </ScrollTiltStage>
               </LiquidGlassSurface>
 
-              <div className="screens-block" ref={screensRef}>
+              <div className="screens-block">
                 <div className="screens-block__head">
                   <h3>{t("projects.docs.screens", lang)}</h3>
                   <span className="mono muted screens-block__hint">
@@ -5189,13 +5471,10 @@ export default function App() {
                   </span>
                 </div>
                 <div className="screens screens--rail" id="screens-grid">
-                  {webScreens.map((screen, index) => {
-                    const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? screenTopDriftX : screenBotDriftX) : undefined;
-                    return (
+                  {webScreens.map((screen, index) => (
                     <motion.figure
-                      className="screen"
+                      className={`screen ${index % 3 === 1 ? "screen--center" : ""}`}
                       key={screen.image}
-                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       whileTap={{ scale: 0.98 }}
@@ -5224,8 +5503,7 @@ export default function App() {
                         />
                       </button>
                     </motion.figure>
-                    );
-                  })}
+                  ))}
                 </div>
               </div>
 
@@ -5363,8 +5641,8 @@ export default function App() {
                     fill="none"
                     aria-hidden="true"
                   >
-                    <path d="M 0 0 L 0 18 L 18 18 A 18 18 0 0 1 0 0 Z" fill="#fffdf8" />
-                    <path d="M 0 0 A 18 18 0 0 0 18 18" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1.2" />
+                    <path d="M 0 0 A 18 18 0 0 0 18 18 L 0 18 Z" fill="#fffdf8" />
+                    <path d="M 0.5 0 A 17.5 17.5 0 0 0 18 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
                   </svg>
                 </LiquidGlassSurface>
 
@@ -5487,7 +5765,6 @@ export default function App() {
 
                   <div className="contact__sig-row">
                     <VedSignature lang={lang} />
-                    <HandDoodle variant="sparkle" color="var(--ink-coral)" className="contact__sparkle" />
                   </div>
 
                   <div className="contact__links">
@@ -5893,7 +6170,7 @@ export default function App() {
       </div>
 
       <Suspense fallback={null}>
-        <PrintCV />
+        <PrintCV lang={lang} />
       </Suspense>
     </MotionConfig>
   );
@@ -5901,7 +6178,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (6097 lines, 124345 bytes)
+### File: `src/styles/main.css` (5938 lines, 120845 bytes)
 
 ````css
 /* ============================================================
@@ -5960,9 +6237,12 @@ export default function App() {
 
 html {
   scroll-padding-top: calc(var(--header-h) + 16px);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -6033,14 +6313,6 @@ body {
   width: clamp(300px, 46vw, 620px);
   height: clamp(300px, 46vw, 620px);
   background: radial-gradient(circle at center, rgba(79, 70, 229, 0.075) 0%, rgba(14, 165, 233, 0.025) 45%, transparent 72%);
-}
-
-/* Lightweight 3D architectural geometry layer */
-.bg-scene {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 img,
@@ -6568,19 +6840,6 @@ html.modal-open body {
   50%       { opacity: 0; }
 }
 
-/* Floating card */
-@keyframes floatCard {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-6px) rotate(0.4deg); }
-  66%       { transform: translateY(-3px) rotate(-0.3deg); }
-}
-
-/* Soft glow pulse on accent elements */
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
-  50%       { box-shadow: 0 0 24px 4px rgba(59,130,246,0.22); }
-}
-
 /* Line draw — for the role rule */
 @keyframes drawLine {
   from { width: 0; opacity: 0; }
@@ -6602,7 +6861,6 @@ html.modal-open body {
   grid-template-columns: 1fr;
   gap: clamp(30px, 5vw, 54px);
   align-items: center;
-  perspective: 1200px;
 }
 
 .badge {
@@ -6678,11 +6936,6 @@ html.modal-open body {
 }
 .hero__name .dot {
   -webkit-text-fill-color: var(--accent);
-}
-
-@keyframes dotGlow {
-  0%, 100% { text-shadow: 0 0 32px rgba(59,130,246,0.5); }
-  50%       { text-shadow: 0 0 48px rgba(59,130,246,0.75); }
 }
 
 .hero__role {
@@ -6794,11 +7047,6 @@ html.modal-open body {
   background: linear-gradient(90deg, transparent 5%, #2563eb 35%, #4f46e5 65%, transparent 95%);
 }
 
-@keyframes idcardGlow {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-8%, 4%); }
-}
-
 .idcard__top {
   position: relative;
   display: flex;
@@ -6869,11 +7117,6 @@ html.modal-open body {
   font-size: 15px;
   font-weight: 700;
   box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.25);
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
 }
 
 .idcard__person-text {
@@ -6973,54 +7216,6 @@ html.modal-open body {
   font-size: 10.5px;
   line-height: 1.55;
   color: var(--muted);
-}
-
-/* Tool strip */
-.toolstrip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  margin-top: clamp(28px, 4vw, 40px);
-  padding-block: 14px;
-  border-block: 1px solid var(--line);
-}
-
-.toolstrip__label {
-  flex: none;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.toolstrip__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.toolstrip__list li {
-  padding: 5px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--text-soft);
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.4;
-  white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s var(--ease);
-}
-
-@media (hover: hover) {
-  .toolstrip__list li:hover {
-    border-color: rgba(37, 99, 235, 0.3);
-    color: var(--text);
-    transform: translateY(-1px);
-  }
 }
 
 .ai-strip__label {
@@ -7699,7 +7894,6 @@ html.modal-open body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
-  perspective: 1100px;
 }
 
 .skill-card {
@@ -8568,17 +8762,6 @@ html.modal-open body {
 /* ============================================================
    MODALS
    ============================================================ */
-@keyframes modalIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 .modal__panel {
   display: flex;
   flex-direction: column;
@@ -8638,16 +8821,6 @@ html.modal-open body {
 }
 .cinema__meta .btn {
   flex: none;
-}
-
-/* Lightbox */
-.modal--lightbox .lightbox__panel {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: calc(6px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
-  background: #05080f;
 }
 
 .lightbox__bar {
@@ -9258,19 +9431,7 @@ html[data-lang="gu"] .post-card__cat {
   height: 13px;
 }
 
-/* 3D interactive tilt surfaces */
-.docs-card,
-.contact {
-  perspective: 1200px;
-}
-.idcard__monogram,
-.idcard__metrics,
-.skill-card__icon,
-.project-card__icon {
-  transform: translateZ(12px);
-}
-
-/* Override surface backgrounds cleanly with real optical Liquid Glass */
+/* Optical Liquid Glass Surfaces */
 .lg-filter-host {
   position: fixed;
   width: 0;
@@ -9318,7 +9479,7 @@ html[data-lang="gu"] .post-card__cat {
   z-index: 1;
 }
 
-.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks):not(.doodle-note) {
+.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks):not(.doodle-note):not(.elbow-fillet) {
   position: relative;
   z-index: 2;
 }
@@ -9770,6 +9931,7 @@ html:not([data-lang="gu"]) .hero__name-last {
     grid-row: 1;
     margin-top: 0;
     margin-bottom: 0;
+    overflow: visible;
     background: #fffdf8;
     border-bottom: 0;
     border-bottom-left-radius: 0;
@@ -9783,8 +9945,8 @@ html:not([data-lang="gu"]) .hero__name-last {
   .ai-stage--deliver-arm::after {
     content: "";
     position: absolute;
-    left: 1px;
-    right: 1px;
+    left: 0;
+    right: 0;
     bottom: -2px;
     height: 4px;
     background: #fffdf8;
@@ -9881,23 +10043,6 @@ html:not([data-lang="gu"]) .hero__name-last {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.ai-software-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  align-content: flex-start;
-}
-
-.ai-software-tags li {
-  padding: 6px 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-soft);
 }
 
 .ai-signal-bar {
@@ -10027,6 +10172,7 @@ html:not([data-lang="gu"]) .hero__name-last {
   .bg-edu-arm {
     grid-column: 1;
     grid-row: 1;
+    overflow: visible !important;
     border-bottom: 0 !important;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
@@ -10038,8 +10184,8 @@ html:not([data-lang="gu"]) .hero__name-last {
   .bg-edu-arm::after {
     content: "";
     position: absolute;
-    left: 1px;
-    right: 1px;
+    left: 0;
+    right: 0;
     bottom: -2px;
     height: 4px;
     background: #fffdf8;
@@ -10536,12 +10682,6 @@ body {
   }
 }
 
-.toolstrip__list--modular {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .rail-arrows {
   display: inline-flex;
   align-items: center;
@@ -10634,6 +10774,11 @@ body {
   /* Preserve 1:1 square Instagram composition cleanly on desktop (no top/bottom crop!) */
   .post-grid--rail .post-card__media {
     aspect-ratio: 1 / 1;
+  }
+
+  .post-card--center,
+  .screen--center {
+    transform: translateY(-10px);
   }
 
   .rail-arrows--mobile-only .rail-arrow,
@@ -11086,78 +11231,6 @@ html[data-lang="gu"] .margin-callout {
   color: var(--text-soft);
 }
 
-/* Stage 03 Official Tool Mini-Pucks (2-column frosted grid) */
-.ai-tool-pucks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ai-tool-puck {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 5px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: rgba(255, 253, 248, 0.92);
-  box-shadow: 0 2px 6px -3px rgba(28, 25, 23, 0.08);
-  transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-
-@media (hover: hover) {
-  .ai-tool-puck:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--brand) 52%, var(--line));
-    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand) 42%, transparent);
-  }
-}
-
-.ai-tool-puck__icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--brand) 10%, #ffffff);
-  border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
-}
-
-.ai-tool-puck__icon img {
-  border-radius: 5px;
-  object-fit: contain;
-}
-
-.ai-tool-puck__meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.15;
-}
-
-.ai-tool-puck__meta strong {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ai-tool-puck__meta span {
-  font-size: 8.8px;
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* GitHub Language Bar + Peak Pill */
 .gh-loading {
   padding: 28px;
@@ -11377,15 +11450,18 @@ html[data-lang="gu"] .doodle-note__text {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
 }
 
 .ai-verified-oval {
   position: absolute;
-  inset: -7px -14px;
-  width: calc(100% + 28px);
+  top: -7px;
+  left: -13px;
+  width: calc(100% + 26px);
   height: calc(100% + 14px);
+  max-width: none !important;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .work-title-wave {
@@ -11702,18 +11778,60 @@ html[data-lang="gu"] .doodle-note__text {
   }
 
   .p-project {
-    margin-bottom: 2mm;
-    font-size: 8pt;
-    line-height: 1.48;
+    margin-bottom: 1.6mm;
+    font-size: 7.7pt;
+    line-height: 1.42;
     color: #334155;
   }
   .p-project strong {
     display: block;
     color: #0f172a;
-    font-size: 8.4pt;
+    font-size: 8.1pt;
   }
   .p-project a {
     color: #0369a1;
+    word-break: break-all;
+  }
+
+  .p-repogrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6mm;
+    margin-top: 1.2mm;
+  }
+  .p-repo {
+    padding: 1.3mm 1.6mm;
+    border: 0.5pt solid #cbd5e1;
+    border-radius: 1mm;
+    background: #f8fafc;
+    break-inside: avoid;
+  }
+  .p-repo__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5mm;
+  }
+  .p-repo__top strong {
+    font-size: 7.3pt;
+    color: #0f172a;
+  }
+  .p-repo__top span {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 5.8pt;
+    color: #0369a1;
+  }
+  .p-repo p {
+    margin-top: 0.3mm;
+    font-size: 6.7pt;
+    line-height: 1.32;
+    color: #334155;
+  }
+  .p-repo a {
+    display: inline-block;
+    margin-top: 0.3mm;
+    color: #0369a1;
+    font-size: 6pt;
     word-break: break-all;
   }
 
@@ -12007,6 +12125,6 @@ html[data-lang="gu"] .doodle-note__text {
 
 ## 4. AUDIT & NEXT-STEP SUGGESTION REQUESTS FOR THE REVIEWING MODEL
 
-1. **Bundle Splitting & Code Chunking**: `index.js` is `514.33 kB` (`160.60 kB` gzip); evaluate lazy-loading `PrintCV` or `GithubShowcase` below the fold so initial JS stays well under 500 kB.
+1. **Bundle Splitting & Code Chunking**: Main entry `index.js` is now down to `174.20 kB` (`51.84 kB` gzip) with lazy-loaded `GithubShowcase`, `HeroGlassCanvas`, and `PrintCV`; monitor chunk preloading on slow mobile connections.
 2. **Responsive Edge Cases**: Verify exact behavior at `360px`, `393px`, `768px`, `1024px`, and `1440px` across both `EN` and `ગુજરાતી` (`gu`), plus auto-hiding mobile header vs `.chapter-pill` overlap avoidance.
 3. **Motion & Print Typography**: Verify `ScrollStackDeck` (`6` dossiers), `VelocityTicker` speed scaling, `ScrollTiltStage`, and 2-page A4 `@media print` pagination with 6 Capabilities blocks.
