@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T13:29:21.990Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `676ea4f` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T13:33:00.228Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `cc31a0c` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -10,7 +10,7 @@
 
 ### Recent Completed Upgrades (Included Verbatim Below)
 - **Part 1 Senior QA & Layout Fixes**: Fixed `.lg-surface--card` specificity overriding `position: absolute` on `.scroll-stamp`, `.idcard__glint`, and `.card-reg-marks`; removed legacy 2-col `!important` `.repo-grid` override so `>= 1024px` renders a true 3×2 symmetric grid; gated `VelocityTicker` RAF off-screen via `useInView` + `wrap(-50, 0, v)`; softened `WorkShowcase` horizontal rail clipping; tightened `ScrollInkText` contrast (`0.38` base opacity, `["start 94%", "end 76%"]`); converted `PrintCV` Capabilities to a 2-column `.p-skills-grid` (strict 2-page A4 fit); lazy-split `GithubShowcase` (`20.52 kB`) and `PrintCV` (`9.14 kB`) below 500 kB main chunk; deduplicated `.bg-stage` & switched `.hero__name` to warm archival ink.
-- **Part 2 Official Stage 03 Tool SVGs**: Created 14 crisp authentic SVG logos in `public/logos/` (`ms-excel.svg`, `google-sheets.svg`, `ms-word.svg`, `ms-powerpoint.svg`, `tallyprime.svg`, `canva.svg`, `amazon.svg`, `flipkart.svg`, `meesho.svg`, `elevenlabs.svg`, `google-veo.svg`, `html5.svg`, `react.svg`, `vercel.svg`) powering 2-column frosted mini-pucks in `.ai-tool-pucks`.
+- **Part 2 Official Stage 03 Tool Logos**: Swapped in genuine official SVGs/PNGs in `public/logos/` (`ms-excel.svg`, `google-sheets.svg`, `ms-word.svg`, `ms-powerpoint.svg`, `google-drive.svg`, `canva.svg` from SVGL, `amazon.svg`, `flipkart.svg` from Simple Icons `#2874F0/#FFE500`, `meesho.png` from Wikimedia, `elevenlabs.svg`, `google-veo.png` directly from `flow.google.com`, `html5.svg`, `react.svg`, `vercel.svg`) powering the 2-column `.ai-tool-pucks` grid; removed `TallyPrime` cleanly across codebase.
 - **Parts 3–5 Typography, Micro-Details & 6 Scroll Animations**: Added `Fraunces` (parallax ghost numerals) and `Caveat` (hand-inked margin callouts); live Surat IST clock in Masthead; archival crop marks + press-plate labels; Video Rail filmstrip sprocket header; animated GitHub 3-segment language breakdown bar + peak pill; morphing green `Check` copy-email feedback; footer keyboard shortcuts (`[1–5]`, `[G]`, `[P]`); calibrated desktop scroll ruler rail; staggered AI pipeline scroll activation; opposing-row desktop gallery drift; Education timeline node entrance + `rotateX` perspective cards; and scroll-drawn cursive vector signature (`Ved M.`) on Contact.
 
 ### Non-Negotiable Content & UX Invariants
@@ -25,7 +25,7 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `1.92s`)**: `dist/index.html` `2.41 kB`, `dist/assets/index-Dathd-c8.css` `88.03 kB` (`18.34 kB` gzip), `dist/assets/index-C00xvm-g.js` `495.10 kB` (`157.73 kB` gzip), `dist/assets/HeroGlassCanvas-MsOYJef8.js` `27.30 kB` (`8.77 kB` gzip), `dist/assets/GithubShowcase-B2DAnVHD.js` `20.52 kB` (`3.88 kB` gzip), `dist/assets/PrintCV-DbNEJkOe.js` `9.14 kB` (`2.57 kB` gzip)
+- **Latest Vite Build Output (`vite build` in `1.25s`)**: `dist/index.html` `2.41 kB`, `dist/assets/index-Bac-gVU9.css` `88.11 kB` (`18.35 kB` gzip), `dist/assets/index-BkN1zxHY.js` `495.40 kB` (`157.79 kB` gzip), `dist/assets/HeroGlassCanvas-_g4ajaPl.js` `27.30 kB` (`8.77 kB` gzip), `dist/assets/GithubShowcase-CAUMh6ce.js` `20.52 kB` (`3.89 kB` gzip), `dist/assets/PrintCV-2sFMST3o.js` `9.14 kB` (`2.57 kB` gzip)
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `365` daily entries from `2025-12-07` to `2026-12-06`, `total.lastYear = 353` (live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya?y=last`).
 
 ### Public Assets (`public/`)
@@ -40,19 +40,19 @@ public/logos/cursor.svg
 public/logos/elevenlabs.svg
 public/logos/flipkart.svg
 public/logos/githubcopilot.svg
+public/logos/google-drive.svg
 public/logos/google-sheets.svg
-public/logos/google-veo.svg
+public/logos/google-veo.png
 public/logos/googlegemini.svg
 public/logos/grok.svg
 public/logos/html5.svg
-public/logos/meesho.svg
+public/logos/meesho.png
 public/logos/ms-excel.svg
 public/logos/ms-powerpoint.svg
 public/logos/ms-word.svg
 public/logos/openai.svg
 public/logos/perplexity.svg
 public/logos/react.svg
-public/logos/tallyprime.svg
 public/logos/vercel.svg
 public/logos/vscode.svg
 public/logos/windsurf.svg
@@ -469,7 +469,7 @@ export const t = (key, lang = "en") => ui[key]?.[lang] ?? ui[key]?.en ?? key;
 
 ````
 
-### File: `src/config/portfolioData.js` (571 lines, 28860 bytes)
+### File: `src/config/portfolioData.js` (571 lines, 29175 bytes)
 
 ````javascript
 /**
@@ -773,8 +773,8 @@ export const skills = [
         gu: "MS Excel / Google Sheets — VLOOKUP, sorting, filtering, reports.",
       },
       {
-        en: "MS Word & TallyPrime — structured documents, letters, vouchers, basic billing and invoice work.",
-        gu: "MS Word અને TallyPrime — letters, vouchers, billing અને invoice.",
+        en: "MS Word & PowerPoint — structured documents, letters, forms, pitch decks and invoice work.",
+        gu: "MS Word અને PowerPoint — letters, forms, decks અને billing કામ.",
       },
       {
         en: "Quick learner — show me any new software or process once and I'll own it from day two.",
@@ -899,20 +899,20 @@ export const skills = [
 ];
 
 export const tools = [
-  { name: "MS Excel", category: "Spreadsheets", slug: "ms-excel", brand: "#217346" },
-  { name: "Google Sheets", category: "Cloud Sheets", slug: "google-sheets", brand: "#0f9d58" },
-  { name: "MS Word", category: "Documents", slug: "ms-word", brand: "#2b579a" },
-  { name: "PowerPoint", category: "Decks", slug: "ms-powerpoint", brand: "#d24726" },
-  { name: "TallyPrime", category: "Accounting", slug: "tallyprime", brand: "#1d4ed8" },
-  { name: "Canva", category: "Brand Design", slug: "canva", brand: "#00c4cc" },
-  { name: "Amazon Seller", category: "Marketplace", slug: "amazon", brand: "#ff9900" },
-  { name: "Flipkart", category: "Marketplace", slug: "flipkart", brand: "#2874f0" },
-  { name: "Meesho", category: "Marketplace", slug: "meesho", brand: "#9f2089" },
-  { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", brand: "#1c1917" },
-  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", brand: "#4285f4" },
-  { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", brand: "#e34c26" },
-  { name: "React", category: "UI Apps", slug: "react", brand: "#0ea5e9" },
-  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", brand: "#1c1917" },
+  { name: "MS Excel", category: "Spreadsheets", slug: "ms-excel", file: "ms-excel.svg", brand: "#217346" },
+  { name: "Google Sheets", category: "Cloud Sheets", slug: "google-sheets", file: "google-sheets.svg", brand: "#0f9d58" },
+  { name: "MS Word", category: "Documents", slug: "ms-word", file: "ms-word.svg", brand: "#2b579a" },
+  { name: "PowerPoint", category: "Decks", slug: "ms-powerpoint", file: "ms-powerpoint.svg", brand: "#d24726" },
+  { name: "Google Drive", category: "Cloud Files", slug: "google-drive", file: "google-drive.svg", brand: "#1a73e8" },
+  { name: "Canva", category: "Brand Design", slug: "canva", file: "canva.svg", brand: "#7d2ae7" },
+  { name: "Amazon Seller", category: "Marketplace", slug: "amazon", file: "amazon.svg", brand: "#ff9900" },
+  { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
+  { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
+  { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
+  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.png", brand: "#4285f4" },
+  { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
+  { name: "React", category: "UI Apps", slug: "react", file: "react.svg", brand: "#0ea5e9" },
+  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", file: "vercel.svg", brand: "#1c1917" },
 ];
 
 export const toolNames = tools.map((tool) => tool.name);
@@ -3347,7 +3347,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1815 lines, 73444 bytes)
+### File: `src/App.jsx` (1815 lines, 73457 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -4262,7 +4262,7 @@ export default function App() {
                             whileTap={{ scale: 0.96 }}
                           >
                             <span className="ai-tool-puck__icon">
-                              <BrandLogo file={`${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
                             </span>
                             <span className="ai-tool-puck__meta">
                               <strong>{tool.name}</strong>
@@ -5167,7 +5167,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (5744 lines, 118121 bytes)
+### File: `src/styles/main.css` (5750 lines, 118215 bytes)
 
 ````css
 /* ============================================================
@@ -10205,8 +10205,14 @@ html[data-lang="gu"] .margin-callout {
   width: 26px;
   height: 26px;
   border-radius: 8px;
+  overflow: hidden;
   background: color-mix(in srgb, var(--brand) 10%, #ffffff);
   border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+}
+
+.ai-tool-puck__icon img {
+  border-radius: 5px;
+  object-fit: contain;
 }
 
 .ai-tool-puck__meta {
