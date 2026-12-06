@@ -451,30 +451,6 @@ export const githubRepos = [
     live: "https://ved-mangukiya.github.io/TheTradingFLoor/",
   },
   {
-    name: "gtu-bba-academic-dashboard",
-    description: {
-      en: "Personal GTU BBA Semester 1 PDF tracker & live study material dashboard with print status sync.",
-      gu: "GTU BBA સેમેસ્ટર 1 PDF ટ્રેકર અને લાઇવ સ્ટડી મટિરિયલ ડેશબોર્ડ.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/gtu-bba-academic-dashboard",
-    live: "https://ved-mangukiya.github.io/gtu-bba-academic-dashboard/",
-  },
-  {
-    name: "bba-exam-answer-formatter",
-    description: {
-      en: "Print-ready, GTU/SSASIT-style formatted answer sheets for BBA exams — JSON-driven and A4-safe.",
-      gu: "BBA પરીક્ષા માટે પ્રિન્ટ-રેડી A4 આન્સર શીટ ફોર્મેટર.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/bba-exam-answer-formatter",
-    live: "",
-  },
-  {
     name: "Apex-Tuition-ERP",
     description: {
       en: "Free result card generator for Indian coaching classes — multi-board, Excel import, 6 templates & PDF export.",
@@ -484,18 +460,6 @@ export const githubRepos = [
     langColor: "#f1e05a",
     stars: 0,
     url: "https://github.com/Ved-mangukiya/Apex-Tuition-ERP",
-    live: "",
-  },
-  {
-    name: "double-entry-explorer",
-    description: {
-      en: "Interactive web visualizer for double-entry bookkeeping, Golden Rules, ledger postings and balance calculation.",
-      gu: "ડબલ-એન્ટ્રી એકાઉન્ટિંગ, ગોલ્ડન રૂલ્સ અને લેજર પોસ્ટિંગ માટે ઇન્ટરેક્ટિવ વિઝ્યુલાઇઝર.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/double-entry-explorer",
     live: "",
   },
   {
@@ -509,5 +473,17 @@ export const githubRepos = [
     stars: 0,
     url: "https://github.com/Ved-mangukiya/dentaverse-web",
     live: "https://ved-mangukiya.github.io/dentaverse-web/",
+  },
+  {
+    name: "portfolio-cv",
+    description: {
+      en: "Interactive portfolio & 2-page A4 print CV built with Liquid Glass optics, 3D WebGL shaders and bilingual EN/GU UI.",
+      gu: "Liquid Glass, 3D WebGL શેડર્સ અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/portfolio-cv",
+    live: "https://portfolio-cv-six-rho.vercel.app",
   },
 ];

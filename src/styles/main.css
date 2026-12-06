@@ -1237,7 +1237,6 @@ html.modal-open body {
     radial-gradient(90% 120% at 100% 0%, rgba(37, 99, 235, 0.04), transparent 60%),
     linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
   box-shadow: var(--card-shadow);
-  transform-style: preserve-3d;
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
@@ -1316,7 +1315,6 @@ html.modal-open body {
   font-weight: 600;
   line-height: 1.2;
   box-shadow: 0 2px 6px -3px rgba(15, 23, 42, 0.08);
-  transform-style: preserve-3d;
   transition: border-color 0.22s var(--ease), color 0.22s var(--ease), transform 0.25s var(--ease-bounce), box-shadow 0.22s var(--ease);
 }
 
@@ -3369,7 +3367,13 @@ html[data-lang="gu"] .post-card__cat {
 .gh-showcase {
   margin-top: clamp(22px, 3.5vw, 32px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+
+.gh-showcase > * {
+  min-width: 0;
+  width: 100%;
 }
 
 .gh-card {
@@ -3654,31 +3658,68 @@ html[data-lang="gu"] .post-card__cat {
 }
 
 /* Override surface backgrounds cleanly with real optical Liquid Glass */
-.glass-surface {
+.lg-filter-host {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.glass-surface,
+.lg-surface {
+  --lg-mx: 30%;
+  --lg-my: 15%;
+  position: relative;
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.68) 55%,
-    rgba(248, 250, 252, 0.8) 100%
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.72) 55%,
+    rgba(248, 250, 252, 0.84) 100%
   );
-  border-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.94);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1.5px 2px rgba(37, 99, 235, 0.08),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.82),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.85),
     inset -1.5px 0 2px rgba(79, 70, 229, 0.06),
     0 1px 2px rgba(15, 23, 42, 0.04),
     0 18px 44px -22px rgba(15, 23, 42, 0.14);
 }
-.glass-surface--bar {
-  background: rgba(255, 255, 255, 0.95);
+
+/* Specular pointer-reactive Fresnel rim highlight */
+.lg-surface--card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--lg-mx) var(--lg-my),
+    rgba(255, 255, 255, 0.56),
+    rgba(191, 219, 254, 0.16) 36%,
+    transparent 65%
+  );
+  opacity: 0.75;
+  z-index: 1;
 }
 
-@supports (backdrop-filter: url(#liquid-glass-lens)) {
+.lg-surface--card > *:not(.lg-filter-host) {
+  position: relative;
+  z-index: 2;
+}
+
+.glass-surface--bar,
+.lg-surface--bar {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+@supports (backdrop-filter: blur(1px)) {
   @media (hover: hover) and (min-width: 900px) {
-    .idcard.glass-surface,
-    .ai-strip--3d.glass-surface,
-    .gh-card.glass-surface {
+    .lg-surface--optical {
       background: linear-gradient(
         155deg,
         rgba(255, 255, 255, 0.74) 0%,
@@ -3686,10 +3727,347 @@ html[data-lang="gu"] .post-card__cat {
         rgba(248, 250, 252, 0.7) 100%
       );
       transform-style: flat;
-      -webkit-backdrop-filter: url(#liquid-glass-lens);
-      backdrop-filter: url(#liquid-glass-lens);
+      -webkit-backdrop-filter: var(--lg-backdrop-filter);
+      backdrop-filter: var(--lg-backdrop-filter);
     }
   }
+}
+
+/* ShaderGradient ambient light layer over crisp white canvas */
+.shader-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.shader-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.68) 55%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+}
+
+/* Top scroll progress indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 85;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent), #60a5fa, var(--accent-2));
+  pointer-events: none;
+}
+
+/* LiquidMetal flowing chrome monogram badge */
+.brand__chrome-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  background: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 16px -8px rgba(37, 99, 235, 0.4);
+  flex-shrink: 0;
+}
+
+/* 3D Hero Three.js Refractive Sculpture framing the ID Card */
+.hero__visual {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-3d-stage {
+  position: absolute;
+  top: -36px;
+  right: -28px;
+  width: min(360px, 95%);
+  height: 360px;
+  z-index: 0;
+  pointer-events: auto;
+  opacity: 0.92;
+}
+
+.hero-3d-fallback {
+  position: absolute;
+  top: -20px;
+  right: -12px;
+  width: 240px;
+  height: 240px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-3d-fallback__orb {
+  width: 100%;
+  height: 100%;
+  border-radius: 42% 58% 60% 40%;
+  background: radial-gradient(circle at 30% 30%, rgba(191, 219, 254, 0.72), rgba(37, 99, 235, 0.16) 65%, transparent);
+  filter: blur(22px);
+}
+
+.hero__visual .idcard {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 899px) {
+  .hero-3d-stage {
+    top: -18px;
+    right: -10px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+}
+
+/* Desktop-only Apple Liquid Glass refractive cursor */
+.glass-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.65), rgba(219, 234, 254, 0.28));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(37, 99, 235, 0.18),
+    0 8px 22px -10px rgba(15, 23, 42, 0.3);
+  -webkit-backdrop-filter: var(--lg-cursor-filter);
+  backdrop-filter: var(--lg-cursor-filter);
+  transition:
+    width 0.22s var(--ease),
+    height 0.22s var(--ease),
+    opacity 0.2s var(--ease),
+    background 0.22s var(--ease);
+  will-change: transform;
+}
+
+.glass-cursor.is-visible {
+  opacity: 1;
+}
+
+.glass-cursor[data-suppressed="1"] {
+  opacity: 0 !important;
+}
+
+.glass-cursor[data-mode="pill"] {
+  width: auto;
+  min-width: 64px;
+  height: 30px;
+  padding: 0 12px;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.88), rgba(219, 234, 254, 0.56));
+}
+
+.glass-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+/* Framer Motion tab pill */
+.tabs__pill--motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  z-index: -1;
+}
+
+.tabpanel[hidden] {
+  display: none !important;
+}
+
+/* Mobile touch-target & zero-overflow safety */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  .lang__btn,
+  .mini-btn,
+  .icon-btn,
+  .mobile-bar a,
+  .mobile-bar button,
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* Inline 1-click Google Drive player overlays & containment */
+.video-player-box {
+  isolation: isolate;
+  contain: layout paint;
+  transform: translateZ(0);
+}
+
+.video-player-box .play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: 0;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.44) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease);
+}
+
+.video-player-box .play-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 28px rgba(15, 23, 42, 0.34);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+@media (hover: hover) {
+  .video-player-box .play-overlay:hover .play-btn {
+    transform: scale(1.08);
+    background: #ffffff;
+    color: var(--accent);
+  }
+}
+
+.video-player-box .play-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.55);
+}
+
+.video-player-box .play-caption strong {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.video-player-box .play-caption span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.9;
+}
+
+.video-player-box .player-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+  cursor: pointer;
+}
+
+.video-player-box .player-loading {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 6;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Mobile & narrow GitHub grid overflow prevention */
+.gh-showcase,
+.gh-card,
+.repo-card {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.repo-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.repo-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.repo-card__desc {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 639px) {
+  .gh-card__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .gh-card__stats {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px 14px;
+  }
+}
+
+/* Ensure background stage renders MeshGradient cleanly above root body canvas */
+.bg-stage {
+  z-index: 0;
+}
+
+.site {
+  position: relative;
+  z-index: 1;
 }
 
 /* Video-like architectural micro-details: corner tick badge */
@@ -3730,7 +4108,11 @@ html[data-lang="gu"] .post-card__cat {
   .mobile-bar,
   .toast,
   .skip-link,
-  dialog {
+  dialog,
+  .glass-cursor,
+  .scroll-progress-bar,
+  .shader-backdrop,
+  .hero-3d-stage {
     display: none !important;
   }
 
