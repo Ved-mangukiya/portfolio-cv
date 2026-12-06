@@ -22,6 +22,7 @@ import { ActionIcon, BrandLogo } from "./components/icons/TechIcons";
 import { LiquidGlassSurface } from "./components/glass/LiquidGlassSurface";
 import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
+import { ScrollInkRule, ScrollStackItem } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
 import { GithubShowcase } from "./components/sections/GithubShowcase";
 import { PrintCV } from "./components/sections/PrintCV";
@@ -81,10 +82,13 @@ function CountUpMetric({ target, prefix = "", suffix = "" }) {
 
 export default function App() {
   const [lang, setLang] = useState(readInitialLang);
+  const [stackCat, setStackCat] = useState("models"); // "models" | "ides" | "software"
   const [workTab, setWorkTab] = useState("videos");
+  const [craftTab, setCraftTab] = useState("skills"); // "skills" | "background"
+  const [projectCat, setProjectCat] = useState("all"); // "all" | "apps" | "github"
   const [activePlayingId, setActivePlayingId] = useState(null);
-  const [cinemaState, setCinemaState] = useState(null); // { id, isDemo } | null
-  const [lightboxState, setLightboxState] = useState(null); // { items, index, type } | null
+  const [cinemaState, setCinemaState] = useState(null);
+  const [lightboxState, setLightboxState] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
   const [printBusy, setPrintBusy] = useState(false);
 
@@ -95,6 +99,7 @@ export default function App() {
   const cinemaDialogRef = useRef(null);
   const lightboxDialogRef = useRef(null);
   const lastFocusRef = useRef(null);
+  const screensRailRef = useRef(null);
   const timelineWrapRef = useRef(null);
   const timelineBeamRef = useRef(null);
   const lenisRef = useRef(null);
@@ -113,7 +118,6 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
   }, []);
 
-  // Sync HTML lang attribute + localStorage
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dataset.lang = lang;
@@ -122,7 +126,6 @@ export default function App() {
     } catch {}
   }, [lang]);
 
-  // Smooth Lenis scrolling on desktop only (touchscreens use native hardware momentum)
   useEffect(() => {
     if (reduceMotion || isTouch) return undefined;
     const lenis = new Lenis({
@@ -147,7 +150,6 @@ export default function App() {
     };
   }, [reduceMotion, isTouch]);
 
-  // Scroll-driven laser timeline fill in Background / Education section
   useEffect(() => {
     const updateBeam = () => {
       const wrap = timelineWrapRef.current;
@@ -168,9 +170,8 @@ export default function App() {
       window.removeEventListener("scroll", updateBeam);
       window.removeEventListener("resize", updateBeam);
     };
-  }, []);
+  }, [craftTab]);
 
-  // Lock body scroll & pause Lenis when modals open
   const isModalOpen = Boolean(cinemaState || lightboxState);
   useEffect(() => {
     if (isModalOpen) {
@@ -182,7 +183,6 @@ export default function App() {
     }
   }, [isModalOpen]);
 
-  // Sync native <dialog> for Cinema
   useEffect(() => {
     const dlg = cinemaDialogRef.current;
     if (!dlg) return;
@@ -194,7 +194,6 @@ export default function App() {
     }
   }, [cinemaState]);
 
-  // Sync native <dialog> for Lightbox
   useEffect(() => {
     const dlg = lightboxDialogRef.current;
     if (!dlg) return;
@@ -206,7 +205,6 @@ export default function App() {
     }
   }, [lightboxState]);
 
-  // Keyboard navigation in Lightbox
   useEffect(() => {
     if (!lightboxState) return undefined;
     const onKey = (e) => {
@@ -265,15 +263,19 @@ export default function App() {
     }, 90);
   }, [lang, printBusy, showToast]);
 
-  const scrollToSection = useCallback((selector, tabSwitch) => {
-    if (tabSwitch) setWorkTab(tabSwitch);
-    const target = document.querySelector(selector);
-    if (!target) return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -72 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
+  const scrollToSection = useCallback((selector, options = {}) => {
+    if (options.workTab) setWorkTab(options.workTab);
+    if (options.craftTab) setCraftTab(options.craftTab);
+    if (options.projectCat) setProjectCat(options.projectCat);
+    window.requestAnimationFrame(() => {
+      const target = document.querySelector(selector);
+      if (!target) return;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: -74 });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
   }, []);
 
   const currentCinemaVideo =
@@ -289,6 +291,7 @@ export default function App() {
       : videos.find((v) => v.id === cinemaState?.id) || null;
 
   const currentLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
+  const inkAccents = ["cobalt", "coral", "emerald", "amber"];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -304,12 +307,11 @@ export default function App() {
         <div className="bg-orb bg-orb--two" />
       </div>
 
-      {/* Scroll-choreographed 3D glass prism orbiting between underlap & overlap layers */}
+      {/* Scroll-choreographed 3D crystal orbiting smoothly with section landmarks */}
       <Suspense fallback={null}>
         <HeroGlassSculpture />
       </Suspense>
 
-      {/* Top scroll progress hairline */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
 
       <div className="site">
@@ -351,10 +353,10 @@ export default function App() {
                 {t("nav.work", lang)}
               </a>
               <a
-                href="#skills"
+                href="#craft"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection("#skills");
+                  scrollToSection("#craft", { craftTab: "skills" });
                 }}
               >
                 {t("nav.skills", lang)}
@@ -369,10 +371,10 @@ export default function App() {
                 {t("nav.projects", lang)}
               </a>
               <a
-                href="#background"
+                href="#craft"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection("#background");
+                  scrollToSection("#craft", { craftTab: "background" });
                 }}
               >
                 {t("nav.background", lang)}
@@ -425,7 +427,7 @@ export default function App() {
         </LiquidGlassSurface>
 
         <main id="main">
-          {/* ============================== HERO ============================== */}
+          {/* ============================== HERO + STACK ============================== */}
           <section className="hero" id="top">
             <div className="container">
               <div className="masthead-bar" aria-label="Edition header">
@@ -436,7 +438,7 @@ export default function App() {
                   <i className="ink-dot ink-dot--coral" />
                   <i className="ink-dot ink-dot--emerald" />
                   <i className="ink-dot ink-dot--amber" />
-                  <span>{year} EDITION</span>
+                  <span>VINTAGE EDITION · {year}</span>
                 </span>
               </div>
             </div>
@@ -446,7 +448,7 @@ export default function App() {
                 className="hero__copy"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
               >
                 <p className="badge">
                   <span className="badge__dot" aria-hidden="true" />
@@ -501,9 +503,9 @@ export default function App() {
 
               <motion.div
                 className="hero__visual"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               >
                 <LiquidGlassSurface
                   as="aside"
@@ -573,16 +575,8 @@ export default function App() {
               </motion.div>
             </div>
 
+            {/* Compact Organized Category Switcher for AI Models / AI IDEs / Daily Software */}
             <div className="container">
-              <div className="toolstrip">
-                <span className="toolstrip__label">{t("tools.label", lang)}</span>
-                <ul className="toolstrip__list" id="tool-list">
-                  {tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
-              </div>
-
               <LiquidGlassSurface
                 variant="card"
                 refract
@@ -590,50 +584,77 @@ export default function App() {
                 strength={9}
                 className="ai-strip ai-strip--3d glass-surface"
               >
-                <div className="ai-strip__head">
-                  <span className="ai-strip__label">{t("ai.label", lang)}</span>
-                  <span className="ai-strip__pitch">{t("ai.pitchTitle", lang)}</span>
-                </div>
-
-                <div className="ai-strip__groups">
-                  <div className="ai-group">
-                    <span className="ai-group__title">{t("ai.modelsLabel", lang)}</span>
-                    <ul className="ai-strip__list" id="ai-list">
-                      {aiTools.map((tool) => (
-                        <li
-                          key={tool.name}
-                          className="ai-chip"
-                          style={{ "--brand": tool.brand }}
-                        >
-                          <BrandLogo file={`${tool.slug}.svg`} size={18} />
-                          <span className="ai-chip__text">
-                            <span className="ai-chip__name">{tool.name}</span>
-                            <span className="ai-chip__sub">{tool.company}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                <div className="ai-strip__topbar">
+                  <div>
+                    <span className="ai-strip__label">{t("ai.label", lang)}</span>
+                    <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                   </div>
 
-                  <div className="ai-group">
-                    <span className="ai-group__title">{t("ai.idesLabel", lang)}</span>
-                    <ul className="ai-strip__list ai-strip__list--ides" id="ide-list">
-                      {aiIdes.map((ide) => (
-                        <li
-                          key={ide.name}
-                          className="ai-chip"
-                          style={{ "--brand": ide.brand }}
-                        >
-                          <BrandLogo file={`${ide.slug}.svg`} size={18} />
-                          <span className="ai-chip__text">
-                            <span className="ai-chip__name">{ide.name}</span>
-                            <span className="ai-chip__sub">{ide.company}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="cat-pills" role="tablist" aria-label="Toolkit categories">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={stackCat === "models"}
+                      className={`cat-pill ${stackCat === "models" ? "is-on" : ""}`}
+                      onClick={() => setStackCat("models")}
+                    >
+                      <span>{t("ai.modelsLabel", lang)}</span>
+                      <em>{aiTools.length}</em>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={stackCat === "ides"}
+                      className={`cat-pill ${stackCat === "ides" ? "is-on" : ""}`}
+                      onClick={() => setStackCat("ides")}
+                    >
+                      <span>{t("ai.idesLabel", lang)}</span>
+                      <em>{aiIdes.length}</em>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={stackCat === "software"}
+                      className={`cat-pill ${stackCat === "software" ? "is-on" : ""}`}
+                      onClick={() => setStackCat("software")}
+                    >
+                      <span>{t("stack.software", lang)}</span>
+                      <em>{tools.length}</em>
+                    </button>
                   </div>
                 </div>
+
+                {stackCat === "models" ? (
+                  <ul className="ai-strip__list ai-strip__list--modular" id="ai-list">
+                    {aiTools.map((tool) => (
+                      <li key={tool.name} className="ai-chip" style={{ "--brand": tool.brand }}>
+                        <BrandLogo file={`${tool.slug}.svg`} size={18} />
+                        <span className="ai-chip__text">
+                          <span className="ai-chip__name">{tool.name}</span>
+                          <span className="ai-chip__sub">{tool.company}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : stackCat === "ides" ? (
+                  <ul className="ai-strip__list ai-strip__list--modular" id="ide-list">
+                    {aiIdes.map((ide) => (
+                      <li key={ide.name} className="ai-chip" style={{ "--brand": ide.brand }}>
+                        <BrandLogo file={`${ide.slug}.svg`} size={18} />
+                        <span className="ai-chip__text">
+                          <span className="ai-chip__name">{ide.name}</span>
+                          <span className="ai-chip__sub">{ide.company}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <ul className="toolstrip__list toolstrip__list--modular" id="tool-list">
+                    {tools.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="ai-marquee" aria-hidden="true">
                   <div className="ai-marquee__track" id="ai-marquee-track">
@@ -651,7 +672,9 @@ export default function App() {
             </div>
           </section>
 
-          {/* ============================== WORK ============================== */}
+          <ScrollInkRule />
+
+          {/* ============================== 01 / WORK ============================== */}
           <WorkShowcase
             lang={lang}
             activeTab={workTab}
@@ -667,54 +690,153 @@ export default function App() {
             }
           />
 
-          {/* ============================== SKILLS ============================== */}
-          <section className="section section--alt" id="skills">
+          <ScrollInkRule />
+
+          {/* ============== 02 / CAPABILITIES & BACKGROUND (CATEGORIZED + SCROLL-STACKING) ============== */}
+          <section className="section section--alt" id="craft">
             <div className="container">
-              <header className="section__head">
+              <header className="section__head" id="skills">
                 <p className="eyebrow">
-                  <span>{t("skills.eyebrow", lang)}</span>
+                  <span>{craftTab === "skills" ? t("skills.eyebrow", lang) : t("background.eyebrow", lang)}</span>
                 </p>
                 <div className="section__headrow">
-                  <h2>{t("skills.title", lang)}</h2>
-                  <p className="section__sub">{t("skills.sub", lang)}</p>
+                  <h2>{craftTab === "skills" ? t("skills.title", lang) : t("background.title", lang)}</h2>
+                  <p className="section__sub">
+                    {craftTab === "skills" ? t("skills.sub", lang) : t("background.sub", lang)}
+                  </p>
                 </div>
               </header>
 
-              <div className="skills-grid" id="skills-grid">
-                {skills.map((skill, index) => (
-                  <motion.div
-                    key={skill.id}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.14 }}
-                    transition={{ duration: 0.44, delay: index * 0.05 }}
-                  >
-                    <LiquidGlassSurface
-                      as="article"
-                      variant="card"
-                      radius={22}
-                      className="skill-card glass-surface"
-                    >
-                      <span className="skill-card__index" aria-hidden="true">
-                        0{index + 1}
-                      </span>
-                      <div className="skill-card__icon">
-                        <ActionIcon name={skill.icon} size={20} />
-                      </div>
-                      <h3>{skill.title[lang]}</h3>
-                      <ul className="skill-list">
-                        {skill.items.map((item) => (
-                          <li key={item.en}>{item[lang]}</li>
+              <div className="cat-pills cat-pills--section" role="tablist" aria-label="Capability categories">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={craftTab === "skills"}
+                  className={`cat-pill ${craftTab === "skills" ? "is-on" : ""}`}
+                  onClick={() => setCraftTab("skills")}
+                >
+                  <ActionIcon name="briefcase" size={14} />
+                  <span>{t("craft.tabSkills", lang)}</span>
+                  <em>{skills.length}</em>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={craftTab === "background"}
+                  className={`cat-pill ${craftTab === "background" ? "is-on" : ""}`}
+                  onClick={() => setCraftTab("background")}
+                >
+                  <ActionIcon name="graduationCap" size={14} />
+                  <span>{t("craft.tabBg", lang)}</span>
+                  <em>3</em>
+                </button>
+              </div>
+
+              {craftTab === "skills" ? (
+                <div className="stack-deck" id="skills-grid">
+                  {skills.map((skill, index) => (
+                    <ScrollStackItem key={skill.id} index={index} total={skills.length}>
+                      <LiquidGlassSurface
+                        as="article"
+                        variant="card"
+                        radius={22}
+                        className={`skill-card glass-surface ink-card--${inkAccents[index % inkAccents.length]}`}
+                      >
+                        <div className="skill-card__head">
+                          <div className="skill-card__icon">
+                            <ActionIcon name={skill.icon} size={20} />
+                          </div>
+                          <div>
+                            <span className="skill-card__index">DOSSIER 0{index + 1} / 04</span>
+                            <h3>{skill.title[lang]}</h3>
+                          </div>
+                        </div>
+                        <ul className="skill-list">
+                          {skill.items.map((item) => (
+                            <li key={item.en}>{item[lang]}</li>
+                          ))}
+                        </ul>
+                      </LiquidGlassSurface>
+                    </ScrollStackItem>
+                  ))}
+                </div>
+              ) : (
+                <div className="background-grid" id="background">
+                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber">
+                    <h3 className="panel__title">
+                      <ActionIcon name="graduationCap" size={18} />
+                      <span>{t("background.edu", lang)}</span>
+                    </h3>
+                    <div className="timeline-wrap" ref={timelineWrapRef}>
+                      <span
+                        className="timeline__beam"
+                        id="timeline-beam"
+                        ref={timelineBeamRef}
+                        aria-hidden="true"
+                      />
+                      <ol className="timeline" id="education-list">
+                        {education.map((item) => (
+                          <li key={item.id}>
+                            <h4>{item.degree[lang]}</h4>
+                            <span className="detail">{item.detail[lang]}</span>
+                            <p className="school">{item.school[lang]}</p>
+                          </li>
                         ))}
+                      </ol>
+                    </div>
+                  </LiquidGlassSurface>
+
+                  <div className="background-side">
+                    <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt">
+                      <h3 className="panel__title">
+                        <ActionIcon name="languages" size={18} />
+                        <span>{t("background.lang", lang)}</span>
+                      </h3>
+                      <ul className="lang-list">
+                        <li>
+                          <div>
+                            <strong>{t("background.langEn", lang)}</strong>
+                            <span>{t("background.langEnLevel", lang)}</span>
+                          </div>
+                          <span className="lang-tag">C1</span>
+                        </li>
+                        <li>
+                          <div>
+                            <strong>{t("background.langGu", lang)}</strong>
+                            <span>{t("background.langGuLevel", lang)}</span>
+                          </div>
+                          <span className="lang-tag">N</span>
+                        </li>
+                        <li>
+                          <div>
+                            <strong>{t("background.langHi", lang)}</strong>
+                            <span>{t("background.langHiLevel", lang)}</span>
+                          </div>
+                          <span className="lang-tag">C1</span>
+                        </li>
                       </ul>
                     </LiquidGlassSurface>
-                  </motion.div>
-                ))}
-              </div>
+
+                    <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--emerald">
+                      <h3 className="panel__title">
+                        <ActionIcon name="timer" size={18} />
+                        <span>{t("background.style", lang)}</span>
+                      </h3>
+                      <ul className="style-list">
+                        <li>{t("background.style1", lang)}</li>
+                        <li>{t("background.style2", lang)}</li>
+                        <li>{t("background.style3", lang)}</li>
+                      </ul>
+                    </LiquidGlassSurface>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
 
-          {/* ============================== PROJECTS ============================== */}
+          <ScrollInkRule />
+
+          {/* ============================== 03 / PROJECTS & GITHUB ============================== */}
           <section className="section" id="projects">
             <div className="container">
               <header className="section__head">
@@ -727,271 +849,247 @@ export default function App() {
                 </div>
               </header>
 
-              <LiquidGlassSurface
-                as="article"
-                variant="card"
-                refract
-                radius={24}
-                className="docs-card glass-surface"
-              >
-                <div className="docs-card__copy">
-                  <div className="docs-card__kicker">
-                    <span className="chip chip--live">
-                      <span className="chip__dot" />
-                      Live
-                    </span>
-                    <span className="mono">{t("projects.docs.role", lang)}</span>
-                  </div>
-                  <h3 className="docs-card__title">Docs Formify</h3>
-                  <p className="docs-card__desc">{t("projects.docs.desc", lang)}</p>
-                  <ul className="feature-list">
-                    <li>
-                      <ActionIcon name="check" size={16} />
-                      <span>{t("projects.docs.f1", lang)}</span>
-                    </li>
-                    <li>
-                      <ActionIcon name="check" size={16} />
-                      <span>{t("projects.docs.f2", lang)}</span>
-                    </li>
-                    <li>
-                      <ActionIcon name="check" size={16} />
-                      <span>{t("projects.docs.f3", lang)}</span>
-                    </li>
-                  </ul>
-                  <div className="docs-card__actions">
-                    <a
-                      className="btn btn--primary"
-                      href={links.docsFormify}
-                      target="_blank"
-                      rel="noopener"
-                      data-cursor="Visit"
-                    >
-                      <span>{t("projects.docs.visit", lang)}</span>
-                      <ActionIcon name="arrow" size={15} />
-                    </a>
-                    <button
-                      className="btn btn--ghost"
-                      type="button"
-                      id="docs-demo-btn"
-                      data-cursor="Play"
-                      onClick={() => {
-                        setActivePlayingId(null);
-                        setCinemaState({ id: "docs-formify-demo", isDemo: true });
-                      }}
-                    >
-                      <ActionIcon name="play" size={15} />
-                      <span>{t("projects.docs.demo", lang)}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <figure className="browser">
-                  <div className="browser__bar" aria-hidden="true">
-                    <span className="browser__dots">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="browser__url">docs-formify.vercel.app</span>
-                  </div>
-                  <img
-                    src={asset("portfolio/design/web-page-001-1400.webp")}
-                    width="800"
-                    height="523"
-                    alt="Docs Formify homepage with the built-in-browser document tool hero"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              </LiquidGlassSurface>
-
-              <div className="screens-block">
-                <div className="screens-block__head">
-                  <h3>{t("projects.docs.screens", lang)}</h3>
-                  <span className="mono muted screens-block__hint">
-                    {t("projects.docs.swipe", lang)}
-                  </span>
-                </div>
-                <div className="screens" id="screens-grid">
-                  {webScreens.map((screen, index) => (
-                    <figure className="screen" key={screen.image}>
-                      <button
-                        className="screen__btn"
-                        type="button"
-                        data-cursor="Zoom"
-                        aria-label={screen.alt[lang]}
-                        onClick={() =>
-                          setLightboxState({ items: webScreens, index, type: "screens" })
-                        }
-                      >
-                        <img
-                          className="js-fade is-ready"
-                          src={asset(screen.thumb)}
-                          srcSet={`${asset(screen.thumb)} 700w, ${asset(screen.image)} 1400w`}
-                          sizes="(min-width: 900px) 31vw, 78vw"
-                          width="700"
-                          height="458"
-                          alt={screen.alt[lang]}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </button>
-                    </figure>
-                  ))}
-                </div>
+              <div className="cat-pills cat-pills--section" role="tablist" aria-label="Project categories">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={projectCat === "all"}
+                  className={`cat-pill ${projectCat === "all" ? "is-on" : ""}`}
+                  onClick={() => setProjectCat("all")}
+                >
+                  <span>{t("projects.catAll", lang)}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={projectCat === "apps"}
+                  className={`cat-pill ${projectCat === "apps" ? "is-on" : ""}`}
+                  onClick={() => setProjectCat("apps")}
+                >
+                  <span>{t("projects.catApps", lang)}</span>
+                  <em>3</em>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={projectCat === "github"}
+                  className={`cat-pill ${projectCat === "github" ? "is-on" : ""}`}
+                  onClick={() => setProjectCat("github")}
+                >
+                  <span>{t("projects.catGh", lang)}</span>
+                  <em>4</em>
+                </button>
               </div>
 
-              <div className="projects-bento">
-                <LiquidGlassSurface
-                  as="article"
-                  variant="card"
-                  radius={22}
-                  className="project-card glass-surface project-card--cobalt"
-                >
-                  <div className="project-card__icon">
-                    <ActionIcon name="workflow" size={20} />
-                  </div>
-                  <div className="project-card__body">
-                    <h3>{t("projects.land.title", lang)}</h3>
-                    <p>{t("projects.land.desc", lang)}</p>
-                    <ul className="project-card__list">
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.land.b1", lang)}</span>
-                      </li>
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.land.b2", lang)}</span>
-                      </li>
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.land.b3", lang)}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </LiquidGlassSurface>
-
-                <LiquidGlassSurface
-                  as="article"
-                  variant="card"
-                  radius={22}
-                  className="project-card glass-surface project-card--coral"
-                >
-                  <div className="project-card__icon project-card__icon--coral">
-                    <ActionIcon name="sparkles" size={20} />
-                  </div>
-                  <div className="project-card__body">
-                    <span className="mono project-card__kicker">{t("projects.vibe.eyebrow", lang)}</span>
-                    <h3>{t("projects.vibe.title", lang)}</h3>
-                    <p>{t("projects.vibe.desc", lang)}</p>
-                    <ul className="project-card__list">
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.vibe.b1", lang)}</span>
-                      </li>
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.vibe.b2", lang)}</span>
-                      </li>
-                      <li>
-                        <ActionIcon name="check" size={15} />
-                        <span>{t("projects.vibe.b3", lang)}</span>
-                      </li>
-                    </ul>
-                  </div>
-                </LiquidGlassSurface>
-              </div>
-
-              <GithubShowcase lang={lang} />
-            </div>
-          </section>
-
-          {/* ============================== BACKGROUND ============================== */}
-          <section className="section section--alt" id="background">
-            <div className="container">
-              <header className="section__head">
-                <p className="eyebrow">
-                  <span>{t("background.eyebrow", lang)}</span>
-                </p>
-                <div className="section__headrow">
-                  <h2>{t("background.title", lang)}</h2>
-                  <p className="section__sub">{t("background.sub", lang)}</p>
-                </div>
-              </header>
-
-              <div className="background-grid">
-                <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface">
-                  <h3 className="panel__title">
-                    <ActionIcon name="graduationCap" size={18} />
-                    <span>{t("background.edu", lang)}</span>
-                  </h3>
-                  <div className="timeline-wrap" ref={timelineWrapRef}>
-                    <span
-                      className="timeline__beam"
-                      id="timeline-beam"
-                      ref={timelineBeamRef}
-                      aria-hidden="true"
-                    />
-                    <ol className="timeline" id="education-list">
-                      {education.map((item) => (
-                        <li key={item.id}>
-                          <h4>{item.degree[lang]}</h4>
-                          <span className="detail">{item.detail[lang]}</span>
-                          <p className="school">{item.school[lang]}</p>
+              {projectCat === "all" || projectCat === "apps" ? (
+                <>
+                  <LiquidGlassSurface
+                    as="article"
+                    variant="card"
+                    refract
+                    radius={24}
+                    className="docs-card glass-surface"
+                  >
+                    <div className="docs-card__copy">
+                      <div className="docs-card__kicker">
+                        <span className="chip chip--live">
+                          <span className="chip__dot" />
+                          Live
+                        </span>
+                        <span className="mono">{t("projects.docs.role", lang)}</span>
+                      </div>
+                      <h3 className="docs-card__title">Docs Formify</h3>
+                      <p className="docs-card__desc">{t("projects.docs.desc", lang)}</p>
+                      <ul className="feature-list">
+                        <li>
+                          <ActionIcon name="check" size={16} />
+                          <span>{t("projects.docs.f1", lang)}</span>
                         </li>
+                        <li>
+                          <ActionIcon name="check" size={16} />
+                          <span>{t("projects.docs.f2", lang)}</span>
+                        </li>
+                        <li>
+                          <ActionIcon name="check" size={16} />
+                          <span>{t("projects.docs.f3", lang)}</span>
+                        </li>
+                      </ul>
+                      <div className="docs-card__actions">
+                        <a
+                          className="btn btn--primary"
+                          href={links.docsFormify}
+                          target="_blank"
+                          rel="noopener"
+                          data-cursor="Visit"
+                        >
+                          <span>{t("projects.docs.visit", lang)}</span>
+                          <ActionIcon name="arrow" size={15} />
+                        </a>
+                        <button
+                          className="btn btn--ghost"
+                          type="button"
+                          id="docs-demo-btn"
+                          data-cursor="Play"
+                          onClick={() => {
+                            setActivePlayingId(null);
+                            setCinemaState({ id: "docs-formify-demo", isDemo: true });
+                          }}
+                        >
+                          <ActionIcon name="play" size={15} />
+                          <span>{t("projects.docs.demo", lang)}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <figure className="browser">
+                      <div className="browser__bar" aria-hidden="true">
+                        <span className="browser__dots">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
+                        <span className="browser__url">docs-formify.vercel.app</span>
+                      </div>
+                      <img
+                        src={asset("portfolio/design/web-page-001-1400.webp")}
+                        width="800"
+                        height="523"
+                        alt="Docs Formify homepage with the built-in-browser document tool hero"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                  </LiquidGlassSurface>
+
+                  <div className="screens-block">
+                    <div className="screens-block__head">
+                      <h3>{t("projects.docs.screens", lang)}</h3>
+                      <div className="screens-block__ctrls">
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          aria-label={t("modal.prev", lang)}
+                          onClick={() => {
+                            const el = screensRailRef.current;
+                            if (el) el.scrollBy({ left: -340, behavior: "smooth" });
+                          }}
+                        >
+                          <ActionIcon name="chevronLeft" size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn"
+                          aria-label={t("modal.next", lang)}
+                          onClick={() => {
+                            const el = screensRailRef.current;
+                            if (el) el.scrollBy({ left: 340, behavior: "smooth" });
+                          }}
+                        >
+                          <ActionIcon name="chevronRight" size={15} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="screens screens--rail" id="screens-grid" ref={screensRailRef}>
+                      {webScreens.map((screen, index) => (
+                        <figure className="screen" key={screen.image}>
+                          <button
+                            className="screen__btn"
+                            type="button"
+                            data-cursor="Zoom"
+                            aria-label={screen.alt[lang]}
+                            onClick={() =>
+                              setLightboxState({ items: webScreens, index, type: "screens" })
+                            }
+                          >
+                            <img
+                              className="js-fade is-ready"
+                              src={asset(screen.thumb)}
+                              srcSet={`${asset(screen.thumb)} 700w, ${asset(screen.image)} 1400w`}
+                              sizes="(min-width: 900px) 31vw, 78vw"
+                              width="700"
+                              height="458"
+                              alt={screen.alt[lang]}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </button>
+                        </figure>
                       ))}
-                    </ol>
+                    </div>
                   </div>
-                </LiquidGlassSurface>
 
-                <div className="background-side">
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface">
-                    <h3 className="panel__title">
-                      <ActionIcon name="languages" size={18} />
-                      <span>{t("background.lang", lang)}</span>
-                    </h3>
-                    <ul className="lang-list">
-                      <li>
-                        <div>
-                          <strong>{t("background.langEn", lang)}</strong>
-                          <span>{t("background.langEnLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">C1</span>
-                      </li>
-                      <li>
-                        <div>
-                          <strong>{t("background.langGu", lang)}</strong>
-                          <span>{t("background.langGuLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">N</span>
-                      </li>
-                      <li>
-                        <div>
-                          <strong>{t("background.langHi", lang)}</strong>
-                          <span>{t("background.langHiLevel", lang)}</span>
-                        </div>
-                        <span className="lang-tag">C1</span>
-                      </li>
-                    </ul>
-                  </LiquidGlassSurface>
+                  <div className="projects-bento">
+                    <LiquidGlassSurface
+                      as="article"
+                      variant="card"
+                      radius={22}
+                      className="project-card glass-surface project-card--cobalt"
+                    >
+                      <div className="project-card__icon">
+                        <ActionIcon name="workflow" size={20} />
+                      </div>
+                      <div className="project-card__body">
+                        <h3>{t("projects.land.title", lang)}</h3>
+                        <p>{t("projects.land.desc", lang)}</p>
+                        <ul className="project-card__list">
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.land.b1", lang)}</span>
+                          </li>
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.land.b2", lang)}</span>
+                          </li>
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.land.b3", lang)}</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </LiquidGlassSurface>
 
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface">
-                    <h3 className="panel__title">
-                      <ActionIcon name="timer" size={18} />
-                      <span>{t("background.style", lang)}</span>
-                    </h3>
-                    <ul className="style-list">
-                      <li>{t("background.style1", lang)}</li>
-                      <li>{t("background.style2", lang)}</li>
-                      <li>{t("background.style3", lang)}</li>
-                    </ul>
-                  </LiquidGlassSurface>
-                </div>
-              </div>
+                    <LiquidGlassSurface
+                      as="article"
+                      variant="card"
+                      radius={22}
+                      className="project-card glass-surface project-card--coral"
+                    >
+                      <div className="project-card__icon project-card__icon--coral">
+                        <ActionIcon name="sparkles" size={20} />
+                      </div>
+                      <div className="project-card__body">
+                        <span className="mono project-card__kicker">{t("projects.vibe.eyebrow", lang)}</span>
+                        <h3>{t("projects.vibe.title", lang)}</h3>
+                        <p>{t("projects.vibe.desc", lang)}</p>
+                        <ul className="project-card__list">
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.vibe.b1", lang)}</span>
+                          </li>
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.vibe.b2", lang)}</span>
+                          </li>
+                          <li>
+                            <ActionIcon name="check" size={15} />
+                            <span>{t("projects.vibe.b3", lang)}</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </LiquidGlassSurface>
+                  </div>
+                </>
+              ) : null}
+
+              {projectCat === "all" || projectCat === "github" ? (
+                <GithubShowcase lang={lang} />
+              ) : null}
             </div>
           </section>
 
-          {/* ============================== CONTACT ============================== */}
+          <ScrollInkRule />
+
+          {/* ============================== 04 / CONTACT ============================== */}
           <section className="section contact" id="contact">
             <div className="container">
               <LiquidGlassSurface
@@ -1159,7 +1257,7 @@ export default function App() {
           href="#work"
           onClick={(e) => {
             e.preventDefault();
-            scrollToSection("#work", "videos");
+            scrollToSection("#work", { workTab: "videos" });
           }}
         >
           <ActionIcon name="clapperboard" size={17} />
@@ -1169,7 +1267,7 @@ export default function App() {
           href="#work"
           onClick={(e) => {
             e.preventDefault();
-            scrollToSection("#work", "posts");
+            scrollToSection("#work", { workTab: "posts" });
           }}
         >
           <ActionIcon name="images" size={17} />

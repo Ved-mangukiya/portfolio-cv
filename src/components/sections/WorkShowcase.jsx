@@ -5,6 +5,7 @@ import {
   driveEmbed,
   driveThumb,
   driveView,
+  links,
   posts,
   videos,
 } from "../../config/portfolioData";
@@ -69,12 +70,13 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
-  const [activeDot, setActiveDot] = useState(0);
+  const [activeVideoDot, setActiveVideoDot] = useState(0);
+  const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
   const videoGridRef = useRef(null);
+  const postGridRef = useRef(null);
   const sectionRef = useRef(null);
 
-  // Automatically close inline player if scrolled completely out of #work so Drive OOPIFs don't linger
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || !("IntersectionObserver" in window)) return undefined;
@@ -91,7 +93,6 @@ export function WorkShowcase({
     return () => io.disconnect();
   }, [activePlayingId, setActivePlayingId]);
 
-  // If user switches away from videos tab, stop inline iframe cleanly
   useEffect(() => {
     if (activeTab !== "videos" && activePlayingId) {
       setActivePlayingId(null);
@@ -99,13 +100,19 @@ export function WorkShowcase({
     }
   }, [activeTab, activePlayingId, setActivePlayingId]);
 
-  const handleCarouselScroll = () => {
-    const grid = videoGridRef.current;
-    if (!grid) return;
-    const first = grid.firstElementChild;
-    const step = (first?.offsetWidth || 260) + 12;
-    const idx = Math.max(0, Math.min(videos.length - 1, Math.round(grid.scrollLeft / step)));
-    setActiveDot(idx);
+  const scrollRail = (ref, dir) => {
+    const el = ref.current;
+    if (!el) return;
+    const step = (el.firstElementChild?.offsetWidth || 280) + 16;
+    el.scrollBy({ left: dir * step * (window.innerWidth >= 900 ? 2 : 1), behavior: "smooth" });
+  };
+
+  const handleRailScroll = (ref, count, setter) => {
+    const el = ref.current;
+    if (!el) return;
+    const step = (el.firstElementChild?.offsetWidth || 260) + 16;
+    const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / step)));
+    setter(idx);
   };
 
   const startInlineVideo = (id) => {
@@ -134,59 +141,85 @@ export function WorkShowcase({
           </div>
         </header>
 
-        <LiquidGlassSurface
-          variant="pill"
-          iframeSafe
-          className="tabs glass-surface"
-          role="tablist"
-          aria-label="Portfolio sections"
-          data-active={activeTab}
-        >
-          <button
-            className={`tab ${activeTab === "videos" ? "is-active" : ""}`}
-            id="tab-videos"
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "videos"}
-            aria-controls="panel-videos"
-            onClick={() => onTabChange("videos")}
+        <div className="work-controls-row">
+          <LiquidGlassSurface
+            variant="pill"
+            iframeSafe
+            className="tabs glass-surface"
+            role="tablist"
+            aria-label="Portfolio sections"
+            data-active={activeTab}
           >
-            {activeTab === "videos" ? (
-              <motion.span
-                layoutId="work-tab-pill"
-                className="tabs__pill tabs__pill--motion"
-                transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                aria-hidden="true"
-              />
-            ) : null}
-            <ActionIcon name="clapperboard" size={16} />
-            <span>{t("work.tabVideos", lang)}</span>
-            <span className="tab__count">{videos.length}</span>
-          </button>
-          <button
-            className={`tab ${activeTab === "posts" ? "is-active" : ""}`}
-            id="tab-posts"
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "posts"}
-            aria-controls="panel-posts"
-            tabIndex={activeTab === "posts" ? 0 : -1}
-            onClick={() => onTabChange("posts")}
-          >
-            {activeTab === "posts" ? (
-              <motion.span
-                layoutId="work-tab-pill"
-                className="tabs__pill tabs__pill--motion"
-                transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                aria-hidden="true"
-              />
-            ) : null}
-            <ActionIcon name="images" size={16} />
-            <span>{t("work.tabPosts", lang)}</span>
-            <span className="tab__count">{posts.length}</span>
-          </button>
-        </LiquidGlassSurface>
+            <button
+              className={`tab ${activeTab === "videos" ? "is-active" : ""}`}
+              id="tab-videos"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "videos"}
+              aria-controls="panel-videos"
+              onClick={() => onTabChange("videos")}
+            >
+              {activeTab === "videos" ? (
+                <motion.span
+                  layoutId="work-tab-pill"
+                  className="tabs__pill tabs__pill--motion"
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  aria-hidden="true"
+                />
+              ) : null}
+              <ActionIcon name="clapperboard" size={16} />
+              <span>{t("work.tabVideos", lang)}</span>
+              <span className="tab__count">{videos.length}</span>
+            </button>
+            <button
+              className={`tab ${activeTab === "posts" ? "is-active" : ""}`}
+              id="tab-posts"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "posts"}
+              aria-controls="panel-posts"
+              tabIndex={activeTab === "posts" ? 0 : -1}
+              onClick={() => onTabChange("posts")}
+            >
+              {activeTab === "posts" ? (
+                <motion.span
+                  layoutId="work-tab-pill"
+                  className="tabs__pill tabs__pill--motion"
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  aria-hidden="true"
+                />
+              ) : null}
+              <ActionIcon name="images" size={16} />
+              <span>{t("work.tabPosts", lang)}</span>
+              <span className="tab__count">{posts.length}</span>
+            </button>
+          </LiquidGlassSurface>
 
+          <div className="rail-arrows" aria-label="Scroll items">
+            <button
+              type="button"
+              className="icon-btn rail-arrow"
+              aria-label={t("modal.prev", lang)}
+              onClick={() => scrollRail(activeTab === "videos" ? videoGridRef : postGridRef, -1)}
+            >
+              <ActionIcon name="chevronLeft" size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn rail-arrow"
+              aria-label={t("modal.next", lang)}
+              onClick={() => scrollRail(activeTab === "videos" ? videoGridRef : postGridRef, 1)}
+            >
+              <ActionIcon name="chevronRight" size={16} />
+            </button>
+            <a className="text-link rail-drive" href={links.drive} target="_blank" rel="noopener">
+              <span>{t("work.openDrive", lang)}</span>
+              <ActionIcon name="arrow" size={14} />
+            </a>
+          </div>
+        </div>
+
+        {/* Single compact horizontal filmstrip row for Videos (saves ~800px height while keeping all 6!) */}
         <div
           className="tabpanel"
           id="panel-videos"
@@ -195,10 +228,10 @@ export function WorkShowcase({
           hidden={activeTab !== "videos"}
         >
           <div
-            className="video-grid"
+            className="video-grid video-grid--rail"
             id="video-grid"
             ref={videoGridRef}
-            onScroll={handleCarouselScroll}
+            onScroll={() => handleRailScroll(videoGridRef, videos.length, setActiveVideoDot)}
           >
             {videos.map((video, index) => {
               const title = video.title[lang] || video.title.en;
@@ -210,12 +243,12 @@ export function WorkShowcase({
                   key={video.id}
                   className="video-card lg-surface lg-surface--card"
                   data-id={video.id}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.42,
-                    delay: Math.min(index * 0.05, 0.25),
+                    duration: 0.38,
+                    delay: Math.min(index * 0.04, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
@@ -339,13 +372,14 @@ export function WorkShowcase({
           <div className="video-carousel-meta" id="video-carousel-meta" aria-hidden="true">
             <div className="video-dots">
               {videos.map((v, i) => (
-                <span key={v.id} className={i === activeDot ? "is-on" : ""} />
+                <span key={v.id} className={i === activeVideoDot ? "is-on" : ""} />
               ))}
             </div>
             <span className="video-swipe-hint">{t("work.swipe", lang)}</span>
           </div>
         </div>
 
+        {/* Single compact horizontal filmstrip row for Posts */}
         <div
           className="tabpanel"
           id="panel-posts"
@@ -353,7 +387,12 @@ export function WorkShowcase({
           aria-labelledby="tab-posts"
           hidden={activeTab !== "posts"}
         >
-          <div className="post-grid" id="post-grid">
+          <div
+            className="post-grid post-grid--rail"
+            id="post-grid"
+            ref={postGridRef}
+            onScroll={() => handleRailScroll(postGridRef, posts.length, setActivePostDot)}
+          >
             {posts.map((post, index) => {
               const title = post.title[lang] || post.title.en;
               const isLandscape = post.ratio === "landscape";
@@ -361,11 +400,11 @@ export function WorkShowcase({
                 <motion.article
                   key={post.id}
                   className="post-card lg-surface lg-surface--card"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.4,
+                    duration: 0.36,
                     delay: Math.min(index * 0.04, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
@@ -380,7 +419,7 @@ export function WorkShowcase({
                     <ImageWithDriveFallback
                       src={asset(post.thumb)}
                       srcSet={`${asset(post.thumb)} 600w, ${asset(post.image)} 1200w`}
-                      sizes="(min-width: 900px) 31vw, 46vw"
+                      sizes="(min-width: 900px) 30vw, 66vw"
                       driveId={post.driveId}
                       driveSize={600}
                       width={600}
@@ -399,6 +438,15 @@ export function WorkShowcase({
                 </motion.article>
               );
             })}
+          </div>
+
+          <div className="video-carousel-meta" aria-hidden="true">
+            <div className="video-dots">
+              {posts.map((p, i) => (
+                <span key={p.id} className={i === activePostDot ? "is-on" : ""} />
+              ))}
+            </div>
+            <span className="video-swipe-hint">{t("work.swipe", lang)}</span>
           </div>
         </div>
       </div>

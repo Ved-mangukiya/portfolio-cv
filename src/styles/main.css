@@ -4310,14 +4310,326 @@ body {
   }
 }
 
-/* Layer stack: bg-stage (0) -> underlap 3D (1) -> .site content (2) -> overlap 3D (6) */
+/* ============================================================
+   VINTAGE ARCHIVAL THEME, CATEGORY TABS, RAILS & SCROLL-STACKING
+   ============================================================ */
+:root {
+  --bg: #f9f3e7;
+  --bg-deep: #f2ead9;
+  --surface: #fffdf8;
+  --surface-2: #faf4e8;
+  --surface-3: #efe6d3;
+  --line: rgba(52, 41, 28, 0.13);
+  --line-strong: rgba(52, 41, 28, 0.24);
+  --text: #1c1917;
+  --text-soft: #44403c;
+  --muted: #675e54;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-2: #b45309;
+  --ink-coral: #c2410c;
+  --ink-emerald: #15803d;
+  --ink-amber: #b45309;
+}
+
 .bg-stage {
   z-index: 0;
+  background:
+    radial-gradient(64% 52% at 12% 10%, rgba(251, 191, 36, 0.24), transparent 68%),
+    radial-gradient(56% 52% at 88% 16%, rgba(251, 146, 60, 0.22), transparent 68%),
+    radial-gradient(60% 50% at 72% 84%, rgba(37, 99, 235, 0.14), transparent 68%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(180, 155, 118, 0.18) 100%),
+    linear-gradient(180deg, #faf4e8 0%, #fffdf8 52%, #f5eddc 100%);
 }
 
 .site {
   position: relative;
   z-index: 2;
+}
+
+/* Compact vertical rhythm so site feels punchy while preserving 100% of data */
+.section {
+  padding-block: clamp(36px, 5vw, 60px);
+}
+
+.hero {
+  padding-block: clamp(22px, 3vw, 38px) clamp(28px, 4vw, 48px);
+}
+
+.section--alt {
+  background: linear-gradient(180deg, rgba(244, 236, 220, 0.56) 0%, rgba(255, 253, 248, 0.42) 100%);
+  border-block: 1px solid rgba(52, 41, 28, 0.12);
+}
+
+/* Scroll-drawn horizontal ink divider between chapters */
+.scroll-ink-rule {
+  height: 2px;
+  width: min(var(--maxw), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+  transform-origin: center center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(194, 65, 12, 0.55) 22%,
+    rgba(29, 78, 216, 0.65) 50%,
+    rgba(180, 83, 9, 0.55) 78%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+/* Vintage category pills & modular topbars */
+.ai-strip__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.ai-strip__heading {
+  margin-top: 2px;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.cat-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.78);
+}
+
+.cat-pills--section {
+  margin-bottom: 20px;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.16s var(--ease);
+}
+
+@media (max-width: 767px) {
+  .cat-pill {
+    min-height: 44px;
+    padding: 6px 14px;
+  }
+}
+
+.cat-pill em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.08);
+  color: var(--text);
+}
+
+.cat-pill.is-on {
+  background: var(--text);
+  color: #fffdf8;
+  box-shadow: 0 6px 14px -6px rgba(28, 25, 23, 0.45);
+}
+
+.cat-pill.is-on em {
+  background: rgba(255, 253, 248, 0.2);
+  color: #fffdf8;
+}
+
+/* Vintage color-accent top trims on cards */
+.ink-card--cobalt { border-top: 3px solid var(--accent) !important; }
+.ink-card--coral { border-top: 3px solid var(--ink-coral) !important; }
+.ink-card--emerald { border-top: 3px solid var(--ink-emerald) !important; }
+.ink-card--amber { border-top: 3px solid var(--ink-amber) !important; }
+
+/* Sticky Scroll-Stacking Deck (02 / Craft & Dossiers) */
+.stack-deck {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+
+.stack-slot {
+  position: sticky;
+  top: var(--stack-top, 84px);
+  z-index: calc(10 + var(--stack-index, 0));
+}
+
+.stack-slot__motion {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.stack-deck .skill-card {
+  width: 100%;
+  box-shadow:
+    0 2px 6px rgba(28, 25, 23, 0.06),
+    0 -4px 14px rgba(28, 25, 23, 0.04),
+    0 18px 40px -20px rgba(28, 25, 23, 0.22);
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.skill-card__head .skill-card__index {
+  position: static;
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--ink-amber);
+  font-weight: 700;
+}
+
+.skill-card__head h3 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+/* Compact 1-row Horizontal Filmstrips for Desktop & Mobile (cuts height cleanly) */
+.work-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.work-controls-row .tabs {
+  margin-bottom: 0;
+  flex: 1 1 320px;
+}
+
+@media (min-width: 760px) {
+  .work-controls-row .tabs {
+    max-width: 460px;
+  }
+}
+
+.toolstrip__list--modular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-strip__list--modular {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.rail-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rail-drive {
+  margin-left: 6px;
+}
+
+.video-grid--rail {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-template-columns: none !important;
+  grid-auto-columns: min(76vw, 272px) !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 14px !important;
+  margin-inline: 0 !important;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.post-grid--rail {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-template-columns: none !important;
+  grid-auto-columns: min(72vw, 270px) !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 14px !important;
+  margin-inline: 0 !important;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.screens--rail {
+  display: grid !important;
+  grid-auto-flow: column !important;
+  grid-template-columns: none !important;
+  grid-auto-columns: min(78vw, 310px) !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+  padding: 4px 2px 12px !important;
+  margin-inline: 0 !important;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.screens-block__ctrls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 760px) {
+  .video-grid--rail,
+  .post-grid--rail {
+    grid-auto-columns: calc((100% - 28px) / 3) !important;
+  }
+  .screens--rail {
+    grid-auto-columns: calc((100% - 28px) / 3) !important;
+  }
+  .video-carousel-meta {
+    display: flex !important;
+  }
+}
+
+.video-grid--rail .video-card,
+.post-grid--rail .post-card,
+.screens--rail .screen {
+  scroll-snap-align: start;
+}
+
+/* Keep hero 3D crystal comfortably proportioned in vintage palette */
+.hero-3d-orbit {
+  width: 340px;
+  height: 340px;
+}
+
+@media (max-width: 767px) {
+  .hero-3d-orbit {
+    width: 210px;
+    height: 210px;
+  }
 }
 
 /* Video-like architectural micro-details: corner tick badge */
