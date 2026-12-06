@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T15:26:07.678Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `75d2c34` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T15:33:42.663Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `c6e2697` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -30,7 +30,7 @@
   - **Zero Scroll React Re-Renders**: Moved percentage counter to standalone DOM-ref `<ScrollRuler />`, moved mobile header hide/show to `#site-header` `classList.toggle`, cached `LiquidGlassSurface` `getBoundingClientRect()` on `pointerenter`, isolated mobile `ScrollStack` away from desktop `useScroll` hooks, and simplified `ScrollInkText` from 45 per-word scroll transforms to 1 GPU `motion.p` reveal.
   - **Close-Up Visual Fixes**: Unclamped `.ai-verified-oval` (`max-width: none !important`) with symmetrical `viewBox="0 0 200 60"` path; removed `y` motion from `.ai-stage--deliver-arm` / `.ai-stage--deliver-base`, set `overflow: visible` + `:not(.elbow-fillet)` on `.lg-surface--card`, and unified SVG concave fillet `sweep-flag` directions on both L-seams (`#ai` Mirrored-`┘` and `#background` Left-`└`); replaced Veo 3 mark with the official Google Flow app icon (`public/logos/google-flow.webp`).
   - **Studio Web Audio & Live Print CV**: Added shared `DynamicsCompressorNode`, pre-baked single noise buffer, pentatonic `playPuckHover`, `playHeatmapTone`, `playVideoStart`, auto-playing `VedSignature` ink scratch on `useInView`, and velocity-reactive scroll SFX (`initScrollSoundEngine`); converted `PrintCV.jsx` to 100% live data-driven output (`lang`, `portfolioData`, `i18n`, `githubRepos` `2×2`, live GitHub contribution stats); removed `findLastIndex` for ES2020 safety and pruned dead CSS rules/keyframes + redundant `Instrument Serif` Google Font link.
-- **Latest Vite Build Output (`vite build` in `2.35s`)**: `dist/index.html` `2.64 kB`, `dist/assets/index-CkCYk17m.css` `89.96 kB` (`18.70 kB` gzip), `dist/assets/index-Bu20DE17.js` `174.20 kB` (`51.85 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-BmUrqGYT.js` `48.61 kB`, `dist/assets/HeroGlassCanvas-Zdq5W32e.js` `27.38 kB`, `dist/assets/rolldown-runtime-BLXQ4ufn.js` `0.77 kB`, `dist/assets/PrintCV-C8mP1E70.js` `0.12 kB`
+- **Latest Vite Build Output (`vite build` in `2.48s`)**: `dist/index.html` `2.64 kB`, `dist/assets/index-CkCYk17m.css` `89.96 kB` (`18.70 kB` gzip), `dist/assets/index-CPqRnATH.js` `174.43 kB` (`51.96 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/GithubShowcase-ghsWH8n9.js` `9.13 kB`, `dist/assets/PrintCV-COKhQpxs.js` `9.09 kB`, `dist/assets/githubContribSnapshot-CPFKhTPi.js` `39.54 kB`, `dist/assets/HeroGlassCanvas-CxQaCQOL.js` `27.38 kB`, `dist/assets/rolldown-runtime-BLXQ4ufn.js` `0.77 kB`
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `1096` daily entries across 3 years (`2024`: `5`, `2025`: `274`, `2026`: `372`, live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya`).
 
 ### Public Assets (`public/`)
@@ -1122,7 +1122,7 @@ export function usePerformanceTier() {
 
 ````
 
-### File: `src/utils/feedbackEngine.js` (392 lines, 12488 bytes)
+### File: `src/utils/feedbackEngine.js` (393 lines, 12571 bytes)
 
 ````javascript
 /**
@@ -1226,6 +1226,7 @@ export function subscribeSfx(cb) {
 
 function haptic(pattern) {
   if (!enabled || typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   try {
     navigator.vibrate(pattern);
   } catch {}
@@ -3430,7 +3431,7 @@ export function WorkShowcase({
 
 ````
 
-### File: `src/components/sections/GithubShowcase.jsx` (429 lines, 15995 bytes)
+### File: `src/components/sections/GithubShowcase.jsx` (429 lines, 16006 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -3440,7 +3441,7 @@ import { githubRepoCount, githubRepos, githubUsername, links } from "../../confi
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { playHeatmapTone, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playHeatmapTone, playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const YEAR_FILTERS = [
@@ -3864,7 +3865,7 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (361 lines, 12744 bytes)
+### File: `src/components/sections/PrintCV.jsx` (361 lines, 12736 bytes)
 
 ````jsx
 import { useEffect, useState } from "react";
@@ -3891,7 +3892,7 @@ import { VedSignature } from "../brand/VedSignature";
 
 const cleanUrl = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-export default function PrintCV({ lang = "en" }) {
+export function PrintCV({ lang = "en" }) {
   const [contribData, setContribData] = useState(contribSnapshot);
 
   useEffect(() => {
@@ -4230,7 +4231,7 @@ export default function PrintCV({ lang = "en" }) {
 
 ````
 
-### File: `src/App.jsx` (1943 lines, 78815 bytes)
+### File: `src/App.jsx` (1943 lines, 78828 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -4300,7 +4301,7 @@ import { WorkShowcase } from "./components/sections/WorkShowcase";
 const GithubShowcase = lazy(() =>
   import("./components/sections/GithubShowcase").then((m) => ({ default: m.GithubShowcase }))
 );
-const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV }));
+const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV || m.default }));
 const PrintCV = lazy(loadPrintCV);
 
 function formatSuratClock() {

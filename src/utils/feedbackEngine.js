@@ -99,6 +99,7 @@ export function subscribeSfx(cb) {
 
 function haptic(pattern) {
   if (!enabled || typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   try {
     navigator.vibrate(pattern);
   } catch {}

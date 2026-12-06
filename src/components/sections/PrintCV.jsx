@@ -22,7 +22,7 @@ import { VedSignature } from "../brand/VedSignature";
 
 const cleanUrl = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-export default function PrintCV({ lang = "en" }) {
+export function PrintCV({ lang = "en" }) {
   const [contribData, setContribData] = useState(contribSnapshot);
 
   useEffect(() => {

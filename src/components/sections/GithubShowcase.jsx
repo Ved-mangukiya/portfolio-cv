@@ -5,7 +5,7 @@ import { githubRepoCount, githubRepos, githubUsername, links } from "../../confi
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { playHeatmapTone, playSwitch, playTap } from "../../utils/feedbackEngine";
+import { playHeatmapTone, playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const YEAR_FILTERS = [

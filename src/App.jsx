@@ -65,7 +65,7 @@ import { WorkShowcase } from "./components/sections/WorkShowcase";
 const GithubShowcase = lazy(() =>
   import("./components/sections/GithubShowcase").then((m) => ({ default: m.GithubShowcase }))
 );
-const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV }));
+const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV || m.default }));
 const PrintCV = lazy(loadPrintCV);
 
 function formatSuratClock() {
