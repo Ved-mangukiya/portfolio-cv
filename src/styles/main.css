@@ -593,7 +593,7 @@ html.modal-open body {
    HEADER
    ============================================================ */
 /* ============================================================
-   OPTICAL LIQUID GLASS (SVG Refraction + Fresnel Specular Rim — Zero Blur Lag)
+   OPTICAL LIQUID GLASS (SVG Refraction + Fresnel Specular Rim)
    ============================================================ */
 .liquid-svg-defs {
   position: absolute;
@@ -601,44 +601,6 @@ html.modal-open body {
   height: 0;
   overflow: hidden;
   pointer-events: none;
-}
-
-.glass-surface {
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.66) 55%,
-    rgba(248, 250, 252, 0.78) 100%
-  );
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1.5px 2px rgba(37, 99, 235, 0.08),
-    inset 1.5px 0 1px rgba(255, 255, 255, 0.8),
-    inset -1.5px 0 2px rgba(79, 70, 229, 0.06),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 18px 44px -22px rgba(15, 23, 42, 0.14);
-}
-
-/* Real optical SVG displacement refraction on Chromium (no CSS blur!) */
-@supports (backdrop-filter: url(#liquid-glass-lens)) {
-  .glass-surface--bar {
-    background: rgba(255, 255, 255, 0.74);
-    -webkit-backdrop-filter: url(#liquid-glass-lens);
-    backdrop-filter: url(#liquid-glass-lens);
-  }
-  @media (hover: hover) and (min-width: 900px) {
-    .glass-surface {
-      background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.56) 55%,
-        rgba(248, 250, 252, 0.68) 100%
-      );
-      -webkit-backdrop-filter: url(#liquid-glass-lens);
-      backdrop-filter: url(#liquid-glass-lens);
-    }
-  }
 }
 
 .site-header {
@@ -3721,23 +3683,21 @@ html[data-lang="gu"] .post-card__cat {
     0 18px 44px -22px rgba(15, 23, 42, 0.14);
 }
 .glass-surface--bar {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 @supports (backdrop-filter: url(#liquid-glass-lens)) {
-  .glass-surface--bar {
-    background: rgba(255, 255, 255, 0.88);
-    -webkit-backdrop-filter: url(#liquid-glass-lens) blur(3px);
-    backdrop-filter: url(#liquid-glass-lens) blur(3px);
-  }
   @media (hover: hover) and (min-width: 900px) {
-    .glass-surface {
+    .idcard.glass-surface,
+    .ai-strip--3d.glass-surface,
+    .gh-card.glass-surface {
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.7) 0%,
-        rgba(255, 255, 255, 0.54) 55%,
-        rgba(248, 250, 252, 0.66) 100%
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(255, 255, 255, 0.58) 55%,
+        rgba(248, 250, 252, 0.7) 100%
       );
+      transform-style: flat;
       -webkit-backdrop-filter: url(#liquid-glass-lens);
       backdrop-filter: url(#liquid-glass-lens);
     }
