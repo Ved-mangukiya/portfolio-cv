@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T13:33:00.228Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `cc31a0c` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T13:43:02.696Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `d204929` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -11,7 +11,8 @@
 ### Recent Completed Upgrades (Included Verbatim Below)
 - **Part 1 Senior QA & Layout Fixes**: Fixed `.lg-surface--card` specificity overriding `position: absolute` on `.scroll-stamp`, `.idcard__glint`, and `.card-reg-marks`; removed legacy 2-col `!important` `.repo-grid` override so `>= 1024px` renders a true 3×2 symmetric grid; gated `VelocityTicker` RAF off-screen via `useInView` + `wrap(-50, 0, v)`; softened `WorkShowcase` horizontal rail clipping; tightened `ScrollInkText` contrast (`0.38` base opacity, `["start 94%", "end 76%"]`); converted `PrintCV` Capabilities to a 2-column `.p-skills-grid` (strict 2-page A4 fit); lazy-split `GithubShowcase` (`20.52 kB`) and `PrintCV` (`9.14 kB`) below 500 kB main chunk; deduplicated `.bg-stage` & switched `.hero__name` to warm archival ink.
 - **Part 2 Official Stage 03 Tool Logos**: Swapped in genuine official SVGs/PNGs in `public/logos/` (`ms-excel.svg`, `google-sheets.svg`, `ms-word.svg`, `ms-powerpoint.svg`, `google-drive.svg`, `canva.svg` from SVGL, `amazon.svg`, `flipkart.svg` from Simple Icons `#2874F0/#FFE500`, `meesho.png` from Wikimedia, `elevenlabs.svg`, `google-veo.png` directly from `flow.google.com`, `html5.svg`, `react.svg`, `vercel.svg`) powering the 2-column `.ai-tool-pucks` grid; removed `TallyPrime` cleanly across codebase.
-- **Parts 3–5 Typography, Micro-Details & 6 Scroll Animations**: Added `Fraunces` (parallax ghost numerals) and `Caveat` (hand-inked margin callouts); live Surat IST clock in Masthead; archival crop marks + press-plate labels; Video Rail filmstrip sprocket header; animated GitHub 3-segment language breakdown bar + peak pill; morphing green `Check` copy-email feedback; footer keyboard shortcuts (`[1–5]`, `[G]`, `[P]`); calibrated desktop scroll ruler rail; staggered AI pipeline scroll activation; opposing-row desktop gallery drift; Education timeline node entrance + `rotateX` perspective cards; and scroll-drawn cursive vector signature (`Ved M.`) on Contact.
+- **Mirrored-L (┘) AI Command Pipeline & Work Tab Pill Fix**: Redesigned `.ai-pipeline` on desktop (`>= 960px`) with exact `6 + 6 + (6 + 8)` parity—`01 · THINK` (6), `02 · BUILD` (6), and `03 · DELIVER` seamlessly split across the Col 3 vertical arm (first 6 office/design tools) and full-width Row 2 horizontal base (8 e-com/AI media/web tools in `4×2`) joined with opaque `#fffdf8` bridging and a 15px concave inner elbow fillet. Sized `.work-controls-row .tabs` to `fit-content` on `>= 640px` eliminating empty pill space.
+- **Human Signature (`VedSignature.jsx`) & Whisper `HandDoodle` Accents**: Traced Ved's 8-stroke `Ved. M..` fountain-pen signature with chronological playback + tap-to-replay on Contact and static compact mark in `PrintCV.jsx` footer; added `1.35px` `HandDoodle` ink arrow/oval/wave/sparkle accents; kept Rolldown vendor chunks cleanly split (`index 167.07 kB`, `motion-vendor 167.03 kB`, `react-vendor 218.35 kB`).
 
 ### Non-Negotiable Content & UX Invariants
 - **Removed Projects (DO NOT re-add)**: `BBA Exam Formatter` (`bba-exam-answer-formatter`), `Double Entry Explorer` (`double-entry-explorer`), `GTU Academic Dashboard` (`gtu-bba-academic-dashboard`).
@@ -25,7 +26,7 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `1.25s`)**: `dist/index.html` `2.41 kB`, `dist/assets/index-Bac-gVU9.css` `88.11 kB` (`18.35 kB` gzip), `dist/assets/index-BkN1zxHY.js` `495.40 kB` (`157.79 kB` gzip), `dist/assets/HeroGlassCanvas-_g4ajaPl.js` `27.30 kB` (`8.77 kB` gzip), `dist/assets/GithubShowcase-CAUMh6ce.js` `20.52 kB` (`3.89 kB` gzip), `dist/assets/PrintCV-2sFMST3o.js` `9.14 kB` (`2.57 kB` gzip)
+- **Latest Vite Build Output (`vite build` in `2.42s`)**: `dist/index.html` `2.67 kB`, `dist/assets/index-O2lJdXZp.css` `90.59 kB` (`18.89 kB` gzip), `dist/assets/index-CXxFNION.js` `167.07 kB` (`49.39 kB` gzip), `dist/assets/motion-vendor-Cv846P5C.js` `167.03 kB`, `dist/assets/react-vendor-CXORD9bK.js` `218.35 kB`, `dist/assets/HeroGlassCanvas-yBd-lJfd.js` `27.38 kB`, `dist/assets/GithubShowcase-BDwqRHRu.js` `20.64 kB`, `dist/assets/PrintCV-D1Pq6rf4.js` `9.28 kB`
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `365` daily entries from `2025-12-07` to `2026-12-06`, `total.lastYear = 353` (live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya?y=last`).
 
 ### Public Assets (`public/`)
@@ -128,7 +129,7 @@ public/portfolio/videos/ssasit-mba-fpv-3d-45s-final.webp
 
 ````
 
-### File: `vite.config.js` (14 lines, 368 bytes)
+### File: `vite.config.js` (24 lines, 720 bytes)
 
 ````javascript
 import { defineConfig } from "vite";
@@ -142,6 +143,16 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssMinify: "lightningcss",
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "react-vendor", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 20 },
+            { name: "motion-vendor", test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/, priority: 15 },
+          ],
+        },
+      },
+    },
   },
 });
 
@@ -1647,6 +1658,163 @@ export function LiquidChromeLogo({ size = 34 }) {
 
 ````
 
+### File: `src/components/brand/VedSignature.jsx` (152 lines, 4498 bytes)
+
+````jsx
+import { useState } from "react";
+import { motion } from "motion/react";
+import { usePerformanceTier } from "../../hooks/usePerformanceTier";
+
+const STROKES = [
+  // 1. V + sweeping diagonal roof bar over "Ved"
+  {
+    d: "M 70 210 C 78 231, 88 252, 95 260 C 110 242, 125 192, 134 152 C 143 155, 155 151, 185 138 C 258 106, 336 76, 407 51",
+    duration: 0.52,
+    delay: 0.05,
+    ease: [0.16, 1, 0.3, 1],
+    width: 7.5,
+  },
+  // 2. "e" lowercase loop
+  {
+    d: "M 157 224 C 175 215, 192 197, 185 188 C 176 184, 159 201, 157 225 C 156 241, 174 244, 201 232",
+    duration: 0.28,
+    delay: 0.62,
+    ease: [0.35, 0, 0.2, 1],
+    width: 7.5,
+  },
+  // 3. "d" bowl + tall vertical stem
+  {
+    d: "M 235 201 C 243 191, 251 180, 256 177 C 244 191, 237 213, 244 218 C 254 221, 262 192, 264 152 L 263 120 C 266 148, 265 180, 267 197",
+    duration: 0.34,
+    delay: 0.94,
+    ease: [0.35, 0, 0.2, 1],
+    width: 7.5,
+  },
+  // 4. First dot "."
+  {
+    d: "M 303 192 L 306 190",
+    duration: 0.08,
+    delay: 1.32,
+    ease: [0.22, 1, 0.36, 1],
+    width: 9,
+  },
+  // 5. "M" sharp double-peak
+  {
+    d: "M 357 178 C 365 152, 375 123, 383 111 C 388 111, 391 144, 395 156 C 401 144, 408 118, 415 106 C 419 112, 417 141, 418 158",
+    duration: 0.38,
+    delay: 1.44,
+    ease: [0.35, 0, 0.2, 1],
+    width: 7.5,
+  },
+  // 6. Second dot "."
+  {
+    d: "M 455 163 L 459 160",
+    duration: 0.07,
+    delay: 1.86,
+    ease: [0.22, 1, 0.36, 1],
+    width: 9,
+  },
+  // 7. Third dot "."
+  {
+    d: "M 485 164 L 489 161",
+    duration: 0.07,
+    delay: 1.96,
+    ease: [0.22, 1, 0.36, 1],
+    width: 9,
+  },
+  // 8. Expressive curved bottom underline flourish
+  {
+    d: "M 295 243 C 271 247, 254 274, 260 286 C 271 298, 297 295, 326 270 C 368 234, 408 197, 452 190 C 473 187, 480 197, 471 210 C 461 222, 444 228, 427 229",
+    duration: 0.48,
+    delay: 2.08,
+    ease: [0.16, 1, 0.3, 1],
+    width: 7.5,
+  },
+];
+
+/**
+ * Live stroke-by-stroke fountain-pen signature faithfully traced from Ved's digital signature ("Ved. M..").
+ * Supports compact static mode for PrintCV footer.
+ */
+export function VedSignature({ compact = false, className = "", lang = "en" }) {
+  const [replayCount, setReplayCount] = useState(0);
+  const { reduceMotion } = usePerformanceTier();
+
+  if (compact) {
+    return (
+      <svg
+        viewBox="0 0 600 300"
+        width="92"
+        height="46"
+        className={`ved-sig-compact ${className}`.trim()}
+        fill="none"
+        aria-label="Ved Mangukiya signature"
+      >
+        {STROKES.map((s, idx) => (
+          <path
+            key={idx}
+            d={s.d}
+            stroke="#1c1917"
+            strokeWidth={s.width}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+      </svg>
+    );
+  }
+
+  return (
+    <div className={`ved-signature ${className}`.trim()}>
+      <button
+        type="button"
+        className="ved-signature__btn"
+        data-cursor="Sign"
+        aria-label={lang === "gu" ? "Ved ની સહી ફરી જુઓ" : "Replay Ved's handwritten signature"}
+        onClick={() => setReplayCount((c) => c + 1)}
+      >
+        <svg key={replayCount} viewBox="0 0 600 300" width="210" height="105" fill="none">
+          {STROKES.map((s, idx) =>
+            reduceMotion ? (
+              <path
+                key={idx}
+                d={s.d}
+                stroke="#1c1917"
+                strokeWidth={s.width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ) : (
+              <motion.path
+                key={idx}
+                d={s.d}
+                stroke="#1c1917"
+                strokeWidth={s.width}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0.25 }}
+                whileInView={{ pathLength: 1, opacity: 1 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{
+                  pathLength: { duration: s.duration, delay: s.delay, ease: s.ease },
+                  opacity: { duration: 0.08, delay: s.delay },
+                }}
+              />
+            )
+          )}
+        </svg>
+      </button>
+      <span className="ved-signature__caption mono">
+        {lang === "gu"
+          ? "સહી: Ved · કાતારગામ, સુરત · ફરી જોવા ટેપ કરો"
+          : "Signed by Ved · Katargam, Surat · tap to replay"}
+      </span>
+    </div>
+  );
+}
+
+````
+
 ### File: `src/components/scene/HeroGlassCanvas.jsx` (69 lines, 2349 bytes)
 
 ````jsx
@@ -1721,7 +1889,115 @@ export function ShaderBackdrop() {
 
 ````
 
-### File: `src/components/motion/ScrollStack.jsx` (431 lines, 14485 bytes)
+### File: `src/components/motion/HandDoodle.jsx` (103 lines, 2710 bytes)
+
+````jsx
+import { motion } from "motion/react";
+import { usePerformanceTier } from "../../hooks/usePerformanceTier";
+
+/**
+ * Lightweight handwritten editorial doodles (`1.35px` fountain strokes + Caveat ink whisper).
+ * Designed cleanly so sections feel breathable and handcrafted without visual clutter.
+ */
+export function HandDoodle({
+  variant = "arrow",
+  label = "",
+  className = "",
+  color = "var(--ink-coral)",
+}) {
+  const { reduceMotion } = usePerformanceTier();
+
+  const drawProps = reduceMotion
+    ? {}
+    : {
+        initial: { pathLength: 0, opacity: 0.2 },
+        whileInView: { pathLength: 1, opacity: 1 },
+        viewport: { once: true, amount: 0.35 },
+        transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] },
+      };
+
+  if (variant === "oval") {
+    return (
+      <svg
+        viewBox="0 0 180 48"
+        className={`doodle-oval ${className}`.trim()}
+        fill="none"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M16 25 C22 7, 148 5, 166 22 C178 36, 134 45, 78 44 C26 43, 6 33, 18 18"
+          stroke={color}
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          {...drawProps}
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "wave") {
+    return (
+      <svg
+        viewBox="0 0 140 12"
+        width="126"
+        height="10"
+        className={`doodle-wave ${className}`.trim()}
+        fill="none"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M2 7 C18 2, 34 11, 52 6 C70 1, 88 10, 108 5 C122 2, 131 6, 138 4"
+          stroke={color}
+          strokeWidth="1.45"
+          strokeLinecap="round"
+          {...drawProps}
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "sparkle") {
+    return (
+      <svg
+        viewBox="0 0 28 28"
+        width="22"
+        height="22"
+        className={`doodle-sparkle ${className}`.trim()}
+        fill="none"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M14 3 C14 10, 14 18, 14 25 M4 14 C10 14, 18 14, 24 14 M8 8 L20 20 M20 8 L8 20"
+          stroke={color}
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          {...drawProps}
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <span className={`doodle-note ${className}`.trim()} style={{ color }} aria-hidden="true">
+      <svg viewBox="0 0 36 22" width="30" height="18" fill="none">
+        <motion.path
+          d="M3 16 C11 5, 23 4, 31 13 M26 14 L32 14 L31 8"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          {...drawProps}
+        />
+      </svg>
+      {label ? <span className="doodle-note__text">{label}</span> : null}
+    </span>
+  );
+}
+
+````
+
+### File: `src/components/motion/ScrollStack.jsx` (396 lines, 13036 bytes)
 
 ````jsx
 import { createContext, useContext, useId, useRef } from "react";
@@ -1826,7 +2102,7 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
-export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
+export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null }) {
   const headRef = useRef(null);
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
@@ -1896,6 +2172,7 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
             transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
           />
+          {titleExtra}
         </div>
         <motion.p
           className="section__sub"
@@ -2075,42 +2352,6 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
 }
 
 /**
- * Scroll-Drawn Handwritten Cursive Signature Flourish (Contact Card).
- */
-export function ScrollSignature({ className = "" }) {
-  const ref = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 92%", "end 78%"],
-  });
-  const pathLength = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
-
-  return (
-    <div ref={ref} className={`scroll-signature ${className}`.trim()} aria-hidden="true">
-      <svg viewBox="0 0 210 56" width="168" height="45" fill="none">
-        <motion.path
-          d="M14 14 C22 38, 28 45, 32 45 C36 45, 44 21, 52 13 C48 25, 48 39, 58 38 C65 37, 70 28, 72 24 C66 25, 62 32, 65 37 C69 41, 79 34, 86 24 C86 15, 86 10, 88 8 C86 22, 85 38, 92 38 C98 38, 108 16, 114 13 C112 24, 112 36, 116 38 C122 25, 130 16, 136 15 C135 26, 134 37, 140 37 C145 37, 152 24, 158 17 C157 26, 156 37, 162 37 C168 37, 178 30, 194 31"
-          stroke="currentColor"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={reduceMotion ? undefined : { pathLength }}
-        />
-        <motion.path
-          d="M174 37 L176 37"
-          stroke="var(--ink-coral)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          style={reduceMotion ? undefined : { pathLength }}
-        />
-      </svg>
-      <span className="scroll-signature__caption mono">HUMAN-CHECKED · SURAT</span>
-    </div>
-  );
-}
-
-/**
  * True-spring Magnetic CTA wrapper on desktop + haptic tap press on mobile.
  */
 export function MagneticWrap({ className = "", strength = 5, children }) {
@@ -2157,7 +2398,7 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
 
 ````
 
-### File: `src/components/sections/WorkShowcase.jsx` (561 lines, 21878 bytes)
+### File: `src/components/sections/WorkShowcase.jsx` (556 lines, 21638 bytes)
 
 ````jsx
 import { useEffect, useRef, useState } from "react";
@@ -2176,6 +2417,7 @@ import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
+import { HandDoodle } from "../motion/HandDoodle";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -2357,6 +2599,7 @@ export function WorkShowcase({
           eyebrow={t("work.eyebrow", lang)}
           title={t("work.title", lang)}
           sub={t("work.sub", lang)}
+          titleExtra={<HandDoodle variant="wave" color="var(--accent)" className="work-title-wave" />}
         />
 
         <div className="work-controls-row">
@@ -2456,22 +2699,15 @@ export function WorkShowcase({
                   <span className="mono rail-reel-counter">
                     REEL 0{activeVideoDot + 1} / 0{videos.length} · 60FPS
                   </span>
-                  <span className="margin-callout">
-                    <svg viewBox="0 0 28 18" width="24" height="14" fill="none" aria-hidden="true">
-                      <path
-                        d="M2 13 C9 2, 19 2, 25 12 M21 12 L25 12 L25 7"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span>
-                      {lang === "gu"
+                  <HandDoodle
+                    variant="arrow"
+                    label={
+                      lang === "gu"
                         ? "રિયલ ક્લાયન્ટ એડિટ્સ — ચલાવવા ટેપ કરો"
-                        : "Real client edits — tap any reel to play"}
-                    </span>
-                  </span>
+                        : "real client cuts · 60fps"
+                    }
+                    className="rail-filmhead__doodle"
+                  />
                 </div>
               </div>
 
@@ -3044,7 +3280,7 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (298 lines, 11029 bytes)
+### File: `src/components/sections/PrintCV.jsx` (302 lines, 11181 bytes)
 
 ````jsx
 import {
@@ -3059,6 +3295,7 @@ import {
   toolNames,
   videos,
 } from "../../config/portfolioData";
+import { VedSignature } from "../brand/VedSignature";
 
 export function PrintCV() {
   const year = new Date().getFullYear();
@@ -3266,7 +3503,10 @@ export function PrintCV() {
             Ved Mangukiya · <a href={profile.phoneHref}>{profile.phoneDisplay}</a> ·{" "}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </span>
-          <span>Portfolio CV · {year}</span>
+          <span className="p-foot__sig">
+            <VedSignature compact />
+            <span>Portfolio CV · {year}</span>
+          </span>
         </footer>
       </article>
 
@@ -3347,7 +3587,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1815 lines, 73457 bytes)
+### File: `src/App.jsx` (1868 lines, 76594 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -3382,13 +3622,14 @@ import { ActionIcon, BrandLogo } from "./components/icons/TechIcons";
 import { LiquidGlassSurface } from "./components/glass/LiquidGlassSurface";
 import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
+import { VedSignature } from "./components/brand/VedSignature";
+import { HandDoodle } from "./components/motion/HandDoodle";
 import {
   CinemaShutter,
   MagneticWrap,
   ScrollChapterHeader,
   ScrollInkRule,
   ScrollInkText,
-  ScrollSignature,
   ScrollStackDeck,
   ScrollStackItem,
   ScrollStamp,
@@ -4077,6 +4318,11 @@ export default function App() {
                     <span>{t("hero.viewWork", lang)}</span>
                     <ActionIcon name="arrowDown" size={15} />
                   </a>
+                  <HandDoodle
+                    variant="arrow"
+                    label={lang === "gu" ? "એ જ દિવસે જવાબ" : "replies same day"}
+                    className="hero__doodle"
+                  />
                 </motion.div>
               </motion.div>
 
@@ -4173,19 +4419,22 @@ export default function App() {
                       <span className="ai-strip__label">{t("ai.label", lang)}</span>
                       <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                     </div>
-                    <motion.span
-                      className="ai-command__badge"
-                      style={reduceMotion ? undefined : { scale: aiBadgeScale }}
-                    >
-                      <ActionIcon name="checkCircle" size={14} />
-                      <span>{t("ai.verified", lang)}</span>
-                    </motion.span>
+                    <div className="ai-verified-wrap">
+                      <HandDoodle variant="oval" color="var(--ink-emerald)" className="ai-verified-oval" />
+                      <motion.span
+                        className="ai-command__badge"
+                        style={reduceMotion ? undefined : { scale: aiBadgeScale }}
+                      >
+                        <ActionIcon name="checkCircle" size={14} />
+                        <span>{t("ai.verified", lang)}</span>
+                      </motion.span>
+                    </div>
                   </div>
 
                   <div className="ai-pipeline">
-                    {/* Stage 01: AI Brains & Models */}
+                    {/* Stage 01: AI Brains & Models (6 items: 2x3) */}
                     <motion.div
-                      className="ai-stage ai-stage--cobalt"
+                      className="ai-stage ai-stage--cobalt ai-stage--think"
                       style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
                     >
                       <div className="ai-stage__head">
@@ -4212,9 +4461,9 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 02: AI IDEs & Agents */}
+                    {/* Stage 02: AI IDEs & Agents (6 items: 2x3) */}
                     <motion.div
-                      className="ai-stage ai-stage--coral"
+                      className="ai-stage ai-stage--coral ai-stage--build"
                       style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
                     >
                       <div className="ai-stage__head">
@@ -4241,20 +4490,55 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 03: Daily Office, E-Commerce & Design Software (with official brand SVGs) */}
+                    {/* Stage 03 Upper Vertical Wing: First 6 core office & design tools (2x3 exact parity with 01 & 02) */}
                     <motion.div
-                      className="ai-stage ai-stage--emerald"
+                      className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
                       style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
                     >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
-                        <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
+                        <span className="ai-stage__sub">
+                          {lang === "gu" ? "ઓફિસ અને ડિઝાઇન" : "Office & Design"}
+                        </span>
+                      </div>
+                      <ul className="ai-tool-pucks" id="tool-list">
+                        {tools.slice(0, 6).map((tool) => (
+                          <motion.li
+                            key={tool.name}
+                            className="ai-tool-puck"
+                            style={{ "--brand": tool.brand }}
+                            whileTap={{ scale: 0.96 }}
+                          >
+                            <span className="ai-tool-puck__icon">
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            </span>
+                            <span className="ai-tool-puck__meta">
+                              <strong>{tool.name}</strong>
+                              <span>{tool.category}</span>
+                            </span>
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </motion.div>
+
+                    {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): Remaining 8 tools (4x2 on desktop >=960px) */}
+                    <motion.div
+                      className="ai-stage ai-stage--emerald ai-stage--deliver-base"
+                      initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="ai-stage__head ai-stage__head--base">
+                        <span className="mono ai-stage__sub-kicker">
+                          {lang === "gu" ? "ઈ-કોમર્સ, AI મીડિયા અને વેબ ડિલિવરી" : "E-Commerce, AI Media & Web Delivery"}
+                        </span>
                         <span className="margin-callout margin-callout--inline">
                           {lang === "gu" ? "જાતે ચેક કરેલું ✓" : "checked by hand, zero AI slop ✓"}
                         </span>
                       </div>
-                      <ul className="ai-tool-pucks" id="tool-list">
-                        {tools.map((tool) => (
+                      <ul className="ai-tool-pucks ai-tool-pucks--base" id="tool-list-ext">
+                        {tools.slice(6).map((tool) => (
                           <motion.li
                             key={tool.name}
                             className="ai-tool-puck"
@@ -4437,6 +4721,12 @@ export default function App() {
                       </button>
                     </MagneticWrap>
                   </div>
+                  <HandDoodle
+                    variant="arrow"
+                    color="var(--ink-emerald)"
+                    label={lang === "gu" ? "100% બ્રાઉઝરમાં ↗" : "100% browser-side ↗"}
+                    className="docs-doodle"
+                  />
                 </div>
 
                 <ScrollTiltStage>
@@ -4768,7 +5058,10 @@ export default function App() {
                     </div>
                   </div>
 
-                  <ScrollSignature className="contact__signature" />
+                  <div className="contact__sig-row">
+                    <VedSignature lang={lang} />
+                    <HandDoodle variant="sparkle" color="var(--ink-coral)" className="contact__sparkle" />
+                  </div>
 
                   <div className="contact__links">
                     <div>
@@ -5167,7 +5460,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (5750 lines, 118215 bytes)
+### File: `src/styles/main.css` (5942 lines, 121771 bytes)
 
 ````css
 /* ============================================================
@@ -8551,7 +8844,7 @@ html[data-lang="gu"] .post-card__cat {
   z-index: 1;
 }
 
-.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks) {
+.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks):not(.doodle-note) {
   position: relative;
   z-index: 2;
 }
@@ -8917,14 +9210,6 @@ html:not([data-lang="gu"]) .hero__name-last {
   gap: 12px;
 }
 
-@media (min-width: 900px) {
-  .ai-pipeline {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    align-items: stretch;
-  }
-}
-
 .ai-stage {
   display: flex;
   flex-direction: column;
@@ -8932,7 +9217,7 @@ html:not([data-lang="gu"]) .hero__name-last {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 253, 248, 0.78);
+  background: #fffdf8;
 }
 
 .ai-stage--cobalt { border-top: 2.5px solid var(--accent); }
@@ -8952,11 +9237,105 @@ html:not([data-lang="gu"]) .hero__name-last {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .ai-stage__sub {
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
+}
+
+.ai-stage__sub-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-emerald);
+}
+
+.ai-stage__head--base {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .ai-tool-pucks--base {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mirrored-L (┘) Desktop Bento Architecture (>= 960px):
+   Col 1 (Think: 6) | Col 2 (Build: 6) | Col 3 (Deliver Arm: 6)
+   Full-width Row 2 (Deliver Base: 8 in 4x2 grid) */
+@media (min-width: 960px) {
+  .ai-pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: stretch;
+  }
+
+  .ai-stage--think,
+  .ai-stage--build {
+    margin-bottom: 14px;
+  }
+
+  .ai-stage--deliver-arm {
+    grid-column: 3;
+    grid-row: 1;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Opaque cream bridge hiding top border of horizontal base under vertical arm */
+  .ai-stage--deliver-arm::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 4px;
+    background: #fffdf8;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Smooth 15px concave inner elbow curve where Build meets the Mirrored-L elbow */
+  .ai-stage--deliver-arm::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    bottom: -1px;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+      circle at 0 0,
+      transparent 14px,
+      var(--line) 14.5px,
+      #fffdf8 15.5px
+    );
+  }
+
+  .ai-stage--deliver-base {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    border-top-right-radius: 0;
+    margin-top: -1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-tool-pucks--base {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 .ai-puck-grid {
@@ -9608,12 +9987,19 @@ body {
 
 .work-controls-row .tabs {
   margin-bottom: 0;
-  flex: 1 1 320px;
+  width: 100%;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .work-controls-row .tabs {
-    max-width: 460px;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: none;
+  }
+  .work-controls-row .tab {
+    flex: 0 0 auto;
+    padding: 0 18px;
+    white-space: nowrap;
   }
 }
 
@@ -10374,20 +10760,119 @@ html[data-lang="gu"] .margin-callout {
   }
 }
 
-/* Scroll-Drawn Handwritten Signature Flourish */
-.scroll-signature {
+/* Real Human-Drawn Fountain Signature & Whisper-Light Hand Doodles */
+.contact__sig-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
   margin-block: 14px 10px;
-  color: var(--text);
 }
 
-.scroll-signature__caption {
+.ved-signature {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.ved-signature__btn {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .ved-signature__btn:hover {
+    transform: scale(1.03);
+  }
+}
+
+.ved-signature__btn svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ved-signature__caption {
   font-size: 9px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--muted);
+}
+
+.doodle-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+html[data-lang="gu"] .doodle-note__text {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.hero__doodle {
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 479px) {
+  .hero__doodle,
+  .docs-doodle {
+    display: none;
+  }
+}
+
+.ai-verified-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-verified-oval {
+  position: absolute;
+  inset: -9px -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 18px);
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.work-title-wave {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.72;
+}
+
+.docs-doodle {
+  margin-top: 8px;
+}
+
+.contact__sparkle {
+  opacity: 0.65;
+  flex: none;
+}
+
+@media print {
+  .p-foot__sig {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ved-sig-compact {
+    display: block;
+    width: 58px;
+    height: 29px;
+  }
 }
 
 /* Desktop Footer Keyboard Shortcut Strip */
