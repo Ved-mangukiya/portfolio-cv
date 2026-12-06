@@ -1,24 +1,22 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T13:06:13.659Z from `D:\02_Academics & Career\CV`
-> Latest synced GitHub commit on `main`: `db34474` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
-> Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, CSS pruning opportunities, mobile frame pacing, and next-level motion/polish ideas.
+> Generated verbatim from disk on 2026-12-06T13:17:31.342Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `daf39cc` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
 
 ## 1. DESIGN INTENT, RECENT UPGRADES & REVIEW BRIEF
 
 ### Recent Completed Upgrades (Included Verbatim Below)
-- **SmartImage Loading Fix**: React `onLoad` + `img.complete` state cleanly ends shimmer animations immediately and displays `priority={index < 2}` video posters eagerly.
-- **3-Stage AI Command Pipeline (`01 · Think` → `02 · Build` → `03 · Deliver`)**: Replaced tabbed AI chips + repeating marquee with a zero-click glanceable pipeline featuring frosted squircle logo pucks (`--brand` rim tints) and animated SVG dashed signal line (`signalFlow`).
-- **Un-Hidden Sequential Flow**: Videos & Posts (`WorkShowcase` with `AnimatePresence` + inline peek link) → Skills Sticky Stack (`02 / Craft`, unpinned on `< 768px` mobile) → Docs Formify + Screens + Bento + GitHub (`03 / Builds`) → Education, Languages & Work Style (`04 / Background`) → Contact (`05 / Contact`).
-- **10 GPU-Composited 60fps Animations**: Cinema shutter (`clipPath` + image decode), masked hero opening sequence + one-shot `.idcard__glint`, scroll-driven `--scroll-glare-y` on mobile/desktop panels, cover-flow active carousel emphasis, Hero scrubbed parallax (`heroCopyY`, `idCardY`, `bgGridY`), rolling slot section numbers + animated `<h2>` underlines, magnetic desktop CTAs + `whileTap` haptic feedback, Premiere-style floating timeline `.chapter-pill`, `AnimatePresence` modal/tab crossfades, and sticky card `.stack-slot__dim` veil.
-- **Zero-Lag & Pruned Build**: Removed Three.js / `@react-three/*` / `@shadergradient/react` / `gsap` / `liquid-glass-react` / `lucide` (65 packages uninstalled); SVG `<feDisplacementMap>` restricted strictly to Chromium desktop `.badge--optical`; WebGL `MeshGradient` desktop-only with `IntersectionObserver` pause & CSS wash fallback on mobile; CSS-only `LiquidChromeLogo`; `html.modal-open` scroll lock; GitHub column-wave stagger (53 columns instead of 365 buttons); `content-visibility: auto` on below-fold non-sticky sections.
+- **Zero-Lag Context & Idle Loop Fixes**: Consolidated 45+ per-component `usePerformanceTier()` listeners into a single `PerformanceTierProvider` React Context (ignoring height-only mobile URL bar resizes); slept `GlassCursor` `requestAnimationFrame` automatically once settled (< 0.1px); deleted `--scroll-glare-y` gradient invalidations, raw scroll `checkChapter()`/`updateBeam()` `getBoundingClientRect()` reflows, full-screen `.bg-noise` `mix-blend-mode: multiply`, `.bg-grid` mask/parallax, and `content-visibility: auto` on Lenis-tracked sections.
+- **5 Bug Fixes Verified**: Dark Cinema `.modal__panel` / `.modal__bar` / `.btn--ghost` readable light contrast; `MagneticWrap` wired through `useSpring`; `< 760px` cover-flow `.video-card:not(.is-focused)` scale/opacity; `PrintCV.jsx` composite key (`${tool.slug}-${tool.name}`) + compact 3-bullet capabilities per skill for 2-page A4 print; merged `:root` archival palette & pruned dead legacy selectors from `src/styles/main.css` (`86.48 kB -> 81.62 kB`).
+- **7 GPU Scroll Animations & Portfolio Expansion**: Added `ScrollTiltStage` (Docs Formify 3D tilt-up), `ScrollInkText` (word-by-word ink reveal), `VelocityTicker` (scroll-velocity broadsheet ribbon), scroll-scrubbed AI `pathLength` SVG signal + timeline `useSpring(scaleY)`, rotating `ScrollStamp` archival seals (unique `useId()` SVG paths), and opposing-card spring fan-out across 6 verified GitHub repos (`3×2` desktop grid with impact tags) + 6 Skill Dossiers + 14 Daily Tools.
 
 ### Non-Negotiable Content & UX Invariants
 - **Removed Projects (DO NOT re-add)**: `BBA Exam Formatter` (`bba-exam-answer-formatter`), `Double Entry Explorer` (`double-entry-explorer`), `GTU Academic Dashboard` (`gtu-bba-academic-dashboard`).
-- **Preserve All Existing Portfolio Data**: 6 edited Google Drive videos (Cinema modal on touch tap, 1-click inline or Cinema on desktop), 6 brand posts (`1:1` square preservation on desktop `3×2` + bounded spring Lightbox), Docs Formify showcase (+ 6 UI screens + local `.mp4` demo), `Landing pages & AI automations` + `Human-Checked AI Speed`, 353+ GitHub contribution heatmap (`Ved-mangukiya`) + 4 kept repos (`TheTradingFLoor`, `Apex-Tuition-ERP`, `dentaverse-web`, `portfolio-cv`), 4 Core Skills, 6 AI Models + 6 AI IDEs (`pheralb/svgl` official SVGs including multi-tone `vscode.svg`) + 9 daily tools, Education (`BBA` + `95.31 PR` + English-medium), Languages, Work Style, Contact, bilingual `EN` / `ગુજરાતી` toggle, and 2-page A4 `@media print` CV.
-- **Visual Theme**: Warm archival vintage paper (`#f9f3e7` / `#faf4e8`), broadsheet serif (`Newsreader` + `Instrument Serif`) + `Plus Jakarta Sans` + `Noto Sans Gujarati` + `JetBrains Mono`, warm vellum Apple Liquid Glass panels, delta-time 120fps `GlassCursor`.
+- **Preserve All Existing Portfolio Data**: 6 edited Google Drive videos, 6 brand posts (`1:1` square on desktop `3×2` + bounded spring Lightbox), Docs Formify showcase (+ 6 UI screens + local `.mp4` demo), `Landing pages & AI automations` + `Human-Checked AI Speed`, 353+ GitHub contribution heatmap (`Ved-mangukiya`) + 6 verified repos (`TheTradingFLoor`, `Apex-Tuition-ERP`, `ProjectUnifyX`, `UnifyX-Bill-Maker`, `dentaverse-web`, `portfolio-cv`), 6 Core Skills Dossiers, 6 AI Models + 6 AI IDEs (`pheralb/svgl` official SVGs) + 14 daily tools, Education (`BBA` + `95.31 PR` + English-medium), Languages, Work Style, Contact, bilingual `EN` / `ગુજરાતી` toggle, and 2-page A4 `@media print` CV.
+- **Visual Theme**: Warm archival vintage paper (`#f9f3e7` / `#faf4e8`), broadsheet serif (`Newsreader` + `Instrument Serif`) + `Plus Jakarta Sans` + `Noto Sans Gujarati` + `JetBrains Mono`, warm vellum Apple Liquid Glass panels, auto-sleeping 120fps `GlassCursor`.
 
 ---
 
@@ -27,7 +25,7 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `2.73s`)**: `dist/index.html` `2.33 kB`, `dist/assets/index-DPNArA-f.css` `86.48 kB`, `dist/assets/index-FLOtlyf5.js` `507.25 kB` (`158.32 kB` gzip), `dist/assets/HeroGlassCanvas-CqUlv6TV.js` `27.30 kB` (`8.77 kB` gzip)
+- **Latest Vite Build Output (`vite build` in `2.47s`)**: `dist/index.html` `2.33 kB`, `dist/assets/index-qtkd4SAc.css` `81.62 kB` (`17.14 kB` gzip), `dist/assets/index-LgW08i0I.js` `514.33 kB` (`160.60 kB` gzip), `dist/assets/HeroGlassCanvas-D5qpooBe.js` `27.30 kB` (`8.77 kB` gzip)
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `365` daily entries from `2025-12-07` to `2026-12-06`, `total.lastYear = 353` (live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya?y=last`).
 
 ### Public Assets (`public/`)
@@ -189,19 +187,22 @@ export default defineConfig({
 
 ````
 
-### File: `src/main.jsx` (14 lines, 284 bytes)
+### File: `src/main.jsx` (17 lines, 421 bytes)
 
 ````jsx
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/main.css";
+import { PerformanceTierProvider } from "./hooks/usePerformanceTier";
 import App from "./App";
 
 const rootEl = document.getElementById("root");
 if (rootEl) {
   createRoot(rootEl).render(
     <StrictMode>
-      <App />
+      <PerformanceTierProvider>
+        <App />
+      </PerformanceTierProvider>
     </StrictMode>
   );
 }
@@ -454,7 +455,7 @@ export const t = (key, lang = "en") => ui[key]?.[lang] ?? ui[key]?.en ?? key;
 
 ````
 
-### File: `src/config/portfolioData.js` (490 lines, 23761 bytes)
+### File: `src/config/portfolioData.js` (569 lines, 27826 bytes)
 
 ````javascript
 /**
@@ -758,8 +759,8 @@ export const skills = [
         gu: "MS Excel / Google Sheets — VLOOKUP, sorting, filtering, reports.",
       },
       {
-        en: "MS Word — structured documents, letters, forms and basic billing or invoice work.",
-        gu: "MS Word — letters, forms, billing અને invoice.",
+        en: "MS Word & TallyPrime — structured documents, letters, vouchers, basic billing and invoice work.",
+        gu: "MS Word અને TallyPrime — letters, vouchers, billing અને invoice.",
       },
       {
         en: "Quick learner — show me any new software or process once and I'll own it from day two.",
@@ -819,21 +820,65 @@ export const skills = [
     id: "video",
     icon: "clapperboard",
     title: {
-      en: "Video Editing & AI-Assisted Work",
-      gu: "વિડિયો એડિટિંગ અને AI-Assisted કામ",
+      en: "60fps Video, Motion & Voiceovers",
+      gu: "60fps વિડિયો, મોશન અને વોઇસઓવર",
     },
     items: [
       {
-        en: "60fps promotional reels, explainer videos and social media cuts for real clients.",
-        gu: "60fps reels, explainer videos, social media cuts — real clients.",
+        en: "60fps promotional reels, product teasers and social cuts tailored for Instagram Reels and Shorts.",
+        gu: "Instagram Reels અને Shorts માટે 60fps પ્રમોશનલ રીલ્સ, પ્રોડક્ટ ટીઝર્સ અને સોશિયલ કટ્સ.",
       },
       {
-        en: "AI-assisted workflow: I know how AI models & agents work — using Claude, ChatGPT, Gemini, Antigravity, Claude Code and Cursor for research, Excel formulas, graphics and code, all verified by hand.",
-        gu: "AI-assisted workflow: AI મોડલ્સ અને એજન્ટ્સ કેવી રીતે કામ કરે છે એ સમજું છું — Claude, ChatGPT, Gemini, Antigravity, Claude Code અને Cursor થી રિસર્ચ, Excel ફોર્મ્યુલા, ગ્રાફિક્સ અને કોડ — બધું જાતે ચેક કરીને ફાઇનલ.",
+        en: "AI-native media pipeline — combining Google Veo 3, Flow and ElevenLabs voiceovers with crisp kinetic typography.",
+        gu: "Google Veo 3, Flow અને ElevenLabs વોઇસઓવર સાથે શાર્પ કાઇનેટિક ટાઇપોગ્રાફી અને પ્રોડક્શન.",
       },
       {
-        en: "Real-world vibe coder — I understand practical business & office needs, direct AI agents to build tools fast, test every edge case and ship production results.",
-        gu: "Real-world vibe coder — ઓફિસ અને બિઝનેસનું રિયલ કામ સમજીને AI એજન્ટ્સ પાસેથી ઝડપી ટૂલ્સ બનાવડાવું, દરેક વસ્તુ ટેસ્ટ કરીને લાઇવ કરું.",
+        en: "Frame-paced timing — beat-synced transitions, audio ducking and high-retention pacing exported cleanly in HD.",
+        gu: "બીટ-સિંક્ડ ટ્રાન્ઝિશન, ક્લીન ઓડિયો મિક્સિંગ અને હાઇ-રિટેન્શન 60fps HD એક્સપોર્ટ.",
+      },
+    ],
+  },
+  {
+    id: "web",
+    icon: "code",
+    title: {
+      en: "Web Development & Interactive UI",
+      gu: "વેબ ડેવલપમેન્ટ અને ઇન્ટરેક્ટિવ UI",
+    },
+    items: [
+      {
+        en: "Responsive HTML, CSS, JavaScript and React sites built with smooth motion, clean typography and fast load times.",
+        gu: "HTML, CSS, JS અને React પર સ્મૂધ મોશન, ક્લીન ટાઇપોગ્રાફી અને ઝડપી લોડિંગવાળી રિસ્પોન્સિવ સાઇટ્સ.",
+      },
+      {
+        en: "Client-side web utilities — PDF compression, image/signature resizing and offline-capable browser tools deployed on Vercel.",
+        gu: "PDF કમ્પ્રેશન, ઇમેજ રિસાઇઝિંગ અને બ્રાઉઝર ટૂલ્સ — સીધા Vercel પર લાઇવ.",
+      },
+      {
+        en: "Real-world shipping — from domain setup and bilingual EN/GU UIs to zero-lag mobile interaction.",
+        gu: "ડોમેન સેટઅપ અને EN/GU બાયલિંગ્યુઅલ UI થી ઝીરો-લેગ મોબાઇલ એક્સપિરિયન્સ સુધી સંપૂર્ણ ડિલિવરી.",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    icon: "workflow",
+    title: {
+      en: "AI Workflows & Rapid Automation",
+      gu: "AI વર્કફ્લો અને ઝડપી ઓટોમેશન",
+    },
+    items: [
+      {
+        en: "Hands-on AI agent direction across Antigravity, Claude Code, Cursor, ChatGPT and Gemini — turning specs into working builds.",
+        gu: "Antigravity, Claude Code, Cursor, ChatGPT અને Gemini સાથે સ્પેસિફિકેશનમાંથી ઝડપી વર્કિંગ ટૂલ્સ.",
+      },
+      {
+        en: "Spreadsheet & document automation — Excel formulas, batch PDF renaming/stamping and automated reporting pipelines.",
+        gu: "Excel ફોર્મ્યુલા, બેચ PDF પ્રોસેસિંગ અને ઓટોમેટેડ રિપોર્ટિંગ પાઇપલાઇન્સ.",
+      },
+      {
+        en: "Human-verified output — every AI-assisted spreadsheet, graphic or codebase is manually audited before shipping.",
+        gu: "Human-verified આઉટપુટ — દરેક શીટ, ગ્રાફિક અને કોડ જાતે ટેસ્ટ કરીને જ ફાઇનલ.",
       },
     ],
   },
@@ -843,12 +888,17 @@ export const tools = [
   "MS Excel",
   "Google Sheets",
   "MS Word",
+  "PowerPoint",
+  "TallyPrime",
   "Canva",
   "Amazon Seller",
   "Flipkart",
   "Meesho",
+  "ElevenLabs",
+  "Veo 3 / Flow",
   "HTML / CSS / JS",
   "React",
+  "Firebase & Vercel",
 ];
 
 /** Real AI models & companies used daily — official SVG brand marks. */
@@ -899,6 +949,7 @@ export const githubRepoCount = 17;
 export const githubRepos = [
   {
     name: "TheTradingFLoor",
+    tag: { en: "WebSocket · LAN", gu: "WebSocket · LAN" },
     description: {
       en: "100% offline-first LAN stock market championship simulator with real-time WebSocket order matching and circuit breakers.",
       gu: "રીયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન-ફર્સ્ટ સ્ટોક માર્કેટ સિમ્યુલેટર.",
@@ -911,6 +962,7 @@ export const githubRepos = [
   },
   {
     name: "Apex-Tuition-ERP",
+    tag: { en: "Excel → PDF", gu: "Excel → PDF" },
     description: {
       en: "Free result card generator for Indian coaching classes — multi-board, Excel import, 6 templates & PDF export.",
       gu: "કોચિંગ ક્લાસીસ માટે Excel ઇમ્પોર્ટ અને PDF એક્સપોર્ટ સાથે રિઝલ્ટ કાર્ડ જનરેટર.",
@@ -922,7 +974,34 @@ export const githubRepos = [
     live: "",
   },
   {
+    name: "ProjectUnifyX",
+    tag: { en: "All-in-One Hub", gu: "ઓલ-ઇન-વન હબ" },
+    description: {
+      en: "Centralized student & developer workspace unifying curated web apps, utilities and project directories under one fast portal.",
+      gu: "એક જ ફાસ્ટ પોર્ટલ પર વેબ એપ્સ, યુટિલિટીઝ અને પ્રોજેક્ટ ડિરેક્ટરીઝને જોડતું સેન્ટ્રલાઇઝ્ડ વર્કસ્પેસ.",
+    },
+    language: "HTML",
+    langColor: "#e34c26",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/ProjectUnifyX",
+    live: "https://ved-mangukiya.github.io/ProjectUnifyX/",
+  },
+  {
+    name: "UnifyX-Bill-Maker",
+    tag: { en: "Billing · PDF", gu: "બિલિંગ · PDF" },
+    description: {
+      en: "Fast browser-based invoice & billing generator crafted for daily shopkeepers and office dispatch — clean print & PDF export.",
+      gu: "દૈનિક ઓફિસ અને બિઝનેસ બિલિંગ માટે ઝડપી બ્રાઉઝર ઇન્વોઇસ જનરેટર — પ્રિન્ટ અને PDF સપોર્ટ સાથે.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/UnifyX-Bill-Maker",
+    live: "",
+  },
+  {
     name: "dentaverse-web",
+    tag: { en: "VR Health", gu: "VR હેલ્થ" },
     description: {
       en: "Dependency-free dental technology landing page featuring VR distraction therapy for patient care.",
       gu: "ડેન્ટલ ટેક્નોલોજી માટે ઝડપી લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
@@ -935,9 +1014,10 @@ export const githubRepos = [
   },
   {
     name: "portfolio-cv",
+    tag: { en: "Interactive CV", gu: "ઇન્ટરેક્ટિવ CV" },
     description: {
-      en: "Interactive portfolio & 2-page A4 print CV built with Liquid Glass optics, 3D WebGL shaders and bilingual EN/GU UI.",
-      gu: "Liquid Glass, 3D WebGL શેડર્સ અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
+      en: "Interactive portfolio & 2-page A4 print CV built with tactile archival surfaces, GPU scroll choreography and EN/GU UI.",
+      gu: "આર્કાઇવલ સપાટી, GPU સ્ક્રોલ એનિમેશન અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
     },
     language: "JavaScript",
     langColor: "#f1e05a",
@@ -949,10 +1029,10 @@ export const githubRepos = [
 
 ````
 
-### File: `src/hooks/usePerformanceTier.js` (58 lines, 1830 bytes)
+### File: `src/hooks/usePerformanceTier.js` (84 lines, 2687 bytes)
 
 ````javascript
-import { useEffect, useState } from "react";
+import { createContext, createElement, useContext, useEffect, useState } from "react";
 
 const readCapabilities = () => {
   if (typeof window === "undefined") {
@@ -962,7 +1042,6 @@ const readCapabilities = () => {
       isMobile: false,
       reduceMotion: false,
       isChromiumDesktop: false,
-      dpr: [1, 1.5],
       enableCursor: false,
       enableFullShaders: false,
     };
@@ -972,42 +1051,69 @@ const readCapabilities = () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.innerWidth < 768;
   const isTouch = !fineHover;
-  const tier = reduceMotion || isMobile ? "balanced" : "high";
   const ua = navigator.userAgent || "";
   const isChromium = /Chrome|Chromium|Edg/i.test(ua) && !/OPR|SamsungBrowser/i.test(ua);
 
   return {
-    tier,
+    tier: reduceMotion || isMobile ? "balanced" : "high",
     isTouch,
     isMobile,
     reduceMotion,
     isChromiumDesktop: isChromium && fineHover && !isMobile && !reduceMotion,
-    dpr: reduceMotion ? 1 : tier === "high" ? [1, 1.5] : [1, 1.2],
     enableCursor: fineHover && !isMobile && !reduceMotion,
     enableFullShaders: !reduceMotion && !isMobile && !isTouch,
   };
 };
 
-export function usePerformanceTier() {
+const TierContext = createContext(null);
+
+/**
+ * Single root-level capability provider.
+ * Ignores mobile URL-bar height-only resizes so scrolling never triggers 45x re-renders.
+ */
+export function PerformanceTierProvider({ children }) {
   const [caps, setCaps] = useState(readCapabilities);
 
   useEffect(() => {
     const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastWidth = window.innerWidth;
 
-    const update = () => setCaps(readCapabilities());
-    mqHover.addEventListener("change", update);
-    mqMotion.addEventListener("change", update);
-    window.addEventListener("resize", update, { passive: true });
+    const sync = () => {
+      const next = readCapabilities();
+      setCaps((prev) =>
+        prev.isMobile === next.isMobile &&
+        prev.isTouch === next.isTouch &&
+        prev.reduceMotion === next.reduceMotion &&
+        prev.isChromiumDesktop === next.isChromiumDesktop &&
+        prev.enableCursor === next.enableCursor &&
+        prev.enableFullShaders === next.enableFullShaders
+          ? prev
+          : next
+      );
+    };
 
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      sync();
+    };
+
+    mqHover.addEventListener("change", sync);
+    mqMotion.addEventListener("change", sync);
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      mqHover.removeEventListener("change", update);
-      mqMotion.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
+      mqHover.removeEventListener("change", sync);
+      mqMotion.removeEventListener("change", sync);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
-  return caps;
+  return createElement(TierContext.Provider, { value: caps }, children);
+}
+
+export function usePerformanceTier() {
+  return useContext(TierContext) || readCapabilities();
 }
 
 ````
@@ -1331,7 +1437,7 @@ export function LiquidGlassSurface({
 
 ````
 
-### File: `src/components/glass/GlassCursor.jsx` (141 lines, 4413 bytes)
+### File: `src/components/glass/GlassCursor.jsx` (167 lines, 4942 bytes)
 
 ````jsx
 import { useEffect, useRef, useState } from "react";
@@ -1339,9 +1445,10 @@ import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
 /**
  * Desktop-only buttery 120fps Apple Liquid Glass Cursor.
- * - Uses frame-rate-independent exponential damping (zero velocity oscillation / overshoot).
- * - Animates purely on transform3d & opacity (zero CSS width/height layout reflows on hover).
- * - Restores native cursor automatically over inputs, video players, and iframes.
+ * - Uses frame-rate-independent exponential damping (1 - Math.exp(-26 * dt)).
+ * - Auto-sleeps the requestAnimationFrame loop when settled (< 0.1px) for zero idle CPU drain,
+ *   waking instantaneously on pointermove/pointerdown/pointerup.
+ * - Animates purely via transform3d & opacity (zero layout reflows).
  */
 export function GlassCursor() {
   const { enableCursor } = usePerformanceTier();
@@ -1367,6 +1474,7 @@ export function GlassCursor() {
     let currentY = -120;
     let lastTime = performance.now();
     let rafId = 0;
+    let running = false;
     let hasMoved = false;
     let activeLabel = "";
     let isPressed = false;
@@ -1377,6 +1485,41 @@ export function GlassCursor() {
       activeLabel = next;
       if (labelEl) labelEl.textContent = next;
       node.dataset.mode = next ? "pill" : "lens";
+    };
+
+    const wake = () => {
+      if (!running) {
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    const step = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      const factor = 1 - Math.exp(-26 * dt);
+      currentX += dx * factor;
+      currentY += dy * factor;
+
+      const scale = isPressed ? 0.88 : 1;
+      node.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(
+        2
+      )}px, 0) translate(-50%, -50%) scale(${scale})`;
+
+      // Auto-sleep RAF cleanly when settled within 0.1px
+      if (Math.abs(targetX - currentX) < 0.1 && Math.abs(targetY - currentY) < 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+        running = false;
+        rafId = 0;
+        return;
+      }
+
+      rafId = requestAnimationFrame(step);
     };
 
     const onMove = (e) => {
@@ -1408,43 +1551,32 @@ export function GlassCursor() {
           node.dataset.interactive = tagged || interactive ? "1" : "0";
         }
       }
+
+      wake();
     };
 
     const onDown = () => {
       isPressed = true;
       node.dataset.pressed = "1";
+      wake();
     };
     const onUp = () => {
       isPressed = false;
       node.dataset.pressed = "0";
+      wake();
     };
     const onLeave = () => {
       setVisible(false);
       hasMoved = false;
-    };
-
-    const step = (now) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-      lastTime = now;
-
-      // Frame-rate independent critical damping factor: silky tracking with 0 overshoot
-      const factor = 1 - Math.exp(-26 * dt);
-      currentX += (targetX - currentX) * factor;
-      currentY += (targetY - currentY) * factor;
-
-      const scale = isPressed ? 0.88 : 1;
-      node.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(
-        2
-      )}px, 0) translate(-50%, -50%) scale(${scale})`;
-
-      rafId = requestAnimationFrame(step);
+      running = false;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("mouseleave", onLeave);
-    rafId = requestAnimationFrame(step);
 
     return () => {
       root.classList.remove("has-glass-cursor");
@@ -1573,19 +1705,23 @@ export function ShaderBackdrop() {
 
 ````
 
-### File: `src/components/motion/ScrollStack.jsx` (263 lines, 8504 bytes)
+### File: `src/components/motion/ScrollStack.jsx` (360 lines, 11758 bytes)
 
 ````jsx
-import { createContext, useContext, useRef } from "react";
-import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { createContext, useContext, useId, useRef } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
 const DeckContext = createContext(null);
 
-/**
- * Shared non-sticky ScrollStack deck wrapper.
- * Drives card depth cleanly from ONE shared scroll progress on the outer deck (zero sticky jitter).
- */
 export function ScrollStackDeck({ id, className = "", children }) {
   const deckRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -1602,35 +1738,29 @@ export function ScrollStackDeck({ id, className = "", children }) {
   );
 }
 
-/**
- * Adaptive Stack Card:
- * - Desktop (>= 768px): Sticky stacking with monotonic clamped stops (start < end < 1) + subtle depth dim veil.
- * - Mobile (< 768px): Unpinned cinematic 3D card entrance (whileInView) so tall cards never clip on short screens.
- */
-export function ScrollStackItem({ index = 0, total = 4, className = "", children }) {
+export function ScrollStackItem({ index = 0, total = 6, className = "", children }) {
   const deckProgress = useContext(DeckContext);
   const fallback = useMotionValue(0);
   const progress = deckProgress || fallback;
   const { reduceMotion, isMobile } = usePerformanceTier();
 
-  // Strictly monotonic clamped curve: avoids duplicate input points [0.75, 1, 1] on final card
   const start = Math.min(0.7, (index / Math.max(1, total)) * 0.78);
-  const end = Math.min(0.95, start + 0.25);
-  const targetScale = Math.max(0.92, 1 - (total - 1 - index) * 0.022);
-  const targetDim = index < total - 1 ? Math.min(0.14, (total - 1 - index) * 0.045) : 0;
+  const end = Math.min(0.95, start + 0.22);
+  const targetScale = Math.max(0.9, 1 - (total - 1 - index) * 0.018);
+  const targetDim = index < total - 1 ? Math.min(0.14, (total - 1 - index) * 0.035) : 0;
 
   const scale = useTransform(progress, [start, end, 1], [1, 1, targetScale]);
   const dimOpacity = useTransform(progress, [start, end, 1], [0, 0, targetDim]);
-  const topOffset = 84 + index * 13;
+  const topOffset = 78 + index * 11;
 
   if (isMobile) {
     return (
       <motion.div
         className={`stack-slot stack-slot--mobile ${className}`.trim()}
-        initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.96 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.14 }}
-        transition={{ duration: 0.45, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.42, delay: Math.min(index * 0.04, 0.16), ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>
@@ -1659,9 +1789,6 @@ export function ScrollStackItem({ index = 0, total = 4, className = "", children
   );
 }
 
-/**
- * Scroll-scrubbed horizontal ink divider between chapters.
- */
 export function ScrollInkRule({ className = "" }) {
   const ref = useRef(null);
   const { reduceMotion } = usePerformanceTier();
@@ -1681,9 +1808,6 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
-/**
- * Editorial section chapter header with rolling slot-machine section number and animated ink underline.
- */
 export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
@@ -1751,9 +1875,6 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   );
 }
 
-/**
- * Cinema Aperture / Shutter Reveal container for images/media frames.
- */
 export function CinemaShutter({ className = "", radius = 14, children }) {
   const { reduceMotion } = usePerformanceTier();
   if (reduceMotion) return <div className={className}>{children}</div>;
@@ -1772,37 +1893,146 @@ export function CinemaShutter({ className = "", radius = 14, children }) {
 }
 
 /**
- * Crisp GPU scroll-parallax wrapper for showcase cards / figures.
+ * Scroll-Scrubbed 3D Product-Stage Tilt-Up for Docs Formify Browser Frame (Apple product-style pitch).
  */
-export function ScrollParallax({ distance = 16, className = "", children }) {
+export function ScrollTiltStage({ className = "", children }) {
   const ref = useRef(null);
   const { reduceMotion, isMobile } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
+    offset: ["start 92%", "center 55%"],
+  });
+  const rotateX = useTransform(scrollYProgress, [0, 1], [isMobile ? 8 : 14, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+
+  if (reduceMotion) return <div className={className}>{children}</div>;
+  return (
+    <div ref={ref} style={{ perspective: 1100 }} className={className}>
+      <motion.div style={{ rotateX, scale, y, transformOrigin: "center bottom" }}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-Scrubbed Word-by-Word Ink Reveal (faded archival pencil -> sharp editorial charcoal).
+ */
+export function ScrollInkText({ text, className = "" }) {
+  const ref = useRef(null);
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 90%", "end 58%"],
+  });
+  const words = String(text || "").split(" ");
+
+  if (reduceMotion) return <p className={className}>{text}</p>;
+  return (
+    <p ref={ref} className={className}>
+      {words.map((word, i) => {
+        const start = i / Math.max(1, words.length);
+        const end = Math.min(1, start + 1 / Math.max(1, words.length));
+        return (
+          <InkWord key={i} progress={scrollYProgress} range={[start, end]}>
+            {word}
+          </InkWord>
+        );
+      })}
+    </p>
+  );
+}
+
+function InkWord({ children, progress, range }) {
+  const opacity = useTransform(progress, range, [0.24, 1]);
+  return (
+    <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
+      {children}
+    </motion.span>
+  );
+}
+
+/**
+ * Scroll-Velocity Editorial Broadsheet Ticker (accelerates on fast scroll, reverses direction when scrolling up).
+ */
+export function VelocityTicker({ items }) {
+  const { reduceMotion } = usePerformanceTier();
+  const baseX = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const velocity = useVelocity(scrollY);
+  const smoothVel = useSpring(velocity, { damping: 50, stiffness: 350 });
+  const velFactor = useTransform(smoothVel, [-1500, 0, 1500], [-3.2, 0, 3.2]);
+  const x = useTransform(baseX, (v) => `${((v % 50) - 50) % 50}%`);
+
+  useAnimationFrame((_, delta) => {
+    if (reduceMotion) return;
+    const moveBy = -0.0022 * delta * (1 + velFactor.get());
+    baseX.set(baseX.get() + moveBy);
+  });
+
+  return (
+    <div className="velocity-ticker" aria-hidden="true">
+      <motion.div className="velocity-ticker__track" style={reduceMotion ? undefined : { x }}>
+        {[...items, ...items].map((txt, i) => (
+          <span key={i} className="velocity-ticker__item">
+            {txt} <i className="ticker-diamond">◆</i>
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Rotating Archival Wax/Ink Seal scrubbed cleanly to scroll progress.
+ */
+export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "" }) {
+  const ref = useRef(null);
+  const pathId = useId();
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
     offset: ["start end", "end start"],
   });
-  const range = isMobile ? distance * 0.4 : distance;
-  const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [-22, 28]);
 
   return (
     <motion.div
       ref={ref}
-      className={className}
-      style={reduceMotion ? undefined : { y }}
+      className={`scroll-stamp ${className}`.trim()}
+      style={reduceMotion ? undefined : { rotate }}
+      aria-hidden="true"
     >
-      {children}
+      <svg viewBox="0 0 100 100" width="76" height="76">
+        <defs>
+          <path id={pathId} d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
+        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+        <text fontSize="8.4" fontWeight="700" letterSpacing="2.3" fill="currentColor">
+          <textPath href={`#${pathId}`} startOffset="0%">
+            {label} ·
+          </textPath>
+        </text>
+        <text x="50" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor">
+          ✓
+        </text>
+      </svg>
     </motion.div>
   );
 }
 
 /**
- * Magnetic spring wrapper for key desktop CTAs + haptic press on touch.
+ * True-spring Magnetic CTA wrapper on desktop + haptic tap press on mobile.
  */
 export function MagneticWrap({ className = "", strength = 5, children }) {
   const ref = useRef(null);
   const { isTouch, reduceMotion } = usePerformanceTier();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, { stiffness: 280, damping: 18, mass: 0.4 });
+  const y = useSpring(rawY, { stiffness: 280, damping: 18, mass: 0.4 });
 
   if (reduceMotion) return <div className={className}>{children}</div>;
 
@@ -1812,7 +2042,6 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
       className={`magnetic-wrap ${className}`.trim()}
       style={isTouch ? undefined : { x, y }}
       whileTap={{ scale: 0.96 }}
-      transition={{ type: "spring", stiffness: 420, damping: 24 }}
       onPointerMove={
         isTouch
           ? undefined
@@ -1821,16 +2050,16 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
               if (!r) return;
               const rx = ((e.clientX - r.left) / r.width - 0.5) * 2 * strength;
               const ry = ((e.clientY - r.top) / r.height - 0.5) * 2 * strength;
-              x.set(rx);
-              y.set(ry);
+              rawX.set(rx);
+              rawY.set(ry);
             }
       }
       onPointerLeave={
         isTouch
           ? undefined
           : () => {
-              x.set(0);
-              y.set(0);
+              rawX.set(0);
+              rawY.set(0);
             }
       }
     >
@@ -2367,7 +2596,7 @@ export function WorkShowcase({
 
 ````
 
-### File: `src/components/sections/GithubShowcase.jsx` (258 lines, 9247 bytes)
+### File: `src/components/sections/GithubShowcase.jsx` (263 lines, 9596 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -2594,10 +2823,10 @@ export function GithubShowcase({ lang }) {
         {githubRepos.map((repo, idx) => (
           <motion.div
             key={repo.name}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: idx % 2 === 0 ? -18 : 18, rotate: idx % 2 === 0 ? -1.4 : 1.4 }}
+            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
             viewport={{ once: true, amount: 0.14 }}
-            transition={{ duration: 0.4, delay: idx * 0.05 }}
+            transition={{ type: "spring", stiffness: 210, damping: 24, delay: (idx % 3) * 0.05 }}
           >
             <LiquidGlassSurface as="article" variant="card" radius={20} className="repo-card glass-surface">
               <div className="repo-card__top">
@@ -2608,16 +2837,21 @@ export function GithubShowcase({ lang }) {
                 </span>
               </div>
               <p className="repo-card__desc">{repo.description[lang] || repo.description.en}</p>
-              <div className="repo-card__links">
-                <a href={repo.url} target="_blank" rel="noopener" data-cursor="Repo">
-                  <span>{t("projects.gh.code", lang)}</span>
-                  <ActionIcon name="arrow" size={13} />
-                </a>
-                {repo.live ? (
-                  <a href={repo.live} target="_blank" rel="noopener" data-cursor="Live">
-                    <span>{t("projects.gh.live", lang)}</span>
-                    <ActionIcon name="external" size={13} />
+              <div className="repo-card__foot">
+                <div className="repo-card__links">
+                  <a href={repo.url} target="_blank" rel="noopener" data-cursor="Repo">
+                    <span>{t("projects.gh.code", lang)}</span>
+                    <ActionIcon name="arrow" size={13} />
                   </a>
+                  {repo.live ? (
+                    <a href={repo.live} target="_blank" rel="noopener" data-cursor="Live">
+                      <span>{t("projects.gh.live", lang)}</span>
+                      <ActionIcon name="external" size={13} />
+                    </a>
+                  ) : null}
+                </div>
+                {repo.tag ? (
+                  <span className="repo-card__tag mono">{repo.tag[lang] || repo.tag.en}</span>
                 ) : null}
               </div>
             </LiquidGlassSurface>
@@ -2630,7 +2864,7 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (296 lines, 10904 bytes)
+### File: `src/components/sections/PrintCV.jsx` (296 lines, 10934 bytes)
 
 ````jsx
 import {
@@ -2701,7 +2935,7 @@ export function PrintCV() {
                 <div className="p-skill" key={skill.title.en}>
                   <h3>{skill.title.en}</h3>
                   <ul>
-                    {skill.items.map((item) => (
+                    {skill.items.slice(0, 3).map((item) => (
                       <li key={item.en}>{item.en}</li>
                     ))}
                   </ul>
@@ -2800,7 +3034,7 @@ export function PrintCV() {
               <h2>AI stack &amp; IDEs</h2>
               <ul className="p-ailist">
                 {mergedAi.map((tool) => (
-                  <li key={tool.slug}>
+                  <li key={`${tool.slug}-${tool.name}`}>
                     <img
                       data-src={asset(`logos/${tool.slug}.svg`)}
                       width="12"
@@ -2931,7 +3165,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1633 lines, 65357 bytes)
+### File: `src/App.jsx` (1642 lines, 65586 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -2971,9 +3205,12 @@ import {
   MagneticWrap,
   ScrollChapterHeader,
   ScrollInkRule,
-  ScrollParallax,
+  ScrollInkText,
   ScrollStackDeck,
   ScrollStackItem,
+  ScrollStamp,
+  ScrollTiltStage,
+  VelocityTicker,
 } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
 import { GithubShowcase } from "./components/sections/GithubShowcase";
@@ -3067,21 +3304,32 @@ export default function App() {
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
-  // Scroll-scrubbed parallax layers (zero Three.js, pure GPU compositor transforms)
+  // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
   const heroCopyOpacity = useTransform(scrollY, [0, 520], [1, 0.85]);
   const idCardY = useTransform(scrollY, [0, 520], [0, 18]);
-  const bgGridY = useTransform(scrollYProgress, [0, 1], [0, -34]);
   const orbOneY = useTransform(scrollYProgress, [0, 1], [0, -110]);
   const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   const siteRef = useRef(null);
+  const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
-  const timelineBeamRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
   const dragStartXRef = useRef(null);
   const lastScrollYRef = useRef(0);
+
+  const { scrollYProgress: beamRaw } = useScroll({
+    target: timelineWrapRef,
+    offset: ["start 78%", "end 65%"],
+  });
+  const beamScaleY = useSpring(beamRaw, { stiffness: 180, damping: 28, restDelta: 0.001 });
+
+  const { scrollYProgress: aiSignalRaw } = useScroll({
+    target: aiCmdRef,
+    offset: ["start 88%", "end 45%"],
+  });
+  const aiSignalPath = useSpring(aiSignalRaw, { stiffness: 160, damping: 26, restDelta: 0.001 });
 
   const year = new Date().getFullYear();
 
@@ -3090,13 +3338,6 @@ export default function App() {
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
   }, []);
-
-  // Sync mobile specular glass glare & chapter indicator pill once per scroll tick
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (siteRef.current) {
-      siteRef.current.style.setProperty("--scroll-glare-y", `${(12 + latest * 74).toFixed(1)}%`);
-    }
-  });
 
   useMotionValueEvent(scrollY, "change", (y) => {
     // Auto-hide header on mobile downward scroll (>100px) to reclaim viewport space
@@ -3114,22 +3355,25 @@ export default function App() {
     lastScrollYRef.current = y;
   });
 
-  // Update active timeline chapter indicator cleanly via scroll checkpoints
+  // Update active timeline chapter indicator cleanly via IntersectionObserver (zero scroll reflows)
   useEffect(() => {
-    const checkChapter = () => {
-      const mid = window.innerHeight * 0.42;
-      let current = CHAPTERS[0].tag;
-      for (const ch of CHAPTERS) {
-        const el = document.getElementById(ch.id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= mid) current = ch.tag;
-      }
-      setActiveChapter((prev) => (prev === current ? prev : current));
-    };
-    checkChapter();
-    window.addEventListener("scroll", checkChapter, { passive: true });
-    return () => window.removeEventListener("scroll", checkChapter);
+    if (!("IntersectionObserver" in window)) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const ch = CHAPTERS.find((c) => c.id === entry.target.id);
+            if (ch) setActiveChapter((prev) => (prev === ch.tag ? prev : ch.tag));
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    CHAPTERS.forEach((ch) => {
+      const el = document.getElementById(ch.id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -3163,28 +3407,6 @@ export default function App() {
       lenisRef.current = null;
     };
   }, [reduceMotion, isTouch]);
-
-  useEffect(() => {
-    const updateBeam = () => {
-      const wrap = timelineWrapRef.current;
-      const beam = timelineBeamRef.current;
-      if (!wrap || !beam) return;
-      const rect = wrap.getBoundingClientRect();
-      const viewH = window.innerHeight;
-      const progress = Math.max(
-        0,
-        Math.min(1, (viewH * 0.72 - rect.top) / Math.max(120, rect.height))
-      );
-      beam.style.transform = `scaleY(${progress.toFixed(3)})`;
-    };
-    updateBeam();
-    window.addEventListener("scroll", updateBeam, { passive: true });
-    window.addEventListener("resize", updateBeam, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateBeam);
-      window.removeEventListener("resize", updateBeam);
-    };
-  }, []);
 
   // Lock body scroll properly on mobile & desktop (matching CSS html.modal-open rule)
   const isModalOpen = Boolean(cinemaState || lightboxState);
@@ -3294,7 +3516,7 @@ export default function App() {
       : videos.find((v) => v.id === cinemaState?.id) || null;
 
   const currentLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
-  const inkAccents = ["cobalt", "coral", "emerald", "amber"];
+  const inkAccents = ["cobalt", "coral", "emerald", "amber", "violet", "teal"];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -3304,10 +3526,10 @@ export default function App() {
         <Suspense fallback={<div className="shader-backdrop shader-backdrop--css" />}>
           <ShaderBackdrop />
         </Suspense>
-        <motion.div className="bg-grid" style={reduceMotion ? undefined : { y: bgGridY }} />
+        <div className="bg-grid" />
         <div className="bg-noise" />
-        <motion.div className="bg-orb bg-orb--one" style={reduceMotion ? undefined : { y: orbOneY }} />
-        <motion.div className="bg-orb bg-orb--two" style={reduceMotion ? undefined : { y: orbTwoY }} />
+        <motion.div className="bg-orb bg-orb--one" style={reduceMotion || isMobile ? undefined : { y: orbOneY }} />
+        <motion.div className="bg-orb bg-orb--two" style={reduceMotion || isMobile ? undefined : { y: orbTwoY }} />
       </div>
 
       {/* Premiere-style floating timeline chapter pill + hairline progress bar */}
@@ -3645,7 +3867,7 @@ export default function App() {
             </div>
 
             {/* 3-Stage Glanceable AI Command Pipeline (zero click-tax tabs, zero duplicate marquee!) */}
-            <div className="container">
+            <div className="container" ref={aiCmdRef}>
               <motion.div
                 initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -3735,13 +3957,20 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Animated Signal Flow Line */}
-                  <div className="ai-signal-bar" aria-hidden="true">
-                    <svg className="ai-signal-svg" viewBox="0 0 800 18" preserveAspectRatio="none">
+                  {/* Animated Signal Flow Line (scrubbed to viewport scroll progress) */}
+                  <div className="ai-signal-bar">
+                    <svg className="ai-signal-svg" viewBox="0 0 800 18" preserveAspectRatio="none" aria-hidden="true">
                       <line x1="0" y1="9" x2="800" y2="9" className="ai-signal-track" />
-                      <line x1="0" y1="9" x2="800" y2="9" className="ai-signal-pulse" />
+                      <motion.line
+                        x1="0"
+                        y1="9"
+                        x2="800"
+                        y2="9"
+                        className="ai-signal-pulse"
+                        style={reduceMotion ? undefined : { pathLength: aiSignalPath }}
+                      />
                     </svg>
-                    <span className="ai-signal-note">{t("ai.pitchBody", lang)}</span>
+                    <ScrollInkText text={t("ai.pitchBody", lang)} className="ai-signal-note" />
                   </div>
                 </LiquidGlassSurface>
               </motion.div>
@@ -3766,7 +3995,17 @@ export default function App() {
             }
           />
 
-          <ScrollInkRule />
+          <VelocityTicker
+            items={[
+              "60FPS REELS",
+              "7+ YRS PC",
+              "~70 WPM",
+              "95.31 PR",
+              "VIBE CODER",
+              "HUMAN-VERIFIED",
+              "SURAT",
+            ]}
+          />
 
           {/* ============== 02 / CORE SKILLS (STICKY STACK ON PC, SLIDE CARDS ON MOBILE) ============== */}
           <section className="section section--alt" id="skills">
@@ -3791,7 +4030,9 @@ export default function App() {
                           <ActionIcon name={skill.icon} size={20} />
                         </div>
                         <div>
-                          <span className="skill-card__index">DOSSIER 0{index + 1} / 04</span>
+                          <span className="skill-card__index">
+                            DOSSIER 0{index + 1} / 0{skills.length}
+                          </span>
                           <h3>{skill.title[lang]}</h3>
                         </div>
                       </div>
@@ -3879,7 +4120,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <ScrollParallax distance={14}>
+                <ScrollTiltStage>
                   <CinemaShutter radius={14}>
                     <figure className="browser">
                       <div className="browser__bar" aria-hidden="true">
@@ -3900,7 +4141,7 @@ export default function App() {
                       />
                     </figure>
                   </CinemaShutter>
-                </ScrollParallax>
+                </ScrollTiltStage>
               </LiquidGlassSurface>
 
               <div className="screens-block">
@@ -4044,16 +4285,17 @@ export default function App() {
                   viewport={{ once: true, amount: 0.14 }}
                   transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber">
+                  <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--amber panel--stamped">
+                    <ScrollStamp label="SSASIT · BBA · 2026" className="panel__stamp" />
                     <h3 className="panel__title">
                       <ActionIcon name="graduationCap" size={18} />
                       <span>{t("background.edu", lang)}</span>
                     </h3>
                     <div className="timeline-wrap" ref={timelineWrapRef}>
-                      <span
+                      <motion.span
                         className="timeline__beam"
                         id="timeline-beam"
-                        ref={timelineBeamRef}
+                        style={reduceMotion ? undefined : { scaleY: beamScaleY }}
                         aria-hidden="true"
                       />
                       <ol className="timeline" id="education-list">
@@ -4138,6 +4380,7 @@ export default function App() {
                   radius={26}
                   className="contact__card glass-surface"
                 >
+                  <ScrollStamp label="OPEN TO WORK · SURAT" className="contact__stamp" />
                   <p className="eyebrow">
                     <span>{t("contact.eyebrow", lang)}</span>
                   </p>
@@ -4569,7 +4812,7 @@ export default function App() {
 
 ````
 
-### File: `src/styles/main.css` (5636 lines, 115924 bytes)
+### File: `src/styles/main.css` (5335 lines, 109216 bytes)
 
 ````css
 /* ============================================================
@@ -4577,23 +4820,25 @@ export default function App() {
    ============================================================ */
 :root {
   color-scheme: light;
-  --bg: #fffdfa;
-  --bg-deep: #f8f6f0;
-  --surface: #ffffff;
-  --surface-2: #fdfbf7;
-  --surface-3: #f3efe6;
-  --line: rgba(15, 23, 42, 0.11);
-  --line-strong: rgba(15, 23, 42, 0.22);
-  --text: #0f172a;
-  --text-soft: #334155;
-  --muted: #5c6678;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-2: #4f46e5;
-  --ink-coral: #ea580c;
-  --ink-emerald: #059669;
-  --ink-amber: #d97706;
-  --accent-glow: rgba(37, 99, 235, 0.18);
+  --bg: #f9f3e7;
+  --bg-deep: #f2ead9;
+  --surface: #fffdf8;
+  --surface-2: #faf4e8;
+  --surface-3: #efe6d3;
+  --line: rgba(52, 41, 28, 0.13);
+  --line-strong: rgba(52, 41, 28, 0.24);
+  --text: #1c1917;
+  --text-soft: #44403c;
+  --muted: #675e54;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-2: #b45309;
+  --ink-coral: #c2410c;
+  --ink-emerald: #15803d;
+  --ink-amber: #b45309;
+  --ink-violet: #7c3aed;
+  --ink-teal: #0f766e;
+  --accent-glow: rgba(29, 78, 216, 0.18);
   --ok: #059669;
   --warn: #d97706;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -4661,32 +4906,21 @@ body {
 
 .bg-grid {
   position: absolute;
-  inset: -120px 0;
+  inset: 0;
   background-image:
-    radial-gradient(rgba(15, 23, 42, 0.14) 0.9px, transparent 0.9px),
-    radial-gradient(rgba(234, 88, 12, 0.11) 0.8px, transparent 0.8px),
-    linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(15, 23, 42, 0.015) 0,
-      rgba(15, 23, 42, 0.015) 1px,
-      transparent 1px,
-      transparent 11px
-    );
-  background-size: 16px 16px, 32px 32px, 80px 80px, 80px 80px, 22px 22px;
-  background-position: 0 0, 8px 8px, 0 0, 0 0, 0 0;
-  mask-image: radial-gradient(ellipse 96% 90% at 50% 42%, #000 50%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 96% 90% at 50% 42%, #000 50%, transparent 100%);
+    radial-gradient(rgba(15, 23, 42, 0.12) 0.9px, transparent 0.9px),
+    linear-gradient(to right, rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px, 80px 80px, 80px 80px;
+  background-position: 0 0, 0 0, 0 0;
 }
 
 .bg-noise {
   position: absolute;
   inset: 0;
-  opacity: 0.072;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  mix-blend-mode: multiply;
 }
 
 .bg-orb {
@@ -4872,22 +5106,6 @@ html.modal-open body {
   letter-spacing: -0.03em;
   position: relative;
   display: inline-block;
-}
-
-/* Animated underline that draws in when the heading is revealed */
-.section__headrow h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  height: 2px;
-  width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  border-radius: 2px;
-  transition: width 0.7s var(--ease) 0.3s;
-}
-.section__headrow h2.is-revealed::after {
-  width: 100%;
 }
 
 .section__sub {
@@ -5078,41 +5296,9 @@ html.modal-open body {
   transform: translateY(0);
 }
 
-/* Scroll progress */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 60;
-  height: 2px;
-  pointer-events: none;
-  background: transparent;
-}
-.scroll-progress span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, #3b82f6, #818cf8);
-  will-change: transform;
-}
-
 /* ============================================================
-   HEADER
+   HEADER & OPTICAL LIQUID GLASS
    ============================================================ */
-/* ============================================================
-   OPTICAL LIQUID GLASS (SVG Refraction + Fresnel Specular Rim)
-   ============================================================ */
-.liquid-svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
 .site-header {
   position: sticky;
   top: 0;
@@ -5741,29 +5927,6 @@ html.modal-open body {
   }
 }
 
-/* 3D AI Ecosystem & IDEs Command Deck */
-.ai-strip {
-  display: grid;
-  gap: 14px;
-  margin-top: 14px;
-  padding: clamp(16px, 2.5vw, 22px);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgba(37, 99, 235, 0.04), transparent 60%),
-    linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  box-shadow: var(--card-shadow);
-  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.ai-strip__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 14px;
-}
-
 .ai-strip__label {
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -5771,159 +5934,6 @@ html.modal-open body {
   text-transform: uppercase;
   color: var(--accent);
   font-weight: 600;
-}
-
-.ai-strip__pitch {
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-.ai-strip__groups {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 860px) {
-  .ai-strip__groups {
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-}
-
-.ai-group {
-  display: grid;
-  gap: 8px;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.ai-group__title {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.ai-strip__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  perspective: 800px;
-}
-
-.ai-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 11px 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #ffffff;
-  color: var(--text-soft);
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  box-shadow: 0 2px 6px -3px rgba(15, 23, 42, 0.08);
-  transition: border-color 0.22s var(--ease), color 0.22s var(--ease), transform 0.25s var(--ease-bounce), box-shadow 0.22s var(--ease);
-}
-
-.ai-chip__logo {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  display: block;
-  object-fit: contain;
-  transition: transform 0.28s var(--ease-bounce);
-}
-
-.ai-chip__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.ai-chip__name {
-  color: var(--text);
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-.ai-chip__sub {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 500;
-  margin-top: 1px;
-}
-
-@media (hover: hover) {
-  .ai-chip:hover {
-    border-color: color-mix(in srgb, var(--brand) 48%, var(--line));
-    transform: translateY(-3px) rotateX(6deg);
-    box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--brand) 38%, transparent);
-  }
-  .ai-chip:hover .ai-chip__logo {
-    transform: scale(1.16) rotate(-6deg);
-  }
-}
-
-/* Smooth kinetic logo marquee */
-.ai-marquee {
-  position: relative;
-  overflow: hidden;
-  padding-block: 6px;
-  border-block: 1px dashed var(--line);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.ai-marquee__track {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  width: max-content;
-  animation: aiMarquee 24s linear infinite;
-  will-change: transform;
-}
-
-.ai-marquee:hover .ai-marquee__track {
-  animation-play-state: paused;
-}
-
-.ai-marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--text-soft);
-  white-space: nowrap;
-  opacity: 0.85;
-}
-
-.ai-marquee__item img {
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-}
-
-@keyframes aiMarquee {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
-}
-
-.ai-strip__note {
-  max-width: 72ch;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
 }
 
 @media (min-width: 980px) {
@@ -7473,50 +7483,6 @@ html.modal-open body {
   }
 }
 
-dialog.modal {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #f8fafc;
-  overflow: hidden;
-}
-dialog.modal::backdrop {
-  background: rgba(15, 23, 42, 0.72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-dialog.modal[open] {
-  display: grid;
-  place-items: center;
-}
-dialog.modal[open] .modal__panel,
-dialog.modal[open] .lightbox__panel {
-  animation: modalIn 0.28s var(--ease) both;
-}
-
-.modal .icon-btn,
-.lightbox__nav {
-  color: #f8fafc;
-  border-color: rgba(148, 163, 184, 0.28);
-}
-.modal .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-.modal .btn--ghost {
-  color: #f8fafc;
-  border-color: rgba(148, 163, 184, 0.3);
-  background: rgba(255, 255, 255, 0.06);
-}
-.modal .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
 .modal__panel {
   display: flex;
   flex-direction: column;
@@ -7814,27 +7780,8 @@ html[data-lang="gu"] .post-card__cat {
 }
 
 /* ============================================================
-   DESKTOP CARD SPOTLIGHT + TACTILE PRESS
+   TACTILE PRESS & LAYER STACK
    ============================================================ */
-.has-spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: radial-gradient(
-    240px circle at var(--mx, 50%) var(--my, 0%),
-    var(--spotlight),
-    transparent 68%
-  );
-  opacity: 0;
-  transition: opacity 0.25s var(--ease);
-}
-.has-spotlight:hover::after {
-  opacity: 1;
-}
-
 .skill-card > .skill-card__icon,
 .skill-card > h3,
 .skill-card > .skill-list,
@@ -8124,12 +8071,32 @@ html[data-lang="gu"] .post-card__cat {
   overflow: hidden;
 }
 
+.repo-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
 .repo-card__links {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: auto;
-  padding-top: 6px;
+}
+
+.repo-card__tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .repo-card__links a {
@@ -8189,25 +8156,19 @@ html[data-lang="gu"] .post-card__cat {
     0 18px 42px -22px rgba(28, 25, 23, 0.16);
 }
 
-/* Specular pointer-reactive Fresnel rim highlight on desktop + scroll-driven glare on mobile */
+/* Specular pointer-reactive Fresnel rim highlight */
 .lg-surface--card::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(
-      420px circle at var(--lg-mx) var(--lg-my),
-      rgba(255, 255, 255, 0.54),
-      rgba(253, 230, 138, 0.16) 38%,
-      transparent 66%
-    ),
-    radial-gradient(
-      340px 180px at 50% var(--scroll-glare-y, 24%),
-      rgba(255, 253, 248, 0.34),
-      transparent 72%
-    );
+  background: radial-gradient(
+    420px circle at var(--lg-mx) var(--lg-my),
+    rgba(255, 255, 255, 0.54),
+    rgba(253, 230, 138, 0.16) 38%,
+    transparent 66%
+  );
   opacity: 0.78;
   z-index: 1;
 }
@@ -8254,12 +8215,6 @@ html[data-lang="gu"] .post-card__cat {
     radial-gradient(58% 48% at 18% 14%, rgba(253, 230, 138, 0.42), transparent 70%),
     radial-gradient(54% 48% at 84% 20%, rgba(254, 215, 170, 0.38), transparent 70%),
     radial-gradient(62% 52% at 62% 84%, rgba(191, 219, 254, 0.28), transparent 72%);
-  animation: mobileWashDrift 14s ease-in-out infinite alternate;
-}
-
-@keyframes mobileWashDrift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-12px, 14px, 0); }
 }
 
 .shader-backdrop::after {
@@ -8287,21 +8242,7 @@ html[data-lang="gu"] .post-card__cat {
   pointer-events: none;
 }
 
-/* LiquidMetal flowing chrome monogram badge */
-.brand__chrome-wrap {
-  position: relative;
-  display: inline-block;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(37, 99, 235, 0.22);
-  background: #f8fafc;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 6px 16px -8px rgba(37, 99, 235, 0.4);
-  flex-shrink: 0;
-}
-
-/* Scroll-choreographed 3D glass prism orbiting between underlap (z:1) and overlap (z:6) */
+/* Editorial visual wrapper */
 .hero__visual {
   position: relative;
   width: 100%;
@@ -8389,10 +8330,7 @@ html:not([data-lang="gu"]) .hero__name-last {
   color: var(--accent-2);
 }
 
-/* Balanced Scroll Performance: skip layout/paint for off-screen non-sticky sections */
-#projects,
-#github-showcase,
-#background,
+/* Only opt static footer contact section into content-visibility so Lenis & useScroll stay synced */
 #contact {
   content-visibility: auto;
   contain-intrinsic-size: auto 680px;
@@ -8743,14 +8681,7 @@ html:not([data-lang="gu"]) .hero__name-last {
 .ai-signal-pulse {
   stroke: var(--accent);
   stroke-width: 2;
-  stroke-dasharray: 18 44;
-  animation: signalFlow 2.6s linear infinite;
-}
-
-@keyframes signalFlow {
-  to {
-    stroke-dashoffset: -124;
-  }
+  stroke-linecap: round;
 }
 
 .ai-signal-note {
@@ -9177,25 +9108,6 @@ body {
 /* ============================================================
    VINTAGE ARCHIVAL THEME, CATEGORY TABS, RAILS & SCROLL-STACKING
    ============================================================ */
-:root {
-  --bg: #f9f3e7;
-  --bg-deep: #f2ead9;
-  --surface: #fffdf8;
-  --surface-2: #faf4e8;
-  --surface-3: #efe6d3;
-  --line: rgba(52, 41, 28, 0.13);
-  --line-strong: rgba(52, 41, 28, 0.24);
-  --text: #1c1917;
-  --text-soft: #44403c;
-  --muted: #675e54;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-2: #b45309;
-  --ink-coral: #c2410c;
-  --ink-emerald: #15803d;
-  --ink-amber: #b45309;
-}
-
 .bg-stage {
   z-index: 0;
   background:
@@ -9242,15 +9154,6 @@ body {
   opacity: 0.72;
 }
 
-/* Vintage category pills & modular topbars */
-.ai-strip__topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 16px;
-}
-
 .ai-strip__heading {
   margin-top: 2px;
   font-family: var(--font-editorial);
@@ -9260,70 +9163,13 @@ body {
   line-height: 1.25;
 }
 
-.cat-pills {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  padding: 4px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 253, 248, 0.78);
-}
-
-.cat-pills--section {
-  margin-bottom: 20px;
-}
-
-.cat-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 5px 13px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.16s var(--ease);
-}
-
-@media (max-width: 767px) {
-  .cat-pill {
-    min-height: 44px;
-    padding: 6px 14px;
-  }
-}
-
-.cat-pill em {
-  font-style: normal;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(28, 25, 23, 0.08);
-  color: var(--text);
-}
-
-.cat-pill.is-on {
-  background: var(--text);
-  color: #fffdf8;
-  box-shadow: 0 6px 14px -6px rgba(28, 25, 23, 0.45);
-}
-
-.cat-pill.is-on em {
-  background: rgba(255, 253, 248, 0.2);
-  color: #fffdf8;
-}
-
 /* Vintage color-accent top trims on cards */
 .ink-card--cobalt { border-top: 3px solid var(--accent) !important; }
 .ink-card--coral { border-top: 3px solid var(--ink-coral) !important; }
 .ink-card--emerald { border-top: 3px solid var(--ink-emerald) !important; }
 .ink-card--amber { border-top: 3px solid var(--ink-amber) !important; }
+.ink-card--violet { border-top: 3px solid var(--ink-violet) !important; }
+.ink-card--teal { border-top: 3px solid var(--ink-teal) !important; }
 
 /* Sticky Scroll-Stacking Deck (02 / Craft & Dossiers — mobile & desktop safe) */
 .section,
@@ -9353,6 +9199,9 @@ body {
   .stack-deck {
     gap: 16px;
     padding-bottom: 32px;
+  }
+  .stack-slot {
+    position: static;
   }
   .stack-deck .skill-card {
     padding: 18px;
@@ -9418,12 +9267,6 @@ body {
   gap: 8px;
 }
 
-.ai-strip__list--modular {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 10px;
-}
-
 .rail-arrows {
   display: inline-flex;
   align-items: center;
@@ -9487,9 +9330,13 @@ body {
   .video-grid--rail .video-player-box {
     aspect-ratio: 3 / 4;
   }
+  .video-grid--rail .video-card:not(.is-focused) {
+    transform: scale(0.93);
+    opacity: 0.78;
+  }
 }
 
-.video-grid--rail .video-card:not(.is-focused) {
+.video-grid--rail .video-card {
   transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
 }
 
@@ -9563,7 +9410,102 @@ body {
   height: min(86dvh, 780px);
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f8fafc;
   box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.72);
+}
+
+.modal-overlay .modal__bar {
+  color: #cbd5e1;
+  border-bottom-color: rgba(148, 163, 184, 0.22);
+}
+
+.modal-overlay .cinema__meta {
+  border-top-color: rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+}
+
+.modal-overlay .modal__panel .btn--ghost {
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.modal-overlay .modal__panel .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* Scroll-Velocity Editorial Broadsheet Ticker & Archival Ink Stamp */
+.velocity-ticker {
+  position: relative;
+  overflow: hidden;
+  margin-block: 6px;
+  padding-block: 11px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(90deg, rgba(250, 244, 232, 0.92), rgba(255, 253, 248, 0.96), rgba(250, 244, 232, 0.92));
+}
+
+.velocity-ticker__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.velocity-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ticker-diamond {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--accent);
+}
+
+.panel--stamped {
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-stamp {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(194, 65, 12, 0.42);
+  will-change: transform;
+  z-index: 1;
+}
+
+.panel__stamp {
+  top: 10px;
+  right: 12px;
+}
+
+.contact__stamp {
+  top: 16px;
+  right: 18px;
+  color: rgba(29, 78, 216, 0.38);
+}
+
+@media (max-width: 639px) {
+  .scroll-stamp svg {
+    width: 56px;
+    height: 56px;
+  }
+  .contact__stamp {
+    top: 10px;
+    right: 10px;
+  }
 }
 
 .modal-overlay .lightbox__panel--card {
@@ -9883,22 +9825,22 @@ body {
   }
 
   .p-skill {
-    margin-bottom: 2.2mm;
+    margin-bottom: 1.5mm;
     break-inside: avoid;
   }
   .p-skill h3 {
-    font-size: 8.5pt;
+    font-size: 8.2pt;
     font-weight: 700;
   }
   .p-skill ul {
-    margin-top: 0.6mm;
+    margin-top: 0.4mm;
   }
   .p-skill li {
     position: relative;
-    padding-left: 2.6mm;
+    padding-left: 2.4mm;
     color: #334155;
-    font-size: 8.1pt;
-    line-height: 1.45;
+    font-size: 7.7pt;
+    line-height: 1.38;
   }
   .p-skill li::before {
     position: absolute;
@@ -10214,6 +10156,6 @@ body {
 
 ## 4. AUDIT & NEXT-STEP SUGGESTION REQUESTS FOR THE REVIEWING MODEL
 
-1. **Dead CSS Audit in `src/styles/main.css`**: Identify any legacy unused selectors (`dialog.modal`, legacy `.ai-strip` / `.ai-marquee` rules, `.has-spotlight`, etc.) that can be cleanly pruned from `src/styles/main.css` to slim the `86.48 kB` CSS bundle without affecting `@media print` or active React classes.
+1. **Bundle Splitting & Code Chunking**: `index.js` is `514.33 kB` (`160.60 kB` gzip); evaluate lazy-loading `PrintCV` or `GithubShowcase` below the fold so initial JS stays well under 500 kB.
 2. **Responsive Edge Cases**: Verify exact behavior at `360px`, `393px`, `768px`, `1024px`, and `1440px` across both `EN` and `ગુજરાતી` (`gu`), plus auto-hiding mobile header vs `.chapter-pill` overlap avoidance.
-3. **Motion & Typography Refinement**: Suggest subtle refinements to `ScrollStackDeck`, `CinemaShutter`, cover-flow carousel snapping, or print CV layout if any visual seam remains.
+3. **Motion & Print Typography**: Verify `ScrollStackDeck` (`6` dossiers), `VelocityTicker` speed scaling, `ScrollTiltStage`, and 2-page A4 `@media print` pagination with 6 Capabilities blocks.
