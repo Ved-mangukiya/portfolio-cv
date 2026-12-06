@@ -30,13 +30,14 @@ import { ActionIcon, BrandLogo } from "./components/icons/TechIcons";
 import { LiquidGlassSurface } from "./components/glass/LiquidGlassSurface";
 import { GlassCursor } from "./components/glass/GlassCursor";
 import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
+import { VedSignature } from "./components/brand/VedSignature";
+import { HandDoodle } from "./components/motion/HandDoodle";
 import {
   CinemaShutter,
   MagneticWrap,
   ScrollChapterHeader,
   ScrollInkRule,
   ScrollInkText,
-  ScrollSignature,
   ScrollStackDeck,
   ScrollStackItem,
   ScrollStamp,
@@ -725,6 +726,11 @@ export default function App() {
                     <span>{t("hero.viewWork", lang)}</span>
                     <ActionIcon name="arrowDown" size={15} />
                   </a>
+                  <HandDoodle
+                    variant="arrow"
+                    label={lang === "gu" ? "એ જ દિવસે જવાબ" : "replies same day"}
+                    className="hero__doodle"
+                  />
                 </motion.div>
               </motion.div>
 
@@ -821,19 +827,22 @@ export default function App() {
                       <span className="ai-strip__label">{t("ai.label", lang)}</span>
                       <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                     </div>
-                    <motion.span
-                      className="ai-command__badge"
-                      style={reduceMotion ? undefined : { scale: aiBadgeScale }}
-                    >
-                      <ActionIcon name="checkCircle" size={14} />
-                      <span>{t("ai.verified", lang)}</span>
-                    </motion.span>
+                    <div className="ai-verified-wrap">
+                      <HandDoodle variant="oval" color="var(--ink-emerald)" className="ai-verified-oval" />
+                      <motion.span
+                        className="ai-command__badge"
+                        style={reduceMotion ? undefined : { scale: aiBadgeScale }}
+                      >
+                        <ActionIcon name="checkCircle" size={14} />
+                        <span>{t("ai.verified", lang)}</span>
+                      </motion.span>
+                    </div>
                   </div>
 
                   <div className="ai-pipeline">
-                    {/* Stage 01: AI Brains & Models */}
+                    {/* Stage 01: AI Brains & Models (6 items: 2x3) */}
                     <motion.div
-                      className="ai-stage ai-stage--cobalt"
+                      className="ai-stage ai-stage--cobalt ai-stage--think"
                       style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
                     >
                       <div className="ai-stage__head">
@@ -860,9 +869,9 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 02: AI IDEs & Agents */}
+                    {/* Stage 02: AI IDEs & Agents (6 items: 2x3) */}
                     <motion.div
-                      className="ai-stage ai-stage--coral"
+                      className="ai-stage ai-stage--coral ai-stage--build"
                       style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
                     >
                       <div className="ai-stage__head">
@@ -889,20 +898,55 @@ export default function App() {
                       </ul>
                     </motion.div>
 
-                    {/* Stage 03: Daily Office, E-Commerce & Design Software (with official brand SVGs) */}
+                    {/* Stage 03 Upper Vertical Wing: First 6 core office & design tools (2x3 exact parity with 01 & 02) */}
                     <motion.div
-                      className="ai-stage ai-stage--emerald"
+                      className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
                       style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
                     >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
-                        <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
+                        <span className="ai-stage__sub">
+                          {lang === "gu" ? "ઓફિસ અને ડિઝાઇન" : "Office & Design"}
+                        </span>
+                      </div>
+                      <ul className="ai-tool-pucks" id="tool-list">
+                        {tools.slice(0, 6).map((tool) => (
+                          <motion.li
+                            key={tool.name}
+                            className="ai-tool-puck"
+                            style={{ "--brand": tool.brand }}
+                            whileTap={{ scale: 0.96 }}
+                          >
+                            <span className="ai-tool-puck__icon">
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            </span>
+                            <span className="ai-tool-puck__meta">
+                              <strong>{tool.name}</strong>
+                              <span>{tool.category}</span>
+                            </span>
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </motion.div>
+
+                    {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): Remaining 8 tools (4x2 on desktop >=960px) */}
+                    <motion.div
+                      className="ai-stage ai-stage--emerald ai-stage--deliver-base"
+                      initial={reduceMotion ? false : { opacity: 0.6, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="ai-stage__head ai-stage__head--base">
+                        <span className="mono ai-stage__sub-kicker">
+                          {lang === "gu" ? "ઈ-કોમર્સ, AI મીડિયા અને વેબ ડિલિવરી" : "E-Commerce, AI Media & Web Delivery"}
+                        </span>
                         <span className="margin-callout margin-callout--inline">
                           {lang === "gu" ? "જાતે ચેક કરેલું ✓" : "checked by hand, zero AI slop ✓"}
                         </span>
                       </div>
-                      <ul className="ai-tool-pucks" id="tool-list">
-                        {tools.map((tool) => (
+                      <ul className="ai-tool-pucks ai-tool-pucks--base" id="tool-list-ext">
+                        {tools.slice(6).map((tool) => (
                           <motion.li
                             key={tool.name}
                             className="ai-tool-puck"
@@ -1085,6 +1129,12 @@ export default function App() {
                       </button>
                     </MagneticWrap>
                   </div>
+                  <HandDoodle
+                    variant="arrow"
+                    color="var(--ink-emerald)"
+                    label={lang === "gu" ? "100% બ્રાઉઝરમાં ↗" : "100% browser-side ↗"}
+                    className="docs-doodle"
+                  />
                 </div>
 
                 <ScrollTiltStage>
@@ -1416,7 +1466,10 @@ export default function App() {
                     </div>
                   </div>
 
-                  <ScrollSignature className="contact__signature" />
+                  <div className="contact__sig-row">
+                    <VedSignature lang={lang} />
+                    <HandDoodle variant="sparkle" color="var(--ink-coral)" className="contact__sparkle" />
+                  </div>
 
                   <div className="contact__links">
                     <div>

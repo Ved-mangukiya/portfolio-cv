@@ -3379,7 +3379,7 @@ html[data-lang="gu"] .post-card__cat {
   z-index: 1;
 }
 
-.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks) {
+.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks):not(.doodle-note) {
   position: relative;
   z-index: 2;
 }
@@ -3745,14 +3745,6 @@ html:not([data-lang="gu"]) .hero__name-last {
   gap: 12px;
 }
 
-@media (min-width: 900px) {
-  .ai-pipeline {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    align-items: stretch;
-  }
-}
-
 .ai-stage {
   display: flex;
   flex-direction: column;
@@ -3760,7 +3752,7 @@ html:not([data-lang="gu"]) .hero__name-last {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 253, 248, 0.78);
+  background: #fffdf8;
 }
 
 .ai-stage--cobalt { border-top: 2.5px solid var(--accent); }
@@ -3780,11 +3772,105 @@ html:not([data-lang="gu"]) .hero__name-last {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .ai-stage__sub {
   font-size: 11px;
   color: var(--muted);
+  white-space: nowrap;
+}
+
+.ai-stage__sub-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-emerald);
+}
+
+.ai-stage__head--base {
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .ai-tool-pucks--base {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mirrored-L (┘) Desktop Bento Architecture (>= 960px):
+   Col 1 (Think: 6) | Col 2 (Build: 6) | Col 3 (Deliver Arm: 6)
+   Full-width Row 2 (Deliver Base: 8 in 4x2 grid) */
+@media (min-width: 960px) {
+  .ai-pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 0;
+    align-items: stretch;
+  }
+
+  .ai-stage--think,
+  .ai-stage--build {
+    margin-bottom: 14px;
+  }
+
+  .ai-stage--deliver-arm {
+    grid-column: 3;
+    grid-row: 1;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Opaque cream bridge hiding top border of horizontal base under vertical arm */
+  .ai-stage--deliver-arm::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 4px;
+    background: #fffdf8;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Smooth 15px concave inner elbow curve where Build meets the Mirrored-L elbow */
+  .ai-stage--deliver-arm::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    bottom: -1px;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+      circle at 0 0,
+      transparent 14px,
+      var(--line) 14.5px,
+      #fffdf8 15.5px
+    );
+  }
+
+  .ai-stage--deliver-base {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    border-top-right-radius: 0;
+    margin-top: -1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ai-tool-pucks--base {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 .ai-puck-grid {
@@ -4436,12 +4522,19 @@ body {
 
 .work-controls-row .tabs {
   margin-bottom: 0;
-  flex: 1 1 320px;
+  width: 100%;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .work-controls-row .tabs {
-    max-width: 460px;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: none;
+  }
+  .work-controls-row .tab {
+    flex: 0 0 auto;
+    padding: 0 18px;
+    white-space: nowrap;
   }
 }
 
@@ -5202,20 +5295,119 @@ html[data-lang="gu"] .margin-callout {
   }
 }
 
-/* Scroll-Drawn Handwritten Signature Flourish */
-.scroll-signature {
+/* Real Human-Drawn Fountain Signature & Whisper-Light Hand Doodles */
+.contact__sig-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
   margin-block: 14px 10px;
-  color: var(--text);
 }
 
-.scroll-signature__caption {
+.ved-signature {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.ved-signature__btn {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .ved-signature__btn:hover {
+    transform: scale(1.03);
+  }
+}
+
+.ved-signature__btn svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ved-signature__caption {
   font-size: 9px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--muted);
+}
+
+.doodle-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-hand);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+html[data-lang="gu"] .doodle-note__text {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.hero__doodle {
+  transform: rotate(-2deg);
+}
+
+@media (max-width: 479px) {
+  .hero__doodle,
+  .docs-doodle {
+    display: none;
+  }
+}
+
+.ai-verified-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-verified-oval {
+  position: absolute;
+  inset: -9px -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 18px);
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.work-title-wave {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.72;
+}
+
+.docs-doodle {
+  margin-top: 8px;
+}
+
+.contact__sparkle {
+  opacity: 0.65;
+  flex: none;
+}
+
+@media print {
+  .p-foot__sig {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ved-sig-compact {
+    display: block;
+    width: 58px;
+    height: 29px;
+  }
 }
 
 /* Desktop Footer Keyboard Shortcut Strip */

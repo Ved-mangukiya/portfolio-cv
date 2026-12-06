@@ -9,5 +9,15 @@ export default defineConfig({
   build: {
     target: "es2020",
     cssMinify: "lightningcss",
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "react-vendor", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 20 },
+            { name: "motion-vendor", test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/, priority: 15 },
+          ],
+        },
+      },
+    },
   },
 });

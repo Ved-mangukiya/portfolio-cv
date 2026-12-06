@@ -100,7 +100,7 @@ export function ScrollInkRule({ className = "" }) {
   );
 }
 
-export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
+export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null }) {
   const headRef = useRef(null);
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
@@ -170,6 +170,7 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
             transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden="true"
           />
+          {titleExtra}
         </div>
         <motion.p
           className="section__sub"
@@ -345,42 +346,6 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
         </text>
       </svg>
     </motion.div>
-  );
-}
-
-/**
- * Scroll-Drawn Handwritten Cursive Signature Flourish (Contact Card).
- */
-export function ScrollSignature({ className = "" }) {
-  const ref = useRef(null);
-  const { reduceMotion } = usePerformanceTier();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 92%", "end 78%"],
-  });
-  const pathLength = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
-
-  return (
-    <div ref={ref} className={`scroll-signature ${className}`.trim()} aria-hidden="true">
-      <svg viewBox="0 0 210 56" width="168" height="45" fill="none">
-        <motion.path
-          d="M14 14 C22 38, 28 45, 32 45 C36 45, 44 21, 52 13 C48 25, 48 39, 58 38 C65 37, 70 28, 72 24 C66 25, 62 32, 65 37 C69 41, 79 34, 86 24 C86 15, 86 10, 88 8 C86 22, 85 38, 92 38 C98 38, 108 16, 114 13 C112 24, 112 36, 116 38 C122 25, 130 16, 136 15 C135 26, 134 37, 140 37 C145 37, 152 24, 158 17 C157 26, 156 37, 162 37 C168 37, 178 30, 194 31"
-          stroke="currentColor"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={reduceMotion ? undefined : { pathLength }}
-        />
-        <motion.path
-          d="M174 37 L176 37"
-          stroke="var(--ink-coral)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          style={reduceMotion ? undefined : { pathLength }}
-        />
-      </svg>
-      <span className="scroll-signature__caption mono">HUMAN-CHECKED · SURAT</span>
-    </div>
   );
 }
 

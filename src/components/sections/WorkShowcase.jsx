@@ -14,6 +14,7 @@ import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
+import { HandDoodle } from "../motion/HandDoodle";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -195,6 +196,7 @@ export function WorkShowcase({
           eyebrow={t("work.eyebrow", lang)}
           title={t("work.title", lang)}
           sub={t("work.sub", lang)}
+          titleExtra={<HandDoodle variant="wave" color="var(--accent)" className="work-title-wave" />}
         />
 
         <div className="work-controls-row">
@@ -294,22 +296,15 @@ export function WorkShowcase({
                   <span className="mono rail-reel-counter">
                     REEL 0{activeVideoDot + 1} / 0{videos.length} · 60FPS
                   </span>
-                  <span className="margin-callout">
-                    <svg viewBox="0 0 28 18" width="24" height="14" fill="none" aria-hidden="true">
-                      <path
-                        d="M2 13 C9 2, 19 2, 25 12 M21 12 L25 12 L25 7"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    <span>
-                      {lang === "gu"
+                  <HandDoodle
+                    variant="arrow"
+                    label={
+                      lang === "gu"
                         ? "રિયલ ક્લાયન્ટ એડિટ્સ — ચલાવવા ટેપ કરો"
-                        : "Real client edits — tap any reel to play"}
-                    </span>
-                  </span>
+                        : "real client cuts · 60fps"
+                    }
+                    className="rail-filmhead__doodle"
+                  />
                 </div>
               </div>
 

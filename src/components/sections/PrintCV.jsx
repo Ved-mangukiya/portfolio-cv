@@ -10,6 +10,7 @@ import {
   toolNames,
   videos,
 } from "../../config/portfolioData";
+import { VedSignature } from "../brand/VedSignature";
 
 export function PrintCV() {
   const year = new Date().getFullYear();
@@ -217,7 +218,10 @@ export function PrintCV() {
             Ved Mangukiya · <a href={profile.phoneHref}>{profile.phoneDisplay}</a> ·{" "}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </span>
-          <span>Portfolio CV · {year}</span>
+          <span className="p-foot__sig">
+            <VedSignature compact />
+            <span>Portfolio CV · {year}</span>
+          </span>
         </footer>
       </article>
 
