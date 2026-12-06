@@ -15,6 +15,7 @@ import { ActionIcon } from "../icons/TechIcons";
 import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
 import { HandDoodle } from "../motion/HandDoodle";
+import { playCarouselSnap, playHover, playModalOpen, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -154,6 +155,7 @@ export function WorkShowcase({
   const scrollRail = (ref, dir) => {
     const el = ref.current;
     if (!el) return;
+    playCarouselSnap();
     const step = (el.firstElementChild?.offsetWidth || 280) + 16;
     el.scrollBy({ left: dir * step * (window.innerWidth >= 900 ? 2 : 1), behavior: "smooth" });
   };
@@ -165,16 +167,21 @@ export function WorkShowcase({
       if (!el) return;
       const step = (el.firstElementChild?.offsetWidth || 260) + 16;
       const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / step)));
-      setter(idx);
+      setter((prev) => {
+        if (prev !== idx) playCarouselSnap();
+        return idx;
+      });
     });
   };
 
   const startVideo = (id) => {
     // On mobile/touch devices, open the sleek bounded Cinema Modal directly (1 tap, zero inline scroll trapping)
     if (isTouch || isMobile) {
+      playModalOpen();
       onOpenCinema(id);
       return;
     }
+    playTap();
     window.clearTimeout(frameTimerRef.current);
     setActivePlayingId(id);
     setLoadedVideoId(null);
@@ -215,7 +222,12 @@ export function WorkShowcase({
               role="tab"
               aria-selected={activeTab === "videos"}
               aria-controls="panel-videos"
-              onClick={() => onTabChange("videos")}
+              onClick={() => {
+                if (activeTab !== "videos") {
+                  playSwitch();
+                  onTabChange("videos");
+                }
+              }}
             >
               {activeTab === "videos" ? (
                 <motion.span
@@ -237,7 +249,12 @@ export function WorkShowcase({
               aria-selected={activeTab === "posts"}
               aria-controls="panel-posts"
               tabIndex={activeTab === "posts" ? 0 : -1}
-              onClick={() => onTabChange("posts")}
+              onClick={() => {
+                if (activeTab !== "posts") {
+                  playSwitch();
+                  onTabChange("posts");
+                }
+              }}
             >
               {activeTab === "posts" ? (
                 <motion.span
@@ -428,8 +445,10 @@ export function WorkShowcase({
                             aria-label={`${t("work.watchLarger", lang)} — ${title}`}
                             onClick={() => {
                               stopInlineVideo();
+                              playModalOpen();
                               onOpenCinema(video.id);
                             }}
+                            onPointerEnter={playHover}
                           >
                             <ActionIcon name="expand" size={14} />
                             <span>{t("work.watchLarger", lang)}</span>
@@ -460,12 +479,15 @@ export function WorkShowcase({
                 <button
                   type="button"
                   className="work-peek-link"
-                  onClick={() => onTabChange("posts")}
+                  onClick={() => {
+                    playSwitch();
+                    onTabChange("posts");
+                  }}
                 >
                   <span>
                     {lang === "gu"
-                      ? `બધા ${posts.length} બ્રાન્ડ પોસ્ટ્સ અને ડિઝાઇન જુઓ`
-                      : `Also see ${posts.length} Brand Posts & Graphics`}
+                      ? `બધા ${posts.length} પોસ્ટર અને ડિઝાઇન જુઓ`
+                      : `Also see ${posts.length} Posts & Graphics`}
                   </span>
                   <ActionIcon name="arrow" size={13} />
                 </button>
@@ -513,7 +535,11 @@ export function WorkShowcase({
                         type="button"
                         data-cursor="Zoom"
                         aria-label={`${t("work.tapPost", lang)} — ${title}`}
-                        onClick={() => onOpenPost(index)}
+                        onPointerEnter={playHover}
+                        onClick={() => {
+                          playModalOpen();
+                          onOpenPost(index);
+                        }}
                       >
                         <SmartImage
                           src={asset(post.thumb)}

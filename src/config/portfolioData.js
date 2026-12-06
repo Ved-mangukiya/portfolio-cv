@@ -402,23 +402,23 @@ export const skills = [
   },
   {
     id: "ai",
-    icon: "workflow",
+    icon: "sliders",
     title: {
-      en: "AI Workflows & Rapid Automation",
-      gu: "AI વર્કફ્લો અને ઝડપી ઓટોમેશન",
+      en: "AI Workflows & Sheet Automation",
+      gu: "AI વર્કફ્લો અને શીટ ઓટોમેશન",
     },
     items: [
       {
-        en: "Hands-on AI agent direction across Antigravity, Claude Code, Cursor, ChatGPT and Gemini — turning specs into working builds.",
-        gu: "Antigravity, Claude Code, Cursor, ChatGPT અને Gemini સાથે સ્પેસિફિકેશનમાંથી ઝડપી વર્કિંગ ટૂલ્સ.",
+        en: "Daily hands-on work with Cursor, Claude Code, Antigravity, ChatGPT and Gemini to build practical scripts and web tools.",
+        gu: "Cursor, Claude Code, Antigravity, ChatGPT અને Gemini ની મદદથી ફાસ્ટ સ્ક્રિપ્ટ્સ અને વેબ ટૂલ્સ બિલ્ડ.",
       },
       {
         en: "Spreadsheet & document automation — Excel formulas, batch PDF renaming/stamping and automated reporting pipelines.",
-        gu: "Excel ફોર્મ્યુલા, બેચ PDF પ્રોસેસિંગ અને ઓટોમેટેડ રિપોર્ટિંગ પાઇપલાઇન્સ.",
+        gu: "Excel ફોર્મ્યુલા, બેચ PDF રિનેમિંગ અને ઓટોમેટેડ રિપોર્ટિંગ કામ.",
       },
       {
-        en: "Human-verified output — every AI-assisted spreadsheet, graphic or codebase is manually audited before shipping.",
-        gu: "Human-verified આઉટપુટ — દરેક શીટ, ગ્રાફિક અને કોડ જાતે ટેસ્ટ કરીને જ ફાઇનલ.",
+        en: "Checked before handoff — every spreadsheet formula, layout, and edit is manually reviewed before delivery.",
+        gu: "ફાઇનલ ચેક — મોકલતા પહેલા દરેક શીટ, ડિઝાઇન અને કોડ જાતે ટેસ્ટ કરેલો હોય છે.",
       },
     ],
   },
@@ -435,25 +435,32 @@ export const tools = [
   { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
   { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
   { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
-  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.png", brand: "#4285f4" },
+  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", file: "google-veo.svg", brand: "#4285f4" },
   { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
   { name: "React", category: "UI Apps", slug: "react", file: "react.svg", brand: "#0ea5e9" },
-  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", file: "vercel.svg", brand: "#1c1917" },
+  {
+    name: "Firebase & Vercel",
+    category: "Cloud Deploy",
+    slug: "vercel",
+    file: "vercel.svg",
+    dual: ["firebase.svg", "vercel.svg"],
+    brand: "#f59e0b",
+  },
 ];
 
 export const toolNames = tools.map((tool) => tool.name);
 
-/** Real AI models & companies used daily — official SVG brand marks. */
+/** Real AI models & companies used daily — official SVG brand marks (6 unique items). */
 export const aiTools = [
   { name: "ChatGPT", company: "OpenAI", slug: "openai", brand: "#10a37f" },
   { name: "Gemini", company: "Google", slug: "googlegemini", brand: "#4285f4" },
   { name: "Claude", company: "Anthropic", slug: "claude", brand: "#d97757" },
   { name: "Grok", company: "xAI", slug: "grok", brand: "#0f172a" },
   { name: "Perplexity", company: "Perplexity AI", slug: "perplexity", brand: "#1fb8cd" },
-  { name: "Copilot", company: "GitHub", slug: "githubcopilot", brand: "#6e40c9" },
+  { name: "DeepSeek", company: "DeepSeek AI", slug: "deepseek", brand: "#4d6bfe" },
 ];
 
-/** AI IDEs & coding agents used for vibe coding and real-world shipping. */
+/** AI IDEs & coding editors used daily for building and shipping. */
 export const aiIdes = [
   { name: "Antigravity", company: "Google DeepMind", slug: "antigravity", brand: "#3186ff", fullColor: true },
   { name: "Claude Code", company: "Anthropic", slug: "claude", brand: "#d97757" },
@@ -494,7 +501,7 @@ export const githubRepos = [
     tag: { en: "WebSocket · LAN", gu: "WebSocket · LAN" },
     description: {
       en: "100% offline-first LAN stock market championship simulator with real-time WebSocket order matching and circuit breakers.",
-      gu: "રીયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન-ફર્સ્ટ સ્ટોક માર્કેટ સિમ્યુલેટર.",
+      gu: "રિયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન સ્ટોક માર્કેટ સિમ્યુલેટર.",
     },
     language: "JavaScript",
     langColor: "#f1e05a",
@@ -517,10 +524,10 @@ export const githubRepos = [
   },
   {
     name: "ProjectUnifyX",
-    tag: { en: "All-in-One Hub", gu: "ઓલ-ઇન-વન હબ" },
+    tag: { en: "Web Utilities", gu: "વેબ યુટિલિટીઝ" },
     description: {
-      en: "Centralized student & developer workspace unifying curated web apps, utilities and project directories under one fast portal.",
-      gu: "એક જ ફાસ્ટ પોર્ટલ પર વેબ એપ્સ, યુટિલિટીઝ અને પ્રોજેક્ટ ડિરેક્ટરીઝને જોડતું સેન્ટ્રલાઇઝ્ડ વર્કસ્પેસ.",
+      en: "Centralized student & office workspace bringing useful browser utilities and project tools together under one clean portal.",
+      gu: "એક જ પોર્ટલ પર રોજિંદા ઉપયોગી બ્રાઉઝર ટૂલ્સ અને વેબ પ્રોજેક્ટ્સનો સેટ.",
     },
     language: "HTML",
     langColor: "#e34c26",
@@ -529,42 +536,16 @@ export const githubRepos = [
     live: "https://ved-mangukiya.github.io/ProjectUnifyX/",
   },
   {
-    name: "UnifyX-Bill-Maker",
-    tag: { en: "Billing · PDF", gu: "બિલિંગ · PDF" },
-    description: {
-      en: "Fast browser-based invoice & billing generator crafted for daily shopkeepers and office dispatch — clean print & PDF export.",
-      gu: "દૈનિક ઓફિસ અને બિઝનેસ બિલિંગ માટે ઝડપી બ્રાઉઝર ઇન્વોઇસ જનરેટર — પ્રિન્ટ અને PDF સપોર્ટ સાથે.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/UnifyX-Bill-Maker",
-    live: "",
-  },
-  {
     name: "dentaverse-web",
     tag: { en: "VR Health", gu: "VR હેલ્થ" },
     description: {
       en: "Dependency-free dental technology landing page featuring VR distraction therapy for patient care.",
-      gu: "ડેન્ટલ ટેક્નોલોજી માટે ઝડપી લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
+      gu: "ડેન્ટલ ટેક્નોલોજી માટે ફાસ્ટ લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
     },
     language: "HTML",
     langColor: "#e34c26",
     stars: 0,
     url: "https://github.com/Ved-mangukiya/dentaverse-web",
     live: "https://ved-mangukiya.github.io/dentaverse-web/",
-  },
-  {
-    name: "portfolio-cv",
-    tag: { en: "Interactive CV", gu: "ઇન્ટરેક્ટિવ CV" },
-    description: {
-      en: "Interactive portfolio & 2-page A4 print CV built with tactile archival surfaces, GPU scroll choreography and EN/GU UI.",
-      gu: "આર્કાઇવલ સપાટી, GPU સ્ક્રોલ એનિમેશન અને EN/GU સપોર્ટ સાથે ઇન્ટરેક્ટિવ પોર્ટફોલિયો અને પ્રિન્ટ CV.",
-    },
-    language: "JavaScript",
-    langColor: "#f1e05a",
-    stars: 0,
-    url: "https://github.com/Ved-mangukiya/portfolio-cv",
-    live: "https://portfolio-cv-six-rho.vercel.app",
   },
 ];

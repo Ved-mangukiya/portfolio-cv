@@ -56,8 +56,8 @@ export function PrintCV() {
                 Also edits programmatic 60fps promo reels, e-commerce product images and social / print brand graphics.
               </p>
               <p className="p-copy p-copy--tight">
-                Knows how AI models &amp; agents actually work — works hands-on with Antigravity, Claude Code, Cursor
-                &amp; other AI IDEs as a real-world vibe coder.
+                Uses Cursor, Claude Code &amp; AI spreadsheet helpers to move faster on deadlines — every formula, graphic
+                and file is reviewed manually before sending.
               </p>
             </section>
 
@@ -182,7 +182,7 @@ export function PrintCV() {
                 ))}
               </ul>
               <p className="p-copy p-copy--tight">
-                Real-world vibe coder using Antigravity, Claude Code, Cursor &amp; top AI models — always verified by hand.
+                Daily hands-on workflow with Cursor, Claude Code, Antigravity &amp; ChatGPT — every output is tested manually.
               </p>
             </section>
 
@@ -206,7 +206,7 @@ export function PrintCV() {
               <ul className="p-style">
                 <li>Explain the process once — then I handle it regularly and responsibly.</li>
                 <li>Clean files and Excel sheets, so there is no repeat or recheck work.</li>
-                <li>Full-time output on a part-time schedule: AI speed, human-checked quality.</li>
+                <li>Full-time output on a part-time schedule — fast work reviewed manually before delivery.</li>
                 <li>On-time delivery with full attention to quality.</li>
               </ul>
             </section>

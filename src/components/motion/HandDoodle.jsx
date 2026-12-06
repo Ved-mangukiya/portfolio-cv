@@ -25,17 +25,19 @@ export function HandDoodle({
   if (variant === "oval") {
     return (
       <svg
-        viewBox="0 0 180 48"
+        viewBox="0 0 180 54"
+        preserveAspectRatio="none"
         className={`doodle-oval ${className}`.trim()}
         fill="none"
         aria-hidden="true"
       >
         <motion.path
-          d="M16 25 C22 7, 148 5, 166 22 C178 36, 134 45, 78 44 C26 43, 6 33, 18 18"
+          d="M14 27 C18 7, 154 5, 169 24 C180 39, 134 50, 76 49 C22 48, 4 36, 16 19"
           stroke={color}
-          strokeWidth="1.35"
+          strokeWidth="1.45"
           strokeLinecap="round"
           strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
           {...drawProps}
         />
       </svg>
@@ -45,18 +47,20 @@ export function HandDoodle({
   if (variant === "wave") {
     return (
       <svg
-        viewBox="0 0 140 12"
-        width="126"
-        height="10"
+        viewBox="0 0 220 12"
+        width="100%"
+        height="11"
+        preserveAspectRatio="none"
         className={`doodle-wave ${className}`.trim()}
         fill="none"
         aria-hidden="true"
       >
         <motion.path
-          d="M2 7 C18 2, 34 11, 52 6 C70 1, 88 10, 108 5 C122 2, 131 6, 138 4"
+          d="M2 7 C28 2, 54 11, 82 6 C110 1, 138 10, 168 5 C190 2, 206 7, 218 4"
           stroke={color}
-          strokeWidth="1.45"
+          strokeWidth="1.75"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
           {...drawProps}
         />
       </svg>

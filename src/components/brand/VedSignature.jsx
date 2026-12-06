@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
+import { playHover, playSignature } from "../../utils/feedbackEngine";
 
 const STROKES = [
   // 1. V + sweeping diagonal roof bar over "Ved"
@@ -108,7 +109,11 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
         className="ved-signature__btn"
         data-cursor="Sign"
         aria-label={lang === "gu" ? "Ved ની સહી ફરી જુઓ" : "Replay Ved's handwritten signature"}
-        onClick={() => setReplayCount((c) => c + 1)}
+        onClick={() => {
+          setReplayCount((c) => c + 1);
+          playSignature();
+        }}
+        onPointerEnter={playHover}
       >
         <svg key={replayCount} viewBox="0 0 600 300" width="210" height="105" fill="none">
           {STROKES.map((s, idx) =>

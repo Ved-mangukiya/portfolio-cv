@@ -134,43 +134,46 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub, titleExtra = null
         </motion.span>
       ) : null}
       <p className="eyebrow">
-        {numPart ? (
-          <span className="eyebrow__slot">
-            <motion.span
-              className="eyebrow__num"
-              initial={reduceMotion ? false : { y: "100%", opacity: 0 }}
-              whileInView={{ y: "0%", opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {numPart}
-            </motion.span>
-            <span className="eyebrow__sep">/</span>
-            <span>{labelPart}</span>
-          </span>
-        ) : (
-          <span>{eyebrow}</span>
-        )}
+          {numPart ? (
+            <span className="eyebrow__slot">
+              <motion.span
+                className="eyebrow__num"
+                initial={reduceMotion ? false : { y: 12, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {numPart}
+              </motion.span>
+              <span className="eyebrow__sep">/</span>
+              <span>{labelPart}</span>
+            </span>
+          ) : (
+            <span>{eyebrow}</span>
+          )}
       </p>
       <div className="section__headrow">
-        <div className="section__title-wrap">
+        <div className={`section__title-wrap ${titleExtra ? "section__title-wrap--anchored" : ""}`.trim()}>
           <motion.h2
             initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.46, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
             {title}
           </motion.h2>
-          <motion.span
-            className="section__title-underline"
-            initial={reduceMotion ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            aria-hidden="true"
-          />
-          {titleExtra}
+          {titleExtra ? (
+            titleExtra
+          ) : (
+            <motion.span
+              className="section__title-underline"
+              initial={reduceMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.52, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+            />
+          )}
         </div>
         <motion.p
           className="section__sub"

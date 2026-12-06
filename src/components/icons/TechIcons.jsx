@@ -4,6 +4,7 @@ import {
   BarChart2,
   Briefcase,
   Check,
+  CheckCheck,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -18,6 +19,7 @@ import {
   FileText,
   Film,
   FolderOpen,
+  Gauge,
   GitBranch,
   Globe,
   GraduationCap,
@@ -34,10 +36,14 @@ import {
   Play,
   Printer,
   Share2,
-  Sparkles,
+  ShieldCheck,
+  SlidersHorizontal,
   Star,
+  Terminal,
   Timer,
   UserCheck,
+  Volume2,
+  VolumeX,
   Workflow,
   X,
 } from "lucide-react";
@@ -85,6 +91,7 @@ const iconMap = {
   barChart: BarChart2,
   briefcase: Briefcase,
   check: Check,
+  checkCheck: CheckCheck,
   checkCircle: CheckCircle2,
   chevronLeft: ChevronLeft,
   chevronRight: ChevronRight,
@@ -101,6 +108,7 @@ const iconMap = {
   fileText: FileText,
   film: Film,
   folderOpen: FolderOpen,
+  gauge: Gauge,
   gitBranch: GitBranch,
   github: GithubGlyph,
   globe: Globe,
@@ -118,15 +126,19 @@ const iconMap = {
   play: Play,
   printer: Printer,
   share: Share2,
-  sparkles: Sparkles,
+  shieldCheck: ShieldCheck,
+  sliders: SlidersHorizontal,
   star: Star,
+  terminal: Terminal,
   timer: Timer,
   userCheck: UserCheck,
+  volumeOn: Volume2,
+  volumeOff: VolumeX,
   workflow: Workflow,
   x: X,
 };
 
 export function ActionIcon({ name, size = 16, strokeWidth = 1.85, className = "" }) {
-  const Icon = iconMap[name] || Sparkles;
+  const Icon = iconMap[name] || Layers;
   return <Icon size={size} strokeWidth={strokeWidth} className={className} aria-hidden="true" />;
 }
