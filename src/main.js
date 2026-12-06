@@ -32,6 +32,7 @@ import {
 } from "lucide";
 
 import {
+  aiIdes,
   aiTools,
   asset,
   driveEmbed,
@@ -39,6 +40,9 @@ import {
   driveView,
   education,
   extractDriveId,
+  githubRepoCount,
+  githubRepos,
+  githubUsername,
   links,
   posts,
   profile,
@@ -47,6 +51,7 @@ import {
   videos,
   webScreens,
 } from "./config/portfolioData.js";
+import githubContribSnapshot from "./config/githubContribSnapshot.json";
 import { t, ui } from "./i18n.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -107,20 +112,36 @@ const renderTools = () => {
   $("#tool-list").innerHTML = tools.map((tool) => `<li>${escapeHtml(tool)}</li>`).join("");
 };
 
+const renderAiLogoChip = (tool) => {
+  const logo = asset(`logos/${tool.slug}.svg`);
+  return `
+  <li class="ai-chip" style="--brand:${tool.brand}">
+    <img class="ai-chip__logo" src="${logo}" width="18" height="18" alt="" loading="eager" decoding="async" />
+    <span class="ai-chip__text">
+      <span class="ai-chip__name">${escapeHtml(tool.name)}</span>
+      <span class="ai-chip__sub">${escapeHtml(tool.company)}</span>
+    </span>
+  </li>`;
+};
+
 const renderAiTools = () => {
   const list = $("#ai-list");
-  if (!list) return;
-  list.innerHTML = aiTools
-    .map((tool) => {
-      // Absolute URL: inline CSS variables resolve relative URLs against the stylesheet.
-      const logo = new URL(asset(`logos/${tool.slug}.svg`), document.baseURI).href;
-      return `
-      <li class="ai-chip" style="--brand:${tool.brand};--logo:url('${logo}')">
-        <span class="ai-chip__mark" aria-hidden="true"></span>
-        <span>${escapeHtml(tool.name)}</span>
-      </li>`;
-    })
-    .join("");
+  if (list) list.innerHTML = aiTools.map(renderAiLogoChip).join("");
+
+  const ideList = $("#ide-list");
+  if (ideList) ideList.innerHTML = aiIdes.map(renderAiLogoChip).join("");
+
+  const marquee = $("#ai-marquee-track");
+  if (marquee) {
+    const unique = [...aiIdes, ...aiTools.filter((t) => !aiIdes.some((i) => i.slug === t.slug))];
+    const row = unique
+      .map(
+        (item) =>
+          `<span class="ai-marquee__item"><img src="${asset(`logos/${item.slug}.svg`)}" width="15" height="15" alt="" loading="eager" decoding="async" />${escapeHtml(item.name)}</span>`
+      )
+      .join("");
+    marquee.innerHTML = row + row;
+  }
 };
 
 /* ============================================================
@@ -267,6 +288,212 @@ const renderScreens = () => {
       </figure>`
     )
     .join("");
+};
+
+/* ============================================================
+   OPTICAL LIQUID GLASS LENS + GITHUB CONTRIBUTION GRAPH
+   ============================================================ */
+const initLiquidGlassLens = () => {
+  const mapEl = $("#liquid-lens-map");
+  if (!mapEl) return;
+  try {
+    const size = 96;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    const half = size / 2;
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        // Rounded-box rim distance so the center stays crystal-clear while rims refract optically
+        const nx = (x - half) / half;
+        const ny = (y - half) / half;
+        const edge = Math.max(Math.abs(nx), Math.abs(ny));
+        const bevel = Math.max(0, (edge - 0.72) / 0.28);
+        const curve = bevel * bevel * 96;
+        const len = Math.hypot(nx, ny) || 1;
+        const r = Math.max(0, Math.min(255, Math.round(128 + (nx / len) * curve)));
+        const g = Math.max(0, Math.min(255, Math.round(128 + (ny / len) * curve)));
+        const i = (y * size + x) * 4;
+        data[i] = r;
+        data[i + 1] = g;
+        data[i + 2] = 128;
+        data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = canvas.toDataURL("image/png");
+    mapEl.setAttribute("href", url);
+    mapEl.setAttributeNS("http://www.w3.org/1999/xlink", "href", url);
+  } catch (e) {
+    /* fallback to specular glass rim */
+  }
+};
+
+const renderGithubGraph = (data) => {
+  const graph = $("#gh-graph");
+  const monthsEl = $("#gh-months");
+  const totalEl = $("#gh-total-count");
+  const repoCountEl = $("#gh-repo-count");
+  const tooltipEl = $("#gh-tooltip");
+  if (!graph || !data?.contributions?.length) return;
+
+  const days = data.contributions;
+  const total = data.total?.lastYear ?? days.reduce((s, d) => s + (d.count || 0), 0);
+  if (totalEl) totalEl.textContent = String(total);
+  if (repoCountEl) repoCountEl.textContent = String(githubRepoCount);
+
+  // Group into Sun..Sat columns
+  const firstDate = new Date(`${days[0].date}T00:00:00Z`);
+  const leadPad = firstDate.getUTCDay();
+  const padded = [...Array(leadPad).fill(null), ...days];
+  const weeks = [];
+  for (let i = 0; i < padded.length; i += 7) {
+    weeks.push(padded.slice(i, i + 7));
+  }
+
+  let peak = { count: 0, date: "" };
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  let lastMonth = -1;
+
+  if (monthsEl) {
+    monthsEl.innerHTML = weeks
+      .map((week) => {
+        const firstReal = week.find(Boolean);
+        if (!firstReal) return "<span></span>";
+        const m = new Date(`${firstReal.date}T00:00:00Z`).getUTCMonth();
+        if (m !== lastMonth) {
+          lastMonth = m;
+          return `<span>${monthNames[m]}</span>`;
+        }
+        return "<span></span>";
+      })
+      .join("");
+  }
+
+  graph.innerHTML = weeks
+    .map(
+      (week, colIdx) => `
+      <div class="gh-col" style="--col:${colIdx}">
+        ${week
+          .map((day) => {
+            if (!day) return `<span class="gh-day gh-day--pad" aria-hidden="true"></span>`;
+            if (day.count > peak.count) peak = day;
+            return `<button class="gh-day" type="button" data-level="${day.level}" data-date="${day.date}" data-count="${day.count}" aria-label="${day.count} contributions on ${day.date}"></button>`;
+          })
+          .join("")}
+      </div>`
+    )
+    .join("");
+
+  const formatTip = (count, dateStr) => {
+    const dt = new Date(`${dateStr}T00:00:00Z`);
+    const label = dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return `${count} contribution${count === 1 ? "" : "s"} on ${label}`;
+  };
+
+  if (tooltipEl && peak.date) {
+    tooltipEl.textContent = `Tap or hover any day · Peak: ${formatTip(peak.count, peak.date)}`;
+  }
+
+  // On narrow screens, start scrolled toward the most recent active months
+  const graphWrap = graph.closest(".gh-graph-wrap");
+  if (graphWrap && graphWrap.scrollWidth > graphWrap.clientWidth) {
+    requestAnimationFrame(() => {
+      graphWrap.scrollLeft = graphWrap.scrollWidth;
+    });
+  }
+
+  const updateTip = (target) => {
+    const btn = target.closest(".gh-day[data-date]");
+    if (!btn || !tooltipEl) return;
+    tooltipEl.textContent = formatTip(Number(btn.dataset.count), btn.dataset.date);
+  };
+  if (!graph.dataset.bound) {
+    graph.dataset.bound = "1";
+    graph.addEventListener("mouseover", (e) => updateTip(e.target));
+    graph.addEventListener("focusin", (e) => updateTip(e.target));
+    graph.addEventListener("click", (e) => updateTip(e.target));
+  }
+};
+
+const renderGithubShowcase = () => {
+  renderGithubGraph(githubContribSnapshot);
+
+  const repoGrid = $("#gh-repos");
+  if (repoGrid) {
+    repoGrid.innerHTML = githubRepos
+      .map(
+        (repo) => `
+      <article class="repo-card glass-surface" data-reveal>
+        <div class="repo-card__top">
+          <span class="repo-card__name">${escapeHtml(repo.name)}</span>
+          <span class="repo-card__lang" style="--lang:${repo.langColor}"><i></i>${escapeHtml(repo.language)}</span>
+        </div>
+        ${bi("p", "repo-card__desc", repo.description)}
+        <div class="repo-card__links">
+          <a href="${repo.url}" target="_blank" rel="noopener">
+            <span data-i18n="projects.gh.code">Repo</span>
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+          ${
+            repo.live
+              ? `<a href="${repo.live}" target="_blank" rel="noopener"><span data-i18n="projects.gh.live">Live</span><i data-lucide="external-link" aria-hidden="true"></i></a>`
+              : ""
+          }
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  // Trigger wave animation + count-up when GitHub card enters view
+  const ghCard = $(".gh-card");
+  if (ghCard) {
+    const activate = () => {
+      ghCard.classList.add("is-animated");
+      const totalEl = $("#gh-total-count");
+      const targetVal = Number.parseInt(totalEl?.textContent || "0", 10);
+      if (totalEl && targetVal > 0 && !reduceMotion) {
+        const s = { v: 0 };
+        gsap.to(s, {
+          v: targetVal,
+          duration: 1.25,
+          ease: "power2.out",
+          onUpdate: () => {
+            totalEl.textContent = String(Math.round(s.v));
+          },
+        });
+      }
+    };
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      activate();
+    } else {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            obs.disconnect();
+            activate();
+          }
+        },
+        { threshold: 0.12 }
+      );
+      obs.observe(ghCard);
+    }
+  }
+
+  // Live background sync with GitHub contributions & repo count (silent fallback to snapshot)
+  fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}?y=last`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((live) => {
+      if (live?.contributions?.length) renderGithubGraph(live);
+    })
+    .catch(() => {});
 };
 
 /* ============================================================
@@ -813,8 +1040,7 @@ const buildPrintSheet = () => {
               Also edits programmatic 60fps promo reels, e-commerce product images and social / print brand graphics.
             </p>
             <p class="p-copy p-copy--tight">
-              Uses AI tools correctly — research, drafting, formulas, image cleanup and code — so he can deliver
-              full-time output on a part-time schedule. Every AI output is checked and finished by hand.
+              Knows how AI models &amp; agents actually work — works hands-on with Antigravity, Claude Code, Cursor &amp; other AI IDEs as a real-world vibe coder.
             </p>
           </section>
 
@@ -875,9 +1101,9 @@ const buildPrintSheet = () => {
           </section>
 
           <section class="p-section">
-            <h2>AI stack</h2>
+            <h2>AI stack &amp; IDEs</h2>
             <ul class="p-ailist">
-              ${aiTools
+              ${[...aiTools, ...aiIdes.filter((i) => !aiTools.some((t) => t.slug === i.slug))]
                 .map(
                   (tool) =>
                     `<li><img data-src="${asset(
@@ -889,7 +1115,7 @@ const buildPrintSheet = () => {
                 .join("")}
             </ul>
             <p class="p-copy p-copy--tight">
-              Used for research, drafting, Excel formulas, image cleanup and code — always checked by hand.
+              Real-world vibe coder using Antigravity, Claude Code, Cursor &amp; top AI models — always verified by hand.
             </p>
           </section>
 
@@ -1147,8 +1373,8 @@ const initMotion = () => {
         obs.unobserve(entry.target);
         const els = [...entry.target.querySelectorAll(".eyebrow, h2, .section__sub")];
         gsap.fromTo(els,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity",
+          { y: 22, rotateX: 14, transformOrigin: "50% 100%", opacity: 0 },
+          { y: 0, rotateX: 0, opacity: 1, duration: 0.6, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity",
             onComplete() {
               const h2 = entry.target.querySelector("h2");
               if (h2) h2.classList.add("is-revealed");
@@ -1168,8 +1394,8 @@ const initMotion = () => {
         obs.unobserve(entry.target);
         const cards = $$(".skill-card", entry.target);
         gsap.fromTo(cards,
-          { y: 30, scale: 0.97, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.08, ease: "back.out(1.2)",
+          { y: 32, scale: 0.96, rotateX: 12, rotateY: -4, transformOrigin: "50% 80%", opacity: 0 },
+          { y: 0, scale: 1, rotateX: 0, rotateY: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "back.out(1.2)",
             clearProps: "transform,opacity",
             onComplete: () => settleReveal(cards) }
         );
@@ -1208,13 +1434,47 @@ const initMotion = () => {
     });
   }
 
-  // Interactive pointer response on desktop for orbs (pure GPU xPercent/yPercent)
+  // ── 3D Architectural Prism & Orbital Rings driven by scroll ──
+  const bgPrism = $("#bg-prism");
+  const bgRing1 = $("#bg-ring-1");
+  const bgRing2 = $("#bg-ring-2");
+  if (bgPrism) {
+    gsap.to(bgPrism, {
+      rotateX: 158,
+      rotateY: 212,
+      rotateZ: 45,
+      y: 120,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.6 },
+    });
+  }
+  if (bgRing1) {
+    gsap.to(bgRing1, {
+      rotateZ: 180,
+      rotateY: 32,
+      y: 90,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.8 },
+    });
+  }
+  if (bgRing2) {
+    gsap.to(bgRing2, {
+      rotateZ: -160,
+      rotateX: 48,
+      y: -110,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.8 },
+    });
+  }
+
+  // Interactive pointer response on desktop for orbs + 3D prism (pure GPU)
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (finePointer && orbOne && orbTwo) {
     const q1x = gsap.quickTo(orbOne, "xPercent", { duration: 0.9, ease: "power2.out" });
     const q1y = gsap.quickTo(orbOne, "yPercent", { duration: 0.9, ease: "power2.out" });
     const q2x = gsap.quickTo(orbTwo, "xPercent", { duration: 1.1, ease: "power2.out" });
     const q2y = gsap.quickTo(orbTwo, "yPercent", { duration: 1.1, ease: "power2.out" });
+    const qpx = bgPrism ? gsap.quickTo(bgPrism, "x", { duration: 0.8, ease: "power2.out" }) : null;
     window.addEventListener(
       "pointermove",
       (e) => {
@@ -1224,37 +1484,49 @@ const initMotion = () => {
         q1y(ny * -5);
         q2x(nx * 6);
         q2y(ny * 5);
+        if (qpx) qpx(nx * -24);
       },
       { passive: true }
     );
   }
 
-  // Hero ID card gentle scroll parallax
+  // Hero ID card gentle 3D scroll depth
   const idCard = $(".idcard");
   if (idCard && hero) {
     gsap.to(idCard, {
-      y: -22,
+      y: -24,
+      rotateX: 4,
       ease: "none",
       scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
     });
   }
 
-  // Docs Formify browser mockup parallax rise
+  // Docs Formify browser mockup 3D tilt-straighten parallax rise
   const browserMock = $(".docs-card .browser");
   if (browserMock) {
     gsap.fromTo(
       browserMock,
-      { y: 20 },
+      { y: 24, rotateY: -6, rotateX: 4 },
       {
         y: -14,
+        rotateY: 0,
+        rotateX: 0,
         ease: "none",
-        scrollTrigger: { trigger: ".docs-card", start: "top bottom", end: "bottom top", scrub: 0.5 },
+        scrollTrigger: { trigger: ".docs-card", start: "top bottom", end: "center center", scrub: 0.6 },
       }
     );
   }
 
-  // Education timeline sequential slide-in
+  // Education timeline sequential slide-in + scroll laser beam
   const eduItems = $$("#education-list li");
+  const timelineBeam = $("#timeline-beam");
+  if (timelineBeam) {
+    gsap.to(timelineBeam, {
+      scaleY: 1,
+      ease: "none",
+      scrollTrigger: { trigger: "#education-list", start: "top 80%", end: "bottom 45%", scrub: 0.4 },
+    });
+  }
   if (eduItems.length) {
     const eduObs = new IntersectionObserver(
       (entries) => {
@@ -1273,15 +1545,16 @@ const initMotion = () => {
     eduObs.observe($("#education-list"));
   }
 
-  // Contact card subtle scale-up on scroll entry
+  // Contact card 3D perspective rise on scroll entry
   const contactCard = $(".contact__card");
   if (contactCard) {
     gsap.fromTo(
       contactCard,
-      { scale: 0.97, y: 18 },
+      { scale: 0.96, y: 22, rotateX: 7, transformOrigin: "50% 100%" },
       {
         scale: 1,
         y: 0,
+        rotateX: 0,
         ease: "none",
         scrollTrigger: { trigger: contactCard, start: "top 92%", end: "top 45%", scrub: 0.5 },
       }
@@ -1391,6 +1664,27 @@ const initSpotlight = () => {
       card.style.setProperty("--my", "0%");
     });
   });
+
+  // Interactive 3D perspective tilt on key desktop cards
+  $$(".idcard, .ai-strip--3d, .skill-card, .project-card").forEach((card) => {
+    const qRx = gsap.quickTo(card, "rotateX", { duration: 0.35, ease: "power2.out" });
+    const qRy = gsap.quickTo(card, "rotateY", { duration: 0.35, ease: "power2.out" });
+    card.addEventListener(
+      "pointermove",
+      (event) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / rect.width - 0.5;
+        const ny = (event.clientY - rect.top) / rect.height - 0.5;
+        qRy(nx * 5);
+        qRx(ny * -5);
+      },
+      { passive: true }
+    );
+    card.addEventListener("pointerleave", () => {
+      qRy(0);
+      qRx(0);
+    });
+  });
 };
 
 const markMediaFailed = (img) => {
@@ -1474,6 +1768,7 @@ const initMisc = () => {
 /* ============================================================
    BOOT
    ============================================================ */
+initLiquidGlassLens();
 renderTools();
 renderAiTools();
 renderVideos();
@@ -1481,6 +1776,7 @@ renderPosts();
 renderSkills();
 renderEducation();
 renderScreens();
+renderGithubShowcase();
 buildPrintSheet();
 refreshIcons();
 hydrateMedia();

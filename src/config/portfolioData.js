@@ -369,12 +369,12 @@ export const skills = [
         gu: "60fps reels, explainer videos, social media cuts — real clients.",
       },
       {
-        en: "AI-assisted workflow: Claude, ChatGPT, Gemini and others for research, writing, formulas and code — all checked by hand.",
-        gu: "AI workflow: Claude, ChatGPT, Gemini — research, writing, formulas, code — સ બ જાતે ચેક.",
+        en: "AI-assisted workflow: I know how AI models & agents work — using Claude, ChatGPT, Gemini, Antigravity, Claude Code and Cursor for research, Excel formulas, graphics and code, all verified by hand.",
+        gu: "AI-assisted workflow: AI મોડલ્સ અને એજન્ટ્સ કેવી રીતે કામ કરે છે એ સમજું છું — Claude, ChatGPT, Gemini, Antigravity, Claude Code અને Cursor થી રિસર્ચ, Excel ફોર્મ્યુલા, ગ્રાફિક્સ અને કોડ — બધું જાતે ચેક કરીને ફાઇનલ.",
       },
       {
-        en: "Vibe coder — I describe what I need, AI helps build it, I test and ship it.",
-        gu: "Vibe coder — describe → AI build → test → ship.",
+        en: "Real-world vibe coder — I understand practical business & office needs, direct AI agents to build tools fast, test every edge case and ship production results.",
+        gu: "Real-world vibe coder — ઓફિસ અને બિઝનેસનું રિયલ કામ સમજીને AI એજન્ટ્સ પાસેથી ઝડપી ટૂલ્સ બનાવડાવું, દરેક વસ્તુ ટેસ્ટ કરીને લાઇવ કરું.",
       },
     ],
   },
@@ -392,14 +392,24 @@ export const tools = [
   "React",
 ];
 
-/** Real AI tools used daily — logos are local SVG files, not generated art. */
+/** Real AI models & companies used daily — official SVG brand marks. */
 export const aiTools = [
-  { name: "ChatGPT", slug: "openai", brand: "#10a37f" },
-  { name: "Gemini", slug: "googlegemini", brand: "#8e75b2" },
-  { name: "Claude", slug: "claude", brand: "#d97757" },
-  { name: "Grok", slug: "grok", brand: "#94a3b8" },
-  { name: "Perplexity", slug: "perplexity", brand: "#1fb8cd" },
-  { name: "Copilot", slug: "githubcopilot", brand: "#8b5cf6" },
+  { name: "ChatGPT", company: "OpenAI", slug: "openai", brand: "#10a37f" },
+  { name: "Gemini", company: "Google", slug: "googlegemini", brand: "#4285f4" },
+  { name: "Claude", company: "Anthropic", slug: "claude", brand: "#d97757" },
+  { name: "Grok", company: "xAI", slug: "grok", brand: "#0f172a" },
+  { name: "Perplexity", company: "Perplexity AI", slug: "perplexity", brand: "#1fb8cd" },
+  { name: "Copilot", company: "GitHub", slug: "githubcopilot", brand: "#6e40c9" },
+];
+
+/** AI IDEs & coding agents used for vibe coding and real-world shipping. */
+export const aiIdes = [
+  { name: "Antigravity", company: "Google DeepMind", slug: "antigravity", brand: "#3186ff", fullColor: true },
+  { name: "Claude Code", company: "Anthropic", slug: "claude", brand: "#d97757" },
+  { name: "Cursor", company: "Anysphere", slug: "cursor", brand: "#0f172a" },
+  { name: "Windsurf", company: "Codeium", slug: "windsurf", brand: "#09b6a2" },
+  { name: "VS Code", company: "Microsoft", slug: "vscode", brand: "#007acc" },
+  { name: "Copilot", company: "GitHub", slug: "githubcopilot", brand: "#6e40c9" },
 ];
 
 export const education = [
@@ -420,5 +430,84 @@ export const education = [
       en: "Full schooling in English medium",
       gu: "આખું સ્કૂલિંગ ઇંગ્લિશ મીડિયમમાં",
     },
+  },
+];
+
+/** Real public GitHub repositories for Ved-mangukiya (verified from GitHub API). */
+export const githubUsername = "Ved-mangukiya";
+export const githubRepoCount = 17;
+
+export const githubRepos = [
+  {
+    name: "TheTradingFLoor",
+    description: {
+      en: "100% offline-first LAN stock market championship simulator with real-time WebSocket order matching and circuit breakers.",
+      gu: "રીયલ-ટાઇમ WebSocket ઓર્ડર મેચિંગ અને સર્કિટ બ્રેકર્સ સાથે ઓફલાઇન-ફર્સ્ટ સ્ટોક માર્કેટ સિમ્યુલેટર.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 1,
+    url: "https://github.com/Ved-mangukiya/TheTradingFLoor",
+    live: "https://ved-mangukiya.github.io/TheTradingFLoor/",
+  },
+  {
+    name: "gtu-bba-academic-dashboard",
+    description: {
+      en: "Personal GTU BBA Semester 1 PDF tracker & live study material dashboard with print status sync.",
+      gu: "GTU BBA સેમેસ્ટર 1 PDF ટ્રેકર અને લાઇવ સ્ટડી મટિરિયલ ડેશબોર્ડ.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/gtu-bba-academic-dashboard",
+    live: "https://ved-mangukiya.github.io/gtu-bba-academic-dashboard/",
+  },
+  {
+    name: "bba-exam-answer-formatter",
+    description: {
+      en: "Print-ready, GTU/SSASIT-style formatted answer sheets for BBA exams — JSON-driven and A4-safe.",
+      gu: "BBA પરીક્ષા માટે પ્રિન્ટ-રેડી A4 આન્સર શીટ ફોર્મેટર.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/bba-exam-answer-formatter",
+    live: "",
+  },
+  {
+    name: "Apex-Tuition-ERP",
+    description: {
+      en: "Free result card generator for Indian coaching classes — multi-board, Excel import, 6 templates & PDF export.",
+      gu: "કોચિંગ ક્લાસીસ માટે Excel ઇમ્પોર્ટ અને PDF એક્સપોર્ટ સાથે રિઝલ્ટ કાર્ડ જનરેટર.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/Apex-Tuition-ERP",
+    live: "",
+  },
+  {
+    name: "double-entry-explorer",
+    description: {
+      en: "Interactive web visualizer for double-entry bookkeeping, Golden Rules, ledger postings and balance calculation.",
+      gu: "ડબલ-એન્ટ્રી એકાઉન્ટિંગ, ગોલ્ડન રૂલ્સ અને લેજર પોસ્ટિંગ માટે ઇન્ટરેક્ટિવ વિઝ્યુલાઇઝર.",
+    },
+    language: "JavaScript",
+    langColor: "#f1e05a",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/double-entry-explorer",
+    live: "",
+  },
+  {
+    name: "dentaverse-web",
+    description: {
+      en: "Dependency-free dental technology landing page featuring VR distraction therapy for patient care.",
+      gu: "ડેન્ટલ ટેક્નોલોજી માટે ઝડપી લેન્ડિંગ પેજ અને VR થેરાપી શોકેસ.",
+    },
+    language: "HTML",
+    langColor: "#e34c26",
+    stars: 0,
+    url: "https://github.com/Ved-mangukiya/dentaverse-web",
+    live: "https://ved-mangukiya.github.io/dentaverse-web/",
   },
 ];

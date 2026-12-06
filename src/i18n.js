@@ -19,8 +19,8 @@ export const ui = {
     gu: "કમ્પ્યુટર ઓપરેટર · ડેટા એન્ટ્રી · વિડિયો & ફોટો એડિટર · સોશ્યલ મીડિયા",
   },
   "hero.lead": {
-    en: "No formal work experience — but 7+ years on a computer, full English-medium schooling, and a quick-learner mindset. I pick up new tools and processes fast. I'm looking for a role as a computer operator, data entry assistant, photo/video editor or social media manager. I'm AI-assisted — not a traditional programmer — meaning I use Claude, ChatGPT and other AI tools to work smarter, then check and finish everything myself.",
-    gu: "ફોર્મલ કામનો અનુભવ નથી — પણ 7+ વર્ષ કમ્પ્યુટર પર, ઇંગ્લિશ મીડિયમ સ્કૂલ અને ઝડપથી નવું શીખવાની ટેવ. નવા ટૂલ્સ અને પ્રોસેસ ઝડપથી સ્વીકારી લઉં છું. કમ્પ્યુટર ઓપરેટર, ડેટા એન્ટ્રી, ફોટો/વિડિયો એડિટ અથવા સોશ્યલ મીડિયા મેનેજ — આ ક્ષેત્રે નોકરી શોધું છું. AI-assisted છું — ટ્રેડિશનલ કોડર નહીં — Claude, ChatGPT જેવા AI ટૂલ્સ વાપરીને ઝડપ વધારું, પછી બધું જાતે ચેક અને ફાઇનલ.",
+    en: "No formal work experience — but 7+ years on a computer, full English-medium schooling, and real-world execution. I know how AI actually works: I work daily with Antigravity, Claude Code, Cursor and top AI models as a vibe coder — pairing practical office, data-entry & editing skills with AI speed, and checking every deliverable by hand.",
+    gu: "ફોર્મલ કામનો અનુભવ નથી — પણ 7+ વર્ષ કમ્પ્યુટર પર, ઇંગ્લિશ મીડિયમ સ્કૂલ અને રિયલ-વર્લ્ડ કામની સમજ. AI કેવી રીતે કામ કરે છે એ હું જાણું છું: Antigravity, Claude Code, Cursor અને ટોપ AI મોડલ્સ સાથે vibe coder તરીકે કામ કરું છું — ઓફિસ, ડેટા એન્ટ્રી, ફોટો/વિડિયો એડિટિંગ અને AI સ્પીડ સાથે બધું જાતે ચેક કરીને ફાઇનલ કરું છું.",
   },
   "hero.whatsapp": { en: "Message on WhatsApp", gu: "WhatsApp કરો" },
   "hero.copyEmail": { en: "Copy email", gu: "ઈમેલ કોપી કરો" },
@@ -44,14 +44,16 @@ export const ui = {
   },
 
   "tools.label": { en: "Daily tools", gu: "રોજના ટૂલ્સ" },
-  "ai.label": { en: "AI stack", gu: "AI સ્ટેક" },
+  "ai.label": { en: "AI ecosystem & IDEs", gu: "AI ઇકોસિસ્ટમ અને IDEs" },
+  "ai.modelsLabel": { en: "AI Companies & Models", gu: "AI કંપનીઓ અને મોડલ્સ" },
+  "ai.idesLabel": { en: "AI IDEs & Coding Agents", gu: "AI IDEs અને કોડિંગ એજન્ટ્સ" },
   "ai.pitchTitle": {
-    en: "AI-assisted, not a traditional coder",
-    gu: "AI-assisted, ટ્રેડિશનલ કોડર નહીં",
+    en: "I know how AI works · Real-world vibe coder",
+    gu: "AI કેવી રીતે કામ કરે છે એ જાણું છું · Real-world vibe coder",
   },
   "ai.pitchBody": {
-    en: "I use AI tools the right way — Claude, ChatGPT, Gemini and others for research, writing, Excel formulas, image cleanup and building pages. I'm a vibe coder: I describe what I need, AI helps build it, and I check and finish everything myself. Fast output, no copy-paste mistakes.",
-    gu: "AI ટૂલ્સ યોગ્ય રીતે વાપરું છું — Claude, ChatGPT, Gemini અને બીજા — રિસર્ચ, લખાણ, Excel ફોર્મ્યુલા, ઈમેજ ક્લીનઅપ અને પેજ બનાવવા. 'Vibe coder' છું: શું જોઈએ એ AI ને સમજાવું, AI મદદ કરે, અને હું બધું ચેક-ફાઇનલ કરું. ઝડપ, ભૂલ વગર.",
+    en: "I understand how AI models, prompts, context and coding agents actually work — and I work hands-on with Antigravity, Claude Code, Cursor, Windsurf and other AI IDEs. I know how real-world business tasks work, so as a vibe coder I direct AI to build faster, then test, verify and finish every file, sheet and site myself.",
+    gu: "AI મોડલ્સ, પ્રોમ્પ્ટ, કોન્ટેક્સ્ટ અને કોડિંગ એજન્ટ્સ ખરેખર કેવી રીતે કામ કરે છે એ હું સમજું છું — Antigravity, Claude Code, Cursor, Windsurf જેવા AI IDEs પર રોજ કામ કરું છું. રિયલ-વર્લ્ડ બિઝનેસ અને ઓફિસની જરૂરિયાતો સમજું છું, એટલે vibe coder તરીકે AI થી ઝડપી કામ લઈને દરેક ફાઇલ, શીટ અને વેબસાઇટ જાતે ટેસ્ટ અને ફાઇનલ કરું છું.",
   },
 
   "work.eyebrow": { en: "01 / My work", gu: "01 / મારું કામ" },
@@ -79,8 +81,8 @@ export const ui = {
   "projects.eyebrow": { en: "03 / Web & AI", gu: "03 / વેબ અને AI" },
   "projects.title": { en: "Tools I Built With AI", gu: "AI સાથે બનાવેલા ટૂલ્સ" },
   "projects.sub": {
-    en: "I'm not a programmer — I'm a vibe coder. I use AI to build fast, functional tools that solve real problems.",
-    gu: "હું ટ્રેડિશનલ પ્રોગ્રામર નથી — 'Vibe coder' છું. AI ની મદદથી ઝડપી, ઉપયોગી ટૂલ્સ બનાવ્યા છે.",
+    en: "I'm a real-world vibe coder — I know how AI works and build functional web tools, landing pages and automations using Antigravity, Claude Code, Cursor & other AI IDEs.",
+    gu: "હું એક real-world vibe coder છું — AI કેવી રીતે કામ કરે છે એ સમજીને Antigravity, Claude Code, Cursor જેવા AI IDEs થી ઉપયોગી વેબ ટૂલ્સ, લેન્ડિંગ પેજ અને ઓટોમેશન બનાવું છું.",
   },
   "projects.docs.role": { en: "Creator · built with AI assistance", gu: "ક્રિએટર · AI ની મદદથી બનાવ્યું" },
   "projects.docs.desc": {
@@ -123,6 +125,13 @@ export const ui = {
     en: "Excel / Google Sheets reporting automations",
     gu: "Excel / Sheets reporting automations",
   },
+  "projects.gh.eyebrow": { en: "GitHub activity & real builds", gu: "GitHub એક્ટિવિટી અને રિયલ પ્રોજેક્ટ્સ" },
+  "projects.gh.title": { en: "Live GitHub Contributions & Repositories", gu: "લાઇવ GitHub યોગદાન અને રિપોઝિટરીઝ" },
+  "projects.gh.viewProfile": { en: "View GitHub", gu: "GitHub જુઓ" },
+  "projects.gh.less": { en: "Less", gu: "ઓછું" },
+  "projects.gh.more": { en: "More", gu: "વધુ" },
+  "projects.gh.live": { en: "Live", gu: "લાઇવ" },
+  "projects.gh.code": { en: "Repo", gu: "કોડ" },
 
   "background.eyebrow": { en: "04 / Background", gu: "04 / બેકગ્રાઉન્ડ" },
   "background.title": { en: "Background & How I Work", gu: "પૃષ્ઠભૂ અને કામ કરવાની રીત" },

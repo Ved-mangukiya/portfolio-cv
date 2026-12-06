@@ -45,17 +45,35 @@
   </head>
 
   <body>
+    <svg class="liquid-svg-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="liquid-glass-lens" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feImage id="liquid-lens-map" result="lensMap" preserveAspectRatio="none" />
+          <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="16" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+          <feColorMatrix in="refracted" type="saturate" values="1.22" />
+        </filter>
+      </defs>
+    </svg>
     <div class="bg-stage" aria-hidden="true">
       <div class="bg-grid"></div>
       <div class="bg-noise"></div>
       <div class="bg-orb bg-orb--one"></div>
       <div class="bg-orb bg-orb--two"></div>
+      <div class="bg-scene">
+        <div class="bg-prism" id="bg-prism">
+          <span class="face f1"></span><span class="face f2"></span>
+          <span class="face f3"></span><span class="face f4"></span>
+          <span class="face f5"></span><span class="face f6"></span>
+        </div>
+        <div class="bg-ring bg-ring--1" id="bg-ring-1"></div>
+        <div class="bg-ring bg-ring--2" id="bg-ring-2"></div>
+      </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
     <div class="site" id="site">
-      <header class="site-header">
+      <header class="site-header glass-surface glass-surface--bar">
         <div class="container header__inner">
           <a class="brand" href="#top" aria-label="Ved Mangukiya — home">
             <span class="brand__mark" aria-hidden="true">VM</span>
@@ -127,7 +145,7 @@
               </div>
             </div>
 
-            <aside class="idcard" data-reveal aria-label="Profile summary">
+            <aside class="idcard glass-surface" data-reveal aria-label="Profile summary">
               <div class="idcard__top">
                 <span class="mono" data-i18n="idcard.eyebrow">Profile / 2026</span>
                 <span class="status"><span class="status__dot" aria-hidden="true"></span><span data-i18n="idcard.status">Open to work</span></span>
@@ -187,15 +205,32 @@
               <ul class="toolstrip__list" id="tool-list"></ul>
             </div>
 
-            <div class="ai-strip" data-reveal>
+            <div class="ai-strip ai-strip--3d glass-surface" data-reveal>
               <div class="ai-strip__head">
-                <span class="ai-strip__label" data-i18n="ai.label">AI stack</span>
-                <span class="ai-strip__pitch" data-i18n="ai.pitchTitle">Full-time output, part-time hours</span>
+                <span class="ai-strip__label" data-i18n="ai.label">AI ecosystem &amp; IDEs</span>
+                <span class="ai-strip__pitch" data-i18n="ai.pitchTitle">I know how AI works · Real-world vibe coder</span>
               </div>
-              <ul class="ai-strip__list" id="ai-list"></ul>
+
+              <div class="ai-strip__groups">
+                <div class="ai-group">
+                  <span class="ai-group__title" data-i18n="ai.modelsLabel">AI Companies &amp; Models</span>
+                  <ul class="ai-strip__list" id="ai-list"></ul>
+                </div>
+                <div class="ai-group">
+                  <span class="ai-group__title" data-i18n="ai.idesLabel">AI IDEs &amp; Coding Agents</span>
+                  <ul class="ai-strip__list ai-strip__list--ides" id="ide-list"></ul>
+                </div>
+              </div>
+
+              <div class="ai-marquee" aria-hidden="true">
+                <div class="ai-marquee__track" id="ai-marquee-track"></div>
+              </div>
+
               <p class="ai-strip__note" data-i18n="ai.pitchBody">
-                I know how AI actually works — research, drafting, formulas, image cleanup and code. It speeds up the
-                first draft; I still check and finish every deliverable myself.
+                I understand how AI models, prompts, context and coding agents actually work — and I work hands-on with
+                Antigravity, Claude Code, Cursor, Windsurf and other AI IDEs. I know how real-world business tasks work,
+                so as a vibe coder I direct AI to build faster, then test, verify and finish every file, sheet and site
+                myself.
               </p>
             </div>
           </div>
@@ -215,7 +250,7 @@
               </div>
             </header>
 
-            <div class="tabs" role="tablist" aria-label="Portfolio sections" data-reveal>
+            <div class="tabs glass-surface" role="tablist" aria-label="Portfolio sections" data-reveal>
               <span class="tabs__pill" aria-hidden="true"></span>
               <button
                 class="tab is-active"
@@ -287,7 +322,7 @@
               </div>
             </header>
 
-            <article class="docs-card" data-reveal>
+            <article class="docs-card glass-surface" data-reveal>
               <div class="docs-card__copy">
                 <div class="docs-card__kicker">
                   <span class="chip chip--live"><span class="chip__dot"></span>Live</span>
@@ -339,7 +374,7 @@
               <div class="screens" id="screens-grid"></div>
             </div>
 
-            <article class="project-card" data-reveal>
+            <article class="project-card glass-surface" data-reveal>
               <div class="project-card__icon"><i data-lucide="workflow" aria-hidden="true"></i></div>
               <div class="project-card__body">
                 <h3 data-i18n="projects.land.title">Landing pages &amp; AI automation</h3>
@@ -354,6 +389,46 @@
                 </ul>
               </div>
             </article>
+            <div class="gh-showcase" id="github-showcase" data-reveal>
+              <div class="gh-card glass-surface">
+                <div class="gh-card__head">
+                  <div class="gh-card__titleblock">
+                    <span class="mono gh-card__kicker" data-i18n="projects.gh.eyebrow">GitHub activity &amp; real builds</span>
+                    <h3 data-i18n="projects.gh.title">Live GitHub Contributions &amp; Repositories</h3>
+                  </div>
+                  <div class="gh-card__stats">
+                    <div class="gh-stat">
+                      <strong id="gh-total-count">353</strong>
+                      <span>contributions · 12 mo</span>
+                    </div>
+                    <div class="gh-stat">
+                      <strong id="gh-repo-count">17</strong>
+                      <span>public repos</span>
+                    </div>
+                    <a class="btn btn--ghost btn--sm" href="https://github.com/Ved-mangukiya" target="_blank" rel="noopener">
+                      <span data-i18n="projects.gh.viewProfile">View GitHub</span>
+                      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="gh-graph-wrap">
+                  <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+                  <div class="gh-graph" id="gh-graph" role="img" aria-label="GitHub contribution heatmap for Ved-mangukiya"></div>
+                </div>
+
+                <div class="gh-card__foot">
+                  <span class="gh-tooltip" id="gh-tooltip">Tap or hover any day square · Peak day: 46 contributions</span>
+                  <div class="gh-legend" aria-hidden="true">
+                    <span data-i18n="projects.gh.less">Less</span>
+                    <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+                    <span data-i18n="projects.gh.more">More</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="repo-grid" id="gh-repos"></div>
+            </div>
           </div>
         </section>
 
@@ -371,16 +446,19 @@
             </header>
 
             <div class="background-grid">
-              <div class="panel" data-reveal>
+              <div class="panel glass-surface" data-reveal>
                 <h3 class="panel__title">
                   <i data-lucide="graduation-cap" aria-hidden="true"></i>
                   <span data-i18n="background.edu">Education</span>
                 </h3>
-                <ol class="timeline" id="education-list"></ol>
+                <div class="timeline-wrap">
+                  <span class="timeline__beam" id="timeline-beam" aria-hidden="true"></span>
+                  <ol class="timeline" id="education-list"></ol>
+                </div>
               </div>
 
               <div class="background-side">
-                <div class="panel" data-reveal>
+                <div class="panel glass-surface" data-reveal>
                   <h3 class="panel__title">
                     <i data-lucide="languages" aria-hidden="true"></i>
                     <span data-i18n="background.lang">Languages</span>
@@ -401,7 +479,7 @@
                   </ul>
                 </div>
 
-                <div class="panel" data-reveal>
+                <div class="panel glass-surface" data-reveal>
                   <h3 class="panel__title">
                     <i data-lucide="timer" aria-hidden="true"></i>
                     <span data-i18n="background.style">How I work</span>
@@ -420,7 +498,7 @@
         <!-- ============================== CONTACT ============================== -->
         <section class="section contact" id="contact">
           <div class="container">
-            <div class="contact__card" data-reveal>
+            <div class="contact__card glass-surface" data-reveal>
               <p class="eyebrow"><span data-i18n="contact.eyebrow">05 / Contact</span></p>
               <h2 class="contact__title" data-i18n="contact.title">Ready to Work Together?</h2>
               <p class="contact__lead" data-i18n="contact.lead">
@@ -502,6 +580,46 @@
                 </div>
               </div>
             </div>
+            <div class="gh-showcase" id="github-showcase" data-reveal>
+              <div class="gh-card glass-surface">
+                <div class="gh-card__head">
+                  <div class="gh-card__titleblock">
+                    <span class="mono gh-card__kicker" data-i18n="projects.gh.eyebrow">GitHub activity &amp; real builds</span>
+                    <h3 data-i18n="projects.gh.title">Live GitHub Contributions &amp; Repositories</h3>
+                  </div>
+                  <div class="gh-card__stats">
+                    <div class="gh-stat">
+                      <strong id="gh-total-count">353</strong>
+                      <span>contributions · 12 mo</span>
+                    </div>
+                    <div class="gh-stat">
+                      <strong id="gh-repo-count">17</strong>
+                      <span>public repos</span>
+                    </div>
+                    <a class="btn btn--ghost btn--sm" href="https://github.com/Ved-mangukiya" target="_blank" rel="noopener">
+                      <span data-i18n="projects.gh.viewProfile">View GitHub</span>
+                      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="gh-graph-wrap">
+                  <div class="gh-months" id="gh-months" aria-hidden="true"></div>
+                  <div class="gh-graph" id="gh-graph" role="img" aria-label="GitHub contribution heatmap for Ved-mangukiya"></div>
+                </div>
+
+                <div class="gh-card__foot">
+                  <span class="gh-tooltip" id="gh-tooltip">Tap or hover any day square · Peak day: 46 contributions</span>
+                  <div class="gh-legend" aria-hidden="true">
+                    <span data-i18n="projects.gh.less">Less</span>
+                    <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>
+                    <span data-i18n="projects.gh.more">More</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="repo-grid" id="gh-repos"></div>
+            </div>
           </div>
         </section>
       </main>
@@ -514,7 +632,7 @@
     </div>
 
     <!-- Mobile quick actions -->
-    <nav class="mobile-bar" aria-label="Quick actions">
+    <nav class="mobile-bar glass-surface glass-surface--bar" aria-label="Quick actions">
       <a href="https://wa.me/919825881172" target="_blank" rel="noopener">
         <i data-lucide="message-circle" aria-hidden="true"></i>
         <span>WhatsApp</span>
