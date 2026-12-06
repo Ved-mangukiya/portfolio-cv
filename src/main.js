@@ -586,12 +586,22 @@ const initVideoHydration = () => {
   videoCardObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        videoCardObserver.unobserve(entry.target);
-        hydrateVideoCard(entry.target);
+        const card = entry.target;
+        const id = card.dataset.id;
+        if (entry.isIntersecting) {
+          hydrateVideoCard(card);
+        } else if (activeVideoId !== id) {
+          // Unmount offscreen non-playing Drive iframes to keep scrolling 0-lag & prevent OOPIF compositor artifacts
+          const iframe = card.querySelector("iframe[data-video-iframe]");
+          const box = card.querySelector(".video-player-box");
+          if (iframe && iframe.getAttribute("src")) {
+            box?.classList.remove("is-frame-ready");
+            iframe.removeAttribute("src");
+          }
+        }
       });
     },
-    { threshold: 0.15 }
+    { rootMargin: "200px 0px", threshold: 0.05 }
   );
   cards.forEach((card) => videoCardObserver.observe(card));
 };

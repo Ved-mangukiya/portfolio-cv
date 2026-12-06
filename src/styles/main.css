@@ -74,7 +74,6 @@ body {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  contain: strict;
   background: #ffffff;
 }
 
@@ -1573,7 +1572,6 @@ html.modal-open body {
   scroll-snap-align: start;
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
   -webkit-tap-highlight-color: transparent;
-  contain: layout style;
 }
 
 .video-media {
@@ -1589,9 +1587,6 @@ html.modal-open body {
   overflow: hidden;
   border-radius: 14px;
   background: #0f172a;
-  isolation: isolate;
-  contain: layout paint;
-  clip-path: inset(0 round 14px);
 }
 
 .video-player-box img.poster {
@@ -3651,18 +3646,11 @@ html[data-lang="gu"] .post-card__cat {
 .contact {
   perspective: 1200px;
 }
-.idcard,
-.browser,
-.docs-card,
-.project-card,
-.contact__card {
-  transform-style: preserve-3d;
-}
 .idcard__monogram,
 .idcard__metrics,
 .skill-card__icon,
 .project-card__icon {
-  transform: translateZ(16px);
+  transform: translateZ(12px);
 }
 
 /* Override surface backgrounds cleanly with real optical Liquid Glass */
