@@ -57,9 +57,10 @@ export const ui = {
   "work.eyebrow": { en: "01 / My work", gu: "01 / મારું કામ" },
   "work.title": { en: "Selected Work", gu: "મારું એડિટેડ કામ" },
   "work.sub": {
-    en: "Real work samples — video edits and brand graphics made for actual clients. Tap any card to play instantly.",
-    gu: "રિયલ ક્લાયન્ટ્સ માટે બનાવેલા — વિડિયો એડિટ્સ અને બ્રાન્ડ ગ્રાફિક્સ. કોઈ પણ કાર્ડ ટેપ કરો, તરત પ્લે.",
+    en: "Real work samples — video edits and brand graphics made for actual clients. Tap any video to play right away.",
+    gu: "રિયલ ક્લાયન્ટ્સ માટે બનાવેલા — વિડિયો એડિટ્સ અને બ્રાન્ડ ગ્રાફિક્સ. કોઈ પણ વિડિયો પર ટેપ કરો, તરત પ્લે.",
   },
+  "work.swipe": { en: "Swipe to browse", gu: "વધુ જોવા સ્વાઇપ કરો" },
   "work.tabVideos": { en: "Video edits", gu: "વિડિયો એડિટ્સ" },
   "work.tabPosts": { en: "Posts & designs", gu: "પોસ્ટ્સ અને ડિઝાઇન" },
   "work.play": { en: "Play video", gu: "વિડિયો ચલાવો" },

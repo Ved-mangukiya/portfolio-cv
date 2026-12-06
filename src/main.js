@@ -139,18 +139,17 @@ const renderVideos = () => {
                  alt="Video poster — ${title}" loading="lazy" decoding="async"
                  data-drive-id="${video.driveId}" data-drive-size="720" />
             <span class="scrim" aria-hidden="true"></span>
-            <span class="video-duration">${video.duration} · ${video.fps}fps</span>
-            <button class="video-play" type="button" data-action="play" aria-label="${t("work.play", currentLang)} — ${title}">
-              <span class="play-orb"><i data-lucide="play"></i></span>
-            </button>
-            <button class="video-close" type="button" data-action="close" aria-label="${t("work.closePlayer", currentLang)}">
-              <i data-lucide="x"></i>
-            </button>
+            <iframe data-video-iframe="${video.id}" data-src="${driveEmbed(video.driveId)}"
+                    title="${title}" allow="autoplay; fullscreen; encrypted-media"
+                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
         </div>
 
         <div class="video-body">
-          ${bi("span", "video-cat", video.category)}
+          <div class="video-meta-row">
+            ${bi("span", "video-cat", video.category)}
+            <span class="video-duration-pill">${video.duration} · ${video.fps}fps</span>
+          </div>
           ${bi("h3", "video-title", video.title)}
           <p class="video-client">${escapeHtml(video.client)}</p>
           ${bi("p", "video-summary", video.summary)}
@@ -159,16 +158,23 @@ const renderVideos = () => {
               <i data-lucide="maximize-2"></i>
               <span data-i18n="work.watchLarger">Watch larger</span>
             </button>
+            <a class="video-drive-link" href="${driveView(video.driveId)}" target="_blank" rel="noopener"
+               aria-label="${t("work.openDrive", currentLang)} — ${title}">
+              <span data-i18n="work.openDrive">Open in Drive</span>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
           </div>
-          <a class="video-drive-link" href="${driveView(video.driveId)}" target="_blank" rel="noopener"
-             aria-label="${t("work.openDrive", currentLang)} — ${title}">
-            <span data-i18n="work.openDrive">Open in Drive</span>
-            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-          </a>
         </div>
       </article>`;
     })
     .join("");
+
+  const meta = $("#video-carousel-meta");
+  if (meta) {
+    meta.innerHTML = `
+      <div class="video-dots">${videos.map((_, i) => `<span${i === 0 ? ' class="is-on"' : ""}></span>`).join("")}</div>
+      <span class="video-swipe-hint" data-i18n="work.swipe">Swipe to browse</span>`;
+  }
 };
 
 /* ============================================================
@@ -319,66 +325,80 @@ $$("[data-lang-btn]").forEach((button) => {
 });
 
 /* ============================================================
-   VIDEO PLAYER MANAGER (one stream at a time)
+   VIDEO PLAYER MANAGER (direct 1-click Drive player, 1 stream at a time)
    ============================================================ */
-let activeVideo = null;
+let activeVideoId = null;
+let videosHydrated = false;
 
-const stopInlineVideo = (restoreFocus = false) => {
-  if (!activeVideo) return;
-  const { box, card } = activeVideo;
-  const iframe = box.querySelector("iframe");
-  if (iframe) {
-    iframe.src = "about:blank";
-    iframe.remove();
-  }
-  box.classList.remove("is-playing");
-  card.classList.remove("is-active");
-  
-  if (restoreFocus) {
-    const playButton = card.querySelector(".video-play");
-    if (playButton) playButton.focus({ preventScroll: true });
-  }
-  
-  activeVideo = null;
+const hydrateVideoFrames = () => {
+  if (videosHydrated) return;
+  videosHydrated = true;
+  $$("iframe[data-video-iframe]").forEach((iframe) => {
+    const box = iframe.closest(".video-player-box");
+    iframe.addEventListener(
+      "load",
+      () => {
+        box?.classList.add("is-frame-ready");
+      },
+      { once: true }
+    );
+    if (!iframe.getAttribute("src")) {
+      iframe.src = iframe.dataset.src;
+    }
+  });
 };
 
-const playInlineVideo = (id) => {
-  const video = videos.find((item) => item.id === id);
-  if (!video) return;
-
-  if (activeVideo && activeVideo.id === id) {
-    stopInlineVideo(true);
+const initVideoHydration = () => {
+  const workSection = $("#work");
+  if (!workSection) return;
+  if (!("IntersectionObserver" in window)) {
+    hydrateVideoFrames();
     return;
   }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        obs.disconnect();
+        hydrateVideoFrames();
+      }
+    },
+    { rootMargin: "900px 0px" }
+  );
+  obs.observe(workSection);
+};
 
-  stopInlineVideo();
-
+const resetVideoFrame = (id) => {
+  if (!id) return;
   const card = $(`.video-card[data-id="${id}"]`);
+  const iframe = card?.querySelector("iframe[data-video-iframe]");
   const box = card?.querySelector(".video-player-box");
-  if (!card || !box) return;
-
-  // Create iframe immediately without loading state for instant playback
-  const iframe = document.createElement("iframe");
-  iframe.title = video.title[currentLang];
-  iframe.loading = "eager";
-  iframe.allow = "autoplay; fullscreen; encrypted-media";
-  iframe.setAttribute("allowfullscreen", "");
-  iframe.referrerPolicy = "strict-origin-when-cross-origin";
-  iframe.src = driveEmbed(video.driveId);
-
-  box.appendChild(iframe);
-  box.classList.add("is-playing");
-  card.classList.add("is-active");
-  activeVideo = { id, box, card };
-
-  // Add a subtle animation to the card
-  if (!reduceMotion) {
-    gsap.fromTo(iframe, 
-      { opacity: 0, scale: 0.98 }, 
-      { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }
-    );
+  card?.classList.remove("is-active");
+  if (iframe && iframe.getAttribute("src")) {
+    box?.classList.remove("is-frame-ready");
+    iframe.addEventListener("load", () => box?.classList.add("is-frame-ready"), { once: true });
+    iframe.src = iframe.dataset.src;
   }
 };
+
+const stopInlineVideo = () => {
+  if (!activeVideoId) return;
+  resetVideoFrame(activeVideoId);
+  activeVideoId = null;
+};
+
+window.addEventListener("blur", () => {
+  requestAnimationFrame(() => {
+    const el = document.activeElement;
+    if (!el || !el.matches || !el.matches("iframe[data-video-iframe]")) return;
+    const id = el.dataset.videoIframe;
+    if (!id) return;
+    if (activeVideoId && activeVideoId !== id) {
+      resetVideoFrame(activeVideoId);
+    }
+    activeVideoId = id;
+    $(`.video-card[data-id="${id}"]`)?.classList.add("is-active");
+  });
+});
 
 const videoGrid = $("#video-grid");
 videoGrid.addEventListener("click", (event) => {
@@ -386,20 +406,43 @@ videoGrid.addEventListener("click", (event) => {
   if (!actionEl) return;
   const card = actionEl.closest(".video-card");
   if (!card) return;
-  const action = actionEl.dataset.action;
-
-  if (action === "play") {
-    playInlineVideo(card.dataset.id);
-    // Scroll card into view on mobile for better visibility
-    if (window.innerWidth < 768) {
-      setTimeout(() => {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }
+  if (actionEl.dataset.action === "expand") {
+    openCinema(card.dataset.id);
   }
-  else if (action === "close") stopInlineVideo(true);
-  else if (action === "expand") openCinema(card.dataset.id);
 });
+
+const initVideoCarousel = () => {
+  const dotsWrap = $("#video-carousel-meta .video-dots");
+  if (!videoGrid || !dotsWrap) return;
+  const dots = $$("span", dotsWrap);
+  let ticking = false;
+  const syncDots = () => {
+    ticking = false;
+    const cards = $$(".video-card", videoGrid);
+    if (!cards.length) return;
+    const center = videoGrid.scrollLeft + videoGrid.clientWidth * 0.45;
+    let best = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, i) => {
+      const mid = card.offsetLeft + card.offsetWidth * 0.5;
+      const dist = Math.abs(mid - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    dots.forEach((dot, i) => dot.classList.toggle("is-on", i === best));
+  };
+  videoGrid.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(syncDots);
+    },
+    { passive: true }
+  );
+};
 
 /* ============================================================
    CINEMA MODAL
@@ -446,10 +489,6 @@ cinema.addEventListener("close", () => {
   cinemaVideo = null;
   unlockScroll();
   if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
-  if (lastFocus?.tagName === "BUTTON" && lastFocus.classList.contains("video-play")) {
-    const card = lastFocus.closest(".video-card");
-    if (card) stopInlineVideo();
-  }
 });
 
 cinema.addEventListener("click", (event) => {
@@ -612,8 +651,8 @@ const animateTabPanel = (panel) => {
   gsap.killTweensOf(cards);
   gsap.fromTo(
     cards,
-    { y: 12, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.4, stagger: 0.04, ease: "power2.out", overwrite: true, clearProps: "transform,opacity" }
+    { y: 16, scale: 0.97, opacity: 0 },
+    { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power3.out", overwrite: true, clearProps: "transform,opacity" }
   );
 };
 
@@ -990,6 +1029,7 @@ $("#docs-demo-btn").addEventListener("click", () => {
 
   if (!cinema.open) cinema.showModal();
   lockScroll();
+  videoEl.play().catch(() => {});
 });
 
 /* ============================================================
@@ -1031,7 +1071,10 @@ document.addEventListener("click", (event) => {
   const target = document.querySelector(hash);
   if (!target) return;
 
-  if (link.dataset.openTab) setTab(link.dataset.openTab);
+  if (link.dataset.openTab) {
+    setTab(link.dataset.openTab);
+    hydrateVideoFrames();
+  }
   event.preventDefault();
   scrollToTarget(target);
 });
@@ -1047,17 +1090,30 @@ const settleReveal = (targets) => {
 const initMotion = () => {
   if (reduceMotion) return;
 
-  const hero     = $(".hero");
+  const hero      = $(".hero");
   const heroItems = $$("[data-reveal]", hero);
-  const rest      = $$("[data-reveal]").filter((el) => !hero.contains(el));
+  const skillsGrid = $("#skills-grid");
+  const rest      = $$("[data-reveal]").filter(
+    (el) => !hero.contains(el) && !el.classList.contains("skill-card")
+  );
 
-  // ── Hero: fade in on load ──
+  // ── Hero: smooth staggered entrance ──
   gsap.from(heroItems, {
-    y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: "power3.out",
+    y: 22, autoAlpha: 0, duration: 0.65, stagger: 0.07, ease: "power3.out",
     clearProps: "transform,opacity,visibility",
   });
+
+  // Staggered chip wave for tools and AI stack
+  const chips = $$(".toolstrip__list li, .ai-chip");
+  if (chips.length) {
+    gsap.from(chips, {
+      y: 10, autoAlpha: 0, duration: 0.45, stagger: 0.03, delay: 0.35, ease: "power2.out",
+      clearProps: "transform,opacity,visibility",
+    });
+  }
+
   // Safety net: ensure items are visible if tab was backgrounded
-  window.setTimeout(() => settleReveal(heroItems), 1500);
+  window.setTimeout(() => settleReveal([...heroItems, ...chips]), 1600);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible")
       window.setTimeout(() => settleReveal($$("[data-reveal]")), 500);
@@ -1071,8 +1127,8 @@ const initMotion = () => {
       if (!entry.isIntersecting) return;
       revealObserver.unobserve(entry.target);
       gsap.fromTo(entry.target,
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, ease: "power3.out",
+        { y: 24, scale: 0.985, opacity: 0 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.62, ease: "power3.out",
           clearProps: "transform,opacity,visibility",
           onComplete: () => settleReveal(entry.target) }
       );
@@ -1089,30 +1145,31 @@ const initMotion = () => {
         obs.unobserve(entry.target);
         const els = [...entry.target.querySelectorAll(".eyebrow, h2, .section__sub")];
         gsap.fromTo(els,
-          { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.1, ease: "power3.out", clearProps: "transform",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity",
             onComplete() {
-              // trigger underline draw after heading is in place
               const h2 = entry.target.querySelector("h2");
               if (h2) h2.classList.add("is-revealed");
             }
           }
         );
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     obs.observe(head);
   });
 
-  // ── Skill cards bounce in ──
-  const skillsGrid = $("#skills-grid");
+  // ── Skill cards staggered spring reveal ──
   if (skillsGrid) {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         obs.unobserve(entry.target);
-        gsap.fromTo($$(".skill-card", entry.target),
-          { y: 36, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: "back.out(1.2)", clearProps: "transform" }
+        const cards = $$(".skill-card", entry.target);
+        gsap.fromTo(cards,
+          { y: 30, scale: 0.97, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.08, ease: "back.out(1.2)",
+            clearProps: "transform,opacity",
+            onComplete: () => settleReveal(cards) }
         );
       });
     }, { threshold: 0.04 });
@@ -1319,6 +1376,8 @@ applyLanguage(currentLang, false);
 positionTabPill();
 
 initSmoothScroll();
+initVideoHydration();
+initVideoCarousel();
 initMotion();
 initScrollProgress();
 initCounters();
