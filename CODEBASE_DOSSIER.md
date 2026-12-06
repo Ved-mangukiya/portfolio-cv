@@ -1,7 +1,7 @@
 # VED MANGUKIYA PORTFOLIO — COMPLETE CODEBASE DOSSIER & REVIEW PACK
 
-> Generated verbatim from disk on 2026-12-06T13:17:31.342Z from `D:\02_Academics & Career\CV`
-> GitHub `main` HEAD at export: `daf39cc` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
+> Generated verbatim from disk on 2026-12-06T13:29:21.990Z from `D:\02_Academics & Career\CV`
+> GitHub `main` HEAD at export: `676ea4f` (`https://github.com/Ved-mangukiya/portfolio-cv.git`)
 > Purpose: Self-contained single-file engineering dossier ready to paste/upload into any frontier AI model to inspect for remaining edge-case bugs, mobile frame pacing, and next-level motion/polish ideas.
 
 ---
@@ -9,9 +9,9 @@
 ## 1. DESIGN INTENT, RECENT UPGRADES & REVIEW BRIEF
 
 ### Recent Completed Upgrades (Included Verbatim Below)
-- **Zero-Lag Context & Idle Loop Fixes**: Consolidated 45+ per-component `usePerformanceTier()` listeners into a single `PerformanceTierProvider` React Context (ignoring height-only mobile URL bar resizes); slept `GlassCursor` `requestAnimationFrame` automatically once settled (< 0.1px); deleted `--scroll-glare-y` gradient invalidations, raw scroll `checkChapter()`/`updateBeam()` `getBoundingClientRect()` reflows, full-screen `.bg-noise` `mix-blend-mode: multiply`, `.bg-grid` mask/parallax, and `content-visibility: auto` on Lenis-tracked sections.
-- **5 Bug Fixes Verified**: Dark Cinema `.modal__panel` / `.modal__bar` / `.btn--ghost` readable light contrast; `MagneticWrap` wired through `useSpring`; `< 760px` cover-flow `.video-card:not(.is-focused)` scale/opacity; `PrintCV.jsx` composite key (`${tool.slug}-${tool.name}`) + compact 3-bullet capabilities per skill for 2-page A4 print; merged `:root` archival palette & pruned dead legacy selectors from `src/styles/main.css` (`86.48 kB -> 81.62 kB`).
-- **7 GPU Scroll Animations & Portfolio Expansion**: Added `ScrollTiltStage` (Docs Formify 3D tilt-up), `ScrollInkText` (word-by-word ink reveal), `VelocityTicker` (scroll-velocity broadsheet ribbon), scroll-scrubbed AI `pathLength` SVG signal + timeline `useSpring(scaleY)`, rotating `ScrollStamp` archival seals (unique `useId()` SVG paths), and opposing-card spring fan-out across 6 verified GitHub repos (`3×2` desktop grid with impact tags) + 6 Skill Dossiers + 14 Daily Tools.
+- **Part 1 Senior QA & Layout Fixes**: Fixed `.lg-surface--card` specificity overriding `position: absolute` on `.scroll-stamp`, `.idcard__glint`, and `.card-reg-marks`; removed legacy 2-col `!important` `.repo-grid` override so `>= 1024px` renders a true 3×2 symmetric grid; gated `VelocityTicker` RAF off-screen via `useInView` + `wrap(-50, 0, v)`; softened `WorkShowcase` horizontal rail clipping; tightened `ScrollInkText` contrast (`0.38` base opacity, `["start 94%", "end 76%"]`); converted `PrintCV` Capabilities to a 2-column `.p-skills-grid` (strict 2-page A4 fit); lazy-split `GithubShowcase` (`20.52 kB`) and `PrintCV` (`9.14 kB`) below 500 kB main chunk; deduplicated `.bg-stage` & switched `.hero__name` to warm archival ink.
+- **Part 2 Official Stage 03 Tool SVGs**: Created 14 crisp authentic SVG logos in `public/logos/` (`ms-excel.svg`, `google-sheets.svg`, `ms-word.svg`, `ms-powerpoint.svg`, `tallyprime.svg`, `canva.svg`, `amazon.svg`, `flipkart.svg`, `meesho.svg`, `elevenlabs.svg`, `google-veo.svg`, `html5.svg`, `react.svg`, `vercel.svg`) powering 2-column frosted mini-pucks in `.ai-tool-pucks`.
+- **Parts 3–5 Typography, Micro-Details & 6 Scroll Animations**: Added `Fraunces` (parallax ghost numerals) and `Caveat` (hand-inked margin callouts); live Surat IST clock in Masthead; archival crop marks + press-plate labels; Video Rail filmstrip sprocket header; animated GitHub 3-segment language breakdown bar + peak pill; morphing green `Check` copy-email feedback; footer keyboard shortcuts (`[1–5]`, `[G]`, `[P]`); calibrated desktop scroll ruler rail; staggered AI pipeline scroll activation; opposing-row desktop gallery drift; Education timeline node entrance + `rotateX` perspective cards; and scroll-drawn cursive vector signature (`Ved M.`) on Contact.
 
 ### Non-Negotiable Content & UX Invariants
 - **Removed Projects (DO NOT re-add)**: `BBA Exam Formatter` (`bba-exam-answer-formatter`), `Double Entry Explorer` (`double-entry-explorer`), `GTU Academic Dashboard` (`gtu-bba-academic-dashboard`).
@@ -25,21 +25,35 @@
 - **React / Build**: React `^19.3.1`, Vite `^8.4.1`, `@vitejs/plugin-react` `^6.3.1`, `@tailwindcss/vite` `^4.3.5`
 - **Animation & Scroll**: `motion` `^15.0.1`, `lenis` `^1.3.30` (desktop pointer devices only)
 - **Optical / Shaders / Icons**: `liquid-glass-web-react` `^0.1.1`, `@paper-design/shaders-react` `^0.0.84`, `lucide-react` `^1.88.0`
-- **Latest Vite Build Output (`vite build` in `2.47s`)**: `dist/index.html` `2.33 kB`, `dist/assets/index-qtkd4SAc.css` `81.62 kB` (`17.14 kB` gzip), `dist/assets/index-LgW08i0I.js` `514.33 kB` (`160.60 kB` gzip), `dist/assets/HeroGlassCanvas-D5qpooBe.js` `27.30 kB` (`8.77 kB` gzip)
+- **Latest Vite Build Output (`vite build` in `1.92s`)**: `dist/index.html` `2.41 kB`, `dist/assets/index-Dathd-c8.css` `88.03 kB` (`18.34 kB` gzip), `dist/assets/index-C00xvm-g.js` `495.10 kB` (`157.73 kB` gzip), `dist/assets/HeroGlassCanvas-MsOYJef8.js` `27.30 kB` (`8.77 kB` gzip), `dist/assets/GithubShowcase-B2DAnVHD.js` `20.52 kB` (`3.88 kB` gzip), `dist/assets/PrintCV-DbNEJkOe.js` `9.14 kB` (`2.57 kB` gzip)
 - **GitHub Contributions Snapshot (`src/config/githubContribSnapshot.json`)**: `365` daily entries from `2025-12-07` to `2026-12-06`, `total.lastYear = 353` (live refresh via `https://github-contributions-api.jogruber.de/v4/Ved-mangukiya?y=last`).
 
 ### Public Assets (`public/`)
 ```text
 public/favicon.svg
+public/logos/amazon.svg
 public/logos/anthropic.svg
 public/logos/antigravity.svg
+public/logos/canva.svg
 public/logos/claude.svg
 public/logos/cursor.svg
+public/logos/elevenlabs.svg
+public/logos/flipkart.svg
 public/logos/githubcopilot.svg
+public/logos/google-sheets.svg
+public/logos/google-veo.svg
 public/logos/googlegemini.svg
 public/logos/grok.svg
+public/logos/html5.svg
+public/logos/meesho.svg
+public/logos/ms-excel.svg
+public/logos/ms-powerpoint.svg
+public/logos/ms-word.svg
 public/logos/openai.svg
 public/logos/perplexity.svg
+public/logos/react.svg
+public/logos/tallyprime.svg
+public/logos/vercel.svg
 public/logos/vscode.svg
 public/logos/windsurf.svg
 public/og.png
@@ -133,7 +147,7 @@ export default defineConfig({
 
 ````
 
-### File: `index.html` (49 lines, 2231 bytes)
+### File: `index.html` (49 lines, 2316 bytes)
 
 ````html
 <!doctype html>
@@ -163,7 +177,7 @@ export default defineConfig({
     <link rel="dns-prefetch" href="https://drive.google.com" />
     <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -455,7 +469,7 @@ export const t = (key, lang = "en") => ui[key]?.[lang] ?? ui[key]?.en ?? key;
 
 ````
 
-### File: `src/config/portfolioData.js` (569 lines, 27826 bytes)
+### File: `src/config/portfolioData.js` (571 lines, 28860 bytes)
 
 ````javascript
 /**
@@ -885,21 +899,23 @@ export const skills = [
 ];
 
 export const tools = [
-  "MS Excel",
-  "Google Sheets",
-  "MS Word",
-  "PowerPoint",
-  "TallyPrime",
-  "Canva",
-  "Amazon Seller",
-  "Flipkart",
-  "Meesho",
-  "ElevenLabs",
-  "Veo 3 / Flow",
-  "HTML / CSS / JS",
-  "React",
-  "Firebase & Vercel",
+  { name: "MS Excel", category: "Spreadsheets", slug: "ms-excel", brand: "#217346" },
+  { name: "Google Sheets", category: "Cloud Sheets", slug: "google-sheets", brand: "#0f9d58" },
+  { name: "MS Word", category: "Documents", slug: "ms-word", brand: "#2b579a" },
+  { name: "PowerPoint", category: "Decks", slug: "ms-powerpoint", brand: "#d24726" },
+  { name: "TallyPrime", category: "Accounting", slug: "tallyprime", brand: "#1d4ed8" },
+  { name: "Canva", category: "Brand Design", slug: "canva", brand: "#00c4cc" },
+  { name: "Amazon Seller", category: "Marketplace", slug: "amazon", brand: "#ff9900" },
+  { name: "Flipkart", category: "Marketplace", slug: "flipkart", brand: "#2874f0" },
+  { name: "Meesho", category: "Marketplace", slug: "meesho", brand: "#9f2089" },
+  { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", brand: "#1c1917" },
+  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", brand: "#4285f4" },
+  { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", brand: "#e34c26" },
+  { name: "React", category: "UI Apps", slug: "react", brand: "#0ea5e9" },
+  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", brand: "#1c1917" },
 ];
+
+export const toolNames = tools.map((tool) => tool.name);
 
 /** Real AI models & companies used daily — official SVG brand marks. */
 export const aiTools = [
@@ -1705,18 +1721,20 @@ export function ShaderBackdrop() {
 
 ````
 
-### File: `src/components/motion/ScrollStack.jsx` (360 lines, 11758 bytes)
+### File: `src/components/motion/ScrollStack.jsx` (431 lines, 14485 bytes)
 
 ````jsx
 import { createContext, useContext, useId, useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
+  wrap,
 } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
@@ -1809,13 +1827,22 @@ export function ScrollInkRule({ className = "" }) {
 }
 
 export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
+  const headRef = useRef(null);
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
   const numPart = match ? match[1] : null;
   const labelPart = match ? match[2] : eyebrow;
 
+  const { scrollYProgress } = useScroll({
+    target: headRef,
+    offset: ["start end", "end start"],
+  });
+  const wmX = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
+
   return (
     <motion.header
+      ref={headRef}
       className="section__head"
       id={id}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -1823,6 +1850,15 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
     >
+      {numPart ? (
+        <motion.span
+          className="section__watermark"
+          style={reduceMotion ? undefined : { x: wmX, scale: wmScale }}
+          aria-hidden="true"
+        >
+          {numPart}
+        </motion.span>
+      ) : null}
       <p className="eyebrow">
         {numPart ? (
           <span className="eyebrow__slot">
@@ -1875,17 +1911,24 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   );
 }
 
-export function CinemaShutter({ className = "", radius = 14, children }) {
+export function CinemaShutter({
+  className = "",
+  radius = 14,
+  initialInset = "8%",
+  initialOpacity = 0.45,
+  viewportAmount = 0.15,
+  children,
+}) {
   const { reduceMotion } = usePerformanceTier();
   if (reduceMotion) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={`cinema-shutter ${className}`.trim()}
-      initial={{ clipPath: `inset(8% 0% 8% 0% round ${radius}px)`, opacity: 0.45 }}
+      initial={{ clipPath: `inset(${initialInset} 0% ${initialInset} 0% round ${radius}px)`, opacity: initialOpacity }}
       whileInView={{ clipPath: `inset(0% 0% 0% 0% round ${radius}px)`, opacity: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: viewportAmount }}
+      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -1924,7 +1967,7 @@ export function ScrollInkText({ text, className = "" }) {
   const { reduceMotion } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 90%", "end 58%"],
+    offset: ["start 94%", "end 76%"],
   });
   const words = String(text || "").split(" ");
 
@@ -1945,7 +1988,7 @@ export function ScrollInkText({ text, className = "" }) {
 }
 
 function InkWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.24, 1]);
+  const opacity = useTransform(progress, range, [0.38, 1]);
   return (
     <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
       {children}
@@ -1954,25 +1997,27 @@ function InkWord({ children, progress, range }) {
 }
 
 /**
- * Scroll-Velocity Editorial Broadsheet Ticker (accelerates on fast scroll, reverses direction when scrolling up).
+ * Scroll-Velocity Editorial Broadsheet Ticker (pauses off-screen via useInView + wrap(-50, 0, v) reverses cleanly).
  */
 export function VelocityTicker({ items }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "120px" });
   const { reduceMotion } = usePerformanceTier();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const smoothVel = useSpring(velocity, { damping: 50, stiffness: 350 });
   const velFactor = useTransform(smoothVel, [-1500, 0, 1500], [-3.2, 0, 3.2]);
-  const x = useTransform(baseX, (v) => `${((v % 50) - 50) % 50}%`);
+  const x = useTransform(baseX, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !inView) return;
     const moveBy = -0.0022 * delta * (1 + velFactor.get());
     baseX.set(baseX.get() + moveBy);
   });
 
   return (
-    <div className="velocity-ticker" aria-hidden="true">
+    <div ref={ref} className="velocity-ticker" aria-hidden="true">
       <motion.div className="velocity-ticker__track" style={reduceMotion ? undefined : { x }}>
         {[...items, ...items].map((txt, i) => (
           <span key={i} className="velocity-ticker__item">
@@ -1985,7 +2030,7 @@ export function VelocityTicker({ items }) {
 }
 
 /**
- * Rotating Archival Wax/Ink Seal scrubbed cleanly to scroll progress.
+ * Rotating Archival Wax/Ink Seal scrubbed & sprung across scroll progress.
  */
 export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "" }) {
   const ref = useRef(null);
@@ -1995,7 +2040,9 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
     target: ref,
     offset: ["start end", "end start"],
   });
-  const rotate = useTransform(scrollYProgress, [0, 1], [-22, 28]);
+  const rawRotate = useTransform(scrollYProgress, [0, 1], [-45, 135]);
+  const rotate = useSpring(rawRotate, { stiffness: 120, damping: 20 });
+  const ringCopy = `${label} · ${label} · `;
 
   return (
     <motion.div
@@ -2004,22 +2051,62 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
       style={reduceMotion ? undefined : { rotate }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 100 100" width="76" height="76">
+      <svg viewBox="0 0 100 100" width="84" height="84">
         <defs>
           <path id={pathId} d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
         </defs>
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
-        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-        <text fontSize="8.4" fontWeight="700" letterSpacing="2.3" fill="currentColor">
-          <textPath href={`#${pathId}`} startOffset="0%">
-            {label} ·
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1.25" strokeDasharray="2 2.2" opacity="0.68" />
+        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.52" />
+        <circle cx="50" cy="50" r="21" fill="none" stroke="currentColor" strokeWidth="0.65" opacity="0.36" />
+        <text fontSize="6.7" fontWeight="700" letterSpacing="1.35" fill="currentColor">
+          <textPath href={`#${pathId}`} startOffset="0%" textLength="220" lengthAdjust="spacing">
+            {ringCopy}
           </textPath>
         </text>
-        <text x="50" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor">
+        <text x="50" y="47.5" textAnchor="middle" fontSize="9.5" fontWeight="800" letterSpacing="0.8" fill="currentColor">
+          VM
+        </text>
+        <text x="50" y="59" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="currentColor">
           ✓
         </text>
       </svg>
     </motion.div>
+  );
+}
+
+/**
+ * Scroll-Drawn Handwritten Cursive Signature Flourish (Contact Card).
+ */
+export function ScrollSignature({ className = "" }) {
+  const ref = useRef(null);
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 92%", "end 78%"],
+  });
+  const pathLength = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+
+  return (
+    <div ref={ref} className={`scroll-signature ${className}`.trim()} aria-hidden="true">
+      <svg viewBox="0 0 210 56" width="168" height="45" fill="none">
+        <motion.path
+          d="M14 14 C22 38, 28 45, 32 45 C36 45, 44 21, 52 13 C48 25, 48 39, 58 38 C65 37, 70 28, 72 24 C66 25, 62 32, 65 37 C69 41, 79 34, 86 24 C86 15, 86 10, 88 8 C86 22, 85 38, 92 38 C98 38, 108 16, 114 13 C112 24, 112 36, 116 38 C122 25, 130 16, 136 15 C135 26, 134 37, 140 37 C145 37, 152 24, 158 17 C157 26, 156 37, 162 37 C168 37, 178 30, 194 31"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={reduceMotion ? undefined : { pathLength }}
+        />
+        <motion.path
+          d="M174 37 L176 37"
+          stroke="var(--ink-coral)"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          style={reduceMotion ? undefined : { pathLength }}
+        />
+      </svg>
+      <span className="scroll-signature__caption mono">HUMAN-CHECKED · SURAT</span>
+    </div>
   );
 }
 
@@ -2070,11 +2157,11 @@ export function MagneticWrap({ className = "", strength = 5, children }) {
 
 ````
 
-### File: `src/components/sections/WorkShowcase.jsx` (521 lines, 20006 bytes)
+### File: `src/components/sections/WorkShowcase.jsx` (561 lines, 21878 bytes)
 
 ````jsx
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   asset,
   driveEmbed,
@@ -2176,7 +2263,7 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
-  const { isTouch, isMobile } = usePerformanceTier();
+  const { isTouch, isMobile, reduceMotion } = usePerformanceTier();
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
@@ -2185,6 +2272,13 @@ export function WorkShowcase({
   const sectionRef = useRef(null);
   const frameTimerRef = useRef(0);
   const scrollRafRef = useRef(0);
+
+  const { scrollYProgress: workScroll } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const topRowDriftX = useTransform(workScroll, [0, 1], [-14, 14]);
+  const botRowDriftX = useTransform(workScroll, [0, 1], [14, -14]);
 
   useEffect(() => {
     return () => {
@@ -2356,6 +2450,31 @@ export function WorkShowcase({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
+              <div className="rail-filmhead">
+                <div className="rail-sprockets" aria-hidden="true" />
+                <div className="rail-filmhead__meta">
+                  <span className="mono rail-reel-counter">
+                    REEL 0{activeVideoDot + 1} / 0{videos.length} · 60FPS
+                  </span>
+                  <span className="margin-callout">
+                    <svg viewBox="0 0 28 18" width="24" height="14" fill="none" aria-hidden="true">
+                      <path
+                        d="M2 13 C9 2, 19 2, 25 12 M21 12 L25 12 L25 7"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>
+                      {lang === "gu"
+                        ? "રિયલ ક્લાયન્ટ એડિટ્સ — ચલાવવા ટેપ કરો"
+                        : "Real client edits — tap any reel to play"}
+                    </span>
+                  </span>
+                </div>
+              </div>
+
               <div
                 className="video-grid video-grid--rail"
                 id="video-grid"
@@ -2375,7 +2494,13 @@ export function WorkShowcase({
                       data-id={video.id}
                       whileTap={{ scale: 0.985 }}
                     >
-                      <CinemaShutter className="video-media" radius={14}>
+                      <CinemaShutter
+                        className="video-media"
+                        radius={14}
+                        initialInset="4%"
+                        initialOpacity={0.85}
+                        viewportAmount={0.04}
+                      >
                         <div
                           className={`video-player-box ${isLoaded ? "is-frame-ready" : ""}`}
                           data-player={video.id}
@@ -2534,14 +2659,16 @@ export function WorkShowcase({
                 {posts.map((post, index) => {
                   const title = post.title[lang] || post.title.en;
                   const isLandscape = post.ratio === "landscape";
+                  const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? topRowDriftX : botRowDriftX) : undefined;
                   return (
                     <motion.article
                       key={post.id}
                       className="post-card lg-surface lg-surface--card"
+                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 0.08 }}
                       transition={{
                         duration: 0.38,
                         delay: (index % 3) * 0.05,
@@ -2596,7 +2723,7 @@ export function WorkShowcase({
 
 ````
 
-### File: `src/components/sections/GithubShowcase.jsx` (263 lines, 9596 bytes)
+### File: `src/components/sections/GithubShowcase.jsx` (316 lines, 11819 bytes)
 
 ````jsx
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -2743,9 +2870,13 @@ export function GithubShowcase({ lang }) {
           radius={22}
           className={`gh-card glass-surface ${animated ? "is-animated" : ""}`}
         >
+          <span className="card-reg-marks" aria-hidden="true" />
           <div className="gh-card__head">
             <div className="gh-card__titleblock">
-              <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
+              <div className="gh-card__eyebrow-row">
+                <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
+                <span className="plate-tag mono">PLATE 03 · GIT TELEMETRY</span>
+              </div>
               <h3>{t("projects.gh.title", lang)}</h3>
             </div>
             <div className="gh-card__stats">
@@ -2806,6 +2937,11 @@ export function GithubShowcase({ lang }) {
             <span className="gh-tooltip mono" id="gh-tooltip" role="status" aria-live="polite">
               {tipText}
             </span>
+            {peak ? (
+              <span className="gh-peak-pill mono">
+                PEAK {peak.count} · {peak.date.slice(5)}
+              </span>
+            ) : null}
             <div className="gh-legend" aria-hidden="true">
               <span>{t("projects.gh.less", lang)}</span>
               <i className="gh-day" data-level="0" />
@@ -2814,6 +2950,50 @@ export function GithubShowcase({ lang }) {
               <i className="gh-day" data-level="3" />
               <i className="gh-day" data-level="4" />
               <span>{t("projects.gh.more", lang)}</span>
+            </div>
+          </div>
+
+          {/* 3-segment Animated Language Breakdown Bar (JavaScript · HTML · CSS) */}
+          <div className="gh-langbar" aria-label="Primary repository languages">
+            <div className="gh-langbar__track">
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "62%", background: "#f1e05a" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "26%", background: "#e34c26" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "12%", background: "#2563eb" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+            <div className="gh-langbar__legend mono">
+              <span>
+                <i style={{ background: "#f1e05a" }} />
+                JavaScript 62%
+              </span>
+              <span>
+                <i style={{ background: "#e34c26" }} />
+                HTML 26%
+              </span>
+              <span>
+                <i style={{ background: "#2563eb" }} />
+                CSS 12%
+              </span>
             </div>
           </div>
         </LiquidGlassSurface>
@@ -2864,7 +3044,7 @@ export function GithubShowcase({ lang }) {
 
 ````
 
-### File: `src/components/sections/PrintCV.jsx` (296 lines, 10934 bytes)
+### File: `src/components/sections/PrintCV.jsx` (298 lines, 11029 bytes)
 
 ````jsx
 import {
@@ -2876,7 +3056,7 @@ import {
   posts,
   profile,
   skills,
-  tools,
+  toolNames,
   videos,
 } from "../../config/portfolioData";
 
@@ -2931,16 +3111,18 @@ export function PrintCV() {
 
             <section className="p-section">
               <h2>Capabilities</h2>
-              {skills.map((skill) => (
-                <div className="p-skill" key={skill.title.en}>
-                  <h3>{skill.title.en}</h3>
-                  <ul>
-                    {skill.items.slice(0, 3).map((item) => (
-                      <li key={item.en}>{item.en}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <div className="p-skills-grid">
+                {skills.map((skill) => (
+                  <div className="p-skill" key={skill.title.en}>
+                    <h3>{skill.title.en}</h3>
+                    <ul>
+                      {skill.items.slice(0, 2).map((item) => (
+                        <li key={item.en}>{item.en}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </section>
 
             <section className="p-section">
@@ -3027,7 +3209,7 @@ export function PrintCV() {
 
             <section className="p-section">
               <h2>Tools</h2>
-              <p className="p-copy p-copy--tight">{tools.join(" · ")}</p>
+              <p className="p-copy p-copy--tight">{toolNames.join(" · ")}</p>
             </section>
 
             <section className="p-section">
@@ -3165,7 +3347,7 @@ export function PrintCV() {
 
 ````
 
-### File: `src/App.jsx` (1642 lines, 65586 bytes)
+### File: `src/App.jsx` (1815 lines, 73444 bytes)
 
 ````jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -3206,6 +3388,7 @@ import {
   ScrollChapterHeader,
   ScrollInkRule,
   ScrollInkText,
+  ScrollSignature,
   ScrollStackDeck,
   ScrollStackItem,
   ScrollStamp,
@@ -3213,8 +3396,27 @@ import {
   VelocityTicker,
 } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
-import { GithubShowcase } from "./components/sections/GithubShowcase";
-import { PrintCV } from "./components/sections/PrintCV";
+
+const GithubShowcase = lazy(() =>
+  import("./components/sections/GithubShowcase").then((m) => ({ default: m.GithubShowcase }))
+);
+const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV }));
+const PrintCV = lazy(loadPrintCV);
+
+function formatSuratClock() {
+  try {
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    })
+      .format(new Date())
+      .toUpperCase();
+  } catch {
+    return "SURAT IST";
+  }
+}
 
 const ShaderBackdrop = lazy(() =>
   import("./components/scene/HeroGlassCanvas").then((m) => ({ default: m.ShaderBackdrop }))
@@ -3299,10 +3501,14 @@ export default function App() {
   const [printBusy, setPrintBusy] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [activeChapter, setActiveChapter] = useState("00 · COVER");
+  const [copyFeedback, setCopyFeedback] = useState(false);
+  const [suratClock, setSuratClock] = useState(formatSuratClock);
+  const [scrollPct, setScrollPct] = useState(0);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+  const rulerPlayheadY = useTransform(scrollYProgress, [0, 1], [0, 128]);
 
   // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
@@ -3314,8 +3520,10 @@ export default function App() {
   const siteRef = useRef(null);
   const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
+  const screensRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
+  const copyTimerRef = useRef(0);
   const dragStartXRef = useRef(null);
   const lastScrollYRef = useRef(0);
 
@@ -3330,6 +3538,20 @@ export default function App() {
     offset: ["start 88%", "end 45%"],
   });
   const aiSignalPath = useSpring(aiSignalRaw, { stiffness: 160, damping: 26, restDelta: 0.001 });
+  const aiStage1Op = useTransform(aiSignalRaw, [0, 0.25], [0.7, 1]);
+  const aiStage1Y = useTransform(aiSignalRaw, [0, 0.25], [10, 0]);
+  const aiStage2Op = useTransform(aiSignalRaw, [0.22, 0.55], [0.7, 1]);
+  const aiStage2Y = useTransform(aiSignalRaw, [0.22, 0.55], [12, 0]);
+  const aiStage3Op = useTransform(aiSignalRaw, [0.5, 0.85], [0.7, 1]);
+  const aiStage3Y = useTransform(aiSignalRaw, [0.5, 0.85], [14, 0]);
+  const aiBadgeScale = useTransform(aiSignalRaw, [0.78, 0.92, 1], [1, 1.07, 1]);
+
+  const { scrollYProgress: screensScroll } = useScroll({
+    target: screensRef,
+    offset: ["start end", "end start"],
+  });
+  const screenTopDriftX = useTransform(screensScroll, [0, 1], [-14, 14]);
+  const screenBotDriftX = useTransform(screensScroll, [0, 1], [14, -14]);
 
   const year = new Date().getFullYear();
 
@@ -3337,6 +3559,19 @@ export default function App() {
     setToastMsg(message);
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const pct = Math.round(latest * 100);
+    setScrollPct((prev) => (prev === pct ? prev : pct));
+  });
+
+  useEffect(() => {
+    const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(copyTimerRef.current);
+    };
   }, []);
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -3452,6 +3687,9 @@ export default function App() {
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      setCopyFeedback(true);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopyFeedback(false), 1800);
       showToast(t("toast.copied", lang));
     } catch {
       showToast(t("toast.copyFail", lang));
@@ -3463,6 +3701,9 @@ export default function App() {
     setPrintBusy(true);
     showToast(t("toast.print", lang));
     setActivePlayingId(null);
+
+    await loadPrintCV();
+    await new Promise((resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
 
     const imgs = Array.from(document.querySelectorAll("#print-cv img[data-src]"));
     await Promise.all(
@@ -3503,6 +3744,36 @@ export default function App() {
     });
   }, []);
 
+  // Desktop keyboard shortcuts: [1-5] Sections, [G] Language toggle, [P] Print PDF
+  useEffect(() => {
+    const sectionMap = {
+      1: "#work",
+      2: "#skills",
+      3: "#projects",
+      4: "#background",
+      5: "#contact",
+    };
+    const onGlobalKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+      if (sectionMap[e.key]) {
+        e.preventDefault();
+        scrollToSection(sectionMap[e.key]);
+      } else if (e.key === "g" || e.key === "G") {
+        e.preventDefault();
+        setLang((prev) => (prev === "en" ? "gu" : "en"));
+      } else if (e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        handlePrintPDF();
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, [handlePrintPDF, scrollToSection]);
+
   const currentCinemaVideo =
     cinemaState?.isDemo
       ? {
@@ -3532,8 +3803,18 @@ export default function App() {
         <motion.div className="bg-orb bg-orb--two" style={reduceMotion || isMobile ? undefined : { y: orbTwoY }} />
       </div>
 
-      {/* Premiere-style floating timeline chapter pill + hairline progress bar */}
+      {/* Premiere-style floating timeline chapter pill + hairline progress bar + desktop ruler rail */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
+      <aside className="scroll-ruler" aria-hidden="true">
+        <div className="scroll-ruler__track">
+          <div className="scroll-ruler__ticks" />
+          <motion.span
+            className="scroll-ruler__playhead"
+            style={reduceMotion ? undefined : { y: rulerPlayheadY }}
+          />
+        </div>
+        <span className="scroll-ruler__pct mono">{String(scrollPct).padStart(2, "0")}%</span>
+      </aside>
       <div className="chapter-pill" aria-hidden="true">
         <span className="chapter-pill__dot" />
         <AnimatePresence mode="wait">
@@ -3654,6 +3935,8 @@ export default function App() {
                   type="button"
                   disabled={printBusy}
                   aria-label="Download CV as PDF"
+                  onMouseEnter={loadPrintCV}
+                  onFocus={loadPrintCV}
                   onClick={handlePrintPDF}
                 >
                   <ActionIcon name="download" size={15} />
@@ -3677,14 +3960,17 @@ export default function App() {
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="masthead-bar__vol">VOL. 01 · NO. 26</span>
+                <span className="masthead-bar__vol">VOL. 01 · NO. 26 · {year}</span>
                 <span className="masthead-bar__title">THE SURAT PORTFOLIO DISPATCH</span>
                 <span className="masthead-bar__tags">
+                  <span className="masthead-live" title="Surat IST local time">
+                    <i className="masthead-live__dot" aria-hidden="true" />
+                    <span>SURAT · {suratClock} IST · ONLINE</span>
+                  </span>
                   <i className="ink-dot ink-dot--cobalt" />
                   <i className="ink-dot ink-dot--coral" />
                   <i className="ink-dot ink-dot--emerald" />
                   <i className="ink-dot ink-dot--amber" />
-                  <span>VINTAGE EDITION · {year}</span>
                 </span>
               </motion.div>
             </div>
@@ -3769,13 +4055,15 @@ export default function App() {
                   </MagneticWrap>
                   <MagneticWrap strength={4}>
                     <button
-                      className="btn btn--ghost js-copy-email"
+                      className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
                       type="button"
-                      data-cursor="Copy"
+                      data-cursor={copyFeedback ? "Copied!" : "Copy"}
                       onClick={handleCopyEmail}
                     >
-                      <ActionIcon name="copy" size={15} />
-                      <span>{t("hero.copyEmail", lang)}</span>
+                      <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
+                      <span>
+                        {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("hero.copyEmail", lang)}
+                      </span>
                     </button>
                   </MagneticWrap>
                   <a
@@ -3806,9 +4094,10 @@ export default function App() {
                   className="idcard glass-surface idcard--glint"
                   aria-label="Profile summary"
                 >
+                  <span className="card-reg-marks" aria-hidden="true" />
                   <span className="idcard__glint" aria-hidden="true" />
                   <div className="idcard__top">
-                    <span className="mono">{t("idcard.eyebrow", lang)}</span>
+                    <span className="mono">{t("idcard.eyebrow", lang)} · PLATE 01</span>
                     <span className="status">
                       <span className="status__dot" aria-hidden="true" />
                       <span>{t("idcard.status", lang)}</span>
@@ -3884,15 +4173,21 @@ export default function App() {
                       <span className="ai-strip__label">{t("ai.label", lang)}</span>
                       <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                     </div>
-                    <span className="ai-command__badge">
+                    <motion.span
+                      className="ai-command__badge"
+                      style={reduceMotion ? undefined : { scale: aiBadgeScale }}
+                    >
                       <ActionIcon name="checkCircle" size={14} />
                       <span>{t("ai.verified", lang)}</span>
-                    </span>
+                    </motion.span>
                   </div>
 
                   <div className="ai-pipeline">
                     {/* Stage 01: AI Brains & Models */}
-                    <div className="ai-stage ai-stage--cobalt">
+                    <motion.div
+                      className="ai-stage ai-stage--cobalt"
+                      style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage1", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage1Sub", lang)}</span>
@@ -3915,10 +4210,13 @@ export default function App() {
                           </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
 
                     {/* Stage 02: AI IDEs & Agents */}
-                    <div className="ai-stage ai-stage--coral">
+                    <motion.div
+                      className="ai-stage ai-stage--coral"
+                      style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage2", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage2Sub", lang)}</span>
@@ -3941,20 +4239,39 @@ export default function App() {
                           </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
 
-                    {/* Stage 03: Daily Office, E-Commerce & Design Software */}
-                    <div className="ai-stage ai-stage--emerald">
+                    {/* Stage 03: Daily Office, E-Commerce & Design Software (with official brand SVGs) */}
+                    <motion.div
+                      className="ai-stage ai-stage--emerald"
+                      style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
+                        <span className="margin-callout margin-callout--inline">
+                          {lang === "gu" ? "જાતે ચેક કરેલું ✓" : "checked by hand, zero AI slop ✓"}
+                        </span>
                       </div>
-                      <ul className="ai-software-tags" id="tool-list">
+                      <ul className="ai-tool-pucks" id="tool-list">
                         {tools.map((tool) => (
-                          <li key={tool}>{tool}</li>
+                          <motion.li
+                            key={tool.name}
+                            className="ai-tool-puck"
+                            style={{ "--brand": tool.brand }}
+                            whileTap={{ scale: 0.96 }}
+                          >
+                            <span className="ai-tool-puck__icon">
+                              <BrandLogo file={`${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            </span>
+                            <span className="ai-tool-puck__meta">
+                              <strong>{tool.name}</strong>
+                              <span>{tool.category}</span>
+                            </span>
+                          </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
                   </div>
 
                   {/* Animated Signal Flow Line (scrubbed to viewport scroll progress) */}
@@ -4065,6 +4382,7 @@ export default function App() {
                 radius={24}
                 className="docs-card glass-surface"
               >
+                <span className="card-reg-marks" aria-hidden="true" />
                 <div className="docs-card__copy">
                   <div className="docs-card__kicker">
                     <span className="chip chip--live">
@@ -4072,6 +4390,7 @@ export default function App() {
                       Live
                     </span>
                     <span className="mono">{t("projects.docs.role", lang)}</span>
+                    <span className="plate-tag mono">PLATE 02 · CLIENT ENGINE</span>
                   </div>
                   <h3 className="docs-card__title">Docs Formify</h3>
                   <p className="docs-card__desc">{t("projects.docs.desc", lang)}</p>
@@ -4144,7 +4463,7 @@ export default function App() {
                 </ScrollTiltStage>
               </LiquidGlassSurface>
 
-              <div className="screens-block">
+              <div className="screens-block" ref={screensRef}>
                 <div className="screens-block__head">
                   <h3>{t("projects.docs.screens", lang)}</h3>
                   <span className="mono muted screens-block__hint">
@@ -4152,14 +4471,17 @@ export default function App() {
                   </span>
                 </div>
                 <div className="screens screens--rail" id="screens-grid">
-                  {webScreens.map((screen, index) => (
+                  {webScreens.map((screen, index) => {
+                    const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? screenTopDriftX : screenBotDriftX) : undefined;
+                    return (
                     <motion.figure
                       className="screen"
                       key={screen.image}
+                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.14 }}
+                      viewport={{ once: true, amount: 0.08 }}
                       transition={{ duration: 0.4, delay: (index % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <button
@@ -4184,7 +4506,8 @@ export default function App() {
                         />
                       </button>
                     </motion.figure>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -4263,7 +4586,9 @@ export default function App() {
                 </motion.div>
               </div>
 
-              <GithubShowcase lang={lang} />
+              <Suspense fallback={<div className="gh-loading mono">Loading GitHub telemetry…</div>}>
+                <GithubShowcase lang={lang} />
+              </Suspense>
             </div>
           </section>
 
@@ -4299,12 +4624,18 @@ export default function App() {
                         aria-hidden="true"
                       />
                       <ol className="timeline" id="education-list">
-                        {education.map((item) => (
-                          <li key={item.id}>
+                        {education.map((item, idx) => (
+                          <motion.li
+                            key={item.id}
+                            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                          >
                             <h4>{item.degree[lang]}</h4>
                             <span className="detail">{item.detail[lang]}</span>
                             <p className="school">{item.school[lang]}</p>
-                          </li>
+                          </motion.li>
                         ))}
                       </ol>
                     </div>
@@ -4313,10 +4644,11 @@ export default function App() {
 
                 <motion.div
                   className="background-side"
-                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  style={{ perspective: 900 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 24, rotateX: 6 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.46, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt">
                     <h3 className="panel__title">
@@ -4408,13 +4740,15 @@ export default function App() {
                     </MagneticWrap>
                     <MagneticWrap strength={4}>
                       <button
-                        className="btn btn--ghost js-copy-email"
+                        className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
                         type="button"
-                        data-cursor="Copy"
+                        data-cursor={copyFeedback ? "Copied!" : "Copy"}
                         onClick={handleCopyEmail}
                       >
-                        <ActionIcon name="copy" size={15} />
-                        <span>{t("contact.copy", lang)}</span>
+                        <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
+                        <span>
+                          {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("contact.copy", lang)}
+                        </span>
                       </button>
                     </MagneticWrap>
                   </div>
@@ -4433,6 +4767,8 @@ export default function App() {
                       <p>{profile.location}</p>
                     </div>
                   </div>
+
+                  <ScrollSignature className="contact__signature" />
 
                   <div className="contact__links">
                     <div>
@@ -4527,6 +4863,21 @@ export default function App() {
             <span>
               © {year} <span>{t("footer.rights", lang)}</span>
             </span>
+            <div className="footer__shortcuts mono" aria-label="Keyboard shortcuts">
+              <span>[1–5] Jump Sections</span>
+              <span>·</span>
+              <button
+                type="button"
+                className="footer__keybtn"
+                onClick={() => setLang((prev) => (prev === "en" ? "gu" : "en"))}
+              >
+                [G] EN/ગુજરાતી
+              </button>
+              <span>·</span>
+              <button type="button" className="footer__keybtn" onClick={handlePrintPDF}>
+                [P] Print PDF
+              </button>
+            </div>
           </div>
         </footer>
       </div>
@@ -4567,6 +4918,8 @@ export default function App() {
           className={`js-print ${printBusy ? "is-busy" : ""}`}
           type="button"
           disabled={printBusy}
+          onMouseEnter={loadPrintCV}
+          onFocus={loadPrintCV}
           onClick={handlePrintPDF}
         >
           <ActionIcon name="download" size={17} />
@@ -4805,14 +5158,16 @@ export default function App() {
         {toastMsg}
       </div>
 
-      <PrintCV />
+      <Suspense fallback={null}>
+        <PrintCV />
+      </Suspense>
     </MotionConfig>
   );
 }
 
 ````
 
-### File: `src/styles/main.css` (5335 lines, 109216 bytes)
+### File: `src/styles/main.css` (5744 lines, 118121 bytes)
 
 ````css
 /* ============================================================
@@ -4843,6 +5198,8 @@ export default function App() {
   --warn: #d97706;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Gujarati", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-editorial: "Newsreader", "Instrument Serif", "Noto Sans Gujarati", Georgia, serif;
+  --font-display: "Fraunces", "Newsreader", "Noto Sans Gujarati", Georgia, serif;
+  --font-hand: "Caveat", cursive;
   --font-mono: "JetBrains Mono", "Noto Sans Gujarati", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --maxw: 1140px;
   --gutter: clamp(18px, 4.5vw, 32px);
@@ -4898,27 +5255,47 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(62% 52% at 14% 12%, rgba(254, 215, 170, 0.34), transparent 68%),
-    radial-gradient(56% 52% at 88% 18%, rgba(191, 219, 254, 0.42), transparent 68%),
-    radial-gradient(60% 50% at 72% 84%, rgba(167, 243, 208, 0.28), transparent 68%),
-    linear-gradient(180deg, #fffdfa 0%, #ffffff 55%, #fbf9f4 100%);
+    radial-gradient(64% 52% at 12% 10%, rgba(251, 191, 36, 0.24), transparent 68%),
+    radial-gradient(56% 52% at 88% 16%, rgba(251, 146, 60, 0.2), transparent 68%),
+    radial-gradient(60% 50% at 72% 84%, rgba(29, 78, 216, 0.12), transparent 68%),
+    radial-gradient(ellipse at center, transparent 56%, rgba(168, 139, 98, 0.22) 100%),
+    linear-gradient(180deg, #f7f0e2 0%, #fffdf8 52%, #f4ebd8 100%);
 }
 
 .bg-grid {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(rgba(15, 23, 42, 0.12) 0.9px, transparent 0.9px),
-    linear-gradient(to right, rgba(37, 99, 235, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-  background-size: 16px 16px, 80px 80px, 80px 80px;
+    radial-gradient(rgba(52, 41, 28, 0.14) 0.85px, transparent 0.85px),
+    linear-gradient(to right, rgba(29, 78, 216, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 41, 28, 0.03) 1px, transparent 1px);
+  background-size: 18px 18px, 84px 84px, 84px 84px;
   background-position: 0 0, 0 0, 0 0;
+}
+
+@media (min-width: 1200px) {
+  .bg-grid::before,
+  .bg-grid::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: min(var(--maxw), calc(100% - var(--gutter) * 2));
+    transform: translateX(-50%);
+    border-inline: 1px dashed rgba(52, 41, 28, 0.09);
+  }
+  .bg-grid::after {
+    width: 1px;
+    border-inline: 0;
+    background: rgba(52, 41, 28, 0.045);
+  }
 }
 
 .bg-noise {
   position: absolute;
   inset: 0;
-  opacity: 0.032;
+  opacity: 0.038;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -5564,12 +5941,13 @@ html.modal-open body {
   letter-spacing: -0.045em;
   text-wrap: balance;
   color: var(--text);
-  /* Shimmer sweep on load */
+  /* Warm archival ink shimmer sweep on load */
   background: linear-gradient(
     105deg,
-    #0f172a 20%,
-    #2563eb 42%,
-    #0f172a 64%
+    #1c1917 18%,
+    #1d4ed8 42%,
+    #c2410c 58%,
+    #1c1917 82%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -8173,7 +8551,7 @@ html[data-lang="gu"] .post-card__cat {
   z-index: 1;
 }
 
-.lg-surface--card > *:not(.lg-filter-host) {
+.lg-surface--card > *:not(.lg-filter-host):not(.scroll-stamp):not(.idcard__glint):not(.card-reg-marks) {
   position: relative;
   z-index: 2;
 }
@@ -8758,14 +9136,6 @@ html:not([data-lang="gu"]) .hero__name-last {
   font-weight: 700;
 }
 
-/* Exact 2x2 symmetric symmetry for 4 GitHub repo cards on >= 640px */
-@media (min-width: 640px) {
-  .repo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px;
-  }
-}
-
 /* 3-box Modular Math for #background: 2 side-by-side + 1 span full width on tablet, aligned stretch on desktop */
 @media (min-width: 600px) and (max-width: 899px) {
   .background-grid {
@@ -9078,10 +9448,6 @@ body {
   box-sizing: border-box;
 }
 
-.repo-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .repo-grid > * {
   min-width: 0;
   width: 100%;
@@ -9108,16 +9474,6 @@ body {
 /* ============================================================
    VINTAGE ARCHIVAL THEME, CATEGORY TABS, RAILS & SCROLL-STACKING
    ============================================================ */
-.bg-stage {
-  z-index: 0;
-  background:
-    radial-gradient(64% 52% at 12% 10%, rgba(251, 191, 36, 0.24), transparent 68%),
-    radial-gradient(56% 52% at 88% 16%, rgba(251, 146, 60, 0.22), transparent 68%),
-    radial-gradient(60% 50% at 72% 84%, rgba(37, 99, 235, 0.14), transparent 68%),
-    radial-gradient(ellipse at center, transparent 58%, rgba(180, 155, 118, 0.18) 100%),
-    linear-gradient(180deg, #faf4e8 0%, #fffdf8 52%, #f5eddc 100%);
-}
-
 .site {
   position: relative;
   z-index: 2;
@@ -9481,30 +9837,38 @@ body {
 .scroll-stamp {
   position: absolute;
   pointer-events: none;
-  color: rgba(194, 65, 12, 0.42);
+  color: rgba(194, 65, 12, 0.56);
+  opacity: 0.55;
   will-change: transform;
-  z-index: 1;
+  z-index: 3;
 }
 
 .panel__stamp {
-  top: 10px;
-  right: 12px;
+  top: 14px;
+  right: 16px;
 }
 
 .contact__stamp {
-  top: 16px;
-  right: 18px;
-  color: rgba(29, 78, 216, 0.38);
+  top: 14px;
+  right: 16px;
+  color: rgba(29, 78, 216, 0.52);
 }
 
 @media (max-width: 639px) {
   .scroll-stamp svg {
-    width: 56px;
-    height: 56px;
+    width: 62px;
+    height: 62px;
   }
+  .panel__stamp,
   .contact__stamp {
     top: 10px;
-    right: 10px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .scroll-stamp {
+    opacity: 0.28;
   }
 }
 
@@ -9660,6 +10024,399 @@ body {
 }
 
 /* ============================================================
+   PART 2-5 MICRO-DETAILS, EDITORIAL TYPOGRAPHY & GPU ANIMATIONS
+   ============================================================ */
+/* Live IST Clock Pill in Masthead */
+.masthead-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 150, 105, 0.26);
+  background: rgba(5, 150, 105, 0.08);
+  color: #065f46;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+}
+
+.masthead-live__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+/* Archival Crop Registration Marks & Press-Plate Captions */
+.card-reg-marks {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(to right, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(52, 41, 28, 0.24) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
+}
+
+.plate-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px dashed rgba(52, 41, 28, 0.22);
+  background: rgba(250, 244, 232, 0.78);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.gh-card__eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+/* Giant Fraunces Parallax Watermark Numeral behind Chapter Headers */
+.section__head {
+  position: relative;
+}
+
+.section__watermark {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 13vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--text);
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Caveat Hand-Inked Margin Notes */
+.margin-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-hand);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink-coral);
+  transform: rotate(-1.5deg);
+}
+
+html[data-lang="gu"] .margin-callout {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  transform: none;
+}
+
+.margin-callout--inline {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--ink-emerald);
+}
+
+/* Cinema Filmstrip Sprocket Header on Video Rail */
+.rail-filmhead {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.rail-sprockets {
+  height: 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(52, 41, 28, 0.14);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(28, 25, 23, 0.09) 0 10px,
+      transparent 10px 20px
+    ),
+    linear-gradient(180deg, rgba(250, 244, 232, 0.9), rgba(242, 234, 217, 0.72));
+}
+
+.rail-filmhead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.rail-reel-counter {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+}
+
+/* Stage 03 Official Tool Mini-Pucks (2-column frosted grid) */
+.ai-tool-pucks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ai-tool-puck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 2px 6px -3px rgba(28, 25, 23, 0.08);
+  transition: transform 0.2s var(--ease-bounce), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .ai-tool-puck:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--brand) 52%, var(--line));
+    box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--brand) 42%, transparent);
+  }
+}
+
+.ai-tool-puck__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--brand) 10%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+}
+
+.ai-tool-puck__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.ai-tool-puck__meta strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-tool-puck__meta span {
+  font-size: 8.8px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* GitHub Language Bar + Peak Pill */
+.gh-loading {
+  padding: 28px;
+  text-align: center;
+  border-radius: 22px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gh-peak-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  background: rgba(29, 78, 216, 0.08);
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.gh-langbar {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.gh-langbar__track {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(52, 41, 28, 0.08);
+  gap: 2px;
+}
+
+.gh-langbar__seg {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  border-radius: 999px;
+}
+
+.gh-langbar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 10px;
+  color: var(--text-soft);
+}
+
+.gh-langbar__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gh-langbar__legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+/* Morphing Copy-Email Feedback */
+.js-copy-email.is-copied {
+  border-color: rgba(5, 150, 105, 0.48);
+  background: rgba(5, 150, 105, 0.1);
+  color: #065f46;
+}
+
+/* Desktop Right-Edge Calibrated Scroll Ruler (>= 1280px) */
+.scroll-ruler {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .scroll-ruler {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 44;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .scroll-ruler__track {
+    position: relative;
+    width: 18px;
+    height: 136px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 41, 28, 0.14);
+    background: rgba(255, 253, 248, 0.72);
+    overflow: hidden;
+  }
+
+  .scroll-ruler__ticks {
+    position: absolute;
+    inset: 6px 4px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(52, 41, 28, 0.25) 0 1px,
+      transparent 1px 8px
+    );
+  }
+
+  .scroll-ruler__playhead {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 2px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--ink-coral);
+    box-shadow: 0 0 8px rgba(194, 65, 12, 0.45);
+    will-change: transform;
+  }
+
+  .scroll-ruler__pct {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-soft);
+    background: rgba(255, 253, 248, 0.85);
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+}
+
+/* Scroll-Drawn Handwritten Signature Flourish */
+.scroll-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-block: 14px 10px;
+  color: var(--text);
+}
+
+.scroll-signature__caption {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* Desktop Footer Keyboard Shortcut Strip */
+.footer__shortcuts {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .footer__shortcuts {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+}
+
+.footer__keybtn {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.footer__keybtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================================
    PRINT — 2-PAGE A4 CV
    ============================================================ */
 .print-cv {
@@ -9688,6 +10445,7 @@ body {
   dialog,
   .modal-overlay,
   .chapter-pill,
+  .scroll-ruler,
   .glass-cursor,
   .scroll-progress-bar,
   .shader-backdrop {
@@ -9824,23 +10582,29 @@ body {
     text-align: left;
   }
 
+  .p-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2mm 4mm;
+  }
+
   .p-skill {
-    margin-bottom: 1.5mm;
+    margin-bottom: 0;
     break-inside: avoid;
   }
   .p-skill h3 {
-    font-size: 8.2pt;
+    font-size: 7.9pt;
     font-weight: 700;
   }
   .p-skill ul {
-    margin-top: 0.4mm;
+    margin-top: 0.3mm;
   }
   .p-skill li {
     position: relative;
-    padding-left: 2.4mm;
+    padding-left: 2.2mm;
     color: #334155;
-    font-size: 7.7pt;
-    line-height: 1.38;
+    font-size: 7.4pt;
+    line-height: 1.34;
   }
   .p-skill li::before {
     position: absolute;
