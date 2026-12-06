@@ -2,11 +2,13 @@ import { createContext, useContext, useId, useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
+  wrap,
 } from "motion/react";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 
@@ -99,13 +101,22 @@ export function ScrollInkRule({ className = "" }) {
 }
 
 export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
+  const headRef = useRef(null);
   const { reduceMotion } = usePerformanceTier();
   const match = String(eyebrow || "").match(/^(\d+)\s*\/\s*(.*)$/);
   const numPart = match ? match[1] : null;
   const labelPart = match ? match[2] : eyebrow;
 
+  const { scrollYProgress } = useScroll({
+    target: headRef,
+    offset: ["start end", "end start"],
+  });
+  const wmX = useTransform(scrollYProgress, [0, 1], [36, -36]);
+  const wmScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.04]);
+
   return (
     <motion.header
+      ref={headRef}
       className="section__head"
       id={id}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
@@ -113,6 +124,15 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
     >
+      {numPart ? (
+        <motion.span
+          className="section__watermark"
+          style={reduceMotion ? undefined : { x: wmX, scale: wmScale }}
+          aria-hidden="true"
+        >
+          {numPart}
+        </motion.span>
+      ) : null}
       <p className="eyebrow">
         {numPart ? (
           <span className="eyebrow__slot">
@@ -165,17 +185,24 @@ export function ScrollChapterHeader({ id, eyebrow, title, sub }) {
   );
 }
 
-export function CinemaShutter({ className = "", radius = 14, children }) {
+export function CinemaShutter({
+  className = "",
+  radius = 14,
+  initialInset = "8%",
+  initialOpacity = 0.45,
+  viewportAmount = 0.15,
+  children,
+}) {
   const { reduceMotion } = usePerformanceTier();
   if (reduceMotion) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
       className={`cinema-shutter ${className}`.trim()}
-      initial={{ clipPath: `inset(8% 0% 8% 0% round ${radius}px)`, opacity: 0.45 }}
+      initial={{ clipPath: `inset(${initialInset} 0% ${initialInset} 0% round ${radius}px)`, opacity: initialOpacity }}
       whileInView={{ clipPath: `inset(0% 0% 0% 0% round ${radius}px)`, opacity: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: viewportAmount }}
+      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -214,7 +241,7 @@ export function ScrollInkText({ text, className = "" }) {
   const { reduceMotion } = usePerformanceTier();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 90%", "end 58%"],
+    offset: ["start 94%", "end 76%"],
   });
   const words = String(text || "").split(" ");
 
@@ -235,7 +262,7 @@ export function ScrollInkText({ text, className = "" }) {
 }
 
 function InkWord({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.24, 1]);
+  const opacity = useTransform(progress, range, [0.38, 1]);
   return (
     <motion.span style={{ opacity, display: "inline-block", marginRight: "0.28em" }}>
       {children}
@@ -244,25 +271,27 @@ function InkWord({ children, progress, range }) {
 }
 
 /**
- * Scroll-Velocity Editorial Broadsheet Ticker (accelerates on fast scroll, reverses direction when scrolling up).
+ * Scroll-Velocity Editorial Broadsheet Ticker (pauses off-screen via useInView + wrap(-50, 0, v) reverses cleanly).
  */
 export function VelocityTicker({ items }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "120px" });
   const { reduceMotion } = usePerformanceTier();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const smoothVel = useSpring(velocity, { damping: 50, stiffness: 350 });
   const velFactor = useTransform(smoothVel, [-1500, 0, 1500], [-3.2, 0, 3.2]);
-  const x = useTransform(baseX, (v) => `${((v % 50) - 50) % 50}%`);
+  const x = useTransform(baseX, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !inView) return;
     const moveBy = -0.0022 * delta * (1 + velFactor.get());
     baseX.set(baseX.get() + moveBy);
   });
 
   return (
-    <div className="velocity-ticker" aria-hidden="true">
+    <div ref={ref} className="velocity-ticker" aria-hidden="true">
       <motion.div className="velocity-ticker__track" style={reduceMotion ? undefined : { x }}>
         {[...items, ...items].map((txt, i) => (
           <span key={i} className="velocity-ticker__item">
@@ -275,7 +304,7 @@ export function VelocityTicker({ items }) {
 }
 
 /**
- * Rotating Archival Wax/Ink Seal scrubbed cleanly to scroll progress.
+ * Rotating Archival Wax/Ink Seal scrubbed & sprung across scroll progress.
  */
 export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "" }) {
   const ref = useRef(null);
@@ -285,7 +314,9 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
     target: ref,
     offset: ["start end", "end start"],
   });
-  const rotate = useTransform(scrollYProgress, [0, 1], [-22, 28]);
+  const rawRotate = useTransform(scrollYProgress, [0, 1], [-45, 135]);
+  const rotate = useSpring(rawRotate, { stiffness: 120, damping: 20 });
+  const ringCopy = `${label} · ${label} · `;
 
   return (
     <motion.div
@@ -294,22 +325,62 @@ export function ScrollStamp({ label = "VERIFIED · SURAT · 2026", className = "
       style={reduceMotion ? undefined : { rotate }}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 100 100" width="76" height="76">
+      <svg viewBox="0 0 100 100" width="84" height="84">
         <defs>
           <path id={pathId} d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
         </defs>
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" opacity="0.5" />
-        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-        <text fontSize="8.4" fontWeight="700" letterSpacing="2.3" fill="currentColor">
-          <textPath href={`#${pathId}`} startOffset="0%">
-            {label} ·
+        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="1.25" strokeDasharray="2 2.2" opacity="0.68" />
+        <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" strokeWidth="0.9" opacity="0.52" />
+        <circle cx="50" cy="50" r="21" fill="none" stroke="currentColor" strokeWidth="0.65" opacity="0.36" />
+        <text fontSize="6.7" fontWeight="700" letterSpacing="1.35" fill="currentColor">
+          <textPath href={`#${pathId}`} startOffset="0%" textLength="220" lengthAdjust="spacing">
+            {ringCopy}
           </textPath>
         </text>
-        <text x="50" y="53" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor">
+        <text x="50" y="47.5" textAnchor="middle" fontSize="9.5" fontWeight="800" letterSpacing="0.8" fill="currentColor">
+          VM
+        </text>
+        <text x="50" y="59" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="currentColor">
           ✓
         </text>
       </svg>
     </motion.div>
+  );
+}
+
+/**
+ * Scroll-Drawn Handwritten Cursive Signature Flourish (Contact Card).
+ */
+export function ScrollSignature({ className = "" }) {
+  const ref = useRef(null);
+  const { reduceMotion } = usePerformanceTier();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 92%", "end 78%"],
+  });
+  const pathLength = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+
+  return (
+    <div ref={ref} className={`scroll-signature ${className}`.trim()} aria-hidden="true">
+      <svg viewBox="0 0 210 56" width="168" height="45" fill="none">
+        <motion.path
+          d="M14 14 C22 38, 28 45, 32 45 C36 45, 44 21, 52 13 C48 25, 48 39, 58 38 C65 37, 70 28, 72 24 C66 25, 62 32, 65 37 C69 41, 79 34, 86 24 C86 15, 86 10, 88 8 C86 22, 85 38, 92 38 C98 38, 108 16, 114 13 C112 24, 112 36, 116 38 C122 25, 130 16, 136 15 C135 26, 134 37, 140 37 C145 37, 152 24, 158 17 C157 26, 156 37, 162 37 C168 37, 178 30, 194 31"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={reduceMotion ? undefined : { pathLength }}
+        />
+        <motion.path
+          d="M174 37 L176 37"
+          stroke="var(--ink-coral)"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          style={reduceMotion ? undefined : { pathLength }}
+        />
+      </svg>
+      <span className="scroll-signature__caption mono">HUMAN-CHECKED · SURAT</span>
+    </div>
   );
 }
 

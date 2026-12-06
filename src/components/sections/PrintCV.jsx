@@ -7,7 +7,7 @@ import {
   posts,
   profile,
   skills,
-  tools,
+  toolNames,
   videos,
 } from "../../config/portfolioData";
 
@@ -62,16 +62,18 @@ export function PrintCV() {
 
             <section className="p-section">
               <h2>Capabilities</h2>
-              {skills.map((skill) => (
-                <div className="p-skill" key={skill.title.en}>
-                  <h3>{skill.title.en}</h3>
-                  <ul>
-                    {skill.items.slice(0, 3).map((item) => (
-                      <li key={item.en}>{item.en}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <div className="p-skills-grid">
+                {skills.map((skill) => (
+                  <div className="p-skill" key={skill.title.en}>
+                    <h3>{skill.title.en}</h3>
+                    <ul>
+                      {skill.items.slice(0, 2).map((item) => (
+                        <li key={item.en}>{item.en}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </section>
 
             <section className="p-section">
@@ -158,7 +160,7 @@ export function PrintCV() {
 
             <section className="p-section">
               <h2>Tools</h2>
-              <p className="p-copy p-copy--tight">{tools.join(" · ")}</p>
+              <p className="p-copy p-copy--tight">{toolNames.join(" · ")}</p>
             </section>
 
             <section className="p-section">

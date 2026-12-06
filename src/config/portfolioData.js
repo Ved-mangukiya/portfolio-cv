@@ -425,21 +425,23 @@ export const skills = [
 ];
 
 export const tools = [
-  "MS Excel",
-  "Google Sheets",
-  "MS Word",
-  "PowerPoint",
-  "TallyPrime",
-  "Canva",
-  "Amazon Seller",
-  "Flipkart",
-  "Meesho",
-  "ElevenLabs",
-  "Veo 3 / Flow",
-  "HTML / CSS / JS",
-  "React",
-  "Firebase & Vercel",
+  { name: "MS Excel", category: "Spreadsheets", slug: "ms-excel", brand: "#217346" },
+  { name: "Google Sheets", category: "Cloud Sheets", slug: "google-sheets", brand: "#0f9d58" },
+  { name: "MS Word", category: "Documents", slug: "ms-word", brand: "#2b579a" },
+  { name: "PowerPoint", category: "Decks", slug: "ms-powerpoint", brand: "#d24726" },
+  { name: "TallyPrime", category: "Accounting", slug: "tallyprime", brand: "#1d4ed8" },
+  { name: "Canva", category: "Brand Design", slug: "canva", brand: "#00c4cc" },
+  { name: "Amazon Seller", category: "Marketplace", slug: "amazon", brand: "#ff9900" },
+  { name: "Flipkart", category: "Marketplace", slug: "flipkart", brand: "#2874f0" },
+  { name: "Meesho", category: "Marketplace", slug: "meesho", brand: "#9f2089" },
+  { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", brand: "#1c1917" },
+  { name: "Veo 3 / Flow", category: "AI Video", slug: "google-veo", brand: "#4285f4" },
+  { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", brand: "#e34c26" },
+  { name: "React", category: "UI Apps", slug: "react", brand: "#0ea5e9" },
+  { name: "Firebase & Vercel", category: "Cloud Deploy", slug: "vercel", brand: "#1c1917" },
 ];
+
+export const toolNames = tools.map((tool) => tool.name);
 
 /** Real AI models & companies used daily — official SVG brand marks. */
 export const aiTools = [

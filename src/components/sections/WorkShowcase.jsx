@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   asset,
   driveEmbed,
@@ -101,7 +101,7 @@ export function WorkShowcase({
   activePlayingId,
   setActivePlayingId,
 }) {
-  const { isTouch, isMobile } = usePerformanceTier();
+  const { isTouch, isMobile, reduceMotion } = usePerformanceTier();
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
@@ -110,6 +110,13 @@ export function WorkShowcase({
   const sectionRef = useRef(null);
   const frameTimerRef = useRef(0);
   const scrollRafRef = useRef(0);
+
+  const { scrollYProgress: workScroll } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const topRowDriftX = useTransform(workScroll, [0, 1], [-14, 14]);
+  const botRowDriftX = useTransform(workScroll, [0, 1], [14, -14]);
 
   useEffect(() => {
     return () => {
@@ -281,6 +288,31 @@ export function WorkShowcase({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
+              <div className="rail-filmhead">
+                <div className="rail-sprockets" aria-hidden="true" />
+                <div className="rail-filmhead__meta">
+                  <span className="mono rail-reel-counter">
+                    REEL 0{activeVideoDot + 1} / 0{videos.length} · 60FPS
+                  </span>
+                  <span className="margin-callout">
+                    <svg viewBox="0 0 28 18" width="24" height="14" fill="none" aria-hidden="true">
+                      <path
+                        d="M2 13 C9 2, 19 2, 25 12 M21 12 L25 12 L25 7"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>
+                      {lang === "gu"
+                        ? "રિયલ ક્લાયન્ટ એડિટ્સ — ચલાવવા ટેપ કરો"
+                        : "Real client edits — tap any reel to play"}
+                    </span>
+                  </span>
+                </div>
+              </div>
+
               <div
                 className="video-grid video-grid--rail"
                 id="video-grid"
@@ -300,7 +332,13 @@ export function WorkShowcase({
                       data-id={video.id}
                       whileTap={{ scale: 0.985 }}
                     >
-                      <CinemaShutter className="video-media" radius={14}>
+                      <CinemaShutter
+                        className="video-media"
+                        radius={14}
+                        initialInset="4%"
+                        initialOpacity={0.85}
+                        viewportAmount={0.04}
+                      >
                         <div
                           className={`video-player-box ${isLoaded ? "is-frame-ready" : ""}`}
                           data-player={video.id}
@@ -459,14 +497,16 @@ export function WorkShowcase({
                 {posts.map((post, index) => {
                   const title = post.title[lang] || post.title.en;
                   const isLandscape = post.ratio === "landscape";
+                  const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? topRowDriftX : botRowDriftX) : undefined;
                   return (
                     <motion.article
                       key={post.id}
                       className="post-card lg-surface lg-surface--card"
+                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.12 }}
+                      viewport={{ once: true, amount: 0.08 }}
                       transition={{
                         duration: 0.38,
                         delay: (index % 3) * 0.05,

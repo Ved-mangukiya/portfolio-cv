@@ -36,6 +36,7 @@ import {
   ScrollChapterHeader,
   ScrollInkRule,
   ScrollInkText,
+  ScrollSignature,
   ScrollStackDeck,
   ScrollStackItem,
   ScrollStamp,
@@ -43,8 +44,27 @@ import {
   VelocityTicker,
 } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
-import { GithubShowcase } from "./components/sections/GithubShowcase";
-import { PrintCV } from "./components/sections/PrintCV";
+
+const GithubShowcase = lazy(() =>
+  import("./components/sections/GithubShowcase").then((m) => ({ default: m.GithubShowcase }))
+);
+const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV }));
+const PrintCV = lazy(loadPrintCV);
+
+function formatSuratClock() {
+  try {
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    })
+      .format(new Date())
+      .toUpperCase();
+  } catch {
+    return "SURAT IST";
+  }
+}
 
 const ShaderBackdrop = lazy(() =>
   import("./components/scene/HeroGlassCanvas").then((m) => ({ default: m.ShaderBackdrop }))
@@ -129,10 +149,14 @@ export default function App() {
   const [printBusy, setPrintBusy] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const [activeChapter, setActiveChapter] = useState("00 · COVER");
+  const [copyFeedback, setCopyFeedback] = useState(false);
+  const [suratClock, setSuratClock] = useState(formatSuratClock);
+  const [scrollPct, setScrollPct] = useState(0);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+  const rulerPlayheadY = useTransform(scrollYProgress, [0, 1], [0, 128]);
 
   // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
   const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
@@ -144,8 +168,10 @@ export default function App() {
   const siteRef = useRef(null);
   const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
+  const screensRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
+  const copyTimerRef = useRef(0);
   const dragStartXRef = useRef(null);
   const lastScrollYRef = useRef(0);
 
@@ -160,6 +186,20 @@ export default function App() {
     offset: ["start 88%", "end 45%"],
   });
   const aiSignalPath = useSpring(aiSignalRaw, { stiffness: 160, damping: 26, restDelta: 0.001 });
+  const aiStage1Op = useTransform(aiSignalRaw, [0, 0.25], [0.7, 1]);
+  const aiStage1Y = useTransform(aiSignalRaw, [0, 0.25], [10, 0]);
+  const aiStage2Op = useTransform(aiSignalRaw, [0.22, 0.55], [0.7, 1]);
+  const aiStage2Y = useTransform(aiSignalRaw, [0.22, 0.55], [12, 0]);
+  const aiStage3Op = useTransform(aiSignalRaw, [0.5, 0.85], [0.7, 1]);
+  const aiStage3Y = useTransform(aiSignalRaw, [0.5, 0.85], [14, 0]);
+  const aiBadgeScale = useTransform(aiSignalRaw, [0.78, 0.92, 1], [1, 1.07, 1]);
+
+  const { scrollYProgress: screensScroll } = useScroll({
+    target: screensRef,
+    offset: ["start end", "end start"],
+  });
+  const screenTopDriftX = useTransform(screensScroll, [0, 1], [-14, 14]);
+  const screenBotDriftX = useTransform(screensScroll, [0, 1], [14, -14]);
 
   const year = new Date().getFullYear();
 
@@ -167,6 +207,19 @@ export default function App() {
     setToastMsg(message);
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastMsg(""), 2600);
+  }, []);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const pct = Math.round(latest * 100);
+    setScrollPct((prev) => (prev === pct ? prev : pct));
+  });
+
+  useEffect(() => {
+    const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(copyTimerRef.current);
+    };
   }, []);
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -282,6 +335,9 @@ export default function App() {
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      setCopyFeedback(true);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopyFeedback(false), 1800);
       showToast(t("toast.copied", lang));
     } catch {
       showToast(t("toast.copyFail", lang));
@@ -293,6 +349,9 @@ export default function App() {
     setPrintBusy(true);
     showToast(t("toast.print", lang));
     setActivePlayingId(null);
+
+    await loadPrintCV();
+    await new Promise((resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
 
     const imgs = Array.from(document.querySelectorAll("#print-cv img[data-src]"));
     await Promise.all(
@@ -333,6 +392,36 @@ export default function App() {
     });
   }, []);
 
+  // Desktop keyboard shortcuts: [1-5] Sections, [G] Language toggle, [P] Print PDF
+  useEffect(() => {
+    const sectionMap = {
+      1: "#work",
+      2: "#skills",
+      3: "#projects",
+      4: "#background",
+      5: "#contact",
+    };
+    const onGlobalKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
+        return;
+      }
+      if (sectionMap[e.key]) {
+        e.preventDefault();
+        scrollToSection(sectionMap[e.key]);
+      } else if (e.key === "g" || e.key === "G") {
+        e.preventDefault();
+        setLang((prev) => (prev === "en" ? "gu" : "en"));
+      } else if (e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        handlePrintPDF();
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
+    return () => window.removeEventListener("keydown", onGlobalKey);
+  }, [handlePrintPDF, scrollToSection]);
+
   const currentCinemaVideo =
     cinemaState?.isDemo
       ? {
@@ -362,8 +451,18 @@ export default function App() {
         <motion.div className="bg-orb bg-orb--two" style={reduceMotion || isMobile ? undefined : { y: orbTwoY }} />
       </div>
 
-      {/* Premiere-style floating timeline chapter pill + hairline progress bar */}
+      {/* Premiere-style floating timeline chapter pill + hairline progress bar + desktop ruler rail */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
+      <aside className="scroll-ruler" aria-hidden="true">
+        <div className="scroll-ruler__track">
+          <div className="scroll-ruler__ticks" />
+          <motion.span
+            className="scroll-ruler__playhead"
+            style={reduceMotion ? undefined : { y: rulerPlayheadY }}
+          />
+        </div>
+        <span className="scroll-ruler__pct mono">{String(scrollPct).padStart(2, "0")}%</span>
+      </aside>
       <div className="chapter-pill" aria-hidden="true">
         <span className="chapter-pill__dot" />
         <AnimatePresence mode="wait">
@@ -484,6 +583,8 @@ export default function App() {
                   type="button"
                   disabled={printBusy}
                   aria-label="Download CV as PDF"
+                  onMouseEnter={loadPrintCV}
+                  onFocus={loadPrintCV}
                   onClick={handlePrintPDF}
                 >
                   <ActionIcon name="download" size={15} />
@@ -507,14 +608,17 @@ export default function App() {
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="masthead-bar__vol">VOL. 01 · NO. 26</span>
+                <span className="masthead-bar__vol">VOL. 01 · NO. 26 · {year}</span>
                 <span className="masthead-bar__title">THE SURAT PORTFOLIO DISPATCH</span>
                 <span className="masthead-bar__tags">
+                  <span className="masthead-live" title="Surat IST local time">
+                    <i className="masthead-live__dot" aria-hidden="true" />
+                    <span>SURAT · {suratClock} IST · ONLINE</span>
+                  </span>
                   <i className="ink-dot ink-dot--cobalt" />
                   <i className="ink-dot ink-dot--coral" />
                   <i className="ink-dot ink-dot--emerald" />
                   <i className="ink-dot ink-dot--amber" />
-                  <span>VINTAGE EDITION · {year}</span>
                 </span>
               </motion.div>
             </div>
@@ -599,13 +703,15 @@ export default function App() {
                   </MagneticWrap>
                   <MagneticWrap strength={4}>
                     <button
-                      className="btn btn--ghost js-copy-email"
+                      className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
                       type="button"
-                      data-cursor="Copy"
+                      data-cursor={copyFeedback ? "Copied!" : "Copy"}
                       onClick={handleCopyEmail}
                     >
-                      <ActionIcon name="copy" size={15} />
-                      <span>{t("hero.copyEmail", lang)}</span>
+                      <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
+                      <span>
+                        {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("hero.copyEmail", lang)}
+                      </span>
                     </button>
                   </MagneticWrap>
                   <a
@@ -636,9 +742,10 @@ export default function App() {
                   className="idcard glass-surface idcard--glint"
                   aria-label="Profile summary"
                 >
+                  <span className="card-reg-marks" aria-hidden="true" />
                   <span className="idcard__glint" aria-hidden="true" />
                   <div className="idcard__top">
-                    <span className="mono">{t("idcard.eyebrow", lang)}</span>
+                    <span className="mono">{t("idcard.eyebrow", lang)} · PLATE 01</span>
                     <span className="status">
                       <span className="status__dot" aria-hidden="true" />
                       <span>{t("idcard.status", lang)}</span>
@@ -714,15 +821,21 @@ export default function App() {
                       <span className="ai-strip__label">{t("ai.label", lang)}</span>
                       <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
                     </div>
-                    <span className="ai-command__badge">
+                    <motion.span
+                      className="ai-command__badge"
+                      style={reduceMotion ? undefined : { scale: aiBadgeScale }}
+                    >
                       <ActionIcon name="checkCircle" size={14} />
                       <span>{t("ai.verified", lang)}</span>
-                    </span>
+                    </motion.span>
                   </div>
 
                   <div className="ai-pipeline">
                     {/* Stage 01: AI Brains & Models */}
-                    <div className="ai-stage ai-stage--cobalt">
+                    <motion.div
+                      className="ai-stage ai-stage--cobalt"
+                      style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage1", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage1Sub", lang)}</span>
@@ -745,10 +858,13 @@ export default function App() {
                           </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
 
                     {/* Stage 02: AI IDEs & Agents */}
-                    <div className="ai-stage ai-stage--coral">
+                    <motion.div
+                      className="ai-stage ai-stage--coral"
+                      style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage2", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage2Sub", lang)}</span>
@@ -771,20 +887,39 @@ export default function App() {
                           </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
 
-                    {/* Stage 03: Daily Office, E-Commerce & Design Software */}
-                    <div className="ai-stage ai-stage--emerald">
+                    {/* Stage 03: Daily Office, E-Commerce & Design Software (with official brand SVGs) */}
+                    <motion.div
+                      className="ai-stage ai-stage--emerald"
+                      style={reduceMotion ? undefined : { opacity: aiStage3Op, y: aiStage3Y }}
+                    >
                       <div className="ai-stage__head">
                         <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
                         <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
+                        <span className="margin-callout margin-callout--inline">
+                          {lang === "gu" ? "જાતે ચેક કરેલું ✓" : "checked by hand, zero AI slop ✓"}
+                        </span>
                       </div>
-                      <ul className="ai-software-tags" id="tool-list">
+                      <ul className="ai-tool-pucks" id="tool-list">
                         {tools.map((tool) => (
-                          <li key={tool}>{tool}</li>
+                          <motion.li
+                            key={tool.name}
+                            className="ai-tool-puck"
+                            style={{ "--brand": tool.brand }}
+                            whileTap={{ scale: 0.96 }}
+                          >
+                            <span className="ai-tool-puck__icon">
+                              <BrandLogo file={`${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            </span>
+                            <span className="ai-tool-puck__meta">
+                              <strong>{tool.name}</strong>
+                              <span>{tool.category}</span>
+                            </span>
+                          </motion.li>
                         ))}
                       </ul>
-                    </div>
+                    </motion.div>
                   </div>
 
                   {/* Animated Signal Flow Line (scrubbed to viewport scroll progress) */}
@@ -895,6 +1030,7 @@ export default function App() {
                 radius={24}
                 className="docs-card glass-surface"
               >
+                <span className="card-reg-marks" aria-hidden="true" />
                 <div className="docs-card__copy">
                   <div className="docs-card__kicker">
                     <span className="chip chip--live">
@@ -902,6 +1038,7 @@ export default function App() {
                       Live
                     </span>
                     <span className="mono">{t("projects.docs.role", lang)}</span>
+                    <span className="plate-tag mono">PLATE 02 · CLIENT ENGINE</span>
                   </div>
                   <h3 className="docs-card__title">Docs Formify</h3>
                   <p className="docs-card__desc">{t("projects.docs.desc", lang)}</p>
@@ -974,7 +1111,7 @@ export default function App() {
                 </ScrollTiltStage>
               </LiquidGlassSurface>
 
-              <div className="screens-block">
+              <div className="screens-block" ref={screensRef}>
                 <div className="screens-block__head">
                   <h3>{t("projects.docs.screens", lang)}</h3>
                   <span className="mono muted screens-block__hint">
@@ -982,14 +1119,17 @@ export default function App() {
                   </span>
                 </div>
                 <div className="screens screens--rail" id="screens-grid">
-                  {webScreens.map((screen, index) => (
+                  {webScreens.map((screen, index) => {
+                    const rowDrift = !reduceMotion && !isMobile ? (index < 3 ? screenTopDriftX : screenBotDriftX) : undefined;
+                    return (
                     <motion.figure
                       className="screen"
                       key={screen.image}
+                      style={rowDrift ? { x: rowDrift } : undefined}
                       initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
                       whileInView={{ opacity: 1, y: 0, scale: 1 }}
                       whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.14 }}
+                      viewport={{ once: true, amount: 0.08 }}
                       transition={{ duration: 0.4, delay: (index % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <button
@@ -1014,7 +1154,8 @@ export default function App() {
                         />
                       </button>
                     </motion.figure>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -1093,7 +1234,9 @@ export default function App() {
                 </motion.div>
               </div>
 
-              <GithubShowcase lang={lang} />
+              <Suspense fallback={<div className="gh-loading mono">Loading GitHub telemetry…</div>}>
+                <GithubShowcase lang={lang} />
+              </Suspense>
             </div>
           </section>
 
@@ -1129,12 +1272,18 @@ export default function App() {
                         aria-hidden="true"
                       />
                       <ol className="timeline" id="education-list">
-                        {education.map((item) => (
-                          <li key={item.id}>
+                        {education.map((item, idx) => (
+                          <motion.li
+                            key={item.id}
+                            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.25 }}
+                            transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                          >
                             <h4>{item.degree[lang]}</h4>
                             <span className="detail">{item.detail[lang]}</span>
                             <p className="school">{item.school[lang]}</p>
-                          </li>
+                          </motion.li>
                         ))}
                       </ol>
                     </div>
@@ -1143,10 +1292,11 @@ export default function App() {
 
                 <motion.div
                   className="background-side"
-                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  style={{ perspective: 900 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 24, rotateX: 6 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.46, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt">
                     <h3 className="panel__title">
@@ -1238,13 +1388,15 @@ export default function App() {
                     </MagneticWrap>
                     <MagneticWrap strength={4}>
                       <button
-                        className="btn btn--ghost js-copy-email"
+                        className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
                         type="button"
-                        data-cursor="Copy"
+                        data-cursor={copyFeedback ? "Copied!" : "Copy"}
                         onClick={handleCopyEmail}
                       >
-                        <ActionIcon name="copy" size={15} />
-                        <span>{t("contact.copy", lang)}</span>
+                        <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
+                        <span>
+                          {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("contact.copy", lang)}
+                        </span>
                       </button>
                     </MagneticWrap>
                   </div>
@@ -1263,6 +1415,8 @@ export default function App() {
                       <p>{profile.location}</p>
                     </div>
                   </div>
+
+                  <ScrollSignature className="contact__signature" />
 
                   <div className="contact__links">
                     <div>
@@ -1357,6 +1511,21 @@ export default function App() {
             <span>
               © {year} <span>{t("footer.rights", lang)}</span>
             </span>
+            <div className="footer__shortcuts mono" aria-label="Keyboard shortcuts">
+              <span>[1–5] Jump Sections</span>
+              <span>·</span>
+              <button
+                type="button"
+                className="footer__keybtn"
+                onClick={() => setLang((prev) => (prev === "en" ? "gu" : "en"))}
+              >
+                [G] EN/ગુજરાતી
+              </button>
+              <span>·</span>
+              <button type="button" className="footer__keybtn" onClick={handlePrintPDF}>
+                [P] Print PDF
+              </button>
+            </div>
           </div>
         </footer>
       </div>
@@ -1397,6 +1566,8 @@ export default function App() {
           className={`js-print ${printBusy ? "is-busy" : ""}`}
           type="button"
           disabled={printBusy}
+          onMouseEnter={loadPrintCV}
+          onFocus={loadPrintCV}
           onClick={handlePrintPDF}
         >
           <ActionIcon name="download" size={17} />
@@ -1635,7 +1806,9 @@ export default function App() {
         {toastMsg}
       </div>
 
-      <PrintCV />
+      <Suspense fallback={null}>
+        <PrintCV />
+      </Suspense>
     </MotionConfig>
   );
 }

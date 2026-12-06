@@ -142,9 +142,13 @@ export function GithubShowcase({ lang }) {
           radius={22}
           className={`gh-card glass-surface ${animated ? "is-animated" : ""}`}
         >
+          <span className="card-reg-marks" aria-hidden="true" />
           <div className="gh-card__head">
             <div className="gh-card__titleblock">
-              <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
+              <div className="gh-card__eyebrow-row">
+                <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
+                <span className="plate-tag mono">PLATE 03 · GIT TELEMETRY</span>
+              </div>
               <h3>{t("projects.gh.title", lang)}</h3>
             </div>
             <div className="gh-card__stats">
@@ -205,6 +209,11 @@ export function GithubShowcase({ lang }) {
             <span className="gh-tooltip mono" id="gh-tooltip" role="status" aria-live="polite">
               {tipText}
             </span>
+            {peak ? (
+              <span className="gh-peak-pill mono">
+                PEAK {peak.count} · {peak.date.slice(5)}
+              </span>
+            ) : null}
             <div className="gh-legend" aria-hidden="true">
               <span>{t("projects.gh.less", lang)}</span>
               <i className="gh-day" data-level="0" />
@@ -213,6 +222,50 @@ export function GithubShowcase({ lang }) {
               <i className="gh-day" data-level="3" />
               <i className="gh-day" data-level="4" />
               <span>{t("projects.gh.more", lang)}</span>
+            </div>
+          </div>
+
+          {/* 3-segment Animated Language Breakdown Bar (JavaScript · HTML · CSS) */}
+          <div className="gh-langbar" aria-label="Primary repository languages">
+            <div className="gh-langbar__track">
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "62%", background: "#f1e05a" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "26%", background: "#e34c26" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <motion.span
+                className="gh-langbar__seg"
+                style={{ width: "12%", background: "#2563eb" }}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+            <div className="gh-langbar__legend mono">
+              <span>
+                <i style={{ background: "#f1e05a" }} />
+                JavaScript 62%
+              </span>
+              <span>
+                <i style={{ background: "#e34c26" }} />
+                HTML 26%
+              </span>
+              <span>
+                <i style={{ background: "#2563eb" }} />
+                CSS 12%
+              </span>
             </div>
           </div>
         </LiquidGlassSurface>
