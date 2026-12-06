@@ -4619,16 +4619,16 @@ body {
   scroll-snap-align: start;
 }
 
-/* Keep hero 3D crystal comfortably proportioned in vintage palette */
+/* Keep hero 3D crystal comfortably proportioned in generous margin box (zero edge clipping) */
 .hero-3d-orbit {
-  width: 340px;
-  height: 340px;
+  width: 420px;
+  height: 420px;
 }
 
 @media (max-width: 767px) {
   .hero-3d-orbit {
-    width: 210px;
-    height: 210px;
+    width: 260px;
+    height: 260px;
   }
 }
 
