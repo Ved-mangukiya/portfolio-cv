@@ -65,16 +65,61 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::before {
-  content: "";
+/* ============================================================
+   INTERACTIVE TEXTURED BACKGROUND (GPU-composited, zero-lag)
+   ============================================================ */
+.bg-stage {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  transform: translateZ(0);
-  background:
-    radial-gradient(960px 440px at 84% -10%, rgba(37, 99, 235, 0.045), transparent 62%),
-    radial-gradient(760px 380px at 6% -6%, rgba(79, 70, 229, 0.035), transparent 60%);
+  overflow: hidden;
+  contain: strict;
+  background: #ffffff;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: -120px 0;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.024) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 35%, transparent 100%);
+  will-change: transform;
+}
+
+.bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.bg-orb--one {
+  top: -140px;
+  right: -120px;
+  width: clamp(340px, 52vw, 700px);
+  height: clamp(340px, 52vw, 700px);
+  background: radial-gradient(circle at center, rgba(37, 99, 235, 0.09) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 72%);
+}
+
+.bg-orb--two {
+  bottom: -160px;
+  left: -140px;
+  width: clamp(300px, 46vw, 620px);
+  height: clamp(300px, 46vw, 620px);
+  background: radial-gradient(circle at center, rgba(79, 70, 229, 0.075) 0%, rgba(14, 165, 233, 0.025) 45%, transparent 72%);
 }
 
 img,
@@ -175,7 +220,7 @@ html.modal-open body {
 }
 
 .section--alt {
-  background: linear-gradient(180deg, #fafbfd 0%, #ffffff 100%);
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
   border-block: 1px solid var(--line);
 }
 
@@ -205,11 +250,12 @@ html.modal-open body {
 
 .eyebrow::before {
   content: "";
-  width: 20px;
-  height: 1px;
+  width: 22px;
+  height: 1.5px;
   flex: none;
-  background: var(--accent);
-  opacity: 0.75;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease);
 }
 
 .section__head {
@@ -463,17 +509,16 @@ html.modal-open body {
   top: 0;
   z-index: 50;
   padding-top: env(safe-area-inset-top);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.99);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 8px 30px -24px rgba(15, 23, 42, 0.16);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  transform: translateZ(0);
+  box-shadow: 0 6px 24px -20px rgba(15, 23, 42, 0.14);
 }
 
-@supports not (backdrop-filter: blur(2px)) {
+@media (hover: hover) and (min-width: 900px) {
   .site-header {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 }
 
@@ -717,10 +762,12 @@ html.modal-open body {
 
 .hero__name {
   margin-top: 20px;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
   font-size: clamp(2.75rem, 8.6vw, 5.2rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
   text-wrap: balance;
   color: var(--text);
   /* Shimmer sweep on load */
@@ -826,7 +873,6 @@ html.modal-open body {
     0 1px 2px rgba(15, 23, 42, 0.04),
     0 24px 56px -28px rgba(15, 23, 42, 0.14);
   transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
-  animation: floatCard 8s ease-in-out 1.8s infinite;
 }
 
 .idcard:hover {
@@ -834,7 +880,6 @@ html.modal-open body {
   box-shadow:
     0 4px 12px rgba(15, 23, 42, 0.05),
     0 32px 64px -26px rgba(37, 99, 235, 0.16);
-  animation-play-state: paused;
 }
 
 .idcard::before {
@@ -846,7 +891,6 @@ html.modal-open body {
   height: 90%;
   pointer-events: none;
   background: radial-gradient(closest-side, rgba(37, 99, 235, 0.06), transparent);
-  animation: idcardGlow 8s ease-in-out infinite;
 }
 
 .idcard::after {
@@ -935,7 +979,6 @@ html.modal-open body {
   font-size: 15px;
   font-weight: 700;
   box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.25);
-  animation: float 6s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -2652,11 +2695,9 @@ html.modal-open body {
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.99);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -8px 28px -12px rgba(15, 23, 42, 0.12);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 -6px 24px -10px rgba(15, 23, 42, 0.1);
 }
 
 .mobile-bar a,
@@ -3123,7 +3164,7 @@ html[data-lang="gu"] .post-card__cat {
     font-size: 9pt;
   }
 
-  body::before,
+  .bg-stage,
   .site,
   .mobile-bar,
   .toast,

@@ -325,46 +325,48 @@ $$("[data-lang-btn]").forEach((button) => {
 });
 
 /* ============================================================
-   VIDEO PLAYER MANAGER (direct 1-click Drive player, 1 stream at a time)
+   VIDEO PLAYER MANAGER (per-card lazy hydration + 1-click play)
    ============================================================ */
 let activeVideoId = null;
-let videosHydrated = false;
+let videoCardObserver = null;
+let hydrateQueueIndex = 0;
+
+const hydrateVideoCard = (card) => {
+  const iframe = card?.querySelector("iframe[data-video-iframe]");
+  if (!iframe || iframe.getAttribute("src")) return;
+  const box = iframe.closest(".video-player-box");
+  const delay = (hydrateQueueIndex++ % 3) * 140;
+  window.setTimeout(() => {
+    if (iframe.getAttribute("src")) return;
+    iframe.addEventListener("load", () => box?.classList.add("is-frame-ready"), { once: true });
+    window.setTimeout(() => box?.classList.add("is-frame-ready"), 1800);
+    iframe.src = iframe.dataset.src;
+  }, delay);
+};
 
 const hydrateVideoFrames = () => {
-  if (videosHydrated) return;
-  videosHydrated = true;
-  $$("iframe[data-video-iframe]").forEach((iframe) => {
-    const box = iframe.closest(".video-player-box");
-    iframe.addEventListener(
-      "load",
-      () => {
-        box?.classList.add("is-frame-ready");
-      },
-      { once: true }
-    );
-    if (!iframe.getAttribute("src")) {
-      iframe.src = iframe.dataset.src;
-    }
-  });
+  const firstCard = $("#video-grid .video-card");
+  if (firstCard) hydrateVideoCard(firstCard);
 };
 
 const initVideoHydration = () => {
-  const workSection = $("#work");
-  if (!workSection) return;
+  const cards = $$("#video-grid .video-card");
+  if (!cards.length) return;
   if (!("IntersectionObserver" in window)) {
-    hydrateVideoFrames();
+    cards.forEach(hydrateVideoCard);
     return;
   }
-  const obs = new IntersectionObserver(
+  videoCardObserver = new IntersectionObserver(
     (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        obs.disconnect();
-        hydrateVideoFrames();
-      }
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        videoCardObserver.unobserve(entry.target);
+        hydrateVideoCard(entry.target);
+      });
     },
-    { rootMargin: "900px 0px" }
+    { threshold: 0.15 }
   );
-  obs.observe(workSection);
+  cards.forEach((card) => videoCardObserver.observe(card));
 };
 
 const resetVideoFrame = (id) => {
@@ -1041,10 +1043,10 @@ const initSmoothScroll = () => {
   if (reduceMotion || !finePointer) return;
 
   lenis = new Lenis({
-    duration: 1.1,
-    easing: (t) => 1 - Math.pow(1 - t, 3),   // ease-out-cubic — natural deceleration
+    duration: 0.85,
+    easing: (t) => 1 - Math.pow(1 - t, 3),   // ease-out-cubic — crisp deceleration
     smoothWheel: true,
-    wheelMultiplier: 0.9,
+    wheelMultiplier: 1.0,
     infinite: false,
   });
 
@@ -1174,6 +1176,116 @@ const initMotion = () => {
       });
     }, { threshold: 0.04 });
     obs.observe(skillsGrid);
+  }
+
+  // ── Interactive textured background + scroll-scrubbed depth ──
+  const bgGrid = $(".bg-grid");
+  const orbOne = $(".bg-orb--one");
+  const orbTwo = $(".bg-orb--two");
+  if (bgGrid) {
+    gsap.to(bgGrid, {
+      y: -90,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.5 },
+    });
+  }
+  if (orbOne) {
+    gsap.to(orbOne, {
+      y: 140,
+      x: -60,
+      scale: 1.12,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.8 },
+    });
+  }
+  if (orbTwo) {
+    gsap.to(orbTwo, {
+      y: -140,
+      x: 70,
+      scale: 1.15,
+      ease: "none",
+      scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.8 },
+    });
+  }
+
+  // Interactive pointer response on desktop for orbs (pure GPU xPercent/yPercent)
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (finePointer && orbOne && orbTwo) {
+    const q1x = gsap.quickTo(orbOne, "xPercent", { duration: 0.9, ease: "power2.out" });
+    const q1y = gsap.quickTo(orbOne, "yPercent", { duration: 0.9, ease: "power2.out" });
+    const q2x = gsap.quickTo(orbTwo, "xPercent", { duration: 1.1, ease: "power2.out" });
+    const q2y = gsap.quickTo(orbTwo, "yPercent", { duration: 1.1, ease: "power2.out" });
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        q1x(nx * -6);
+        q1y(ny * -5);
+        q2x(nx * 6);
+        q2y(ny * 5);
+      },
+      { passive: true }
+    );
+  }
+
+  // Hero ID card gentle scroll parallax
+  const idCard = $(".idcard");
+  if (idCard && hero) {
+    gsap.to(idCard, {
+      y: -22,
+      ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+    });
+  }
+
+  // Docs Formify browser mockup parallax rise
+  const browserMock = $(".docs-card .browser");
+  if (browserMock) {
+    gsap.fromTo(
+      browserMock,
+      { y: 20 },
+      {
+        y: -14,
+        ease: "none",
+        scrollTrigger: { trigger: ".docs-card", start: "top bottom", end: "bottom top", scrub: 0.5 },
+      }
+    );
+  }
+
+  // Education timeline sequential slide-in
+  const eduItems = $$("#education-list li");
+  if (eduItems.length) {
+    const eduObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          eduObs.unobserve(entry.target);
+          gsap.fromTo(
+            eduItems,
+            { x: -16, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.5, stagger: 0.14, ease: "power3.out", clearProps: "transform,opacity" }
+          );
+        });
+      },
+      { threshold: 0.15 }
+    );
+    eduObs.observe($("#education-list"));
+  }
+
+  // Contact card subtle scale-up on scroll entry
+  const contactCard = $(".contact__card");
+  if (contactCard) {
+    gsap.fromTo(
+      contactCard,
+      { scale: 0.97, y: 18 },
+      {
+        scale: 1,
+        y: 0,
+        ease: "none",
+        scrollTrigger: { trigger: contactCard, start: "top 92%", end: "top 45%", scrub: 0.5 },
+      }
+    );
   }
 
   if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
