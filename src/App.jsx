@@ -17,6 +17,7 @@ import {
   driveView,
   education,
   links,
+  masterAsset,
   posts,
   profile,
   skills,
@@ -171,7 +172,7 @@ function ProgressiveLightboxImg({ thumbSrc, fullSrc, alt, onInspect }) {
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       />
       <span className="lb-prog__hint" aria-hidden="true">
-        {fullLoaded ? "HD · Tap to Zoom" : "Loading HD…"}
+        {fullLoaded ? "Full PNG · Click to Zoom" : "Loading Full PNG…"}
       </span>
     </div>
   );
@@ -594,27 +595,27 @@ export default function App() {
     setZoomPan({ x: 0, y: 0 });
   }, [lightboxState?.index, lightboxState?.type]);
 
-  // Background-prefetch neighboring gallery slides & adjacent portfolio items for zero-wait flips
+  // Prefetch active PNG master + neighboring slides inside multi-page brochures/carousels
   useEffect(() => {
     if (!lightboxState || !currentLightboxItem) return;
     const targets = [];
     if (currentGallery?.length) {
       const nextSub = currentGallery[(lightboxSubIdx + 1) % currentGallery.length]?.image;
       const prevSub = currentGallery[(lightboxSubIdx - 1 + currentGallery.length) % currentGallery.length]?.image;
-      if (nextSub) targets.push(nextSub);
-      if (prevSub) targets.push(prevSub);
+      if (nextSub) targets.push(masterAsset(nextSub));
+      if (prevSub) targets.push(masterAsset(prevSub));
     }
     const items = lightboxState.items || [];
     if (items.length > 1) {
       const nextItem = items[(lightboxState.index + 1) % items.length];
       const prevItem = items[(lightboxState.index - 1 + items.length) % items.length];
-      if (nextItem?.image) targets.push(nextItem.image);
-      if (prevItem?.image) targets.push(prevItem.image);
+      if (nextItem?.thumb || nextItem?.image) targets.push(asset(nextItem.thumb || nextItem.image));
+      if (prevItem?.thumb || prevItem?.image) targets.push(asset(prevItem.thumb || prevItem.image));
     }
-    targets.forEach((rel) => {
+    targets.forEach((url) => {
       const img = new Image();
       img.decoding = "async";
-      img.src = asset(rel);
+      img.src = url;
     });
   }, [lightboxState, lightboxSubIdx, currentLightboxItem, currentGallery]);
 
@@ -1639,9 +1640,33 @@ export default function App() {
             >
               <div className="lightbox__bar">
                 <div className="lightbox__bar-left">
+                  <button
+                    type="button"
+                    className="lightbox__design-btn"
+                    onClick={() => {
+                      playSwitch();
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+                      );
+                    }}
+                  >
+                    ‹ Prev Design
+                  </button>
                   <span className="mono lightbox__counter" id="lightbox-counter">
                     {`${lightboxState.index + 1} / ${lightboxState.items.length}`}
                   </span>
+                  <button
+                    type="button"
+                    className="lightbox__design-btn"
+                    onClick={() => {
+                      playSwitch();
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                      );
+                    }}
+                  >
+                    Next Design ›
+                  </button>
                   {currentGallery ? (
                     <span className="mono lightbox__page-badge">
                       {activeGalleryItem?.label || `Page ${lightboxSubIdx + 1}`}
@@ -1651,7 +1676,6 @@ export default function App() {
                 <button
                   className="modal-close-pill"
                   type="button"
-                  data-cursor="Close"
                   aria-label={t("modal.close", lang)}
                   onClick={() => {
                     playModalClose();
@@ -1700,15 +1724,18 @@ export default function App() {
                     <button
                       className="lightbox__nav lightbox__nav--prev"
                       type="button"
-                      data-cursor="Prev"
-                      aria-label={t("modal.prev", lang)}
+                      aria-label={currentGallery && currentGallery.length > 1 ? "Previous page" : t("modal.prev", lang)}
                       onClick={() => {
                         playSwitch();
-                        setLightboxState((prev) =>
-                          prev
-                            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
-                            : null
-                        );
+                        if (currentGallery && currentGallery.length > 1) {
+                          setLightboxSubIdx((si) => (si - 1 + currentGallery.length) % currentGallery.length);
+                        } else {
+                          setLightboxState((prev) =>
+                            prev
+                              ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+                              : null
+                          );
+                        }
                       }}
                     >
                       <ActionIcon name="chevronLeft" size={20} />
@@ -1716,7 +1743,7 @@ export default function App() {
                     {currentLightboxItem ? (
                       <ProgressiveLightboxImg
                         thumbSrc={asset(activeLightboxThumb)}
-                        fullSrc={asset(activeLightboxSrc)}
+                        fullSrc={masterAsset(activeLightboxSrc)}
                         alt={`${currentLightboxItem.title[lang]}${
                           activeGalleryItem ? ` — ${activeGalleryItem.label}` : ""
                         } — Ved Mangukiya`}
@@ -1726,13 +1753,16 @@ export default function App() {
                     <button
                       className="lightbox__nav lightbox__nav--next"
                       type="button"
-                      data-cursor="Next"
-                      aria-label={t("modal.next", lang)}
+                      aria-label={currentGallery && currentGallery.length > 1 ? "Next page" : t("modal.next", lang)}
                       onClick={() => {
                         playSwitch();
-                        setLightboxState((prev) =>
-                          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-                        );
+                        if (currentGallery && currentGallery.length > 1) {
+                          setLightboxSubIdx((si) => (si + 1) % currentGallery.length);
+                        } else {
+                          setLightboxState((prev) =>
+                            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                          );
+                        }
                       }}
                     >
                       <ActionIcon name="chevronRight" size={20} />
@@ -1786,7 +1816,7 @@ export default function App() {
                             setShowCaseStudy((v) => !v);
                           }}
                         >
-                          <span>{showCaseStudy ? "Hide Specs" : "Case Study & Specs"}</span>
+                          <span>{showCaseStudy ? "Hide Details" : "Design Details"}</span>
                         </button>
                       ) : null}
                       {lightboxState?.type !== "posts" ? (
@@ -1797,7 +1827,6 @@ export default function App() {
                           rel="noopener"
                         >
                           <span>{t("modal.openLive", lang)}</span>
-                          <ActionIcon name="arrow" size={14} />
                         </a>
                       ) : null}
                       <button
@@ -1806,7 +1835,7 @@ export default function App() {
                         id="lightbox-link"
                         onClick={openFullResZoom}
                       >
-                        <span id="lightbox-link-label">Inspect Full-Res</span>
+                        <span id="lightbox-link-label">Zoom Full Quality</span>
                         <ActionIcon name="expand" size={14} />
                       </button>
                     </div>
@@ -1880,10 +1909,10 @@ export default function App() {
           >
             <div className="zoom-viewer__bar">
               <div className="zoom-viewer__title">
-                <span className="mono zoom-viewer__tag">FULL-RES INSPECTOR</span>
+                <span className="mono zoom-viewer__tag">FULL QUALITY VIEW</span>
                 <strong>
                   {currentLightboxItem.title[lang] || currentLightboxItem.title.en}
-                  {activeGalleryItem ? ` · ${activeGalleryItem.label}` : ""}
+                  {activeGalleryItem ? ` — ${activeGalleryItem.label}` : ""}
                 </strong>
               </div>
               <div className="zoom-viewer__controls">
@@ -1898,7 +1927,7 @@ export default function App() {
                       if (lvl <= 1) setZoomPan({ x: 0, y: 0 });
                     }}
                   >
-                    {lvl === 1 ? "Fit 1×" : `${lvl}×`}
+                    {lvl === 1 ? "Fit Screen" : `${lvl}×`}
                   </button>
                 ))}
                 {currentGallery && currentGallery.length > 1 ? (
@@ -1936,7 +1965,7 @@ export default function App() {
                     setFullResZoom(false);
                   }}
                 >
-                  <span>Back to Lightbox</span>
+                  <span>Back to Preview</span>
                   <ActionIcon name="x" size={15} />
                 </button>
               </div>
@@ -1986,8 +2015,9 @@ export default function App() {
               }}
             >
               <img
-                src={asset(activeLightboxSrc)}
+                src={masterAsset(activeLightboxSrc)}
                 alt={`${currentLightboxItem.title[lang]} full-resolution view`}
+                decoding="async"
                 draggable={false}
                 style={{
                   transform: `translate3d(${zoomPan.x}px, ${zoomPan.y}px, 0) scale(${zoomScale})`,
@@ -1996,7 +2026,7 @@ export default function App() {
             </div>
 
             <div className="zoom-viewer__foot mono">
-              <span>Scroll or double-tap to zoom · Drag to pan · Esc returns to portfolio</span>
+              <span>Scroll or double-tap to zoom · Drag to pan · Esc closes zoom</span>
             </div>
           </motion.div>
         ) : null}

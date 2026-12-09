@@ -29,9 +29,9 @@ Please inspect the full repository source code below and return concrete, priori
 | `src/components/sections/WorkShowcase.jsx` | 582 | 22.0 KB |
 | `src/components/sections/GithubShowcase.jsx` | 413 | 14.8 KB |
 | `src/components/sections/PrintCV.jsx` | 551 | 21.2 KB |
-| `src/config/portfolioData.js` | 952 | 56.0 KB |
-| `src/App.jsx` | 2012 | 76.7 KB |
-| `src/styles/main.css` | 6896 | 133.5 KB |
+| `src/config/portfolioData.js` | 997 | 57.0 KB |
+| `src/App.jsx` | 2042 | 78.2 KB |
+| `src/styles/main.css` | 6934 | 134.3 KB |
 | `src/config/githubContribSnapshot.json` | 1 | 45.0 KB (schema summarized below) |
 
 ## 2. Public Assets Inventory (`public/`)
@@ -78,6 +78,38 @@ Please inspect the full repository source code below and return concrete, priori
 | `public/portfolio/design/web-page-005-700.webp` | 29.0 KB |
 | `public/portfolio/design/web-page-006-1400.webp` | 19.1 KB |
 | `public/portfolio/design/web-page-006-700.webp` | 15.0 KB |
+| `public/portfolio/masters/aura-campaign.png` | 2452.4 KB |
+| `public/portfolio/masters/aurex-brochure-p1.png` | 796.0 KB |
+| `public/portfolio/masters/aurex-brochure-p2.png` | 566.3 KB |
+| `public/portfolio/masters/aurex-brochure-p3.png` | 367.4 KB |
+| `public/portfolio/masters/aurex-brochure-p4.png` | 508.7 KB |
+| `public/portfolio/masters/aurex-brochure-p5.png` | 669.5 KB |
+| `public/portfolio/masters/aurex-brochure-p6.png` | 103.1 KB |
+| `public/portfolio/masters/aurex-brochure.png` | 2660.6 KB |
+| `public/portfolio/masters/certificate-design.png` | 1217.0 KB |
+| `public/portfolio/masters/marketing-poster.png` | 1278.6 KB |
+| `public/portfolio/masters/monolith-3d-poster.png` | 7371.8 KB |
+| `public/portfolio/masters/nexa-brochure-p1.png` | 1018.7 KB |
+| `public/portfolio/masters/nexa-brochure-p2.png` | 408.9 KB |
+| `public/portfolio/masters/nexa-brochure-p3.png` | 156.2 KB |
+| `public/portfolio/masters/nexa-brochure-p4.png` | 120.3 KB |
+| `public/portfolio/masters/nexa-brochure.png` | 2632.5 KB |
+| `public/portfolio/masters/solea-editorial-p2.png` | 1296.0 KB |
+| `public/portfolio/masters/solea-editorial-p3.png` | 592.7 KB |
+| `public/portfolio/masters/solea-editorial.png` | 4147.9 KB |
+| `public/portfolio/masters/swiss-poster.png` | 2610.1 KB |
+| `public/portfolio/masters/terra-packaging.png` | 2297.9 KB |
+| `public/portfolio/masters/vastu-brochure-p1.png` | 1992.0 KB |
+| `public/portfolio/masters/vastu-brochure-p2.png` | 544.0 KB |
+| `public/portfolio/masters/vastu-brochure-p3.png` | 431.0 KB |
+| `public/portfolio/masters/vastu-brochure-p4.png` | 131.8 KB |
+| `public/portfolio/masters/vastu-brochure.png` | 2958.6 KB |
+| `public/portfolio/masters/veriflow-carousel.png` | 160.9 KB |
+| `public/portfolio/masters/veriflow-s1.png` | 160.9 KB |
+| `public/portfolio/masters/veriflow-s2.png` | 131.1 KB |
+| `public/portfolio/masters/veriflow-s3.png` | 116.5 KB |
+| `public/portfolio/masters/veriflow-s4.png` | 119.4 KB |
+| `public/portfolio/masters/veriflow-s5.png` | 104.3 KB |
 | `public/portfolio/posts/aura-campaign-600.webp` | 38.5 KB |
 | `public/portfolio/posts/aura-campaign.webp` | 112.7 KB |
 | `public/portfolio/posts/aurex-brochure-600.webp` | 21.8 KB |
@@ -3157,7 +3189,7 @@ export function PrintCV({ lang = "en" }) {
 }
 ```
 
-### File: `src/config/portfolioData.js` (952 lines, 56.0 KB)
+### File: `src/config/portfolioData.js` (997 lines, 57.0 KB)
 ```js
 /**
  * Single source of truth for every portfolio item.
@@ -3168,6 +3200,51 @@ export function PrintCV({ lang = "en" }) {
 
 const BASE = import.meta.env.BASE_URL;
 export const asset = (path) => `${BASE}${path.replace(/^\/+/, "")}`;
+
+const MASTER_PNGS = new Set([
+  "aura-campaign",
+  "aurex-brochure",
+  "aurex-brochure-p1",
+  "aurex-brochure-p2",
+  "aurex-brochure-p3",
+  "aurex-brochure-p4",
+  "aurex-brochure-p5",
+  "aurex-brochure-p6",
+  "certificate-design",
+  "marketing-poster",
+  "monolith-3d-poster",
+  "nexa-brochure",
+  "nexa-brochure-p1",
+  "nexa-brochure-p2",
+  "nexa-brochure-p3",
+  "nexa-brochure-p4",
+  "solea-editorial",
+  "solea-editorial-p2",
+  "solea-editorial-p3",
+  "swiss-poster",
+  "terra-packaging",
+  "vastu-brochure",
+  "vastu-brochure-p1",
+  "vastu-brochure-p2",
+  "vastu-brochure-p3",
+  "vastu-brochure-p4",
+  "veriflow-carousel",
+  "veriflow-s1",
+  "veriflow-s2",
+  "veriflow-s3",
+  "veriflow-s4",
+  "veriflow-s5",
+]);
+
+/** Resolves lightweight preview WebP paths to uncompressed lossless PNG masters on click/zoom. */
+export function masterAsset(path = "") {
+  const clean = path.replace(/^\/+/, "");
+  const m = clean.match(/^portfolio\/posts\/([^/]+)\.webp$/);
+  if (m && MASTER_PNGS.has(m[1])) {
+    return asset(`portfolio/masters/${m[1]}.png`);
+  }
+  return asset(clean);
+}
 
 export const profile = {
   name: "Ved Mangukiya",
@@ -4113,7 +4190,7 @@ export const githubRepos = [
 ];
 ```
 
-### File: `src/App.jsx` (2012 lines, 76.7 KB)
+### File: `src/App.jsx` (2042 lines, 78.2 KB)
 ```jsx
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
@@ -4134,6 +4211,7 @@ import {
   driveView,
   education,
   links,
+  masterAsset,
   posts,
   profile,
   skills,
@@ -4288,7 +4366,7 @@ function ProgressiveLightboxImg({ thumbSrc, fullSrc, alt, onInspect }) {
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       />
       <span className="lb-prog__hint" aria-hidden="true">
-        {fullLoaded ? "HD · Tap to Zoom" : "Loading HD…"}
+        {fullLoaded ? "Full PNG · Click to Zoom" : "Loading Full PNG…"}
       </span>
     </div>
   );
@@ -4711,27 +4789,27 @@ export default function App() {
     setZoomPan({ x: 0, y: 0 });
   }, [lightboxState?.index, lightboxState?.type]);
 
-  // Background-prefetch neighboring gallery slides & adjacent portfolio items for zero-wait flips
+  // Prefetch active PNG master + neighboring slides inside multi-page brochures/carousels
   useEffect(() => {
     if (!lightboxState || !currentLightboxItem) return;
     const targets = [];
     if (currentGallery?.length) {
       const nextSub = currentGallery[(lightboxSubIdx + 1) % currentGallery.length]?.image;
       const prevSub = currentGallery[(lightboxSubIdx - 1 + currentGallery.length) % currentGallery.length]?.image;
-      if (nextSub) targets.push(nextSub);
-      if (prevSub) targets.push(prevSub);
+      if (nextSub) targets.push(masterAsset(nextSub));
+      if (prevSub) targets.push(masterAsset(prevSub));
     }
     const items = lightboxState.items || [];
     if (items.length > 1) {
       const nextItem = items[(lightboxState.index + 1) % items.length];
       const prevItem = items[(lightboxState.index - 1 + items.length) % items.length];
-      if (nextItem?.image) targets.push(nextItem.image);
-      if (prevItem?.image) targets.push(prevItem.image);
+      if (nextItem?.thumb || nextItem?.image) targets.push(asset(nextItem.thumb || nextItem.image));
+      if (prevItem?.thumb || prevItem?.image) targets.push(asset(prevItem.thumb || prevItem.image));
     }
-    targets.forEach((rel) => {
+    targets.forEach((url) => {
       const img = new Image();
       img.decoding = "async";
-      img.src = asset(rel);
+      img.src = url;
     });
   }, [lightboxState, lightboxSubIdx, currentLightboxItem, currentGallery]);
 
@@ -5756,9 +5834,33 @@ export default function App() {
             >
               <div className="lightbox__bar">
                 <div className="lightbox__bar-left">
+                  <button
+                    type="button"
+                    className="lightbox__design-btn"
+                    onClick={() => {
+                      playSwitch();
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+                      );
+                    }}
+                  >
+                    ‹ Prev Design
+                  </button>
                   <span className="mono lightbox__counter" id="lightbox-counter">
                     {`${lightboxState.index + 1} / ${lightboxState.items.length}`}
                   </span>
+                  <button
+                    type="button"
+                    className="lightbox__design-btn"
+                    onClick={() => {
+                      playSwitch();
+                      setLightboxState((prev) =>
+                        prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                      );
+                    }}
+                  >
+                    Next Design ›
+                  </button>
                   {currentGallery ? (
                     <span className="mono lightbox__page-badge">
                       {activeGalleryItem?.label || `Page ${lightboxSubIdx + 1}`}
@@ -5768,7 +5870,6 @@ export default function App() {
                 <button
                   className="modal-close-pill"
                   type="button"
-                  data-cursor="Close"
                   aria-label={t("modal.close", lang)}
                   onClick={() => {
                     playModalClose();
@@ -5817,15 +5918,18 @@ export default function App() {
                     <button
                       className="lightbox__nav lightbox__nav--prev"
                       type="button"
-                      data-cursor="Prev"
-                      aria-label={t("modal.prev", lang)}
+                      aria-label={currentGallery && currentGallery.length > 1 ? "Previous page" : t("modal.prev", lang)}
                       onClick={() => {
                         playSwitch();
-                        setLightboxState((prev) =>
-                          prev
-                            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
-                            : null
-                        );
+                        if (currentGallery && currentGallery.length > 1) {
+                          setLightboxSubIdx((si) => (si - 1 + currentGallery.length) % currentGallery.length);
+                        } else {
+                          setLightboxState((prev) =>
+                            prev
+                              ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+                              : null
+                          );
+                        }
                       }}
                     >
                       <ActionIcon name="chevronLeft" size={20} />
@@ -5833,7 +5937,7 @@ export default function App() {
                     {currentLightboxItem ? (
                       <ProgressiveLightboxImg
                         thumbSrc={asset(activeLightboxThumb)}
-                        fullSrc={asset(activeLightboxSrc)}
+                        fullSrc={masterAsset(activeLightboxSrc)}
                         alt={`${currentLightboxItem.title[lang]}${
                           activeGalleryItem ? ` — ${activeGalleryItem.label}` : ""
                         } — Ved Mangukiya`}
@@ -5843,13 +5947,16 @@ export default function App() {
                     <button
                       className="lightbox__nav lightbox__nav--next"
                       type="button"
-                      data-cursor="Next"
-                      aria-label={t("modal.next", lang)}
+                      aria-label={currentGallery && currentGallery.length > 1 ? "Next page" : t("modal.next", lang)}
                       onClick={() => {
                         playSwitch();
-                        setLightboxState((prev) =>
-                          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-                        );
+                        if (currentGallery && currentGallery.length > 1) {
+                          setLightboxSubIdx((si) => (si + 1) % currentGallery.length);
+                        } else {
+                          setLightboxState((prev) =>
+                            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                          );
+                        }
                       }}
                     >
                       <ActionIcon name="chevronRight" size={20} />
@@ -5903,7 +6010,7 @@ export default function App() {
                             setShowCaseStudy((v) => !v);
                           }}
                         >
-                          <span>{showCaseStudy ? "Hide Specs" : "Case Study & Specs"}</span>
+                          <span>{showCaseStudy ? "Hide Details" : "Design Details"}</span>
                         </button>
                       ) : null}
                       {lightboxState?.type !== "posts" ? (
@@ -5914,7 +6021,6 @@ export default function App() {
                           rel="noopener"
                         >
                           <span>{t("modal.openLive", lang)}</span>
-                          <ActionIcon name="arrow" size={14} />
                         </a>
                       ) : null}
                       <button
@@ -5923,7 +6029,7 @@ export default function App() {
                         id="lightbox-link"
                         onClick={openFullResZoom}
                       >
-                        <span id="lightbox-link-label">Inspect Full-Res</span>
+                        <span id="lightbox-link-label">Zoom Full Quality</span>
                         <ActionIcon name="expand" size={14} />
                       </button>
                     </div>
@@ -5997,10 +6103,10 @@ export default function App() {
           >
             <div className="zoom-viewer__bar">
               <div className="zoom-viewer__title">
-                <span className="mono zoom-viewer__tag">FULL-RES INSPECTOR</span>
+                <span className="mono zoom-viewer__tag">FULL QUALITY VIEW</span>
                 <strong>
                   {currentLightboxItem.title[lang] || currentLightboxItem.title.en}
-                  {activeGalleryItem ? ` · ${activeGalleryItem.label}` : ""}
+                  {activeGalleryItem ? ` — ${activeGalleryItem.label}` : ""}
                 </strong>
               </div>
               <div className="zoom-viewer__controls">
@@ -6015,7 +6121,7 @@ export default function App() {
                       if (lvl <= 1) setZoomPan({ x: 0, y: 0 });
                     }}
                   >
-                    {lvl === 1 ? "Fit 1×" : `${lvl}×`}
+                    {lvl === 1 ? "Fit Screen" : `${lvl}×`}
                   </button>
                 ))}
                 {currentGallery && currentGallery.length > 1 ? (
@@ -6053,7 +6159,7 @@ export default function App() {
                     setFullResZoom(false);
                   }}
                 >
-                  <span>Back to Lightbox</span>
+                  <span>Back to Preview</span>
                   <ActionIcon name="x" size={15} />
                 </button>
               </div>
@@ -6103,8 +6209,9 @@ export default function App() {
               }}
             >
               <img
-                src={asset(activeLightboxSrc)}
+                src={masterAsset(activeLightboxSrc)}
                 alt={`${currentLightboxItem.title[lang]} full-resolution view`}
+                decoding="async"
                 draggable={false}
                 style={{
                   transform: `translate3d(${zoomPan.x}px, ${zoomPan.y}px, 0) scale(${zoomScale})`,
@@ -6113,7 +6220,7 @@ export default function App() {
             </div>
 
             <div className="zoom-viewer__foot mono">
-              <span>Scroll or double-tap to zoom · Drag to pan · Esc returns to portfolio</span>
+              <span>Scroll or double-tap to zoom · Drag to pan · Esc closes zoom</span>
             </div>
           </motion.div>
         ) : null}
@@ -6129,7 +6236,7 @@ export default function App() {
 }
 ```
 
-### File: `src/styles/main.css` (6896 lines, 133.5 KB)
+### File: `src/styles/main.css` (6934 lines, 134.3 KB)
 ```css
 /* ============================================================
    TOKENS
@@ -10861,19 +10968,16 @@ body {
 
 .lightbox__panel--card .lightbox__stage {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 240px;
-  padding: 14px 58px;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at center, #ffffff 0%, #f4ecdc 100%);
+  flex: 1 1 0%;
+  min-height: 200px;
+  padding: 10px 52px;
+  display: block;
+  background: #f1f5f9;
   overflow: hidden;
 }
 
 .lb-prog {
   position: relative;
-  display: grid;
-  place-items: center;
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -10882,19 +10986,22 @@ body {
 
 .lb-prog__thumb,
 .lb-prog__full {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
+  margin: auto;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 16px 38px -14px rgba(28, 25, 23, 0.28);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.25);
+  image-rendering: auto;
 }
 
 .lb-prog__thumb {
-  filter: blur(4px);
-  transform: scale(0.99);
+  filter: none;
+  transform: none;
 }
 
 .lb-prog__hint {
@@ -10949,10 +11056,48 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
-  padding: 14px 18px 18px;
+  gap: 8px 16px;
+  padding: 10px 16px 12px;
   border-top: 1px solid var(--line);
-  background: #fffdf8;
+  background: #f8fafc;
+}
+
+.lightbox__design-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.lightbox__design-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-height: 820px) {
+  .modal-overlay .lightbox__panel--card {
+    width: min(97vw, 1220px);
+    height: min(95dvh, 780px);
+    max-height: 95dvh;
+  }
+  .lightbox__panel--card .lightbox__bar {
+    padding: 8px 14px;
+  }
+  .lightbox__panel--card .lightbox__stage {
+    padding: 8px 48px;
+  }
+  .lightbox__panel--card .lightbox__desc {
+    display: none;
+  }
 }
 
 .lightbox__panel--card .lightbox__meta h3 {

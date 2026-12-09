@@ -8,6 +8,51 @@
 const BASE = import.meta.env.BASE_URL;
 export const asset = (path) => `${BASE}${path.replace(/^\/+/, "")}`;
 
+const MASTER_PNGS = new Set([
+  "aura-campaign",
+  "aurex-brochure",
+  "aurex-brochure-p1",
+  "aurex-brochure-p2",
+  "aurex-brochure-p3",
+  "aurex-brochure-p4",
+  "aurex-brochure-p5",
+  "aurex-brochure-p6",
+  "certificate-design",
+  "marketing-poster",
+  "monolith-3d-poster",
+  "nexa-brochure",
+  "nexa-brochure-p1",
+  "nexa-brochure-p2",
+  "nexa-brochure-p3",
+  "nexa-brochure-p4",
+  "solea-editorial",
+  "solea-editorial-p2",
+  "solea-editorial-p3",
+  "swiss-poster",
+  "terra-packaging",
+  "vastu-brochure",
+  "vastu-brochure-p1",
+  "vastu-brochure-p2",
+  "vastu-brochure-p3",
+  "vastu-brochure-p4",
+  "veriflow-carousel",
+  "veriflow-s1",
+  "veriflow-s2",
+  "veriflow-s3",
+  "veriflow-s4",
+  "veriflow-s5",
+]);
+
+/** Resolves lightweight preview WebP paths to uncompressed lossless PNG masters on click/zoom. */
+export function masterAsset(path = "") {
+  const clean = path.replace(/^\/+/, "");
+  const m = clean.match(/^portfolio\/posts\/([^/]+)\.webp$/);
+  if (m && MASTER_PNGS.has(m[1])) {
+    return asset(`portfolio/masters/${m[1]}.png`);
+  }
+  return asset(clean);
+}
+
 export const profile = {
   name: "Ved Mangukiya",
   firstName: "Ved",
