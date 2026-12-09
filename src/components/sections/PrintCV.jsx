@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   aiIdes,
   aiTools,
@@ -22,25 +21,16 @@ import { VedSignature } from "../brand/VedSignature";
 
 const cleanUrl = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-export function PrintCV({ lang = "en" }) {
-  const [contribData, setContribData] = useState(contribSnapshot);
+/** Resolve one or more official brand marks for a print list item. */
+const logoFiles = (item = {}) => {
+  if (Array.isArray(item.dual) && item.dual.length) return item.dual;
+  if (item.file) return [item.file];
+  if (item.slug) return [`${item.slug}.svg`];
+  return [];
+};
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}`, {
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.total && Array.isArray(data?.contributions)) {
-          setContribData(data);
-        }
-      })
-      .catch(() => {
-        // Fallback silently to bundled snapshot for offline print safety
-      });
-    return () => controller.abort();
-  }, []);
+export function PrintCV({ lang = "en" }) {
+  const contribData = contribSnapshot;
 
   const totalCommits = Object.values(contribData?.total || {}).reduce(
     (sum, n) => sum + Number(n || 0),
@@ -86,6 +76,9 @@ export function PrintCV({ lang = "en" }) {
       label: isGu ? "GitHub રિપો · કમિટ્સ" : "GitHub Repos · Commits",
     },
   ];
+
+  const codePosts = posts.filter((p) => p.codeBuilt);
+  const clientPosts = posts.filter((p) => !p.codeBuilt);
 
   return (
     <div id="print-cv" className="print-cv" aria-hidden="true">
@@ -215,7 +208,17 @@ export function PrintCV({ lang = "en" }) {
               <ul className="p-ailist">
                 {mergedStack.map((item) => (
                   <li key={item.name}>
-                    {item.logo ? <img src={asset(item.logo)} alt="" /> : null}
+                    {logoFiles(item).map((file) => (
+                      <img
+                        key={file}
+                        src={asset(`logos/${file}`)}
+                        alt=""
+                        width="10"
+                        height="10"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    ))}
                     <span>{item.name}</span>
                   </li>
                 ))}
@@ -313,10 +316,11 @@ export function PrintCV({ lang = "en" }) {
 
         <section className="p-sec">
           <h3 className="p-h3">
-            {t("nav.posts", lang)} <span>{String(posts.length).padStart(2, "0")}</span>
+            {isGu ? "ક્લાયન્ટ પોસ્ટ્સ અને સર્ટિફિકેટ" : "Client Posts & Certificate"}{" "}
+            <span>{String(clientPosts.length).padStart(2, "0")}</span>
           </h3>
           <div className="p-postgrid">
-            {posts.map((p) => {
+            {clientPosts.map((p) => {
               const title = p.title?.[lang] || p.title?.en;
               const category = p.category?.[lang] || p.category?.en;
               return (
@@ -332,9 +336,11 @@ export function PrintCV({ lang = "en" }) {
                   <figcaption>
                     <strong>{title}</strong>
                     <span>{category}</span>
-                    <a href={driveView(p.driveId)}>
-                      {isGu ? "Drive માં જુઓ" : "View in Drive"}
-                    </a>
+                    {p.driveId ? (
+                      <a href={driveView(p.driveId)}>
+                        {isGu ? "Drive માં જુઓ" : "View in Drive"}
+                      </a>
+                    ) : null}
                   </figcaption>
                 </figure>
               );
@@ -355,6 +361,191 @@ export function PrintCV({ lang = "en" }) {
           </span>
         </footer>
       </article>
+
+      {/* ==================== PAGE 3 : MULTI-PAGE INDUSTRY BROCHURES (6P + 4P + 4P) ==================== */}
+      {codePosts.length > 0 ? (
+        <article className="p-page p-page--three">
+          <header className="p-pagehead">
+            <div>
+              <p className="p-kicker">
+                {isGu
+                  ? "02 / મલ્ટિ-પેજ A4 કોર્પોરેટ બ્રોશર્સ · સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ્સ"
+                  : "02 / MULTI-PAGE A4 BROCHURE SYSTEMS · SELF-INITIATED CONCEPTS"}
+              </p>
+              <h2>
+                {isGu
+                  ? "ફાર્મા (6p), આર્કિટેક્ચર (4p) અને IT કોર્પોરેટ (4p) બ્રોશર્સ"
+                  : "Pharma (6p), Architecture (4p) & IT Corporate (4p) Brochures"}
+              </h2>
+            </div>
+            <p>
+              Complete Multi-Page Publications (Cover, About, Operations &amp; Contact)
+              <br />
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+          </header>
+
+          {["aurex-brochure", "vastu-brochure", "nexa-brochure"]
+            .map((id) => codePosts.find((p) => p.id === id))
+            .filter(Boolean)
+            .map((bro) => {
+              const cs = bro.caseStudy;
+              const pages = bro.gallery.slice(1);
+              return (
+                <section key={bro.id} className="p-cs-block p-cs-block--brochure">
+                  <div className="p-cs-split p-cs-split--bro">
+                    <img
+                      className="print-portfolio-img p-cs-heroimg p-cs-heroimg--bro"
+                      src={asset(bro.image)}
+                      alt={bro.title.en}
+                      loading="eager"
+                    />
+                    <div className="p-cs-info">
+                      <span className="p-cs-tag">{bro.projectType.en} · {bro.badge.en}</span>
+                      <h3>{bro.title[lang] || bro.title.en}</h3>
+                      <p>{cs.concept}</p>
+                      <p className="p-cs-meta"><strong>Fonts:</strong> {cs.typography}</p>
+                      <div className="p-cs-swatches">
+                        {cs.palette.map((c) => (
+                          <span key={c.hex} className="p-cs-chip">
+                            <i style={{ background: c.hex }} />
+                            {c.hex}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className={pages.length === 6 ? "p-strip-6" : "p-strip-4"}>
+                    {pages.map((g) => (
+                      <figure key={g.image} className="p-mini p-mini--bro">
+                        <img className="print-portfolio-img" src={asset(g.image)} alt={g.label} loading="eager" />
+                        <figcaption>{g.label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+
+          <footer className="p-foot">
+            <span className="p-foot__sig">
+              <VedSignature compact />
+              <span>All 14 A4 brochure pages coded deterministically in HTML/CSS/SVG + 4K stock photo compositing</span>
+            </span>
+            <span>{profile.name} · Page 3 of 4</span>
+          </footer>
+        </article>
+      ) : null}
+
+      {/* ==================== PAGE 4 : CAROUSEL, PACKAGING, EDITORIAL & POSTERS ==================== */}
+      {codePosts.length > 0 ? (
+        <article className="p-page p-page--four">
+          <header className="p-pagehead">
+            <div>
+              <p className="p-kicker">03 / CAROUSELS, PACKAGING &amp; ART DIRECTION · SELF-INITIATED CONCEPTS</p>
+              <h2>
+                {isGu
+                  ? "5-સ્લાઇડ કેરોસેલ, પેકેજિંગ, એડિટોરિયલ અને 3D પોસ્ટર્સ"
+                  : "5-Slide Carousel, Front/Back Packaging, Editorial & Posters"}
+              </h2>
+            </div>
+            <p>
+              Distinct Typography, HEX Tokens &amp; Grid Rationale
+              <br />
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+          </header>
+
+          {(() => {
+            const vf = codePosts.find((p) => p.id === "veriflow-carousel");
+            if (!vf) return null;
+            const cs = vf.caseStudy;
+            return (
+              <section className="p-cs-block p-cs-block--tight">
+                <div className="p-cs-rowhead">
+                  <div>
+                    <span className="p-cs-tag">{vf.projectType.en} · {vf.badge.en}</span>
+                    <h3>{vf.title[lang] || vf.title.en}</h3>
+                  </div>
+                  <div className="p-cs-swatches">
+                    {cs.palette.map((c) => (
+                      <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
+                    ))}
+                  </div>
+                </div>
+                <p className="p-cs-line"><strong>Type &amp; Grid:</strong> {cs.typography} — {cs.concept}</p>
+                <div className="p-strip-5">
+                  {vf.gallery.map((g) => (
+                    <figure key={g.image} className="p-mini p-mini--sq">
+                      <img className="print-portfolio-img" src={asset(g.image)} alt={g.label} loading="eager" />
+                      <figcaption>{g.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
+
+          {(() => {
+            const terra = codePosts.find((p) => p.id === "terra-packaging");
+            if (!terra) return null;
+            const cs = terra.caseStudy;
+            return (
+              <section className="p-cs-block p-cs-block--tight">
+                <div className="p-cs-split p-cs-split--compact">
+                  <img className="print-portfolio-img p-cs-heroimg p-cs-heroimg--xs" src={asset(terra.image)} alt={terra.title.en} loading="eager" />
+                  <div className="p-cs-info">
+                    <span className="p-cs-tag">{terra.projectType.en} · {terra.badge.en}</span>
+                    <h3>{terra.title[lang] || terra.title.en}</h3>
+                    <p>{cs.concept}</p>
+                    <p className="p-cs-meta"><strong>Fonts:</strong> {cs.typography}</p>
+                    <div className="p-cs-swatches">
+                      {cs.palette.map((c) => (
+                        <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
+
+          <div className="p-casegrid p-casegrid--compact">
+            {["solea-editorial", "swiss-poster", "aura-campaign", "monolith-3d-poster"]
+              .map((id) => codePosts.find((p) => p.id === id))
+              .filter(Boolean)
+              .map((p) => {
+                const cs = p.caseStudy;
+                return (
+                  <figure key={p.id} className="p-casecard p-casecard--compact">
+                    <div className="p-casecard__frame">
+                      <img className="print-portfolio-img" src={asset(p.thumb || p.image)} alt={p.title.en} loading="eager" />
+                    </div>
+                    <figcaption>
+                      <span className="p-cs-tag">{p.projectType.en} · {p.badge.en}</span>
+                      <strong>{p.title[lang] || p.title.en}</strong>
+                      <p>{cs.concept}</p>
+                      <div className="p-cs-meta"><strong>Type:</strong> {cs.typography}</div>
+                      <div className="p-cs-swatches">
+                        {cs.palette.map((c) => (
+                          <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
+                        ))}
+                      </div>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+          </div>
+
+          <footer className="p-foot">
+            <span className="p-foot__sig">
+              <VedSignature compact />
+              <span>Interactive multi-page brochures, 3-look lookbook &amp; full case studies available on the portfolio website</span>
+            </span>
+            <span>{profile.name} · Page 4 of 4</span>
+          </footer>
+        </article>
+      ) : null}
     </div>
   );
 }

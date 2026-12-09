@@ -12,10 +12,8 @@ import {
 import { t } from "../../i18n";
 import { usePerformanceTier } from "../../hooks/usePerformanceTier";
 import { ActionIcon } from "../icons/TechIcons";
-import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
-import { CinemaShutter, ScrollChapterHeader } from "../motion/ScrollStack";
-import { HandDoodle } from "../motion/HandDoodle";
-import { playCarouselSnap, playHover, playModalOpen, playSwitch, playVideoStart } from "../../utils/feedbackEngine";
+import { ScrollChapterHeader } from "../motion/ScrollStack";
+import { playCarouselSnap, playHover, playModalOpen, playSwitch } from "../../utils/feedbackEngine";
 
 function getVideoUrl(driveId) {
   const base = driveEmbed(driveId);
@@ -94,6 +92,15 @@ function SmartImage({
   );
 }
 
+const POST_FILTERS = [
+  { id: "all", label: { en: "All", gu: "બધા" } },
+  { id: "brochures", label: { en: "Brochures (4–6p)", gu: "બ્રોશર (4–6p)" } },
+  { id: "carousels", label: { en: "Carousels & Lookbooks", gu: "કેરોસેલ" } },
+  { id: "posters", label: { en: "Posters & Campaigns", gu: "પોસ્ટર્સ અને એડ્સ" } },
+  { id: "branding", label: { en: "Brand & Packaging", gu: "બ્રાન્ડ અને પેકેજિંગ" } },
+  { id: "client", label: { en: "Client Work", gu: "ક્લાયન્ટ કામ" } },
+];
+
 export function WorkShowcase({
   lang,
   activeTab,
@@ -104,6 +111,7 @@ export function WorkShowcase({
   setActivePlayingId,
 }) {
   const { isTouch, isMobile } = usePerformanceTier();
+  const [postFilter, setPostFilter] = useState("all");
   const [activeVideoDot, setActiveVideoDot] = useState(0);
   const [activePostDot, setActivePostDot] = useState(0);
   const [loadedVideoId, setLoadedVideoId] = useState(null);
@@ -168,19 +176,9 @@ export function WorkShowcase({
   };
 
   const startVideo = (id) => {
-    // On mobile/touch devices, open the sleek bounded Cinema Modal directly (1 tap, zero inline scroll trapping)
-    if (isTouch || isMobile) {
-      playModalOpen();
-      onOpenCinema(id);
-      return;
-    }
-    playVideoStart();
-    window.clearTimeout(frameTimerRef.current);
-    setActivePlayingId(id);
-    setLoadedVideoId(null);
-    frameTimerRef.current = window.setTimeout(() => {
-      setLoadedVideoId((curr) => (curr === null ? id : curr));
-    }, 1500);
+    // Open the spacious unobstructed Cinema Modal on all viewports (avoids cramped card iframes)
+    playModalOpen();
+    onOpenCinema(id);
   };
 
   const stopInlineVideo = () => {
@@ -196,44 +194,15 @@ export function WorkShowcase({
           eyebrow={t("work.eyebrow", lang)}
           title={t("work.title", lang)}
           sub={t("work.sub", lang)}
-          titleExtra={<HandDoodle variant="wave" color="var(--accent)" className="work-title-wave" />}
         />
 
         <div className="work-controls-row">
-          <LiquidGlassSurface
-            variant="pill"
-            iframeSafe
-            className="tabs glass-surface"
+          <div
+            className="tabs"
             role="tablist"
             aria-label="Portfolio sections"
             data-active={activeTab}
           >
-            <button
-              className={`tab ${activeTab === "videos" ? "is-active" : ""}`}
-              id="tab-videos"
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "videos"}
-              aria-controls="panel-videos"
-              onClick={() => {
-                if (activeTab !== "videos") {
-                  playSwitch();
-                  onTabChange("videos");
-                }
-              }}
-            >
-              {activeTab === "videos" ? (
-                <motion.span
-                  layoutId="work-tab-pill"
-                  className="tabs__pill tabs__pill--motion"
-                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  aria-hidden="true"
-                />
-              ) : null}
-              <ActionIcon name="clapperboard" size={16} />
-              <span>{t("work.tabVideos", lang)}</span>
-              <span className="tab__count">{videos.length}</span>
-            </button>
             <button
               className={`tab ${activeTab === "posts" ? "is-active" : ""}`}
               id="tab-posts"
@@ -241,7 +210,6 @@ export function WorkShowcase({
               role="tab"
               aria-selected={activeTab === "posts"}
               aria-controls="panel-posts"
-              tabIndex={activeTab === "posts" ? 0 : -1}
               onClick={() => {
                 if (activeTab !== "posts") {
                   playSwitch();
@@ -261,7 +229,34 @@ export function WorkShowcase({
               <span>{t("work.tabPosts", lang)}</span>
               <span className="tab__count">{posts.length}</span>
             </button>
-          </LiquidGlassSurface>
+            <button
+              className={`tab ${activeTab === "videos" ? "is-active" : ""}`}
+              id="tab-videos"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "videos"}
+              aria-controls="panel-videos"
+              tabIndex={activeTab === "videos" ? 0 : -1}
+              onClick={() => {
+                if (activeTab !== "videos") {
+                  playSwitch();
+                  onTabChange("videos");
+                }
+              }}
+            >
+              {activeTab === "videos" ? (
+                <motion.span
+                  layoutId="work-tab-pill"
+                  className="tabs__pill tabs__pill--motion"
+                  transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  aria-hidden="true"
+                />
+              ) : null}
+              <ActionIcon name="clapperboard" size={16} />
+              <span>{t("work.tabVideos", lang)}</span>
+              <span className="tab__count">{videos.length}</span>
+            </button>
+          </div>
 
           <div className={`rail-arrows ${activeTab === "posts" ? "rail-arrows--mobile-only" : ""}`} aria-label="Scroll items">
             <button
@@ -282,7 +277,6 @@ export function WorkShowcase({
             </button>
             <a className="text-link rail-drive" href={links.drive} target="_blank" rel="noopener">
               <span>{t("work.openDrive", lang)}</span>
-              <ActionIcon name="arrow" size={14} />
             </a>
           </div>
         </div>
@@ -295,26 +289,20 @@ export function WorkShowcase({
               id="panel-videos"
               role="tabpanel"
               aria-labelledby="tab-videos"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="rail-filmhead">
                 <div className="rail-sprockets" aria-hidden="true" />
                 <div className="rail-filmhead__meta">
                   <span className="mono rail-reel-counter">
-                    REEL 0{activeVideoDot + 1} / 0{videos.length} · 60FPS
+                    REEL 0{activeVideoDot + 1} / 0{videos.length} — 60FPS
                   </span>
-                  <HandDoodle
-                    variant="arrow"
-                    label={
-                      lang === "gu"
-                        ? "રિયલ ક્લાયન્ટ એડિટ્સ — ચલાવવા ટેપ કરો"
-                        : "real client cuts · 60fps"
-                    }
-                    className="rail-filmhead__doodle"
-                  />
+                  <span className="mono rail-reel-sub">
+                    {lang === "gu" ? "ક્લાયન્ટ પ્રોડક્શન રીલ્સ" : "Client production reels"}
+                  </span>
                 </div>
               </div>
 
@@ -331,19 +319,12 @@ export function WorkShowcase({
                   const isActiveRail = index === activeVideoDot;
 
                   return (
-                    <motion.article
+                    <article
                       key={video.id}
-                      className={`video-card lg-surface lg-surface--card ${isActiveRail ? "is-focused" : ""}`}
+                      className={`video-card ${isActiveRail ? "is-focused" : ""}`}
                       data-id={video.id}
-                      whileTap={{ scale: 0.985 }}
                     >
-                      <CinemaShutter
-                        className="video-media"
-                        radius={14}
-                        initialInset="4%"
-                        initialOpacity={0.85}
-                        viewportAmount={0.04}
-                      >
+                      <div className="video-media">
                         <div
                           className={`video-player-box ${isLoaded ? "is-frame-ready" : ""}`}
                           data-player={video.id}
@@ -417,13 +398,13 @@ export function WorkShowcase({
                             <div className="player-loading">{t("load.video", lang)}</div>
                           ) : null}
                         </div>
-                      </CinemaShutter>
+                      </div>
 
                       <div className="video-body">
                         <div className="video-meta-row">
                           <span className="video-cat">{video.category[lang] || video.category.en}</span>
                           <span className="video-duration-pill">
-                            {video.duration} · {video.fps}fps
+                            {video.duration}, {video.fps}fps
                           </span>
                         </div>
                         <h3 className="video-title">{title}</h3>
@@ -454,11 +435,10 @@ export function WorkShowcase({
                             aria-label={`${t("work.openDrive", lang)} — ${title}`}
                           >
                             <span>{t("work.openDrive", lang)}</span>
-                            <ActionIcon name="arrow" size={13} />
                           </a>
                         </div>
                       </div>
-                    </motion.article>
+                    </article>
                   );
                 })}
               </div>
@@ -498,66 +478,96 @@ export function WorkShowcase({
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
+              <div className="post-filters" role="group" aria-label="Filter designs by category">
+                {POST_FILTERS.map((f) => {
+                  const count =
+                    f.id === "all"
+                      ? posts.length
+                      : posts.filter((p) => p.filterGroup === f.id).length;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      className={`post-filter-pill ${postFilter === f.id ? "is-active" : ""}`}
+                      aria-pressed={postFilter === f.id}
+                      onClick={() => {
+                        playSwitch();
+                        setPostFilter(f.id);
+                        setActivePostDot(0);
+                      }}
+                    >
+                      <span>{f.label[lang] || f.label.en}</span>
+                      <span className="post-filter-pill__count">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div
                 className="post-grid post-grid--rail"
                 id="post-grid"
                 ref={postGridRef}
-                onScroll={() => handleRailScroll(postGridRef, posts.length, setActivePostDot)}
+                onScroll={() => {
+                  const filtered =
+                    postFilter === "all"
+                      ? posts
+                      : posts.filter((p) => p.filterGroup === postFilter);
+                  handleRailScroll(postGridRef, filtered.length, setActivePostDot);
+                }}
               >
-                {posts.map((post, index) => {
+                {(postFilter === "all"
+                  ? posts
+                  : posts.filter((p) => p.filterGroup === postFilter)
+                ).map((post, index) => {
+                  const realIndex = posts.indexOf(post);
                   const title = post.title[lang] || post.title.en;
                   const isLandscape = post.ratio === "landscape";
                   return (
-                    <motion.article
-                      key={post.id}
-                      className={`post-card lg-surface lg-surface--card ${index % 3 === 1 ? "post-card--center" : ""}`.trim()}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.08 }}
-                      transition={{
-                        duration: 0.38,
-                        delay: (index % 3) * 0.05,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
+                    <article key={post.id} className="post-card">
                       <button
                         className={`post-card__media ${post.fit === "contain" ? "is-contain" : ""}`}
                         type="button"
-                        data-cursor="Zoom"
+                        data-cursor="Inspect"
                         aria-label={`${t("work.tapPost", lang)} — ${title}`}
                         onPointerEnter={playHover}
                         onClick={() => {
                           playModalOpen();
-                          onOpenPost(index);
+                          onOpenPost(realIndex);
                         }}
                       >
                         <SmartImage
                           src={asset(post.thumb)}
-                          srcSet={`${asset(post.thumb)} 600w, ${asset(post.image)} 1200w`}
-                          sizes="(min-width: 900px) 30vw, 66vw"
                           driveId={post.driveId}
                           driveSize={600}
                           width={600}
                           height={isLandscape ? 424 : 600}
+                          priority={index < 4}
                           alt={post.title.en}
                         />
+                        {post.badge ? (
+                          <span className="post-card__badge">{post.badge[lang] || post.badge.en}</span>
+                        ) : null}
                         <span className="post-card__zoom" aria-hidden="true">
                           <ActionIcon name="expand" size={14} />
                         </span>
                       </button>
                       <div className="post-card__body">
-                        <span className="post-card__cat">{post.category[lang] || post.category.en}</span>
+                        <span className="post-card__cat">
+                          {post.category[lang] || post.category.en}
+                        </span>
                         <h3 className="post-card__title">{title}</h3>
                       </div>
-                    </motion.article>
+                    </article>
                   );
                 })}
               </div>
 
               <div className="video-carousel-meta video-carousel-meta--mobile-only" aria-hidden="true">
                 <div className="video-dots">
-                  {posts.map((p, i) => (
+                  {(postFilter === "all"
+                    ? posts
+                    : posts.filter((p) => p.filterGroup === postFilter)
+                  ).map((p, i) => (
                     <span key={p.id} className={i === activePostDot ? "is-on" : ""} />
                   ))}
                 </div>

@@ -4,7 +4,6 @@ import githubContribSnapshot from "../../config/githubContribSnapshot.json";
 import { githubRepoCount, githubRepos, githubUsername, links } from "../../config/portfolioData";
 import { t } from "../../i18n";
 import { ActionIcon } from "../icons/TechIcons";
-import { LiquidGlassSurface } from "../glass/LiquidGlassSurface";
 import { playHeatmapTone, playHover, playSwitch, playTap } from "../../utils/feedbackEngine";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -193,24 +192,18 @@ export function GithubShowcase({ lang }) {
   return (
     <div className="gh-showcase" id="github-showcase">
       <div ref={cardRef}>
-        <LiquidGlassSurface
-          variant="card"
-          radius={22}
-          className={`gh-card glass-surface ${animated ? "is-animated" : ""}`}
-        >
-          <span className="card-reg-marks" aria-hidden="true" />
+        <div className={`gh-panel ${animated ? "is-animated" : ""}`}>
           <div className="gh-card__head">
             <div className="gh-card__titleblock">
               <div className="gh-card__eyebrow-row">
                 <span className="mono gh-card__kicker">{t("projects.gh.eyebrow", lang)}</span>
-                <span className="plate-tag mono">PLATE 03 · GIT LOG</span>
               </div>
               <h3>{t("projects.gh.title", lang)}</h3>
             </div>
             <div className="gh-card__stats">
               <div className="gh-stat">
                 <strong id="gh-total-count">{animated ? displayTotal : total}</strong>
-                <span>{yearFilter === "all" ? "contributions · 2024–2026" : `contributions · ${yearFilter}`}</span>
+                <span>{yearFilter === "all" ? "contributions (2024–2026)" : `contributions (${yearFilter})`}</span>
               </div>
               <div className="gh-stat">
                 <strong id="gh-repo-count">{githubRepoCount}</strong>
@@ -225,8 +218,8 @@ export function GithubShowcase({ lang }) {
                 onClick={playTap}
                 onPointerEnter={() => playHeatmapTone(3)}
               >
+                <ActionIcon name="github" size={14} />
                 <span>{t("projects.gh.viewProfile", lang)}</span>
-                <ActionIcon name="arrow" size={14} />
               </a>
             </div>
           </div>
@@ -366,61 +359,53 @@ export function GithubShowcase({ lang }) {
               </span>
             </div>
           </div>
-        </LiquidGlassSurface>
+        </div>
       </div>
 
-      {/* Exact Symmetric 2x2 Flagship Repository Grid */}
+      {/* 2x2 Architectural Repository Index */}
       <div className="repo-grid" id="gh-repos">
-        {githubRepos.map((repo, idx) => (
-          <motion.div
-            key={repo.name}
-            initial={{ opacity: 0, x: idx % 2 === 0 ? -16 : 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ type: "spring", stiffness: 210, damping: 24, delay: (idx % 2) * 0.06 }}
-          >
-            <LiquidGlassSurface as="article" variant="card" radius={20} className="repo-card glass-surface">
-              <div className="repo-card__top">
-                <span className="repo-card__name">{repo.name}</span>
-                <span className="repo-card__lang" style={{ "--lang": repo.langColor }}>
-                  <i />
-                  {repo.language}
-                </span>
-              </div>
-              <p className="repo-card__desc">{repo.description[lang] || repo.description.en}</p>
-              <div className="repo-card__foot">
-                <div className="repo-card__links">
+        {githubRepos.map((repo) => (
+          <article key={repo.name} className="repo-card repo-entry">
+            <div className="repo-card__top">
+              <span className="repo-card__name">{repo.name}</span>
+              <span className="repo-card__lang" style={{ "--lang": repo.langColor }}>
+                <i />
+                {repo.language}
+              </span>
+            </div>
+            <p className="repo-card__desc">{repo.description[lang] || repo.description.en}</p>
+            <div className="repo-card__foot">
+              <div className="repo-card__links">
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener"
+                  data-cursor="Repo"
+                  onClick={playTap}
+                  onPointerEnter={() => playHeatmapTone(2)}
+                >
+                  <ActionIcon name="github" size={13} />
+                  <span>{t("projects.gh.code", lang)}</span>
+                </a>
+                {repo.live ? (
                   <a
-                    href={repo.url}
+                    href={repo.live}
                     target="_blank"
                     rel="noopener"
-                    data-cursor="Repo"
+                    data-cursor="Live"
                     onClick={playTap}
-                    onPointerEnter={() => playHeatmapTone(2)}
+                    onPointerEnter={playHover}
                   >
-                    <span>{t("projects.gh.code", lang)}</span>
-                    <ActionIcon name="arrow" size={13} />
+                    <ActionIcon name="external" size={13} />
+                    <span>{t("projects.gh.live", lang)}</span>
                   </a>
-                  {repo.live ? (
-                    <a
-                      href={repo.live}
-                      target="_blank"
-                      rel="noopener"
-                      data-cursor="Live"
-                      onClick={playTap}
-                      onPointerEnter={playHover}
-                    >
-                      <span>{t("projects.gh.live", lang)}</span>
-                      <ActionIcon name="external" size={13} />
-                    </a>
-                  ) : null}
-                </div>
-                {repo.tag ? (
-                  <span className="repo-card__tag mono">{repo.tag[lang] || repo.tag.en}</span>
                 ) : null}
               </div>
-            </LiquidGlassSurface>
-          </motion.div>
+              {repo.tag ? (
+                <span className="repo-card__tag mono">{repo.tag[lang] || repo.tag.en}</span>
+              ) : null}
+            </div>
+          </article>
         ))}
       </div>
     </div>

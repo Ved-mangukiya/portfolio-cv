@@ -27,16 +27,10 @@ import {
 import { t } from "./i18n";
 import { usePerformanceTier } from "./hooks/usePerformanceTier";
 import { ActionIcon, BrandLogo } from "./components/icons/TechIcons";
-import { LiquidGlassSurface } from "./components/glass/LiquidGlassSurface";
-import { GlassCursor } from "./components/glass/GlassCursor";
-import { LiquidChromeLogo } from "./components/brand/LiquidChromeLogo";
 import { VedSignature } from "./components/brand/VedSignature";
-import { HandDoodle } from "./components/motion/HandDoodle";
 import { ScrollRuler } from "./components/motion/ScrollRuler";
 import {
-  initScrollSoundEngine,
-  isSfxEnabled,
-  playChapterTick,
+  primeAudioOnGesture,
   playHover,
   playModalClose,
   playModalOpen,
@@ -44,48 +38,26 @@ import {
   playSuccess,
   playSwitch,
   playTap,
-  primeAudioOnGesture,
+  initScrollSoundEngine,
+  isSfxEnabled,
   setSfxEnabled,
   subscribeSfx,
 } from "./utils/feedbackEngine";
 import {
-  CinemaShutter,
   MagneticWrap,
+  ScrambleDecodeText,
   ScrollChapterHeader,
   ScrollInkRule,
-  ScrollInkText,
-  ScrollStackDeck,
-  ScrollStackItem,
-  ScrollStamp,
   ScrollTiltStage,
-  VelocityTicker,
 } from "./components/motion/ScrollStack";
 import { WorkShowcase } from "./components/sections/WorkShowcase";
 
 const GithubShowcase = lazy(() =>
   import("./components/sections/GithubShowcase").then((m) => ({ default: m.GithubShowcase }))
 );
+// Mounted only for printing so the hidden CV's ~40 images never load on a normal visit.
 const loadPrintCV = () => import("./components/sections/PrintCV").then((m) => ({ default: m.PrintCV || m.default }));
 const PrintCV = lazy(loadPrintCV);
-
-function formatSuratClock() {
-  try {
-    return new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    })
-      .format(new Date())
-      .toUpperCase();
-  } catch {
-    return "SURAT IST";
-  }
-}
-
-const ShaderBackdrop = lazy(() =>
-  import("./components/scene/HeroGlassCanvas").then((m) => ({ default: m.ShaderBackdrop }))
-);
 
 function readInitialLang() {
   if (typeof document !== "undefined" && document.documentElement.dataset.lang === "gu") {
@@ -147,67 +119,172 @@ function CountUpMetric({ target, prefix = "", suffix = "" }) {
   );
 }
 
+function ProgressiveLightboxImg({ thumbSrc, fullSrc, alt, onInspect }) {
+  const [fullLoaded, setFullLoaded] = useState(false);
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    setFullLoaded(false);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setFullLoaded(true);
+    }
+  }, [fullSrc]);
+
+  return (
+    <div
+      className={`lb-prog ${fullLoaded ? "is-hd" : "is-loading"}`}
+      onClick={onInspect}
+      role="button"
+      tabIndex={0}
+      aria-label="Inspect full-resolution artwork on site"
+      data-cursor="Zoom"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onInspect?.();
+        }
+      }}
+    >
+      {thumbSrc && thumbSrc !== fullSrc && !fullLoaded ? (
+        <img
+          className="lb-prog__thumb"
+          src={thumbSrc}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+      ) : null}
+      <motion.img
+        ref={imgRef}
+        key={fullSrc}
+        id="lightbox-img"
+        className="lb-prog__full"
+        src={fullSrc}
+        alt={alt}
+        width="1400"
+        height="1400"
+        decoding="async"
+        onLoad={() => setFullLoaded(true)}
+        initial={{ opacity: thumbSrc && thumbSrc !== fullSrc ? 0.01 : 0.4, scale: 0.985 }}
+        animate={{ opacity: fullLoaded || thumbSrc === fullSrc ? 1 : 0.01, scale: 1 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <span className="lb-prog__hint" aria-hidden="true">
+        {fullLoaded ? "HD · Tap to Zoom" : "Loading HD…"}
+      </span>
+    </div>
+  );
+}
+
 const CHAPTERS = [
-  { id: "top", tag: "00 · COVER" },
-  { id: "work", tag: "01 · REELS" },
-  { id: "skills", tag: "02 · CRAFT" },
-  { id: "projects", tag: "03 · BUILDS" },
-  { id: "background", tag: "04 · EDU" },
-  { id: "contact", tag: "05 · CONTACT" },
+  { id: "top", tag: "Overview" },
+  { id: "work", tag: "Selected Work" },
+  { id: "skills", tag: "Capabilities" },
+  { id: "projects", tag: "Builds" },
+  { id: "background", tag: "Background" },
+  { id: "contact", tag: "Contact" },
 ];
+
+/**
+ * Moves focus into an open dialog, keeps Tab inside it, and restores the
+ * trigger when it closes. Works for the cinema, lightbox and zoom overlays.
+ */
+function useDialogFocus(active) {
+  const panelRef = useRef(null);
+
+  useEffect(() => {
+    if (!active) return undefined;
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const previous = document.activeElement;
+    const selector =
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusable = () =>
+      Array.from(panel.querySelectorAll(selector)).filter(
+        (el) => el.getClientRects().length > 0 && !el.closest('[aria-hidden="true"]')
+      );
+
+    const focusTimer = window.setTimeout(() => {
+      const first = focusable()[0];
+      (first || panel).focus({ preventScroll: true });
+    }, 30);
+
+    const onKeyDown = (event) => {
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) {
+        event.preventDefault();
+        panel.focus({ preventScroll: true });
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const current = document.activeElement;
+      if (event.shiftKey && (current === first || current === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    panel.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      panel.removeEventListener("keydown", onKeyDown);
+      if (previous && typeof previous.focus === "function") {
+        previous.focus({ preventScroll: true });
+      }
+    };
+  }, [active]);
+
+  return panelRef;
+}
 
 export default function App() {
   const [lang, setLang] = useState(readInitialLang);
-  const [workTab, setWorkTab] = useState("videos");
+  const [workTab, setWorkTab] = useState("posts");
   const [activePlayingId, setActivePlayingId] = useState(null);
   const [cinemaState, setCinemaState] = useState(null);
   const [lightboxState, setLightboxState] = useState(null);
+  const [lightboxSubIdx, setLightboxSubIdx] = useState(0);
+  const [showCaseStudy, setShowCaseStudy] = useState(false);
+  const [fullResZoom, setFullResZoom] = useState(null);
+  const [zoomScale, setZoomScale] = useState(1.5);
+  const [zoomPan, setZoomPan] = useState({ x: 0, y: 0 });
+  const zoomDragRef = useRef({ active: false, startX: 0, startY: 0, originX: 0, originY: 0 });
   const [toastMsg, setToastMsg] = useState("");
   const [printBusy, setPrintBusy] = useState(false);
-  const [activeChapter, setActiveChapter] = useState("00 · COVER");
+  const [printReady, setPrintReady] = useState(false);
+  const [activeChapter, setActiveChapter] = useState("Overview");
   const [copyFeedback, setCopyFeedback] = useState(false);
-  const [suratClock, setSuratClock] = useState(formatSuratClock);
   const [sfxOn, setSfxOn] = useState(isSfxEnabled);
-  const hasInteractedScrollRef = useRef(false);
 
   const { reduceMotion, isTouch, isMobile } = usePerformanceTier();
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
-  // Scroll-scrubbed GPU compositor transforms (zero layout reads / reflows)
-  const heroCopyY = useTransform(scrollY, [0, 520], [0, -32]);
-  const heroCopyOpacity = useTransform(scrollY, [0, 520], [1, 0.85]);
-  const idCardY = useTransform(scrollY, [0, 520], [0, 18]);
-  const orbOneY = useTransform(scrollYProgress, [0, 1], [0, -110]);
-  const orbTwoY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-
   const siteRef = useRef(null);
   const headerElRef = useRef(null);
-  const aiCmdRef = useRef(null);
   const timelineWrapRef = useRef(null);
   const lenisRef = useRef(null);
   const toastTimerRef = useRef(0);
   const copyTimerRef = useRef(0);
   const dragStartXRef = useRef(null);
   const lastScrollYRef = useRef(0);
+  const zoomCanvasRef = useRef(null);
+  const cinemaPanelRef = useDialogFocus(Boolean(cinemaState));
+  const lightboxPanelRef = useDialogFocus(Boolean(lightboxState));
+  const zoomPanelRef = useDialogFocus(Boolean(fullResZoom));
 
   const { scrollYProgress: beamRaw } = useScroll({
     target: timelineWrapRef,
     offset: ["start 78%", "end 65%"],
   });
   const beamScaleY = useSpring(beamRaw, { stiffness: 180, damping: 28, restDelta: 0.001 });
-
-  const { scrollYProgress: aiSignalRaw } = useScroll({
-    target: aiCmdRef,
-    offset: ["start 88%", "end 45%"],
-  });
-  const aiSignalPath = useSpring(aiSignalRaw, { stiffness: 160, damping: 26, restDelta: 0.001 });
-  const aiStage1Op = useTransform(aiSignalRaw, [0, 0.25], [0.7, 1]);
-  const aiStage1Y = useTransform(aiSignalRaw, [0, 0.25], [10, 0]);
-  const aiStage2Op = useTransform(aiSignalRaw, [0.22, 0.55], [0.7, 1]);
-  const aiStage2Y = useTransform(aiSignalRaw, [0.22, 0.55], [12, 0]);
-  const aiStage3Op = useTransform(aiSignalRaw, [0.5, 0.85], [0.7, 1]);
-  const aiBadgeScale = useTransform(aiSignalRaw, [0.78, 0.92, 1], [1, 1.07, 1]);
 
   const year = new Date().getFullYear();
 
@@ -218,12 +295,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const id = window.setInterval(() => setSuratClock(formatSuratClock()), 30000);
     const unsub = subscribeSfx(setSfxOn);
     const cleanupAudio = primeAudioOnGesture();
     const cleanupScrollSound = initScrollSoundEngine();
     return () => {
-      window.clearInterval(id);
       window.clearTimeout(copyTimerRef.current);
       unsub();
       cleanupAudio();
@@ -249,7 +324,7 @@ export default function App() {
     lastScrollYRef.current = y;
   });
 
-  // Update active timeline chapter indicator cleanly via IntersectionObserver (zero scroll reflows)
+  // Update active section indicator cleanly via IntersectionObserver (zero scroll reflows)
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
     const io = new IntersectionObserver(
@@ -257,16 +332,7 @@ export default function App() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const ch = CHAPTERS.find((c) => c.id === entry.target.id);
-            if (ch) {
-              setActiveChapter((prev) => {
-                if (prev !== ch.tag) {
-                  if (hasInteractedScrollRef.current && window.scrollY > 80) playChapterTick();
-                  hasInteractedScrollRef.current = true;
-                  return ch.tag;
-                }
-                return prev;
-              });
-            }
+            if (ch) setActiveChapter(ch.tag);
           }
         }
       },
@@ -312,7 +378,7 @@ export default function App() {
   }, [reduceMotion, isTouch]);
 
   // Lock body scroll properly on mobile & desktop (matching CSS html.modal-open rule)
-  const isModalOpen = Boolean(cinemaState || lightboxState);
+  const isModalOpen = Boolean(cinemaState || lightboxState || fullResZoom);
   useEffect(() => {
     const root = document.documentElement;
     if (isModalOpen) {
@@ -327,17 +393,21 @@ export default function App() {
     };
   }, [isModalOpen]);
 
-  // Escape & arrow keyboard controls for bounded Lightbox & Cinema overlays
+  // Escape & arrow keyboard controls for bounded Lightbox, Zoom Viewer & Cinema overlays
   useEffect(() => {
-    if (!cinemaState && !lightboxState) return undefined;
+    if (!cinemaState && !lightboxState && !fullResZoom) return undefined;
     const onKey = (e) => {
       if (e.key === "Escape") {
         playModalClose();
+        if (fullResZoom) {
+          setFullResZoom(null);
+          return;
+        }
         setCinemaState(null);
         setLightboxState(null);
         return;
       }
-      if (lightboxState) {
+      if (lightboxState && !fullResZoom) {
         if (e.key === "ArrowLeft") {
           playSwitch();
           setLightboxState((prev) =>
@@ -353,7 +423,26 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cinemaState, lightboxState]);
+  }, [cinemaState, lightboxState, fullResZoom]);
+
+  // React attaches wheel listeners passively at the root, so preventDefault()
+  // inside onWheel is ignored. Bind a native non-passive listener instead.
+  useEffect(() => {
+    if (!fullResZoom) return undefined;
+    const canvas = zoomCanvasRef.current;
+    if (!canvas) return undefined;
+    const onWheel = (event) => {
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 0.25 : -0.25;
+      setZoomScale((prev) => {
+        const next = Math.min(3.5, Math.max(1, Number((prev + delta).toFixed(2))));
+        if (next <= 1) setZoomPan({ x: 0, y: 0 });
+        return next;
+      });
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", onWheel);
+  }, [fullResZoom]);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -374,27 +463,47 @@ export default function App() {
     setPrintBusy(true);
     showToast(t("toast.print", lang));
     setActivePlayingId(null);
+    setPrintReady(true);
 
     await loadPrintCV();
     await new Promise((resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)));
 
-    const imgs = Array.from(document.querySelectorAll("#print-cv img[data-src]"));
+    // The lazy chunk resolves before Suspense commits; poll for its nodes.
+    let imgs = Array.from(document.querySelectorAll("#print-cv img"));
+    for (let attempt = 0; attempt < 60 && imgs.length === 0; attempt += 1) {
+      await new Promise((resolve) => window.requestAnimationFrame(resolve));
+      imgs = Array.from(document.querySelectorAll("#print-cv img"));
+    }
+
     await Promise.all(
-      imgs.map((img) => {
-        img.loading = "eager";
-        if (!img.getAttribute("src")) {
-          img.setAttribute("src", img.getAttribute("data-src") || "");
-        }
-        if (img.complete && img.naturalWidth > 0) {
-          return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-        }
-        return new Promise((resolve) => {
-          const done = () => resolve();
-          img.addEventListener("load", done, { once: true });
-          img.addEventListener("error", done, { once: true });
-        });
-      })
+      imgs.map(
+        (img) =>
+          new Promise((resolve) => {
+            img.loading = "eager";
+            if (img.complete && img.naturalWidth > 0) {
+              resolve();
+              return;
+            }
+            let settled = false;
+            const done = () => {
+              if (settled) return;
+              settled = true;
+              window.clearTimeout(timer);
+              img.removeEventListener("load", done);
+              img.removeEventListener("error", done);
+              resolve();
+            };
+            const timer = window.setTimeout(done, 4000);
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+            if (img.decode) img.decode().then(done).catch(done);
+          })
+      )
     );
+
+    if (document.fonts?.ready) {
+      await document.fonts.ready.catch(() => {});
+    }
 
     const release = () => setPrintBusy(false);
     window.addEventListener("afterprint", release, { once: true });
@@ -427,6 +536,14 @@ export default function App() {
       5: "#contact",
     };
     const onGlobalKey = (e) => {
+      if (isModalOpen) return;
+      // Take over Ctrl/Cmd+P so the prepared print CV is used instead of a
+      // bare browser print of the site.
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key === "p" || e.key === "P")) {
+        e.preventDefault();
+        handlePrintPDF();
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = e.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable) {
@@ -447,7 +564,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onGlobalKey);
     return () => window.removeEventListener("keydown", onGlobalKey);
-  }, [handlePrintPDF, scrollToSection]);
+  }, [handlePrintPDF, scrollToSection, isModalOpen]);
 
   const currentCinemaVideo =
     cinemaState?.isDemo
@@ -462,39 +579,63 @@ export default function App() {
       : videos.find((v) => v.id === cinemaState?.id) || null;
 
   const currentLightboxItem = lightboxState ? lightboxState.items[lightboxState.index] : null;
-  const inkAccents = ["cobalt", "coral", "emerald", "amber", "violet", "teal"];
+  const currentGallery = currentLightboxItem?.gallery || null;
+  const activeGalleryItem = currentGallery ? currentGallery[lightboxSubIdx] || currentGallery[0] : null;
+  const activeLightboxSrc = activeGalleryItem?.image || currentLightboxItem?.image || "";
+  const activeLightboxThumb =
+    (!activeGalleryItem || lightboxSubIdx === 0) && currentLightboxItem?.thumb
+      ? currentLightboxItem.thumb
+      : activeLightboxSrc;
+
+  useEffect(() => {
+    setLightboxSubIdx(0);
+    setShowCaseStudy(false);
+    setFullResZoom(false);
+    setZoomPan({ x: 0, y: 0 });
+  }, [lightboxState?.index, lightboxState?.type]);
+
+  // Background-prefetch neighboring gallery slides & adjacent portfolio items for zero-wait flips
+  useEffect(() => {
+    if (!lightboxState || !currentLightboxItem) return;
+    const targets = [];
+    if (currentGallery?.length) {
+      const nextSub = currentGallery[(lightboxSubIdx + 1) % currentGallery.length]?.image;
+      const prevSub = currentGallery[(lightboxSubIdx - 1 + currentGallery.length) % currentGallery.length]?.image;
+      if (nextSub) targets.push(nextSub);
+      if (prevSub) targets.push(prevSub);
+    }
+    const items = lightboxState.items || [];
+    if (items.length > 1) {
+      const nextItem = items[(lightboxState.index + 1) % items.length];
+      const prevItem = items[(lightboxState.index - 1 + items.length) % items.length];
+      if (nextItem?.image) targets.push(nextItem.image);
+      if (prevItem?.image) targets.push(prevItem.image);
+    }
+    targets.forEach((rel) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = asset(rel);
+    });
+  }, [lightboxState, lightboxSubIdx, currentLightboxItem, currentGallery]);
+
+  const openFullResZoom = useCallback(() => {
+    playModalOpen();
+    setZoomScale(isMobile ? 1.25 : 1.75);
+    setZoomPan({ x: 0, y: 0 });
+    setFullResZoom(true);
+  }, [isMobile]);
 
   return (
     <MotionConfig reducedMotion="user">
-      <GlassCursor />
-
       <div className="bg-stage" aria-hidden="true">
-        <Suspense fallback={<div className="shader-backdrop shader-backdrop--css" />}>
-          <ShaderBackdrop />
-        </Suspense>
         <div className="bg-grid" />
-        <div className="bg-noise" />
-        <motion.div className="bg-orb bg-orb--one" style={reduceMotion || isMobile ? undefined : { y: orbOneY }} />
-        <motion.div className="bg-orb bg-orb--two" style={reduceMotion || isMobile ? undefined : { y: orbTwoY }} />
       </div>
 
-      {/* Premiere-style floating timeline chapter pill + hairline progress bar + desktop ruler rail */}
+      {/* Hairline progress bar + subtle section indicator + right-edge scroll ruler */}
       <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
       <ScrollRuler scrollYProgress={scrollYProgress} reduceMotion={reduceMotion} />
       <div className="chapter-pill" aria-hidden="true">
-        <span className="chapter-pill__dot" />
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={activeChapter}
-            className="chapter-pill__label"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18 }}
-          >
-            {activeChapter}
-          </motion.span>
-        </AnimatePresence>
+        <span className="chapter-pill__label">{activeChapter}</span>
       </div>
 
       <div className="site" ref={siteRef}>
@@ -502,13 +643,7 @@ export default function App() {
           {t("a11y.skip", lang)}
         </a>
 
-        <LiquidGlassSurface
-          as="header"
-          id="site-header"
-          variant="bar"
-          iframeSafe
-          className="site-header glass-surface glass-surface--bar"
-        >
+        <header id="site-header" className="site-header">
           <div className="container header__inner">
             <a
               className="brand"
@@ -519,7 +654,9 @@ export default function App() {
                 scrollToSection("#top");
               }}
             >
-              <LiquidChromeLogo size={34} />
+              <span className="brand__mark mono" aria-hidden="true">
+                VM
+              </span>
               <span className="brand__text">
                 <strong>Ved Mangukiya</strong>
                 <span>Katargam, Surat</span>
@@ -634,8 +771,6 @@ export default function App() {
                   type="button"
                   disabled={printBusy}
                   aria-label="Download CV as PDF"
-                  onMouseEnter={loadPrintCV}
-                  onFocus={loadPrintCV}
                   onClick={handlePrintPDF}
                 >
                   <ActionIcon name="download" size={15} />
@@ -646,54 +781,20 @@ export default function App() {
               </MagneticWrap>
             </div>
           </div>
-        </LiquidGlassSurface>
+        </header>
 
         <main id="main">
-          {/* ============================== HERO + 3-STAGE AI COMMAND PIPELINE ============================== */}
+          {/* ============================== HERO + STRUCTURAL STACK INDEX ============================== */}
           <section className="hero" id="top">
-            <div className="container">
-              <motion.div
-                className="masthead-bar"
-                aria-label="Edition header"
-                initial={reduceMotion ? false : { opacity: 0, scaleX: 0.85 }}
-                animate={{ opacity: 1, scaleX: 1 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="masthead-bar__vol">VED MANGUKIYA · PORTFOLIO</span>
-                <span className="masthead-bar__title">KATARGAM, SURAT · GUJARAT</span>
-                <span className="masthead-bar__tags">
-                  <span className="masthead-live" title="Surat IST local time">
-                    <i className="masthead-live__dot" aria-hidden="true" />
-                    <span>SURAT · {suratClock} IST · Available</span>
-                  </span>
-                </span>
-              </motion.div>
-            </div>
-
             <div className="container hero__grid">
-              <motion.div
-                className="hero__copy"
-                style={reduceMotion ? undefined : { y: heroCopyY, opacity: heroCopyOpacity }}
-              >
-                <LiquidGlassSurface
-                  as="p"
-                  variant="pill"
-                  refract
-                  radius={999}
-                  strength={7}
-                  className="badge badge--optical"
-                >
-                  <span className="badge__dot" aria-hidden="true" />
-                  <span>{t("hero.badge", lang)}</span>
-                </LiquidGlassSurface>
-
+              <div className="hero__copy">
                 <h1 className="hero__name">
                   <span className="hero__name-mask">
                     <motion.span
                       className="hero__name-slide"
                       initial={reduceMotion ? false : { y: "105%", opacity: 0 }}
                       animate={{ y: "0%", opacity: 1 }}
-                      transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
                     >
                       Ved
                     </motion.span>
@@ -703,40 +804,22 @@ export default function App() {
                       className="hero__name-slide"
                       initial={reduceMotion ? false : { y: "105%", opacity: 0 }}
                       animate={{ y: "0%", opacity: 1 }}
-                      transition={{ duration: 0.62, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.58, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <span className="hero__name-last">Mangukiya</span>
-                      <span className="dot">.</span>
+                      Mangukiya
                     </motion.span>
                   </span>
                 </h1>
 
-                <motion.p
-                  className="hero__role"
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <p className="hero__role">
                   <span className="hero__role-rule" aria-hidden="true" />
-                  <span>{t("hero.role", lang)}</span>
-                </motion.p>
+                  <ScrambleDecodeText text={t("hero.role", lang)} className="hero__role-text" />
+                </p>
 
-                <motion.p
-                  className="hero__lead"
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {t("hero.lead", lang)}
-                </motion.p>
+                <p className="hero__lead">{t("hero.lead", lang)}</p>
 
-                <motion.div
-                  className="hero__actions"
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <MagneticWrap strength={5}>
+                <div className="hero__actions">
+                  <MagneticWrap strength={4}>
                     <a
                       className="btn btn--primary"
                       href={profile.whatsapp}
@@ -748,7 +831,7 @@ export default function App() {
                       <span>{t("hero.whatsapp", lang)}</span>
                     </a>
                   </MagneticWrap>
-                  <MagneticWrap strength={4}>
+                  <MagneticWrap strength={3}>
                     <button
                       className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
                       type="button"
@@ -770,50 +853,22 @@ export default function App() {
                     }}
                   >
                     <span>{t("hero.viewWork", lang)}</span>
-                    <ActionIcon name="arrowDown" size={15} />
                   </a>
-                  <HandDoodle
-                    variant="arrow"
-                    label={lang === "gu" ? "એ જ દિવસે જવાબ" : "replies same day"}
-                    className="hero__doodle"
-                  />
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
 
-              <motion.div
-                className="hero__visual"
-                style={reduceMotion ? undefined : { y: idCardY }}
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.62, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <LiquidGlassSurface
-                  as="aside"
-                  variant="card"
-                  radius={26}
-                  className="idcard glass-surface idcard--glint"
-                  aria-label="Profile summary"
-                >
-                  <span className="card-reg-marks" aria-hidden="true" />
-                  <span className="idcard__glint" aria-hidden="true" />
-                  <div className="idcard__top">
-                    <span className="mono">{t("idcard.eyebrow", lang)} · PLATE 01</span>
-                    <span className="status">
-                      <span className="status__dot" aria-hidden="true" />
-                      <span>{t("idcard.status", lang)}</span>
-                    </span>
+              <div className="hero__visual">
+                <aside className="dossier" aria-label="Profile summary">
+                  <div className="dossier__top">
+                    <span className="mono">{t("idcard.eyebrow", lang)}</span>
+                    <span className="dossier__status mono">{t("idcard.status", lang)}</span>
                   </div>
 
-                  <div className="idcard__person">
-                    <span className="idcard__monogram" aria-hidden="true">
-                      VM
+                  <div className="dossier__person">
+                    <strong>Ved Mangukiya</strong>
+                    <span>
+                      {lang === "gu" ? "ઉંમર 17 — BBA 1લું વર્ષ, SSASIT" : "Age 17 — Pursuing BBA, SSASIT"}
                     </span>
-                    <div className="idcard__person-text">
-                      <strong>Ved Mangukiya</strong>
-                      <span>
-                        {lang === "gu" ? "17 · BBA 1લું વર્ષ, SSASIT" : "17 · Pursuing BBA, SSASIT"}
-                      </span>
-                    </div>
                   </div>
 
                   <dl className="idcard__rows">
@@ -851,210 +906,108 @@ export default function App() {
                   </div>
 
                   <p className="idcard__note">{t("metric.note", lang)}</p>
-                </LiquidGlassSurface>
-              </motion.div>
+                </aside>
+              </div>
             </div>
 
-            {/* 3-Stage Glanceable AI Command Pipeline (zero click-tax tabs, zero duplicate marquee!) */}
-            <div className="container" ref={aiCmdRef}>
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <LiquidGlassSurface
-                  variant="card"
-                  radius={24}
-                  className="ai-command glass-surface"
-                >
-                  <div className="ai-command__head">
-                    <div>
-                      <span className="ai-strip__label">{t("ai.label", lang)}</span>
-                      <h2 className="ai-strip__heading">{t("ai.pitchTitle", lang)}</h2>
+            {/* Open Architectural 3-Column Tool & Workflow Specification Index */}
+            <div className="container">
+              <div className="stack-index">
+                <div className="stack-index__head">
+                  <div>
+                    <span className="mono stack-index__label">{t("ai.label", lang)}</span>
+                    <h2 className="stack-index__heading">{t("ai.pitchTitle", lang)}</h2>
+                  </div>
+                  <p className="stack-index__note">{t("ai.pitchBody", lang)}</p>
+                </div>
+
+                <div className="stack-table">
+                  <div className="stack-col">
+                    <div className="stack-col__head">
+                      <span className="mono stack-col__tag">{t("ai.stage1", lang)}</span>
+                      <span className="stack-col__sub">{t("ai.stage1Sub", lang)}</span>
                     </div>
-                    <div className="doodle-anchor ai-verified-wrap">
-                      <HandDoodle variant="oval" color="var(--ink-emerald)" className="ai-verified-oval" />
-                      <motion.span
-                        className="ai-command__badge"
-                        style={reduceMotion ? undefined : { scale: aiBadgeScale }}
-                      >
-                        <ActionIcon name="checkCheck" size={14} />
-                        <span>{t("ai.verified", lang)}</span>
-                      </motion.span>
+                    <ul className="ai-puck-grid" id="ai-list">
+                      {aiTools.map((tool, index) => (
+                        <li
+                          key={tool.name}
+                          className="ai-puck"
+                          onPointerEnter={() => playPuckHover(index)}
+                        >
+                          <span className="ai-puck__icon">
+                            <BrandLogo file={`${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                          </span>
+                          <span className="ai-puck__meta">
+                            <strong>{tool.name}</strong>
+                            <span>{tool.company}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="stack-col">
+                    <div className="stack-col__head">
+                      <span className="mono stack-col__tag">{t("ai.stage2", lang)}</span>
+                      <span className="stack-col__sub">{t("ai.stage2Sub", lang)}</span>
                     </div>
+                    <ul className="ai-puck-grid" id="ide-list">
+                      {aiIdes.map((ide, index) => (
+                        <li
+                          key={ide.name}
+                          className="ai-puck"
+                          onPointerEnter={() => playPuckHover(index)}
+                        >
+                          <span className="ai-puck__icon">
+                            <BrandLogo file={`${ide.slug}.svg`} size={18} className="ai-chip__logo" />
+                          </span>
+                          <span className="ai-puck__meta">
+                            <strong>{ide.name}</strong>
+                            <span>{ide.company}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div className="ai-pipeline">
-                    {/* Stage 01: AI Models (6 unique items: 2x3) */}
-                    <motion.div
-                      className="ai-stage ai-stage--cobalt ai-stage--think"
-                      style={reduceMotion ? undefined : { opacity: aiStage1Op, y: aiStage1Y }}
-                    >
-                      <div className="ai-stage__head">
-                        <span className="mono ai-stage__tag">{t("ai.stage1", lang)}</span>
-                        <span className="ai-stage__sub">{t("ai.stage1Sub", lang)}</span>
-                      </div>
-                      <ul className="ai-puck-grid" id="ai-list">
-                        {aiTools.map((tool, index) => (
-                          <motion.li
-                            key={tool.name}
-                            className="ai-puck"
-                            style={{ "--brand": tool.brand }}
-                            whileTap={{ scale: 0.96 }}
-                            onPointerEnter={() => playPuckHover(index)}
-                          >
-                            <span className="ai-puck__icon">
-                              <BrandLogo file={`${tool.slug}.svg`} size={20} className="ai-chip__logo" />
-                            </span>
-                            <span className="ai-puck__meta">
-                              <strong>{tool.name}</strong>
-                              <span>{tool.company}</span>
-                            </span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </motion.div>
-
-                    {/* Stage 02: Code Editors (6 items: 2x3) */}
-                    <motion.div
-                      className="ai-stage ai-stage--coral ai-stage--build"
-                      style={reduceMotion ? undefined : { opacity: aiStage2Op, y: aiStage2Y }}
-                    >
-                      <div className="ai-stage__head">
-                        <span className="mono ai-stage__tag">{t("ai.stage2", lang)}</span>
-                        <span className="ai-stage__sub">{t("ai.stage2Sub", lang)}</span>
-                      </div>
-                      <ul className="ai-puck-grid" id="ide-list">
-                        {aiIdes.map((ide, index) => (
-                          <motion.li
-                            key={ide.name}
-                            className="ai-puck"
-                            style={{ "--brand": ide.brand }}
-                            whileTap={{ scale: 0.96 }}
-                            onPointerEnter={() => playPuckHover(index)}
-                          >
-                            <span className="ai-puck__icon">
-                              <BrandLogo file={`${ide.slug}.svg`} size={20} className="ai-chip__logo" />
-                            </span>
-                            <span className="ai-puck__meta">
-                              <strong>{ide.name}</strong>
-                              <span>{ide.company}</span>
-                            </span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </motion.div>
-
-                    {/* Stage 03 Upper Vertical Wing: 6 Office & Design tools (zero independent Y so L-seam never cracks) */}
-                    <motion.div
-                      className="ai-stage ai-stage--emerald ai-stage--deliver-arm"
-                      style={reduceMotion ? undefined : { opacity: aiStage3Op }}
-                    >
-                      <div className="ai-stage__head">
-                        <span className="mono ai-stage__tag">{t("ai.stage3", lang)}</span>
-                        <span className="ai-stage__sub">{t("ai.stage3Sub", lang)}</span>
-                      </div>
-                      <ul className="ai-puck-grid" id="tool-list">
-                        {tools.slice(0, 6).map((tool, index) => (
-                          <motion.li
-                            key={tool.name}
-                            className="ai-puck"
-                            style={{ "--brand": tool.brand }}
-                            whileTap={{ scale: 0.96 }}
-                            onPointerEnter={() => playPuckHover(index)}
-                          >
-                            <span className="ai-puck__icon">
-                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
-                            </span>
-                            <span className="ai-puck__meta">
-                              <strong>{tool.name}</strong>
-                              <span>{tool.category}</span>
-                            </span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                      <svg
-                        className="elbow-fillet elbow-fillet--right"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path d="M 18 0 A 18 18 0 0 1 0 18 L 18 18 Z" fill="#fffdf8" />
-                        <path d="M 17.5 0 A 17.5 17.5 0 0 1 0 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
-                      </svg>
-                    </motion.div>
-
-                    {/* Stage 03 Lower Horizontal Wing (Mirrored-L Base): 8 tools in 4x2 grid */}
-                    <motion.div
-                      className="ai-stage ai-stage--emerald ai-stage--deliver-base"
-                      initial={reduceMotion ? false : { opacity: 0.7 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true, amount: 0.1 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <div className="ai-stage__head ai-stage__head--base">
-                        <span className="mono ai-stage__sub-kicker">
-                          {lang === "gu" ? "ઈ-કોમર્સ, AI મીડિયા અને વેબ" : "E-Commerce, AI Media & Web"}
-                        </span>
-                        <span className="margin-callout margin-callout--inline">
-                          {lang === "gu" ? "દરેક ફાઇલ જાતે ચેક કરેલી ✓" : "every file checked by hand ✓"}
-                        </span>
-                      </div>
-                      <ul className="ai-puck-grid ai-puck-grid--base" id="tool-list-ext">
-                        {tools.slice(6).map((tool, index) => (
-                          <motion.li
-                            key={tool.name}
-                            className="ai-puck"
-                            style={{ "--brand": tool.brand }}
-                            whileTap={{ scale: 0.96 }}
-                            onPointerEnter={() => playPuckHover(index)}
-                          >
-                            <span className={`ai-puck__icon ${tool.dual ? "ai-puck__icon--dual" : ""}`}>
-                              {tool.dual ? (
-                                <>
-                                  <BrandLogo file={tool.dual[0]} size={15} className="ai-chip__logo" />
-                                  <BrandLogo file={tool.dual[1]} size={14} className="ai-chip__logo" />
-                                </>
-                              ) : (
-                                <BrandLogo file={tool.file || `${tool.slug}.svg`} size={20} className="ai-chip__logo" />
-                              )}
-                            </span>
-                            <span className="ai-puck__meta">
-                              <strong>{tool.name}</strong>
-                              <span>{tool.category}</span>
-                            </span>
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </motion.div>
+                  <div className="stack-col stack-col--wide">
+                    <div className="stack-col__head">
+                      <span className="mono stack-col__tag">{t("ai.stage3", lang)}</span>
+                      <span className="stack-col__sub">{t("ai.stage3Sub", lang)}</span>
+                    </div>
+                    <ul className="ai-puck-grid ai-puck-grid--wide" id="tool-list">
+                      {tools.map((tool, index) => (
+                        <li
+                          key={tool.name}
+                          className="ai-puck"
+                          onPointerEnter={() => playPuckHover(index)}
+                        >
+                          <span className={`ai-puck__icon ${tool.dual ? "ai-puck__icon--dual" : ""}`}>
+                            {tool.dual ? (
+                              <>
+                                <BrandLogo file={tool.dual[0]} size={14} className="ai-chip__logo" />
+                                <BrandLogo file={tool.dual[1]} size={13} className="ai-chip__logo" />
+                              </>
+                            ) : (
+                              <BrandLogo file={tool.file || `${tool.slug}.svg`} size={18} className="ai-chip__logo" />
+                            )}
+                          </span>
+                          <span className="ai-puck__meta">
+                            <strong>{tool.name}</strong>
+                            <span>{tool.category}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  {/* Animated Signal Flow Line (scrubbed to viewport scroll progress) */}
-                  <div className="ai-signal-bar">
-                    <svg className="ai-signal-svg" viewBox="0 0 800 18" preserveAspectRatio="none" aria-hidden="true">
-                      <line x1="0" y1="9" x2="800" y2="9" className="ai-signal-track" />
-                      <motion.line
-                        x1="0"
-                        y1="9"
-                        x2="800"
-                        y2="9"
-                        className="ai-signal-pulse"
-                        style={reduceMotion ? undefined : { pathLength: aiSignalPath }}
-                      />
-                    </svg>
-                    <ScrollInkText text={t("ai.pitchBody", lang)} className="ai-signal-note" />
-                  </div>
-                </LiquidGlassSurface>
-              </motion.div>
+                </div>
+              </div>
             </div>
           </section>
 
           <ScrollInkRule />
 
-          {/* ============================== 01 / WORK ============================== */}
+          {/* ============================== WORK SHOWCASE ============================== */}
           <WorkShowcase
             lang={lang}
             activeTab={workTab}
@@ -1070,61 +1023,45 @@ export default function App() {
             }
           />
 
-          <VelocityTicker
-            items={[
-              "60FPS VIDEO EDITS",
-              "7+ YEARS ON PC",
-              "~70 WPM TYPING",
-              "95.31 PR COMMERCE",
-              "EXCEL & E-COMMERCE",
-              "KATARGAM, SURAT",
-            ]}
-          />
-
-          {/* ============== 02 / CORE SKILLS (STICKY STACK ON PC, SLIDE CARDS ON MOBILE) ============== */}
+          {/* ============== CAPABILITIES (ASYMMETRIC STICKY EDITORIAL MATRIX — ZERO CARD BOXES) ============== */}
           <section className="section section--alt" id="skills">
-            <div className="container">
-              <ScrollChapterHeader
-                eyebrow={t("skills.eyebrow", lang)}
-                title={t("skills.title", lang)}
-                sub={t("skills.sub", lang)}
-              />
+            <div className="container caps-layout">
+              <div className="caps-aside">
+                <p className="eyebrow">{t("skills.eyebrow", lang)}</p>
+                <h2 className="caps-aside__title">{t("skills.title", lang)}</h2>
+                <p className="caps-aside__sub">{t("skills.sub", lang)}</p>
+                <nav className="caps-jump" aria-label="Capability categories">
+                  {skills.map((skill) => (
+                    <a key={skill.id} href={`#cap-${skill.id}`} className="caps-jump__link">
+                      {skill.title[lang]}
+                    </a>
+                  ))}
+                </nav>
+              </div>
 
-              <ScrollStackDeck id="skills-grid">
-                {skills.map((skill, index) => (
-                  <ScrollStackItem key={skill.id} index={index} total={skills.length}>
-                    <LiquidGlassSurface
-                      as="article"
-                      variant="card"
-                      radius={22}
-                      className={`skill-card glass-surface ink-card--${inkAccents[index % inkAccents.length]}`}
-                    >
-                      <div className="skill-card__head">
-                        <div className="skill-card__icon">
-                          <ActionIcon name={skill.icon} size={20} />
-                        </div>
-                        <div>
-                          <span className="skill-card__index">
-                            0{index + 1} / 0{skills.length}
-                          </span>
-                          <h3>{skill.title[lang]}</h3>
-                        </div>
-                      </div>
-                      <ul className="skill-list">
-                        {skill.items.map((item) => (
-                          <li key={item.en}>{item[lang]}</li>
-                        ))}
-                      </ul>
-                    </LiquidGlassSurface>
-                  </ScrollStackItem>
+              <div className="caps-rows" id="skills-grid">
+                {skills.map((skill) => (
+                  <article key={skill.id} id={`cap-${skill.id}`} className="cap-row">
+                    <div className="cap-row__head">
+                      <span className="cap-row__icon">
+                        <ActionIcon name={skill.icon} size={18} />
+                      </span>
+                      <h3>{skill.title[lang]}</h3>
+                    </div>
+                    <ul className="skill-list">
+                      {skill.items.map((item) => (
+                        <li key={item.en}>{item[lang]}</li>
+                      ))}
+                    </ul>
+                  </article>
                 ))}
-              </ScrollStackDeck>
+              </div>
             </div>
           </section>
 
           <ScrollInkRule />
 
-          {/* ============================== 03 / PROJECTS & GITHUB ============================== */}
+          {/* ============================== SOFTWARE & ENGINEERING ============================== */}
           <section className="section" id="projects">
             <div className="container">
               <ScrollChapterHeader
@@ -1133,21 +1070,11 @@ export default function App() {
                 sub={t("projects.sub", lang)}
               />
 
-              <LiquidGlassSurface
-                as="article"
-                variant="card"
-                radius={24}
-                className="docs-card glass-surface"
-              >
-                <span className="card-reg-marks" aria-hidden="true" />
+              <article className="docs-showcase">
                 <div className="docs-card__copy">
                   <div className="docs-card__kicker">
-                    <span className="chip chip--live">
-                      <span className="chip__dot" />
-                      Live
-                    </span>
+                    <span className="chip chip--live">Live</span>
                     <span className="mono">{t("projects.docs.role", lang)}</span>
-                    <span className="plate-tag mono">PLATE 02 · CLIENT ENGINE</span>
                   </div>
                   <h3 className="docs-card__title">Docs Formify</h3>
                   <p className="docs-card__desc">{t("projects.docs.desc", lang)}</p>
@@ -1175,10 +1102,9 @@ export default function App() {
                         data-cursor="Visit"
                       >
                         <span>{t("projects.docs.visit", lang)}</span>
-                        <ActionIcon name="arrow" size={15} />
                       </a>
                     </MagneticWrap>
-                    <MagneticWrap strength={4}>
+                    <MagneticWrap strength={3}>
                       <button
                         className="btn btn--ghost"
                         type="button"
@@ -1196,37 +1122,29 @@ export default function App() {
                       </button>
                     </MagneticWrap>
                   </div>
-                  <HandDoodle
-                    variant="arrow"
-                    color="var(--ink-emerald)"
-                    label={lang === "gu" ? "100% બ્રાઉઝરમાં ↗" : "100% browser-side ↗"}
-                    className="docs-doodle"
-                  />
                 </div>
 
                 <ScrollTiltStage>
-                  <CinemaShutter radius={14}>
-                    <figure className="browser">
-                      <div className="browser__bar" aria-hidden="true">
-                        <span className="browser__dots">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span className="browser__url">docs-formify.vercel.app</span>
-                      </div>
-                      <img
-                        src={asset("portfolio/design/web-page-001-1400.webp")}
-                        width="800"
-                        height="523"
-                        alt="Docs Formify homepage with the built-in-browser document tool hero"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
-                  </CinemaShutter>
+                  <figure className="browser">
+                    <div className="browser__bar" aria-hidden="true">
+                      <span className="browser__dots">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="browser__url">docs-formify.vercel.app</span>
+                    </div>
+                    <img
+                      src={asset("portfolio/design/web-page-001-1400.webp")}
+                      width="800"
+                      height="523"
+                      alt="Docs Formify homepage with built-in browser document utility"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
                 </ScrollTiltStage>
-              </LiquidGlassSurface>
+              </article>
 
               <div className="screens-block">
                 <div className="screens-block__head">
@@ -1237,15 +1155,7 @@ export default function App() {
                 </div>
                 <div className="screens screens--rail" id="screens-grid">
                   {webScreens.map((screen, index) => (
-                    <motion.figure
-                      className={`screen ${index % 3 === 1 ? "screen--center" : ""}`}
-                      key={screen.image}
-                      initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
-                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                      whileTap={{ scale: 0.98 }}
-                      viewport={{ once: true, amount: 0.08 }}
-                      transition={{ duration: 0.4, delay: (index % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                    >
+                    <figure className="screen" key={screen.image}>
                       <button
                         className="screen__btn"
                         type="button"
@@ -1258,8 +1168,6 @@ export default function App() {
                         <img
                           className="is-img-ready"
                           src={asset(screen.thumb)}
-                          srcSet={`${asset(screen.thumb)} 700w, ${asset(screen.image)} 1400w`}
-                          sizes="(min-width: 900px) 31vw, 78vw"
                           width="700"
                           height="458"
                           alt={screen.alt[lang]}
@@ -1267,87 +1175,52 @@ export default function App() {
                           decoding="async"
                         />
                       </button>
-                    </motion.figure>
+                    </figure>
                   ))}
                 </div>
               </div>
 
-              <div className="projects-bento">
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <LiquidGlassSurface
-                    as="article"
-                    variant="card"
-                    radius={22}
-                    className="project-card glass-surface project-card--cobalt"
-                  >
-                    <div className="project-card__icon">
-                      <ActionIcon name="workflow" size={20} />
-                    </div>
-                    <div className="project-card__body">
-                      <h3>{t("projects.land.title", lang)}</h3>
-                      <p>{t("projects.land.desc", lang)}</p>
-                      <ul className="project-card__list">
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.land.b1", lang)}</span>
-                        </li>
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.land.b2", lang)}</span>
-                        </li>
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.land.b3", lang)}</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </LiquidGlassSurface>
-                </motion.div>
+              <div className="split-breakdown">
+                <article className="breakdown-col">
+                  <h3>{t("projects.land.title", lang)}</h3>
+                  <p>{t("projects.land.desc", lang)}</p>
+                  <ul className="project-card__list">
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.land.b1", lang)}</span>
+                    </li>
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.land.b2", lang)}</span>
+                    </li>
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.land.b3", lang)}</span>
+                    </li>
+                  </ul>
+                </article>
 
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.14 }}
-                  transition={{ duration: 0.44, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <LiquidGlassSurface
-                    as="article"
-                    variant="card"
-                    radius={22}
-                    className="project-card glass-surface project-card--coral"
-                  >
-                    <div className="project-card__icon project-card__icon--coral">
-                      <ActionIcon name="shieldCheck" size={20} />
-                    </div>
-                    <div className="project-card__body">
-                      <span className="mono project-card__kicker">{t("projects.vibe.eyebrow", lang)}</span>
-                      <h3>{t("projects.vibe.title", lang)}</h3>
-                      <p>{t("projects.vibe.desc", lang)}</p>
-                      <ul className="project-card__list">
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.vibe.b1", lang)}</span>
-                        </li>
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.vibe.b2", lang)}</span>
-                        </li>
-                        <li>
-                          <ActionIcon name="check" size={15} />
-                          <span>{t("projects.vibe.b3", lang)}</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </LiquidGlassSurface>
-                </motion.div>
+                <article className="breakdown-col">
+                  <h3>{t("projects.vibe.title", lang)}</h3>
+                  <p>{t("projects.vibe.desc", lang)}</p>
+                  <ul className="project-card__list">
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.vibe.b1", lang)}</span>
+                    </li>
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.vibe.b2", lang)}</span>
+                    </li>
+                    <li>
+                      <ActionIcon name="check" size={15} />
+                      <span>{t("projects.vibe.b3", lang)}</span>
+                    </li>
+                  </ul>
+                </article>
               </div>
 
-              <Suspense fallback={<div className="gh-loading mono">Loading GitHub telemetry…</div>}>
+              <Suspense fallback={<div className="gh-loading mono">Loading GitHub history…</div>}>
                 <GithubShowcase lang={lang} />
               </Suspense>
             </div>
@@ -1355,7 +1228,7 @@ export default function App() {
 
           <ScrollInkRule />
 
-          {/* ============== 04 / EDUCATION & WORK STYLE (ALWAYS VISIBLE TO RECRUITERS) ============== */}
+          {/* ============== EDUCATION & WORKING APPROACH (OPEN CURRICULUM LEDGER) ============== */}
           <section className="section section--alt" id="background">
             <div className="container">
               <ScrollChapterHeader
@@ -1364,13 +1237,8 @@ export default function App() {
                 sub={t("background.sub", lang)}
               />
 
-              <div className="background-grid background-grid--L">
-                <LiquidGlassSurface
-                  variant="card"
-                  radius={22}
-                  className="panel glass-surface ink-card--amber panel--stamped bg-edu-arm"
-                >
-                  <ScrollStamp label="SSASIT · BBA · 2026" className="panel__stamp" />
+              <div className="bg-ledger">
+                <section className="bg-col">
                   <h3 className="panel__title">
                     <ActionIcon name="graduationCap" size={18} />
                     <span>{t("background.edu", lang)}</span>
@@ -1383,35 +1251,18 @@ export default function App() {
                       aria-hidden="true"
                     />
                     <ol className="timeline" id="education-list">
-                      {education.map((item, idx) => (
-                        <motion.li
-                          key={item.id}
-                          initial={reduceMotion ? false : { opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.25 }}
-                          transition={{ duration: 0.38, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        >
+                      {education.map((item) => (
+                        <li key={item.id}>
                           <h4>{item.degree[lang]}</h4>
                           <span className="detail">{item.detail[lang]}</span>
                           <p className="school">{item.school[lang]}</p>
-                        </motion.li>
+                        </li>
                       ))}
                     </ol>
                   </div>
-                  <svg
-                    className="elbow-fillet elbow-fillet--left"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M 0 0 A 18 18 0 0 0 18 18 L 0 18 Z" fill="#fffdf8" />
-                    <path d="M 0.5 0 A 17.5 17.5 0 0 0 18 17.5" stroke="rgba(52, 41, 28, 0.13)" strokeWidth="1" />
-                  </svg>
-                </LiquidGlassSurface>
+                </section>
 
-                <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--cobalt bg-lang-box">
+                <section className="bg-col">
                   <h3 className="panel__title">
                     <ActionIcon name="languages" size={18} />
                     <span>{t("background.lang", lang)}</span>
@@ -1439,183 +1290,161 @@ export default function App() {
                       <span className="lang-tag">C1</span>
                     </li>
                   </ul>
-                </LiquidGlassSurface>
+                </section>
 
-                <LiquidGlassSurface variant="card" radius={22} className="panel glass-surface ink-card--emerald bg-style-base">
+                <section className="bg-col">
                   <h3 className="panel__title">
                     <ActionIcon name="timer" size={18} />
                     <span>{t("background.style", lang)}</span>
                   </h3>
-                  <ul className="style-list style-list--row">
+                  <ul className="style-list">
                     <li>{t("background.style1", lang)}</li>
                     <li>{t("background.style2", lang)}</li>
                     <li>{t("background.style3", lang)}</li>
                   </ul>
-                </LiquidGlassSurface>
+                </section>
               </div>
             </div>
           </section>
 
           <ScrollInkRule />
 
-          {/* ============================== 05 / CONTACT ============================== */}
+          {/* ============================== CONTACT BAND ============================== */}
           <section className="section contact" id="contact">
             <div className="container">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <LiquidGlassSurface
-                  variant="card"
-                  radius={26}
-                  className="contact__card glass-surface"
-                >
-                  <ScrollStamp label="OPEN TO WORK · SURAT" className="contact__stamp" />
-                  <p className="eyebrow">
-                    <span>{t("contact.eyebrow", lang)}</span>
-                  </p>
-                  <h2 className="contact__title">{t("contact.title", lang)}</h2>
-                  <p className="contact__lead">{t("contact.lead", lang)}</p>
+              <div className="contact__band">
+                <h2 className="contact__title">{t("contact.title", lang)}</h2>
+                <p className="contact__lead">{t("contact.lead", lang)}</p>
 
-                  <div className="contact__actions">
-                    <MagneticWrap strength={5}>
+                <div className="contact__actions">
+                  <MagneticWrap strength={4}>
+                    <a
+                      className="btn btn--primary"
+                      href={profile.whatsapp}
+                      target="_blank"
+                      rel="noopener"
+                      data-cursor="Chat"
+                    >
+                      <ActionIcon name="messageCircle" size={16} />
+                      <span>{t("contact.whatsapp", lang)}</span>
+                    </a>
+                  </MagneticWrap>
+                  <MagneticWrap strength={3}>
+                    <a className="btn btn--ghost" href={profile.phoneHref} data-cursor="Call">
+                      <ActionIcon name="phone" size={15} />
+                      <span>{t("contact.call", lang)}</span>
+                    </a>
+                  </MagneticWrap>
+                  <MagneticWrap strength={3}>
+                    <button
+                      className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
+                      type="button"
+                      data-cursor={copyFeedback ? "Copied!" : "Copy"}
+                      onClick={handleCopyEmail}
+                    >
+                      <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
+                      <span>
+                        {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("contact.copy", lang)}
+                      </span>
+                    </button>
+                  </MagneticWrap>
+                </div>
+
+                <div className="contact__details">
+                  <div>
+                    <span>{t("contact.email", lang)}</span>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  </div>
+                  <div>
+                    <span>{t("contact.phone", lang)}</span>
+                    <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
+                  </div>
+                  <div>
+                    <span>{t("contact.location", lang)}</span>
+                    <p>{profile.location}</p>
+                  </div>
+                </div>
+
+                <div className="contact__sig-row">
+                  <VedSignature lang={lang} />
+                </div>
+
+                <div className="contact__links">
+                  <div>
+                    <h3>{t("contact.social", lang)}</h3>
+                    <div className="socials">
                       <a
-                        className="btn btn--primary"
-                        href={profile.whatsapp}
+                        className="social"
+                        href={links.linkedin}
                         target="_blank"
                         rel="noopener"
-                        data-cursor="Chat"
+                        aria-label="LinkedIn"
                       >
-                        <ActionIcon name="messageCircle" size={16} />
-                        <span>{t("contact.whatsapp", lang)}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.1 20.45H3.53V9H7.1v11.45z"
+                          />
+                        </svg>
+                        <span>LinkedIn</span>
                       </a>
-                    </MagneticWrap>
-                    <MagneticWrap strength={4}>
-                      <a className="btn btn--ghost" href={profile.phoneHref} data-cursor="Call">
-                        <ActionIcon name="phone" size={15} />
-                        <span>{t("contact.call", lang)}</span>
-                      </a>
-                    </MagneticWrap>
-                    <MagneticWrap strength={4}>
-                      <button
-                        className={`btn btn--ghost js-copy-email ${copyFeedback ? "is-copied" : ""}`}
-                        type="button"
-                        data-cursor={copyFeedback ? "Copied!" : "Copy"}
-                        onClick={handleCopyEmail}
+                      <a
+                        className="social"
+                        href={links.github}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="GitHub"
                       >
-                        <ActionIcon name={copyFeedback ? "check" : "copy"} size={15} />
-                        <span>
-                          {copyFeedback ? (lang === "gu" ? "કોપી!" : "Copied!") : t("contact.copy", lang)}
-                        </span>
-                      </button>
-                    </MagneticWrap>
-                  </div>
-
-                  <div className="contact__details">
-                    <div>
-                      <span>{t("contact.email", lang)}</span>
-                      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                    </div>
-                    <div>
-                      <span>{t("contact.phone", lang)}</span>
-                      <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
-                    </div>
-                    <div>
-                      <span>{t("contact.location", lang)}</span>
-                      <p>{profile.location}</p>
-                    </div>
-                  </div>
-
-                  <div className="contact__sig-row">
-                    <VedSignature lang={lang} />
-                  </div>
-
-                  <div className="contact__links">
-                    <div>
-                      <h3>{t("contact.social", lang)}</h3>
-                      <div className="socials">
-                        <a
-                          className="social"
-                          href={links.linkedin}
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="LinkedIn"
-                        >
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                              fill="currentColor"
-                              d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.1 20.45H3.53V9H7.1v11.45z"
-                            />
-                          </svg>
-                          <span>LinkedIn</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                        <a
-                          className="social"
-                          href={links.github}
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="GitHub"
-                        >
-                          <ActionIcon name="github" size={16} />
-                          <span>GitHub</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                        <a
-                          className="social"
-                          href={links.instagram}
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="Instagram"
-                        >
-                          <ActionIcon name="instagram" size={16} />
-                          <span>Instagram</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                        <a
-                          className="social"
-                          href={links.x}
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="X (Twitter)"
-                        >
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                              fill="currentColor"
-                              d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.2-6.82-5.96 6.82H1.7l7.73-8.84L1.27 2.25h6.82l4.71 6.23 5.44-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z"
-                            />
-                          </svg>
-                          <span>X</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3>{t("contact.liveWork", lang)}</h3>
-                      <div className="link-list">
-                        <a href={links.docsFormify} target="_blank" rel="noopener">
-                          <ActionIcon name="globe" size={15} />
-                          <span>Docs Formify</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                        <a href={links.projectHub} target="_blank" rel="noopener">
-                          <ActionIcon name="layers" size={15} />
-                          <span>ProjectUnifyX</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                        <a href={links.drive} target="_blank" rel="noopener">
-                          <ActionIcon name="folderOpen" size={15} />
-                          <span>{t("contact.drive", lang)}</span>
-                          <ActionIcon name="arrow" size={14} />
-                        </a>
-                      </div>
+                        <ActionIcon name="github" size={16} />
+                        <span>GitHub</span>
+                      </a>
+                      <a
+                        className="social"
+                        href={links.instagram}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="Instagram"
+                      >
+                        <ActionIcon name="instagram" size={16} />
+                        <span>Instagram</span>
+                      </a>
+                      <a
+                        className="social"
+                        href={links.x}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label="X (Twitter)"
+                      >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.2-6.82-5.96 6.82H1.7l7.73-8.84L1.27 2.25h6.82l4.71 6.23 5.44-6.23zm-1.16 17.52h1.83L7.01 4.13H5.05l12.03 15.64z"
+                          />
+                        </svg>
+                        <span>X</span>
+                      </a>
                     </div>
                   </div>
-                </LiquidGlassSurface>
-              </motion.div>
+
+                  <div>
+                    <h3>{t("contact.liveWork", lang)}</h3>
+                    <div className="link-list">
+                      <a href={links.docsFormify} target="_blank" rel="noopener">
+                        <ActionIcon name="globe" size={15} />
+                        <span>Docs Formify</span>
+                      </a>
+                      <a href={links.projectHub} target="_blank" rel="noopener">
+                        <ActionIcon name="layers" size={15} />
+                        <span>ProjectUnifyX</span>
+                      </a>
+                      <a href={links.drive} target="_blank" rel="noopener">
+                        <ActionIcon name="folderOpen" size={15} />
+                        <span>{t("contact.drive", lang)}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
         </main>
@@ -1627,7 +1456,6 @@ export default function App() {
             </span>
             <div className="footer__shortcuts mono" aria-label="Keyboard shortcuts">
               <span>[1–5] Jump Sections</span>
-              <span>·</span>
               <button
                 type="button"
                 className="footer__keybtn"
@@ -1635,7 +1463,6 @@ export default function App() {
               >
                 [G] EN/ગુજરાતી
               </button>
-              <span>·</span>
               <button type="button" className="footer__keybtn" onClick={handlePrintPDF}>
                 [P] Print PDF
               </button>
@@ -1645,26 +1472,10 @@ export default function App() {
       </div>
 
       {/* Mobile quick actions */}
-      <LiquidGlassSurface
-        as="nav"
-        variant="bar"
-        iframeSafe
-        className="mobile-bar glass-surface glass-surface--bar"
-        aria-label="Quick actions"
-      >
+      <nav className="mobile-bar" aria-label="Quick actions">
         <a href={profile.whatsapp} target="_blank" rel="noopener">
           <ActionIcon name="messageCircle" size={17} />
           <span>WhatsApp</span>
-        </a>
-        <a
-          href="#work"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection("#work", { workTab: "videos" });
-          }}
-        >
-          <ActionIcon name="clapperboard" size={17} />
-          <span>{t("nav.videos", lang)}</span>
         </a>
         <a
           href="#work"
@@ -1676,18 +1487,35 @@ export default function App() {
           <ActionIcon name="images" size={17} />
           <span>{t("nav.posts", lang)}</span>
         </a>
+        <a
+          href="#work"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("#work", { workTab: "videos" });
+          }}
+        >
+          <ActionIcon name="clapperboard" size={17} />
+          <span>{t("nav.videos", lang)}</span>
+        </a>
+        <button
+          type="button"
+          aria-pressed={sfxOn}
+          aria-label={sfxOn ? "Mute sound & haptics" : "Enable sound & haptics"}
+          onClick={() => setSfxEnabled(!sfxOn)}
+        >
+          {sfxOn ? <ActionIcon name="volumeOn" size={17} /> : <ActionIcon name="volumeOff" size={17} />}
+          <span>{sfxOn ? t("nav.sound", lang) : t("nav.muted", lang)}</span>
+        </button>
         <button
           className={`js-print ${printBusy ? "is-busy" : ""}`}
           type="button"
           disabled={printBusy}
-          onMouseEnter={loadPrintCV}
-          onFocus={loadPrintCV}
           onClick={handlePrintPDF}
         >
           <ActionIcon name="download" size={17} />
-          <span>{printBusy ? t("print.preparing", lang) : t("nav.cv", lang)}</span>
+          <span>{printBusy ? t("print.preparing", lang) : t("nav.cvShort", lang)}</span>
         </button>
-      </LiquidGlassSurface>
+      </nav>
 
       {/* ============================== CINEMA MODAL ============================== */}
       <AnimatePresence>
@@ -1710,6 +1538,8 @@ export default function App() {
             }}
           >
             <motion.div
+              ref={cinemaPanelRef}
+              tabIndex={-1}
               className="modal__panel"
               initial={{ opacity: 0, scale: 0.88, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -1769,7 +1599,6 @@ export default function App() {
                   <span>
                     {currentCinemaVideo?.isDemo ? t("modal.openLive", lang) : t("modal.openDrive", lang)}
                   </span>
-                  <ActionIcon name="arrow" size={14} />
                 </a>
               </div>
             </motion.div>
@@ -1798,16 +1627,27 @@ export default function App() {
             }}
           >
             <motion.div
-              className="lightbox__panel lightbox__panel--card"
-              initial={{ opacity: 0, scale: 0.84, y: 20 }}
+              ref={lightboxPanelRef}
+              tabIndex={-1}
+              className={`lightbox__panel lightbox__panel--card ${
+                showCaseStudy && currentLightboxItem?.caseStudy ? "is-split" : ""
+              }`}
+              initial={{ opacity: 0, scale: 0.9, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.88, y: 14 }}
+              exit={{ opacity: 0, scale: 0.92, y: 12 }}
               transition={{ type: "spring", stiffness: 360, damping: 28 }}
             >
               <div className="lightbox__bar">
-                <span className="mono lightbox__counter" id="lightbox-counter">
-                  {`${lightboxState.index + 1} / ${lightboxState.items.length}`}
-                </span>
+                <div className="lightbox__bar-left">
+                  <span className="mono lightbox__counter" id="lightbox-counter">
+                    {`${lightboxState.index + 1} / ${lightboxState.items.length}`}
+                  </span>
+                  {currentGallery ? (
+                    <span className="mono lightbox__page-badge">
+                      {activeGalleryItem?.label || `Page ${lightboxSubIdx + 1}`}
+                    </span>
+                  ) : null}
+                </div>
                 <button
                   className="modal-close-pill"
                   type="button"
@@ -1822,110 +1662,342 @@ export default function App() {
                   <ActionIcon name="x" size={16} />
                 </button>
               </div>
-              <div
-                className="lightbox__stage"
-                id="lightbox-stage"
-                onPointerDown={(e) => {
-                  dragStartXRef.current = e.clientX;
-                }}
-                onPointerUp={(e) => {
-                  if (dragStartXRef.current === null || !lightboxState) return;
-                  const diff = e.clientX - dragStartXRef.current;
-                  dragStartXRef.current = null;
-                  if (Math.abs(diff) > 42) {
-                    setLightboxState((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            index:
-                              diff < 0
-                                ? (prev.index + 1) % prev.items.length
-                                : (prev.index - 1 + prev.items.length) % prev.items.length,
-                          }
-                        : null
-                    );
-                  }
-                }}
-              >
-                <button
-                  className="lightbox__nav lightbox__nav--prev"
-                  type="button"
-                  data-cursor="Prev"
-                  aria-label={t("modal.prev", lang)}
-                  onClick={() => {
-                    playSwitch();
-                    setLightboxState((prev) =>
-                      prev
-                        ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
-                        : null
-                    );
-                  }}
-                >
-                  <ActionIcon name="chevronLeft" size={20} />
-                </button>
-                {currentLightboxItem ? (
-                  <motion.img
-                    key={currentLightboxItem.image}
-                    id="lightbox-img"
-                    src={asset(currentLightboxItem.image)}
-                    alt={`${currentLightboxItem.title[lang]} — Ved Mangukiya`}
-                    width="1200"
-                    height="1200"
-                    decoding="async"
-                    initial={{ opacity: 0.4, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.22 }}
-                  />
-                ) : null}
-                <button
-                  className="lightbox__nav lightbox__nav--next"
-                  type="button"
-                  data-cursor="Next"
-                  aria-label={t("modal.next", lang)}
-                  onClick={() => {
-                    playSwitch();
-                    setLightboxState((prev) =>
-                      prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
-                    );
-                  }}
-                >
-                  <ActionIcon name="chevronRight" size={20} />
-                </button>
-              </div>
-              <div className="lightbox__meta">
-                <div>
-                  <p className="kicker" id="lightbox-cat">
-                    {lightboxState?.type === "posts"
-                      ? currentLightboxItem?.category[lang]
-                      : "Docs Formify"}
-                  </p>
-                  <h3 id="lightbox-title">{currentLightboxItem?.title[lang] || ""}</h3>
-                  <p className="lightbox__desc" id="lightbox-desc">
-                    {lightboxState?.type === "posts"
-                      ? currentLightboxItem?.summary[lang]
-                      : t("projects.docs.desc", lang)}
-                  </p>
+              <div className="lightbox__main-layout">
+                <div className="lightbox__visual">
+                  <div
+                    className="lightbox__stage"
+                    id="lightbox-stage"
+                    onPointerDown={(e) => {
+                      dragStartXRef.current = e.clientX;
+                    }}
+                    onPointerUp={(e) => {
+                      if (dragStartXRef.current === null || !lightboxState) return;
+                      const diff = e.clientX - dragStartXRef.current;
+                      dragStartXRef.current = null;
+                      if (Math.abs(diff) > 48) {
+                        if (currentGallery && currentGallery.length > 1) {
+                          setLightboxSubIdx((si) =>
+                            diff < 0
+                              ? (si + 1) % currentGallery.length
+                              : (si - 1 + currentGallery.length) % currentGallery.length
+                          );
+                        } else {
+                          setLightboxState((prev) =>
+                            prev
+                              ? {
+                                  ...prev,
+                                  index:
+                                    diff < 0
+                                      ? (prev.index + 1) % prev.items.length
+                                      : (prev.index - 1 + prev.items.length) % prev.items.length,
+                                }
+                              : null
+                          );
+                        }
+                      }
+                    }}
+                  >
+                    <button
+                      className="lightbox__nav lightbox__nav--prev"
+                      type="button"
+                      data-cursor="Prev"
+                      aria-label={t("modal.prev", lang)}
+                      onClick={() => {
+                        playSwitch();
+                        setLightboxState((prev) =>
+                          prev
+                            ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+                            : null
+                        );
+                      }}
+                    >
+                      <ActionIcon name="chevronLeft" size={20} />
+                    </button>
+                    {currentLightboxItem ? (
+                      <ProgressiveLightboxImg
+                        thumbSrc={asset(activeLightboxThumb)}
+                        fullSrc={asset(activeLightboxSrc)}
+                        alt={`${currentLightboxItem.title[lang]}${
+                          activeGalleryItem ? ` — ${activeGalleryItem.label}` : ""
+                        } — Ved Mangukiya`}
+                        onInspect={openFullResZoom}
+                      />
+                    ) : null}
+                    <button
+                      className="lightbox__nav lightbox__nav--next"
+                      type="button"
+                      data-cursor="Next"
+                      aria-label={t("modal.next", lang)}
+                      onClick={() => {
+                        playSwitch();
+                        setLightboxState((prev) =>
+                          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+                        );
+                      }}
+                    >
+                      <ActionIcon name="chevronRight" size={20} />
+                    </button>
+                  </div>
+                  {currentGallery ? (
+                    <div className="lightbox__subbar" role="tablist" aria-label="Pages or slides">
+                      {currentGallery.map((g, gi) => (
+                        <button
+                          key={g.image}
+                          type="button"
+                          role="tab"
+                          aria-selected={gi === lightboxSubIdx}
+                          className={`lightbox__subpill ${gi === lightboxSubIdx ? "is-active" : ""}`}
+                          onClick={() => {
+                            playSwitch();
+                            setLightboxSubIdx(gi);
+                          }}
+                        >
+                          {g.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  <div className="lightbox__meta">
+                    <div>
+                      <p className="kicker" id="lightbox-cat">
+                        {lightboxState?.type === "posts"
+                          ? `${currentLightboxItem?.category[lang]}${
+                              currentLightboxItem?.projectType
+                                ? ` · ${currentLightboxItem.projectType[lang] || currentLightboxItem.projectType.en}`
+                                : ""
+                            }`
+                          : "Docs Formify"}
+                      </p>
+                      <h3 id="lightbox-title">{currentLightboxItem?.title[lang] || ""}</h3>
+                      <p className="lightbox__desc" id="lightbox-desc">
+                        {lightboxState?.type === "posts"
+                          ? currentLightboxItem?.summary[lang]
+                          : t("projects.docs.desc", lang)}
+                      </p>
+                    </div>
+                    <div className="lightbox__actions">
+                      {currentLightboxItem?.caseStudy ? (
+                        <button
+                          type="button"
+                          className={`btn btn--ghost btn--sm ${showCaseStudy ? "is-active" : ""}`}
+                          id="lightbox-casestudy-btn"
+                          onClick={() => {
+                            playSwitch();
+                            setShowCaseStudy((v) => !v);
+                          }}
+                        >
+                          <span>{showCaseStudy ? "Hide Specs" : "Case Study & Specs"}</span>
+                        </button>
+                      ) : null}
+                      {lightboxState?.type !== "posts" ? (
+                        <a
+                          className="btn btn--ghost btn--sm"
+                          href={links.docsFormify}
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          <span>{t("modal.openLive", lang)}</span>
+                          <ActionIcon name="arrow" size={14} />
+                        </a>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="btn btn--primary btn--sm"
+                        id="lightbox-link"
+                        onClick={openFullResZoom}
+                      >
+                        <span id="lightbox-link-label">Inspect Full-Res</span>
+                        <ActionIcon name="expand" size={14} />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <a
-                  className="btn btn--primary btn--sm"
-                  id="lightbox-link"
-                  href={
-                    lightboxState?.type === "posts" && currentLightboxItem
-                      ? driveView(currentLightboxItem.driveId)
-                      : links.docsFormify
-                  }
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span id="lightbox-link-label">
-                    {lightboxState?.type === "posts"
-                      ? t("modal.openOriginal", lang)
-                      : t("modal.openLive", lang)}
-                  </span>
-                  <ActionIcon name="arrow" size={14} />
-                </a>
+                {showCaseStudy && currentLightboxItem?.caseStudy ? (
+                  <div className="lightbox__casestudy" id="lightbox-casestudy">
+                    <div className="cs-grid">
+                      <div>
+                        <span className="cs-label">Creative Brief &amp; Objective</span>
+                        <p>{currentLightboxItem.caseStudy.brief}</p>
+                        <p className="cs-sub">{currentLightboxItem.caseStudy.objective}</p>
+                      </div>
+                      <div>
+                        <span className="cs-label">Concept &amp; Target Audience</span>
+                        <p>{currentLightboxItem.caseStudy.concept}</p>
+                        <p className="cs-sub">Audience: {currentLightboxItem.caseStudy.audience}</p>
+                      </div>
+                      <div>
+                        <span className="cs-label">Typography &amp; Weights</span>
+                        <p className="mono cs-mono">{currentLightboxItem.caseStudy.typography}</p>
+                        <span className="cs-label" style={{ marginTop: 10 }}>
+                          Composition &amp; Techniques
+                        </span>
+                        <p>{currentLightboxItem.caseStudy.composition}</p>
+                        <p className="cs-sub">{currentLightboxItem.caseStudy.techniques}</p>
+                      </div>
+                      <div>
+                        <span className="cs-label">Colour Palette (HEX)</span>
+                        <div className="cs-palette">
+                          {currentLightboxItem.caseStudy.palette.map((c) => (
+                            <div key={c.hex} className="cs-swatch">
+                              <span className="cs-chip" style={{ background: c.hex }} />
+                              <div>
+                                <strong className="mono">{c.hex}</strong>
+                                <small>{c.role}</small>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <span className="cs-label" style={{ marginTop: 10 }}>
+                          Tools Used
+                        </span>
+                        <p className="mono cs-mono">{currentLightboxItem.caseStudy.tools}</p>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
               </div>
             </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
+      {/* ============================== ON-SITE FULL-RES ZOOM & PAN VIEWER ============================== */}
+      <AnimatePresence>
+        {fullResZoom && currentLightboxItem ? (
+          <motion.div
+            ref={zoomPanelRef}
+            tabIndex={-1}
+            key="zoom-viewer-overlay"
+            className="zoom-viewer"
+            id="zoom-viewer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full-resolution artwork viewer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="zoom-viewer__bar">
+              <div className="zoom-viewer__title">
+                <span className="mono zoom-viewer__tag">FULL-RES INSPECTOR</span>
+                <strong>
+                  {currentLightboxItem.title[lang] || currentLightboxItem.title.en}
+                  {activeGalleryItem ? ` · ${activeGalleryItem.label}` : ""}
+                </strong>
+              </div>
+              <div className="zoom-viewer__controls">
+                {[1, 1.75, 2.5].map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    className={`zoom-pill ${Math.abs(zoomScale - lvl) < 0.08 ? "is-active" : ""}`}
+                    onClick={() => {
+                      playSwitch();
+                      setZoomScale(lvl);
+                      if (lvl <= 1) setZoomPan({ x: 0, y: 0 });
+                    }}
+                  >
+                    {lvl === 1 ? "Fit 1×" : `${lvl}×`}
+                  </button>
+                ))}
+                {currentGallery && currentGallery.length > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      className="zoom-pill"
+                      onClick={() => {
+                        playSwitch();
+                        setZoomPan({ x: 0, y: 0 });
+                        setLightboxSubIdx((si) => (si - 1 + currentGallery.length) % currentGallery.length);
+                      }}
+                    >
+                      ‹ Prev Page
+                    </button>
+                    <button
+                      type="button"
+                      className="zoom-pill"
+                      onClick={() => {
+                        playSwitch();
+                        setZoomPan({ x: 0, y: 0 });
+                        setLightboxSubIdx((si) => (si + 1) % currentGallery.length);
+                      }}
+                    >
+                      Next Page ›
+                    </button>
+                  </>
+                ) : null}
+                <button
+                  type="button"
+                  className="zoom-pill zoom-pill--close"
+                  id="zoom-viewer-close"
+                  onClick={() => {
+                    playModalClose();
+                    setFullResZoom(false);
+                  }}
+                >
+                  <span>Back to Lightbox</span>
+                  <ActionIcon name="x" size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={zoomCanvasRef}
+              className={`zoom-viewer__canvas ${zoomScale > 1 ? "is-pannable" : ""}`}
+              onDoubleClick={() => {
+                playSwitch();
+                if (zoomScale > 1.1) {
+                  setZoomScale(1);
+                  setZoomPan({ x: 0, y: 0 });
+                } else {
+                  setZoomScale(2);
+                }
+              }}
+              onPointerDown={(e) => {
+                if (e.target === e.currentTarget && zoomScale <= 1) {
+                  setFullResZoom(false);
+                  return;
+                }
+                if (zoomScale <= 1) return;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                zoomDragRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  originX: zoomPan.x,
+                  originY: zoomPan.y,
+                };
+              }}
+              onPointerMove={(e) => {
+                if (!zoomDragRef.current.active) return;
+                const dx = e.clientX - zoomDragRef.current.startX;
+                const dy = e.clientY - zoomDragRef.current.startY;
+                setZoomPan({
+                  x: zoomDragRef.current.originX + dx,
+                  y: zoomDragRef.current.originY + dy,
+                });
+              }}
+              onPointerUp={() => {
+                zoomDragRef.current.active = false;
+              }}
+              onPointerCancel={() => {
+                zoomDragRef.current.active = false;
+              }}
+            >
+              <img
+                src={asset(activeLightboxSrc)}
+                alt={`${currentLightboxItem.title[lang]} full-resolution view`}
+                draggable={false}
+                style={{
+                  transform: `translate3d(${zoomPan.x}px, ${zoomPan.y}px, 0) scale(${zoomScale})`,
+                }}
+              />
+            </div>
+
+            <div className="zoom-viewer__foot mono">
+              <span>Scroll or double-tap to zoom · Drag to pan · Esc returns to portfolio</span>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -1934,9 +2006,7 @@ export default function App() {
         {toastMsg}
       </div>
 
-      <Suspense fallback={null}>
-        <PrintCV lang={lang} />
-      </Suspense>
+      <Suspense fallback={null}>{printReady ? <PrintCV lang={lang} /> : null}</Suspense>
     </MotionConfig>
   );
 }
