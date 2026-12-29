@@ -49,6 +49,27 @@ EXECUTION CONTRACT (NON-NEGOTIABLE):
      before declaring completion.
   9. Measure real Lighthouse scores and real bundle sizes — never fabricate scores.
  10. Commit cleanly in logical milestones so Ved can review every phase on GitHub.
+ 11. FULL PERMISSIONS GRANTED BY VED (READ PART 20): You have explicit permission
+     to install any needed library/npm/python package, install/use any GitHub
+     skills or open-source creative tools, and use browser/network download tools
+     to fetch genuine non-watermarked stock photography.
+ 12. BUTTERY SMOOTH SCROLLING IS A P0 FIX (READ PART 23): Ved reported that the
+     current site still feels LAGGY when scrolling. Eliminate EVERY scroll jank
+     bottleneck and verify real 60-120fps smooth scrolling with frame-delta logs!
+ 13. 18+ WILDLY DIVERSE DESIGN STYLES (READ PART 21): Do NOT make all 50 designs
+     minimalist Swiss! Include Oppenheimer/Nolan dramatic cinema, die-cut sticker
+     packs, comic book/manga halftone panels, sculptural 3D renders, Y2K retro,
+     risograph, paper-cut collage, Art Deco, Bauhaus, luxury, blueprint, & more!
+ 14. INTERACTIVE DESIGN FRAMEWORK X-RAY ON EVERY DESIGN (READ PART 22): Show HOW
+     every single one of the 50 designs was constructed (Fibonacci Spiral / Golden
+     Ratio phi=1.618, Rule of Thirds, Swiss 12-Col Grid, Dynamic Symmetry, Comic
+     Gutter System, Isometric Grid, Eye-Flow Sequence 1->2->3->4, Print Bleed).
+ 15. REAL OFFICIAL LOGOS EVERYWHERE: Use EVERY verified logo in `public/logos/`
+     (Invica Infotech, GTU ONLY — NO SSASIT college logo!, Claude, OpenAI, Gemini,
+     Antigravity, Cursor, VS Code, Excel, Sheets, Canva, Amazon, Flipkart, Meesho,
+     Veo 3, ElevenLabs, React, Firebase, Vercel, etc.) and fetch crisp official
+     logos for any additional real tools you showcase. Never swap real brand logos
+     for generic Lucide icons!
 
 ### Current Repository Map (Starting State as of 2026-12-29)
 ------------------------------------------------------------
@@ -2041,3 +2062,322 @@ readable, and fast:
   - Never add an SSASIT college logo anywhere in `public/` or `src/`.
   - Keep `CLAUDE_ULTRA_PROMPT.txt` at the repo root so every continuation session
     (including future office PC runs) can re-read the exact canon & 50-design spec.
+
+================================================================================
+PART 20 — FULL PERMISSIONS, LIBRARIES, GITHUB SKILLS & BROWSER PHOTO DOWNLOADS
+================================================================================
+
+EXPLICIT OWNER AUTHORIZATION FROM VED MANGUKIYA (2026-12-29):
+  You (Claude Ultra running on Ved's office PC) have FULL PERMISSION to:
+
+  1. INSTALL ANY LIBRARY OR PACKAGE THAT IMPROVES QUALITY OR PERFORMANCE:
+     - Frontend / Motion / 3D : `three`, `gsap`, `lenis`, `simplex-noise`,
+       `d3`, `@fontsource/*` (local font hosting!), `zustand`, `lucide-react`,
+       `canvas-confetti` (only if tastefully needed — prefer custom!), etc.
+     - Design Studio / Build  : `playwright`, `puppeteer-core`, `sharp`,
+       `oxipng`, `canvas`, `qrcode`, `jsbarcode`, `pdf-lib`, `chroma-js`, etc.
+     - Python Utilities       : `Pillow`, `playwright`, `numpy`, `cairosvg`, etc.
+     - Bundle Discipline Rule : Still keep dev-only rendering tools strictly in
+       `devDependencies` or `tools/design-studio/` so they NEVER bloat `dist/`!
+       Lazy-load heavy runtime libraries (`three`, `gsap` plugins if large, Vault).
+
+  2. INSTALL OR USE ANY HELPFUL GITHUB SKILLS / OPEN-SOURCE DESIGN TOOLS:
+     - You may clone, inspect, adapt, or install community Claude skills,
+       frontend/design/animation skills, shader utilities, or open-source SVG/
+       texture generators from GitHub that genuinely raise craft quality.
+     - Always inspect third-party code/licenses before executing, and never commit
+       bloated `node_modules/` or untrusted obfuscated binaries into the repo.
+
+  3. USE BROWSER / NETWORK TOOLS TO DOWNLOAD NON-WATERMARKED STOCK PHOTOGRAPHY:
+     - Directly browse/download high-resolution, clean, commercial-safe photography
+       from: Pexels, Unsplash, Wikimedia Commons, NASA Image Library, Met Museum
+       Open Access, Smithsonian Open Access, Library of Congress Free-to-Use.
+     - If one source rate-limits or blocks automated curl, use your browser or
+       switch to another approved free source cleanly.
+     - NEVER bypass paywalls, CAPTCHAs, or watermarks. NEVER download watermarked
+       assets from Shutterstock, Getty, Adobe Stock previews, iStock, Alamy, etc.
+     - Record EVERY downloaded photo URL, author, license, and SHA-256 checksum
+       inside `tools/design-studio/sources.json`!
+
+  4. REAL OFFICIAL LOGOS MANDATE (USE LOGOS EVERYWHERE APPROPRIATELY!):
+     - Do NOT replace real brand marks with plain text or generic Lucide icons!
+     - Use EVERY verified logo already inside `public/logos/`:
+         invica-infotech.png (512x512) | gtu-logo.png (287x346) | gtu-lockup.png (540x215)
+         claude.svg | anthropic.svg | openai.svg | googlegemini.svg | antigravity.svg
+         cursor.svg | windsurf.svg | vscode.svg | githubcopilot.svg | grok.svg
+         perplexity.svg | deepseek.svg | ms-excel.svg | google-sheets.svg | ms-word.svg
+         ms-powerpoint.svg | google-drive.svg | canva.svg | amazon.svg | flipkart.svg
+         meesho.png | elevenlabs.svg | google-flow.webp | html5.svg | react.svg
+         firebase.svg | vercel.svg
+     - Fetch crisp official SVG/PNG logos for any additional real tools you cite
+       (e.g., `threejs.svg`, `github.svg`, `vitejs.svg`, `playwright.svg`,
+       `figma.svg`, `postman.svg`, `devtools.svg`, `chrome.svg`, `windows.svg`).
+     - Ensure monochrome dark SVGs sit cleanly on subtle satin-light tiles OR use
+       verified white variants on darkroom surfaces so ZERO logos vanish!
+     - HARD RULE REPEATED: STRICTLY NO SSASIT COLLEGE LOGO ANYWHERE — ONLY GTU!
+
+
+================================================================================
+PART 21 — WILD STYLE DIVERSITY ACROSS ALL 50 DESIGNS (NOT ALL MINIMALIST!)
+================================================================================
+
+Ved specifically asked that EVERY design feels like a DIFFERENT visual universe —
+do NOT make 50 polite minimalist cream Swiss layouts! Rotate boldly across ALL
+18 distinct visual movements below (override/enrich the Part 08 briefs where helpful
+so the 50-piece Vault feels astonishingly versatile and alive!):
+
+  STYLE 01 — OPPENHEIMER / NOLAN DRAMATIC CINEMA (MUST INCLUDE!)
+    - Assign to an iconic centerpiece concept (e.g., swap/upgrade #25 or #14 into
+      an original concept poster inspired by Nolan's Oppenheimer cinematography:
+      stark fiery amber/incandescent tungsten spark blast vs charcoal ash void,
+      dramatic backlit silhouette, IMAX 70mm film gate frame, brutal condensed
+      title tracking, authentic public-domain atomic/physics/fire spark photography!).
+      Label honestly as Self-Initiated Concept (never steal the copyrighted movie title/logo!).
+
+  STYLE 02 — DIE-CUT VINYL STICKER PACK / STREETWEAR SLAP SHEET (MUST INCLUDE!)
+    - Dedicated Sticker Pack design (6–9 crisp die-cut illustrated/photo-collage
+      stickers with thick `#FFFFFF` vinyl contour borders, subtle curved sheen,
+      realistic layered peel-corner drop shadow, arranged over matte dark desk mat!
+      Theme ideas: "Surat Coder & QA Sticker Sheet" or "Coffee & Camera Club Pack"!).
+
+  STYLE 03 — COMIC BOOK / GRAPHIC NOVEL / MANGA PANEL PAGE (MUST INCLUDE!)
+    - Full authentic comic splash / 5-panel action page: bold black `#111` ink
+      gutters & angled panel borders, Ben-Day halftone dot shading, radial action
+      speedlines, crisp SVG SFX lettering (`CRACK!`, `SNAP!`, `ZOOM!`), layered
+      speech/caption boxes, high-contrast pop ink palette (ink black, warm newsprint,
+      cobalt, cadmium yellow, signal crimson!).
+
+  STYLE 04 — SCULPTURAL 3D RENDERED / EXTRUDED STUDIO ART (MUST INCLUDE!)
+    - Macro 3D depth posters (like `Monolith 04` + add 2–3 new real Three.js/Blender/
+      CSS-3D rendered posters: brushed chrome floating hardware, iridescent glass
+      refraction study, stacked concrete architectural monoliths!).
+
+  STYLE 05 — Y2K / RETRO 90s CHROME & CRT HARDWARE NOSTALGIA
+    - Subtle brushed chrome lettering, CRT phosphor scanline grain, floppy/cassette/
+      GameBoy-inspired technical spec stickers, crisp nostalgic color accents.
+
+  STYLE 06 — RISOGRAPH TWO-INK SOY PRINT (halftone + intentional 1.5px misregistration)
+  STYLE 07 — SWISS INTERNATIONAL / BRUTALIST TYPOGRAPHY (6/12-col hairline tension)
+  STYLE 08 — BAUHAUS / CONSTRUCTIVIST GEOMETRIC (bold primary forms, diagonal momentum)
+  STYLE 09 — PAPER-CUT / TORN-PAPER COLLAGE & MIXED MEDIA (layered fibers & tape shadows)
+  STYLE 10 — ART DECO / MID-CENTURY TRAVEL POSTER (stepped brass arcs, grand horizon)
+  STYLE 11 — EDITORIAL FASHION / LUXURY FRAGRANCE (high-fashion lighting & crop tension)
+  STYLE 12 — ARCHIVAL BOTANICAL & MUSEUM HERBARIUM (CC0 Met plates + deckle paper edges)
+  STYLE 13 — TECHNICAL BLUEPRINT / SCHEMATIC / TRANSIT MAP (0/45/90 deg drafting precision)
+  STYLE 14 — INDIAN HERITAGE / WOODBLOCK / SURAT UTTARAYAN BILINGUAL (EN + ગુજરાતી!)
+  STYLE 15 — NOIR CINEMA / COLLECTOR'S SLIPCASE & VINYL SLEEVE (silver halide shadows)
+  STYLE 16 — FMCG RETAIL PACKAGING & DIE-CUT WINDOWS (kraft pouches, tins, glass bottles)
+  STYLE 17 — CORPORATE B2B MONOGRAPH / ANNUAL REPORT (multi-page A4 print spreads)
+  STYLE 18 — HIGH-CONTRAST POP EDITORIAL / SPORTS DROP CAMPAIGN (bold action energy)
+
+STRICT ADJACENCY RULE:
+  - In BOTH the Top 15 main showcase AND the 50-Design Vault default sort, NEVER
+    place two designs sharing the same style/movement or palette side-by-side!
+  - A visitor scrolling the Vault should gasp at the range:
+    "Oppenheimer cinema -> Die-cut sticker pack -> Comic book halftone page ->
+     3D horology poster -> Luxury linen editorial -> Botanical plate -> Surat kites!"
+
+SUGGESTED STYLE UPGRADES TO WEAVE INTO THE 35 NEW BRIEFS:
+  - Make **#12–#15** (4 brand-new TOP 15 slots) showcase jaw-dropping variety:
+      #12: `nocturne-vinyl-sleeve`   (Noir Vinyl Gatefold LP + real disc protrusion)
+      #13: `ignis-cinema-poster`     (Oppenheimer-inspired IMAX 70mm Tungsten/Ash Cinema!)
+      #14: `surat-sticker-sheet`     (Die-Cut Vinyl Streetwear / QA & Coffee Sticker Pack!)
+      #15: `midnight-comic-issue`    (Bold Comic / Manga Halftone Multi-Panel Cover & Spread!)
+    (Keep `kaveri-spice-tins`, `deccan-film-festival`, `solstice-tea-lookbook` inside
+     Vault #16–#50 so total stays EXACTLY 50 with maximum Top-15 shock value!)
+  - Also ensure inside Vault #16–#50 you include:
+      * 1x Paper-Cut / Torn-Collage Music Zine
+      * 1x Bauhaus Constructivist Architecture Poster
+      * 1x Y2K Retro MiniDisc / Cassette Sleeve
+      * 1x Art Deco Coastal Rail Travel Poster (Gujarat / Saurashtra inspired!)
+      * 1x True Three.js/Blender-Rendered Abstract Glass & Metal Monolith Poster!
+
+
+================================================================================
+PART 22 — INTERACTIVE "DESIGN FRAMEWORK & GEOMETRY X-RAY" ON EVERY DESIGN
+================================================================================
+
+Ved explicitly requested:
+  "show framework like how this design is made like that fibonacci spiral and grid
+   and many more golden ratio and all that of each design"
+
+BUILD: `src/components/viewer/FrameworkOverlay.jsx` (rendered right inside the
+Lightbox AND zoomable inside the Full-Res Inspector!)
+
+INTERACTIVE TOGGLE IN LIGHTBOX:
+  Button: `[ FRAMEWORK X-RAY ]` (hotkey `[X]` inside Lightbox / Vault viewer!)
+  Sub-pills allowing visitors to flip between layers on ANY of the 50 designs:
+    - `[ Primary Framework ]` — that exact design's REAL underlying geometry!
+    - `[ Fibonacci / Golden ]` — Golden Ratio Spiral (phi = 1.618) + Golden Rectangles!
+    - `[ Rule of Thirds ]`     — 3x3 grid + glowing focal power intersections!
+    - `[ Modular Grid ]`       — actual column/gutter/margin/baseline overlays!
+    - `[ Diagonal Armature ]`  — Baroque/Sinister/Reciprocal dynamic symmetry lines!
+    - `[ Eye-Flow Path ]`      — numbered focal travel path (1 -> 2 -> 3 -> 4)!
+    - `[ Print Bleed Marks ]`  — 3mm bleed, trim lines, safe zones, fold creases!
+    - `[ Off ]`                — clean uninterrupted artwork!
+
+REQUIRED `framework` SCHEMA ON EVERY ONE OF THE 50 ENTRIES IN `portfolioData.js`:
+  framework: {
+    primary: "fibonacci" | "golden-grid" | "swiss-12" | "modular-6" | "thirds" |
+             "dynamic-symmetry" | "radial" | "comic-gutter" | "isometric" | "trifold",
+    spiralOrigin: { x: 61.8, y: 38.2, rotation: 0, flipX: false, flipY: false },
+    focalPoint: [61.8, 38.2],          // percentage coords aligned to REAL subject!
+    columns: 12,
+    gutterPct: 2.2,
+    marginPct: 5.5,
+    baselines: 16,
+    ratioLabel: "A4 Portrait · 210x297mm (1 : 1.414)",
+    bleedMm: 3,                        // 0 for digital social posts
+    foldLinesPct: [33.3, 66.6],        // optional (trifold / book spine / gatefold!)
+    eyeFlow: [
+      { step: 1, x: 34, y: 24, label: "Hero Headline Hook" },
+      { step: 2, x: 62, y: 42, label: "Primary Photo / Label Focal" },
+      { step: 3, x: 28, y: 72, label: "Supporting Spec Block" },
+      { step: 4, x: 74, y: 86, label: "CTA / QR / Folio Exit" },
+    ],
+    rationale: {
+      en: "Golden spiral anchors the sunlit bottle neck at (61.8%, 38.2%) while the 54/46 vertical split separates refraction photography from clinical typography.",
+      gu: "ગોલ્ડન સ્પાયરલ બોટલના મુખ્ય ફોકસ પોઇન્ટ (61.8%, 38.2%) પર ગોઠવાયેલ છે અને 54/46 સ્પ્લિટ ફોટો તથા ટાઇપોગ્રાફીને બેલેન્સ કરે છે.",
+    },
+  }
+
+VISUAL DESIGN OF THE X-RAY OVERLAY (PRECISION, NOT UGLY NEON!):
+  - Subtle drafting-table overlay dimming the artwork to ~0.72 brightness so lines read crisply.
+  - Ultra-fine `1px` crisp SVG drafting vectors in warm Tungsten Brass (`#E5C996`) and
+    subtle Signal Red (`#E0523D`) for key focal nodes + exact pixel/ratio telemetry badges!
+  - Animate lines smoothly DRAWING onto the artwork when toggled ON (`pathLength: 0 -> 1`,
+    0.65s ease-out — feels like an architect dropping tracing-paper vellum over a print!).
+  - Display a concise bottom/side breakdown explaining WHY that exact geometry was chosen
+    (Fibonacci spiral equation `phi = (1 + sqrt(5)) / 2 ≈ 1.618`, grid math, safe margins,
+    contrast rationale, and eye-flow order `1 -> 2 -> 3 -> 4`)!
+  - Let users ALSO inspect the X-Ray inside the **Full-Res Zoom Viewer** so they can zoom
+    2.5x right into a corner crop mark or spiral anchor!
+
+MATHEMATICAL ACCURACY NOTE FOR FIBONACCI SPIRAL SVG:
+  Generate true logarithmic / quarter-arc Fibonacci squares (`1, 1, 2, 3, 5, 8, 13, 21`)
+  inside a clean SVG generator helper (`src/utils/geometryMath.js`) rather than hand-faking
+  a wobbly bezier! Keep proportions strictly golden (`1.618034`).
+
+
+================================================================================
+PART 23 — P0 ENGINEERING MANDATE: BUTTERY SMOOTH 60-120FPS SCROLLING (ZERO LAG!)
+================================================================================
+
+CRITICAL USER FEEDBACK FROM VED:
+  "still website feels too laggy when scrolling so yeh in 2k lines prompt tell him
+   website should feel like buttery smooth"
+
+Treat scroll smoothness as a **RELEASE BLOCKER (P0)**. No curtain, flashlight, 3D prop,
+or effect is allowed to ship if it causes scroll stuttering, dropped frames, or input lag!
+
+### Root-Cause Audit Checklist (Inspect & Fix Every Single One!)
+
+  [P0-1] BAN `backdrop-filter: blur(...)` ON SCROLLING SURFACES:
+    - Large blurred translucent layers (`backdrop-filter: blur(12-20px)`) force
+      expensive GPU readback + re-blur on EVERY scroll frame (huge culprit on
+      Windows Chrome/Edge & mid-range GPUs!).
+    - FIX: Use clean opaque solid surfaces (`#0D0C0B`, `#ECEAE4`) for the sticky
+      header, cards, and sections! Reserve `backdrop-filter` at most for tiny
+      static modal backdrops (or pure `rgba(0,0,0,0.86)` with ZERO blur!).
+
+  [P0-2] KILL FULL-SCREEN SVG `feTurbulence` DATA-URI BACKGROUNDS:
+    - Painting `filter='url(#n)' feTurbulence` across full-viewport scrolling sections
+      causes software rasterizer stalls on EVERY repaint!
+    - FIX: Pre-bake a tiny `128x128` monochrome PNG grain tile (`public/textures/grain.png`,
+      < 4 KB!) with `background-repeat: repeat` OR render subtle grain ONCE on a tiny
+      static layer! Instant massive scroll FPS jump!
+
+  [P0-3] AUDIT & REMOVE `will-change` SPAM + HEAVY `clip-path` SCROLL SCRUBS:
+    - Promoting 20+ large nodes to compositor layers with `will-change: transform, clip-path`
+      exhausts GPU memory bandwidth!
+    - FIX: Animate `transform` and `opacity` ONLY on scroll! Remove `will-change`
+      immediately once a one-shot reveal completes (`transitionend` / class cleanup).
+      Avoid scrubbing `clip-path` or `filter: blur(...)` continuously per scroll pixel!
+
+  [P0-4] ELIMINATE HEAVY `mix-blend-mode` OVER LARGE SCROLLING CONTAINERS:
+    - `mix-blend-mode` across full-width containers creates isolated stacking contexts
+      that double-composite during scroll. Keep `mix-blend-mode: multiply` strictly
+      on small bounded elements (like the `260px` GTU logo or `120px` QA stamp!).
+
+  [P0-5] FIX THREE.JS RUNNING DURING SCROLL PAST HERO:
+    - Pause `StudioSculpture3D`'s `requestAnimationFrame` loop IMMEDIATELY once
+      `window.scrollY > window.innerHeight * 0.85` (don't even render the bottom 15%
+      overlap while user is flick-scrolling down into Act II!).
+    - Cap `renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))` even on 4K displays
+      where 2x–3x DPR quadruples fill-rate cost!
+    - Keep `antialias: true` on GPU, single-pass `MeshStandardMaterial` / clearcoat glass
+      (NO multi-pass `transmission` buffer!).
+
+  [P0-6] STOP `useScroll` + `useSpring` CASCADE OVERLOAD:
+    - Running 12 independent `useScroll` + `useSpring` hooks + Lenis RAF + Three.js RAF
+      + Flashlight RAF + Dust RAF simultaneously starves the main thread!
+    - FIX:
+      1. Use ONE lightweight top-level scroll progress bar (or pure CSS
+         `animation-timeline: scroll()` where supported — **0% JS on scroll!!**).
+      2. Use `IntersectionObserver` + crisp GPU CSS transitions for section reveals
+         (zero per-pixel JS scroll listeners on 90% of sections!).
+      3. Keep per-pixel JS parallax (`useTransform`) strictly on max 2–3 hero/showcase
+         focal elements!
+      4. Consolidate Three.js + Flashlight + Dust motes into clean `document.hidden`
+         AND `IntersectionObserver`-gated RAF loops — pause instantly when idle
+         (stop Flashlight lerp loop once cursor settles within `<0.2px` of target!).
+
+  [P0-7] TEST & TUNE (OR DROP!) LENIS SMOOTH SCROLL:
+    - On Windows 60Hz/120Hz laptops and Chrome trackpads, poorly tuned Lenis adds
+      perceptible input lag and competes with Chromium's compositor-threaded scroll!
+    - BENCHMARK BOTH:
+        A) Pure native browser scroll (`scroll-behavior: auto`, zero Lenis wheel hijack!)
+        B) Ultra-tight Lenis (`lerp: 0.16`, `syncTouch: false`, `autoRaf: true`)
+    - Keep whichever genuinely hits higher average FPS and feels tighter & more
+      responsive under rapid mouse-wheel AND trackpad flicks! (Native compositor
+      scroll + silky CSS/Motion animations is almost ALWAYS smoother & zero-lag!)
+
+  [P0-8] ENABLE `content-visibility: auto` ON HEAVY BELOW-THE-FOLD SECTIONS:
+    - Apply `content-visibility: auto; contain-intrinsic-size: auto 900px;` on heavy
+      lower sections (Act V Reels, Act VI GitHub, Contact) and inside the 50-Design
+      Vault cards! Browser skips painting/layout completely until scrolled near —
+      instant buttery scrolling!
+
+  [P0-9] IMAGE & FONT DECODING DISCIPLINE:
+    - Every `<img>` MUST have explicit `width`, `height`, and `decoding="async"`.
+    - Pre-size containers with `aspect-ratio` so zero layout reflow occurs mid-scroll!
+    - Never put huge `2000px+` master PNGs directly on the main scroll stage — show
+      `600px` thumbs (`-600.webp`, ~25 KB) on grids and `1400px` WebP on wide plates;
+      load lossless `.png` masters STRICTLY inside the Zoom Inspector!
+    - Set `contain: layout paint style` on isolated cards & Vault grid tiles!
+
+  [P0-10] SCROLLING VERIFICATION — MEASURE REAL FPS (ZERO GUESSING!):
+    Add & run a quick Playwright scroll-smoothness benchmark (`tools/perf/scroll-bench.mjs`):
+      const frames = [];
+      let last = performance.now();
+      let scrolling = true;
+      const tick = (now) => {
+        frames.push(now - last);
+        last = now;
+        if (scrolling) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      for (let y = 0; y < document.body.scrollHeight; y += 120) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 16));
+      }
+      scrolling = false;
+      const avg = frames.reduce((a, b) => a + b, 0) / frames.length;
+      const p95 = [...frames].sort((a, b) => a - b)[Math.floor(frames.length * 0.95)];
+      const dropped = frames.filter((d) => d > 25).length;
+      console.log({ avgFrameMs: avg, fps: 1000 / avg, p95Ms: p95, droppedOver25ms: dropped });
+
+    RELEASE GATE TARGETS (HARDWARE GPU):
+      - Average FPS while scrolling top -> bottom : >= 58 FPS (ideally 60 / 120 FPS!)
+      - p95 Frame Time                            : <= 18 ms
+      - Frames > 32ms (visible jank)              : 0–2 max across entire page scroll!
+      - Scroll-time CLS                           : 0.000
+      - Zero console warnings about passive listeners or forced reflows!
+
+    If ANY metric fails, profile in Chrome DevTools Performance tab, identify the exact
+    long frame (paint / layout / composite / JS), eliminate it, and re-measure until
+    scrolling genuinely feels like gliding silk on glass!
+
+================================================================================
+END OF MASTER PROMPT ADDENDUM (PARTS 20-23) — READY FOR OFFICE PC CLAUDE ULTRA
+================================================================================
