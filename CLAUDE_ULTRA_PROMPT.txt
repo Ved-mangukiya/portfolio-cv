@@ -187,6 +187,45 @@ CURRENT EDUCATION (VERIFIED):
   Prior Education    : 12th Commerce (H.S.C.), GSEB — 95.31 Percentile Rank (PR)
                        Full schooling in English medium.
 
+CURRENT AI PROGRAM & COMPETITIONS (VERIFIED FROM `TOI Campus AI` FOLDER — 2026-12-29):
+  Program Name       : AI & I — 20-Week Practical AI Fluency Program
+  Plan & Track       : Premium Plan · Commerce & Management Track
+  Structure          : Part 1 — AI Foundations (Weeks 1–12, Nov 2026 – Feb 2027)
+                       Part 2 — AI for Your Field & Career (Weeks 13–20, Mar – Apr 2027)
+  Organizer/Delivery : Initiative by The Times of India (TOI In Campus: campus.timesofindia.com)
+                       Designed & delivered by GenWise (https://ai-and-i.genwise.in/)
+  CRITICAL VERIFICATION NOTE ON "IIT MADRAS":
+                       Ved verbally referred to this as "IIT Madras x Times of India AI & I".
+                       Checking the local `TOI Campus AI` workspace files (`course.json`,
+                       `Master Context.md`, `PROGRESS_&_GRADES_LOG.txt`) and `genwise.in`
+                       shows `AI & I` is specifically **The Times of India × GenWise** (with
+                       no IIT Madras reference found in those docs).
+                       BEFORE printing "IIT Madras" or adding an IIT Madras logo on the live
+                       public portfolio, ask Ved to confirm / provide the official IIT Madras
+                       co-branding link or certificate! Otherwise accurately display:
+                       **The Times of India (TOI In Campus) × GenWise — AI & I**!
+  Continuous Project : Placement Portal (`CampusPulse`) — built week-by-week across Weeks 1–12
+                       (single-page AI app, market sizing using AICTE 2025–26 data,
+                        sketch-to-app mockups, pilot pitch deck, HR role-play, Rule of 72 lab)
+  Verified Progress  : Weeks 0, 1, 2, 3, and 4 ALL 100% Complete / Submitted as of 2026-12-29
+                       (4 of 12 Part 1 weeks done — 33%, fully up to date!)
+                       - Week 1 Knowledge Check: 8.00 / 8.00 (100%, 3m 22s)
+                       - Week 4 completed 29 Dec 2026 (Pitch Deck, HR Role-Play, Rule of 72 Lab)
+                       - Week 5 (Google Sheets Break-Even Budget) opens 4 Jan 2027
+  TOI InQUIZitive    : National fortnightly quiz leaderboard (campus.timesofindia.com)
+                       - Round 2 (2 Dec 2026): 216.67 pts (19/20 in 200s)
+                         * College Rank: #2 | Surat City Rank: #35 | National Rank: #80
+                       - Season 1 Rank (as of 2026-12-29): #317 (1 cycle played, College #2)
+  Official Logos     : Fetch crisp verified official Times of India (`TOI In Campus`) and/or
+                       GenWise logo for the learning card & Print CV. (Add IIT Madras logo
+                       ONLY if Ved confirms official cohort co-branding!)
+  Privacy Rule       : NEVER publish internal student IDs, support ticket numbers, private
+                       Moodle URLs, or personal login details on the public portfolio!
+  Placement in UI    : Feature **AI & I (TOI × GenWise)** as Track C inside Act II ("Three Active
+                       Tracks" or a dedicated Ongoing Learning row directly beneath Invica
+                       Infotech × FY BBA GTU), inside Capabilities/About facts, and inside
+                       `PrintCV.jsx`!
+
 VERIFIED PRACTICAL STATS:
   Desktop Fluency    : 7+ years daily computer use (Windows, Excel, Sheets, office ops)
   Typing Speed       : ~70 WPM accurate typing
@@ -2059,6 +2098,8 @@ readable, and fast:
 ### 8. Final File Checksum & Rollback Safety
   - Keep original 6 real client deliverables untouched byte-for-byte.
   - Keep `public/logos/invica-infotech.png`, `gtu-logo.png`, `gtu-lockup.png` untouched.
+  - Add verified official Times of India (TOI In Campus) and GenWise logos for `AI & I`
+    (verify with Ved before adding any IIT Madras logo/mention!).
   - Never add an SSASIT college logo anywhere in `public/` or `src/`.
   - Keep `CLAUDE_ULTRA_PROMPT.txt` at the repo root so every continuation session
     (including future office PC runs) can re-read the exact canon & 50-design spec.
