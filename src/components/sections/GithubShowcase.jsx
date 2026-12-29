@@ -38,16 +38,27 @@ export function GithubShowcase({ lang }) {
   // Silent background refresh of full multi-year GitHub history (2024-2026)
   useEffect(() => {
     let active = true;
-    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}`)
-      .then((res) => (res.ok ? res.json() : null))
+    const controller = new AbortController();
+    fetch(`https://github-contributions-api.jogruber.de/v4/${githubUsername}`, {
+      signal: controller.signal
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((live) => {
         if (active && live?.contributions?.length) {
           setContribData(live);
         }
       })
-      .catch(() => {});
+      .catch((err) => {
+        if (err.name !== "AbortError") {
+          console.warn("GitHub contributions fetch failed:", err.message);
+        }
+      });
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
 
@@ -264,24 +275,22 @@ export function GithubShowcase({ lang }) {
                 <span key={idx}>{label}</span>
               ))}
             </div>
-            <div className="gh-graph" id="gh-graph" role="grid" aria-label="GitHub contribution heatmap">
+            <div className="gh-graph" id="gh-graph" role="region" aria-label="GitHub contribution heatmap">
               {weeks.map((week, colIdx) => (
                 <div key={colIdx} className="gh-col" style={{ "--col": Math.min(colIdx, 52) }}>
                   {week.map((day, rowIdx) =>
                     day ? (
-                      <button
+                      <span
                         key={day.date}
-                        type="button"
                         className="gh-day"
                         data-level={day.level}
                         data-date={day.date}
                         data-count={day.count}
-                        aria-label={formatTip(day.count, day.date)}
+                        title={formatTip(day.count, day.date)}
                         onMouseEnter={() => {
                           playHeatmapTone(day.level);
                           setTipText(formatTip(day.count, day.date));
                         }}
-                        onFocus={() => setTipText(formatTip(day.count, day.date))}
                         onClick={() => {
                           playTap();
                           setTipText(formatTip(day.count, day.date));

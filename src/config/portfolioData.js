@@ -62,17 +62,59 @@ export const profile = {
   phoneDisplay: "+91 98258 81172",
   phoneHref: "tel:+919825881172",
   whatsapp: "https://wa.me/919825881172",
-  headline: "E-Commerce & Office Computer Operator, Image & Video Editor",
+  headline: "QA Tester @ Invica Infotech · FY BBA (GTU) · Designer & Builder",
   availability: {
-    en: "Part-time schedule, full-time output — Surat (office)",
-    gu: "પાર્ટ-ટાઇમ શેડ્યૂલ, ફુલ-ટાઇમ આઉટપુટ — સુરત (ઓફિસ)",
+    en: "QA Tester @ Invica Infotech · FY BBA (GTU) side-by-side",
+    gu: "QA ટેસ્ટર @ Invica Infotech · સાથે FY BBA (GTU)",
   },
   availabilityShort: {
-    en: "Part-time, full-time output",
-    gu: "પાર્ટ-ટાઇમ, ફુલ-ટાઇમ આઉટપુટ",
+    en: "QA Tester @ Invica Infotech",
+    gu: "QA ટેસ્ટર @ Invica Infotech",
   },
   languages: { en: "English, Gujarati, Hindi", gu: "English, ગુજરાતી, હિન્દી" },
 };
+
+/** Inclusive day counter from YYYY-MM-DD in local calendar date (Dec 16 = Day 1). */
+export function getDaysSinceStart(isoDate = "2026-12-16") {
+  const [sy, sm, sd] = isoDate.split("-").map(Number);
+  const now = new Date();
+  const startUtc = Date.UTC(sy, (sm || 1) - 1, sd || 1);
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.floor((todayUtc - startUtc) / 86400000) + 1;
+  return diffDays;
+}
+
+export const experience = [
+  {
+    id: "invica-infotech",
+    role: { en: "QA Tester", gu: "QA ટેસ્ટર" },
+    company: "Invica Infotech",
+    companyTagline: {
+      en: "Software, Web & Mobile App Development",
+      gu: "સોફ્ટવેર, વેબ અને મોબાઇલ એપ ડેવલપમેન્ટ",
+    },
+    period: { en: "16 Dec 2026 – Present", gu: "16 ડિસે 2026 – ચાલુ" },
+    startDate: "2026-12-16",
+    startLabel: { en: "16 Dec 2026", gu: "16 ડિસે 2026" },
+    location: { en: "Uttran, Surat, Gujarat", gu: "ઉત્રાણ, સુરત, ગુજરાત" },
+    address: "2058, Silver Business Point, VIP Circle, Green Rd, Uttran, Surat 394105",
+    status: "current",
+    logo: "logos/invica-infotech.png",
+    brandColor: "#206B3E",
+    website: "https://invicainfotech.com",
+    summary: {
+      en: "Joined Invica Infotech as a QA Tester on 16 December 2026 — focusing on software quality across web and mobile builds through structured test execution, responsive UI inspection, reproducible bug reporting, and regression verification alongside FY BBA studies.",
+      gu: "16 ડિસેમ્બર 2026 ના રોજ Invica Infotech માં QA ટેસ્ટર તરીકે જોડાયો — વેબ અને મોબાઇલ એપ્સમાં ફંક્શનલ ટેસ્ટિંગ, રિસ્પોન્સિવ UI ચેક, સ્પષ્ટ બગ રિપોર્ટિંગ અને રિગ્રેશન વેરિફિકેશન, FY BBA અભ્યાસ સાથે.",
+    },
+    focusTags: [
+      { en: "Functional QA", gu: "ફંક્શનલ QA" },
+      { en: "UI & Responsive Checks", gu: "UI / રિસ્પોન્સિવ ચેક" },
+      { en: "Bug Reporting & Repro", gu: "બગ રિપોર્ટિંગ" },
+      { en: "Cross-Browser Testing", gu: "ક્રોસ-બ્રાઉઝર" },
+      { en: "Regression Verification", gu: "રિગ્રેશન ચેક" },
+    ],
+  },
+];
 
 export const driveFolder =
   "https://drive.google.com/drive/folders/1-NCbzrq3O3Tr83QD4zCVHold37PSSY6F?usp=sharing";
@@ -721,6 +763,32 @@ export const webScreens = [1, 2, 3, 4, 5, 6].map((n) => {
 
 export const skills = [
   {
+    id: "qa",
+    icon: "shieldCheck",
+    title: {
+      en: "QA & Software Testing",
+      gu: "QA અને સોફ્ટવેર ટેસ્ટિંગ",
+    },
+    items: [
+      {
+        en: "Currently working as QA Tester at Invica Infotech, Surat (since 16 Dec 2026).",
+        gu: "હાલમાં Invica Infotech, સુરત ખાતે QA ટેસ્ટર તરીકે કાર્યરત (16 ડિસે 2026 થી).",
+      },
+      {
+        en: "Manual functional testing, edge-case checks and structured pre-release regression sweeps.",
+        gu: "મેન્યુઅલ ફંક્શનલ ટેસ્ટિંગ, એજ-કેસ ચેક અને રિલીઝ પહેલાં રિગ્રેશન વેરિફિકેશન.",
+      },
+      {
+        en: "Responsive UI & layout QA across desktop, laptop and mobile viewports (overflow, alignment, contrast).",
+        gu: "ડેસ્કટોપ, લેપટોપ અને મોબાઇલ બધા સ્ક્રીન પર રિસ્પોન્સિવ UI અને લેઆઉટ QA.",
+      },
+      {
+        en: "Clear, reproducible bug documentation — exact steps, expected vs actual results and visual proof.",
+        gu: "સ્પષ્ટ બગ રિપોર્ટિંગ — રીપ્રો સ્ટેપ્સ, એક્સપેક્ટેડ vs એક્ચ્યુઅલ રિઝલ્ટ અને સ્ક્રીનશોટ.",
+      },
+    ],
+  },
+  {
     id: "ops",
     icon: "clipboard-list",
     title: {
@@ -920,11 +988,17 @@ export const education = [
   {
     id: "bba",
     degree: { en: "Bachelor of Business Administration (BBA)", gu: "બેચલર ઓફ બિઝનેસ એડમિનિસ્ટ્રેશન (BBA)" },
-    detail: { en: "1st year · pursuing", gu: "પહેલું વર્ષ · ચાલુ" },
+    detail: { en: "FY BBA (1st Year · 2026–2030) · Pursuing side-by-side", gu: "FY BBA (પહેલું વર્ષ · 2026–2030) · જોબ સાથે ચાલુ" },
     school: {
-      en: "Shree Swami Aatmanand Saraswati Institute of Technology (SSASIT), Surat · GTU",
-      gu: "શ્રી સ્વામી આત્માનંદ સરસ્વતી ઇન્સ્ટિટ્યૂટ ઓફ ટેક્નોલોજી (SSASIT), સુરત · GTU",
+      en: "Shri Swami Atmanand Saraswati Institute of Technology (SSASIT), Surat · Affiliated with GTU",
+      gu: "શ્રી સ્વામી આત્માનંદ સરસ્વતી ઇન્સ્ટિટ્યૂટ ઓફ ટેક્નોલોજી (SSASIT), સુરત · GTU સંલગ્ન",
     },
+    instituteName: "SSASIT, Surat",
+    university: "Gujarat Technological University (GTU)",
+    universityShort: "GTU · Estd. 2007",
+    universityLogo: "logos/gtu-logo.png",
+    universityLockup: "logos/gtu-lockup.png",
+    universityUrl: "https://www.gtu.ac.in",
   },
   {
     id: "hsc",

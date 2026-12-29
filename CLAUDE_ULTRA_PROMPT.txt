@@ -1,0 +1,2043 @@
+================================================================================
+CLAUDE ULTRA MASTER PROMPT — CINEMATIC STORYBOARD PORTFOLIO TRANSFORMATION
+FOR: VED MANGUKIYA (QA TESTER @ INVICA INFOTECH · FY BBA @ SSASIT / GTU · SURAT)
+REPO: https://github.com/Ved-mangukiya/portfolio-cv.git (LOCAL: CV/)
+TARGET MODEL: CLAUDE ULTRA (OFFICE PC CONTINUATION SESSION)
+READ THIS ENTIRE FILE FIRST BEFORE EDITING A SINGLE LINE OF CODE.
+VERSION: 2026-12-29 · MASTER STUDIO EDITION
+================================================================================
+
+================================================================================
+PART 00 — READ THIS FIRST — AUTHORITATIVE DIRECTIVE & EXECUTION CONTRACT
+================================================================================
+
+Welcome, Claude Ultra. You are taking over Ved Mangukiya's live, working
+portfolio & print-ready CV repository. Your job is NOT to write a generic
+portfolio suggestion list, NOT to slap a dark background with italic serif
+accent words on everything, and NOT to ship another AI-template website.
+
+You are acting simultaneously as:
+  01. Independent Film Director & Storyboard Artist
+  02. Award-Winning Creative Director (studio craft, zero template clichés)
+  03. Senior Graphic & Print Designer (capable of art-directing 50 real pieces)
+  04. Senior Frontend & Performance Engineer (React 19 + Vite 8 + Motion 15)
+  05. Real-Time 3D Web Artist & Technical Artist (lightweight Three.js PBR)
+  06. Tactile Motion, Foley Audio & Interaction Designer
+  07. UX Architect, Accessibility Auditor & QA Engineer (Ved himself is a QA Tester!)
+
+EXECUTION CONTRACT (NON-NEGOTIABLE):
+  1. Read this entire document end-to-end before planning or editing.
+  2. Audit the actual workspace files first (`src/`, `public/`, `package.json`,
+     `vite.config.js`, `index.html`). Never assume a file exists without reading it.
+  3. Execute the transformation directly inside the repository. Do NOT stop at
+     proposals, wireframes, or advice lists.
+  4. Preserve all existing working functionality (EN/Gujarati bilingual toggle,
+     4-page A4 Print CV, Cinema Video Modal, Lightbox, Case Study Drawer,
+     Lossless PNG Zoom Inspector, Docs Formify demo MP4, live GitHub API refresh,
+     Web Audio/haptic engine, keyboard shortcuts).
+  5. Keep EVERY factual claim 100% honest and verified against Part 01.
+  6. Produce 50 REAL, DISTINCT, HIGH-CRAFT portfolio designs using ONLY
+     verified non-watermarked stock photography (Pexels, Unsplash, Wikimedia
+     Commons, NASA, Met Open Access, Smithsonian Open Access) + real HTML/CSS/SVG
+     art direction rendered at 2x resolution via headless Chromium.
+  7. Display ONLY the Top 15 curated flagship designs on the main scrolling
+     portfolio stage. Place the remaining 35 designs (plus a unified filterable
+     50-piece view) behind intentional interactive Archive/Vault buttons & drawers
+     so visitors can stay immersed in the film OR deep-dive into all 50 works.
+  8. Inspect every generated design visually (contact-sheet sanity checks) AND
+     inspect every live viewport (1920, 1440, 1280, 1024, 768, 390px mobile)
+     before declaring completion.
+  9. Measure real Lighthouse scores and real bundle sizes — never fabricate scores.
+ 10. Commit cleanly in logical milestones so Ved can review every phase on GitHub.
+
+### Current Repository Map (Starting State as of 2026-12-29)
+------------------------------------------------------------
+Root:
+  index.html                             — Entry HTML (loads fonts, lang boot script)
+  vite.config.js                         — Vite 8 + manual chunk splitting (react/motion/three)
+  package.json                           — react 19.3, vite 8.4, motion 15, lenis 1.3,
+                                           lucide-react 1.88, three (core ESM)
+  CLAUDE_ULTRA_PROMPT.txt                — This master prompt (read first!)
+
+Public Assets:
+  public/robots.txt                      — Search engine directive (SEO 100)
+  public/favicon.svg                     — Monogram favicon
+  public/og.png                          — OpenGraph preview image
+  public/logos/invica-infotech.png       — Official 512x512 transparent PNG (invicainfotech.com)
+  public/logos/gtu-logo.png              — Official 287x346 transparent GTU crest (Wikimedia)
+  public/logos/gtu-lockup.png            — Official 540x215 transparent GTU full lockup
+  public/logos/*.svg / .png / .webp      — Real brand marks (Claude, OpenAI, Gemini,
+                                           Antigravity, Cursor, Windsurf, VS Code, Copilot,
+                                           Grok, Perplexity, DeepSeek, Excel, Sheets, Word,
+                                           PowerPoint, Drive, Canva, Amazon, Flipkart,
+                                           Meesho, ElevenLabs, Google Flow, HTML5, React,
+                                           Firebase, Vercel)
+  public/portfolio/posts/*.webp          — Current 15 real design images + 600px thumbs + spreads
+  public/portfolio/masters/*.png         — Lossless PNG masters opened inside full-res Zoom Viewer
+  public/portfolio/videos/*.webp / .mp4  — 6 real 60fps reel posters + Docs Formify demo MP4
+  public/portfolio/design/*.webp         — 6 Docs Formify interface screenshots (700 & 1400px)
+
+Source Code:
+  src/main.jsx                           — App bootstrap (loads cinema.css + print.css)
+  src/App.jsx                            — Root 7-scene orchestrator, modals, zoom viewer
+  src/i18n.js                            — EN / Gujarati UI copy dictionary
+  src/config/portfolioData.js            — Single Source of Truth (profile, experience,
+                                           education, 6 videos, 15 posts, 6 skills, tools,
+                                           githubRepos, webScreens)
+  src/config/githubContribSnapshot.json  — Real 2024–2026 contribution snapshot (770 commits)
+  src/hooks/usePerformanceTier.js        — Touch / mobile / reduced-motion capability provider
+  src/utils/feedbackEngine.js            — Procedural Web Audio synth + haptic engine
+  src/components/brand/VedSignature.jsx  — Handwritten SVG fountain-pen signature ("Ved. M..")
+  src/components/icons/TechIcons.jsx     — Brand logo + Lucide action icon registry
+  src/components/scene/StudioSculpture3D.jsx — Lazy Three.js PBR optical aperture/loupe
+  src/components/scene/CinemaMotion.jsx  — ClipWipeReveal, HairlineDraw, HorizontalDriftType,
+                                           EditorialLineMask, ScrollBrowser3D, PlateParallaxFrame
+  src/components/scene/OpticalCursor.jsx — Desktop crosshair/lens hover cursor
+  src/components/sections/DualTrackScene.jsx     — Invica Infotech x GTU editorial spread
+  src/components/sections/AboutLedgerScene.jsx   — Approach, facts ledger & 26-tool index
+  src/components/sections/ProjectCinemaScene.jsx — Feature plates, diptych, 15 designs & 6 reels
+  src/components/sections/ProcessScene.jsx       — Sticky 01–05 process + ruled capabilities
+  src/components/sections/LabScene.jsx           — Docs Formify 3D browser + screen strip + GitHub
+  src/components/sections/GithubShowcase.jsx     — Live/snapshot 3-year heatmap + 4 real repos
+  src/components/sections/PrintCV.jsx            — 4-page A4 print-ready résumé & sample book
+  src/styles/cinema.css                  — Current monograph stylesheet (~54 kB raw / 11 kB gzip)
+  src/styles/print.css                   — Standalone @media print A4 stylesheet
+
+Starting Measured Baseline (Lighthouse Desktop on dist/):
+  Accessibility: 100   | Best Practices: 100   | SEO: 100
+  Performance: 72      | FCP: 0.6s | LCP: 0.6s | SI: 1.2s | TTI: 2.0s | CLS: 0.002
+  (Remaining TBT 840ms is headless SwiftShader compiling the Three.js shader;
+   optimize further where possible!)
+
+================================================================================
+PART 01 — VERIFIED IDENTITY, CAREER FACTS & ANTI-HALLUCINATION CANON
+================================================================================
+
+Everything below is 100% VERIFIED. Treat it as an immutable Single Source of
+Truth. Do NOT invent extra years of experience, fake clients, fake metrics,
+fake test-case counts, fake bug counts, fake revenue, fake awards, or fake
+testimonials anywhere on the site, inside case studies, or in the PDF CV.
+
+IDENTITY:
+  Full Name          : Ved Mangukiya (Ved Maheshbhai Mangukiya)
+  Age                : 17 (FY BBA 1st Year, batch 2026–2030)
+  Base / Location    : Katargam, Surat, Gujarat, India (21.1702° N, 72.8311° E)
+  Email              : vedmangukiya05@gmail.com
+  Phone / WhatsApp   : +91 98258 81172  (https://wa.me/919825881172)
+  Languages          : English (Fluent, full English-medium schooling)
+                       Gujarati (Native, spoken Surat tone for gu locale)
+                       Hindi (Fluent, daily spoken)
+
+VERIFIED PUBLIC LINKS:
+  LinkedIn           : https://www.linkedin.com/in/ved-mangukiya/
+  GitHub             : https://github.com/Ved-mangukiya  (17 public repos)
+  Office GitHub      : ved-invica (office PC collaborator account)
+  Instagram          : https://www.instagram.com/ved_mangukiya08
+  X (Twitter)        : https://x.com/Mangukiya_Ved01
+  Docs Formify (Live): https://docs-formify.vercel.app
+  ProjectUnifyX      : https://unifyxproject.netlify.app
+  Work Archive Drive : https://drive.google.com/drive/folders/1-NCbzrq3O3Tr83QD4zCVHold37PSSY6F?usp=sharing
+  Studio Designs Dir : https://drive.google.com/drive/folders/1GeSIXFidZiU0eSkHajm3KBs0jsBjmNWO?usp=sharing
+
+CURRENT EMPLOYMENT (VERIFIED — NEVER OUTDATE WITH "NO PRIOR JOB TITLE"):
+  Role               : QA Tester (Quality Assurance Tester)
+  Company            : Invica Infotech (https://invicainfotech.com)
+  Services           : Software Development, Web & Mobile App Development, UI/UX, DevOps
+  Office Address     : 2058, Silver Business Point, VIP Circle, Green Rd, Uttran, Surat 394105
+  First Day / Start  : 16 December 2026 (ISO: 2026-12-16) — CURRENTLY WORKING
+  Dynamic Day Counter: Compute inclusive local calendar days since 2026-12-16
+                       (Dec 16 = Day 1, Dec 29 = Day 14, auto-increments daily!)
+  Official Logo File : public/logos/invica-infotech.png (512x512 transparent PNG)
+  HONESTY CONSTRAINT : Describe real QA responsibilities cleanly (manual & functional
+                       testing, responsive UI inspection, cross-browser verification,
+                       reproducible bug reporting, regression checks) — NEVER invent
+                       fake bug totals, fake sprint velocity, fake uptime numbers,
+                       or confidential Invica Infotech client names!
+
+CURRENT EDUCATION (VERIFIED):
+  Degree             : Bachelor of Business Administration (BBA Hons.) — FY BBA (1st Year)
+  Period             : 2026–2030 (pursuing SIDE-BY-SIDE with QA Tester role at Invica)
+  Institute (TEXT)   : Shri Swami Atmanand Saraswati Institute of Technology (SSASIT), Surat
+  University         : Gujarat Technological University (GTU), Ahmedabad (Estd. 2007, NAAC A+)
+  Official Uni URL   : https://www.gtu.ac.in
+  Official Uni Logos : public/logos/gtu-logo.png (crest) & public/logos/gtu-lockup.png (lockup)
+  STRICT LOGO RULE   : Display ONLY the official GTU university logo.
+                       NEVER download, create, or display an SSASIT college logo anywhere!
+  Prior Education    : 12th Commerce (H.S.C.), GSEB — 95.31 Percentile Rank (PR)
+                       Full schooling in English medium.
+
+VERIFIED PRACTICAL STATS:
+  Desktop Fluency    : 7+ years daily computer use (Windows, Excel, Sheets, office ops)
+  Typing Speed       : ~70 WPM accurate typing
+  GitHub Repos       : 17 public repositories (verified GitHub API)
+  GitHub Activity    : ~770 contributions across 2024–2026 (live refresh + snapshot JSON)
+  Real Featured Repos:
+    1. TheTradingFLoor  — Offline-first LAN stock market simulator (WebSocket order matching)
+    2. Apex-Tuition-ERP — Coaching result card generator (Excel -> PDF, 6 templates)
+    3. ProjectUnifyX    — Centralized student & office browser utility portal
+    4. dentaverse-web   — Dependency-free dental VR distraction therapy landing page
+  Real Shipped App   : Docs Formify (browser photo/signature KB resize, PDF compress, 2,000+ forms)
+  Real 60fps Videos  : 6 edited client reels (SSASIT MBA 3D FPV 0:45, M & K Advisor 1:48,
+                       SSASIT Cinematic FPV 0:46, CMAT Help Desk 1:04, Campus Promo 1:09,
+                       CMAT Explainer 0:52 — all real Google Drive IDs preserved in portfolioData.js)
+  Real Client Designs: 6 genuine client works (Vogue Luxury Nails course campaign, certificate,
+                       comparison post, syllabus carousels #1 & #2, announcement post)
+  Studio Concepts    : 9 existing art-directed concepts -> EXPAND TO 44 CONCEPTS + 6 CLIENT = 50!
+  Concept Labeling   : Every fictional/self-initiated concept MUST be clearly labeled
+                       "Self-Initiated Concept" (never falsely claimed as a paid client job).
+                       Zero fake government approvals, FDA numbers, ISO certifications, or awards!
+
+================================================================================
+PART 02 — THE ANTI-CLAUDE-GENERIC & ANTI-ITALIC MANIFESTO
+================================================================================
+
+READ THIS SECTION TWICE. Ved specifically noticed the "Claude look" and wants
+you to BREAK OUT OF IT COMPLETELY.
+
+What is the "Claude generic portfolio look" that MUST BE ELIMINATED?
+  [X] BANNED #1 — THE ITALIC ACCENT WORD CLICHÉ:
+      Do NOT keep putting one random word in *Instrument Serif italic* inside every
+      headline ("Two parallel *tracks.*", "How I inspect *& build.*", "Let's build
+      something *worth inspecting.*"). That is now the #1 unmistakable fingerprint
+      of AI-generated portfolios!
+      REPLACEMENT:
+      - Use confident, expressive, ARCHITECTURAL ROMAN (upright) typography.
+      - Explore bold condensed grotesques, wide extended display faces, monumental
+        tight-tracked neo-grotesques, Swiss uppercase micro-indexes, variable weight
+        shifts (light 300 next to heavy 700), scale contrast (180px vs 11px), and
+        typographic spatial cropping instead of leaning on italics!
+      - Strict cap: AT MOST 0–1 tasteful italic moments across the entire site
+        (zero is totally fine and actually feels MUCH fresher right now!).
+
+  [X] BANNED #2 — THE "WARM BEIGE + BLACK + TERRACOTTA/VERMILION" AI DEFAULT:
+      Even the previous build used `#111110` + `#f2efe9` + `#c8422a` (which reads
+      close to Anthropic/Claude's own brand palette!). Break away from Claude's own
+      marketing colors so nobody ever says "oh, Claude styled this like itself."
+      PROPOSED ORIGINAL CINEMA COLOR SCRIPT (feel free to refine harmoniously):
+      - ACT 0 (Lobby / Curtain Velvet Dark)  : Deep Smoked Umber-Black  #0D0C0B
+      - ACT I (Projector Beam / Celluloid)   : Warm Silver Charcoal     #161513
+      - ACT II (Daylight Drafting Paper)     : Cool Archival Linen      #ECEAE4
+      - ACT III (Cotton Rag Catalog Spread)  : Unbleached Rag Ivory     #E4E0D6
+      - ACT IV (Darkroom Contact Room)       : Matte Graphite Slate     #141619
+      - ACT V (Blueprint / Engineering Desk) : Deep Slate Blueprint     #171C22
+      - Epilogue (Last Warm Lamp Light)      : Quiet Smoked Bronze      #12100E
+      - RESTRAINED CINEMA ACCENTS (use softly, never neon!):
+        * Primary Warm Tungsten Film Highlight : #D4B483 (soft brushed brass / tungsten!)
+        * Secondary Darkroom Safelight / Mark  : #A63A2E (muted crimson grease pencil — rare!)
+        * Functional Live Work Indicator       : #1F6A3E (authentic Invica brand green ONLY
+                                                 on Invica markers, never decorative!)
+      Notice how **tungsten brass (#D4B483) + matte charcoal + cool linen + crimson
+      grease pencil** looks like a REAL **Kodak / Leica / A24 / Criterion Collection
+      projection room**, NOT Anthropic's website!
+
+  [X] BANNED #3 — ALL OTHER AI-TEMPLATE CLICHÉS:
+      - Purple, blue, cyan, pink, or rainbow gradients anywhere.
+      - Gradient fills clipped inside headline text.
+      - Floating glowing orbs, blurred mesh blobs, aurora waves.
+      - Excessive rounded glassmorphism rectangles (`border-radius: 24px` + heavy blur).
+      - Random page-wide floating particle stars or constellation lines.
+      - Generic SaaS hero ("Hi, I'm Ved, a passionate developer turning ideas into reality").
+      - Repetitive Bento grids where every card has the same padding, icon, and radius.
+      - Fake terminal windows typing out `whoami` or fake matrix code.
+      - Skill percentage bars (92% HTML, 88% CSS — meaningless!).
+      - Fake client logo walls, fake testimonials, fake "99.9% client satisfaction".
+      - Bouncing scroll arrows, pulsing neon pills, confetti explosions.
+      - Repetitive `fade-up + translateY(24px)` on every single element.
+      - Blocking 4-second loading spinners/preloaders that waste visitor time.
+      - Scroll hijacking that traps users or breaks native trackpad inertia.
+      - Generic stock office photos of smiling people pointing at laptops.
+      - Random emoji icons decorating headings.
+
+  [OK] WHAT INSTEAD MAKES IT FEEL "HUMAN-MADE BY A REAL FILM & DESIGN STUDIO":
+      - Soft, slow, lyrical pacing with breathing room and quiet frames.
+      - Physical storytelling props (curtains, flashlight cone, brass caliper, grease
+        pencil circles, embossed QA ink stamp, paper tape, contact sheet rebates,
+        project slide frames, desk lamp dimmer).
+      - Unexpected asymmetric compositions that change rhythm EVERY act.
+      - Honest, restrained human copy written in Ved's real voice (zero buzzwords!).
+      - Tactile imperfections: subtle film grain, paper fiber noise, slightly crooked
+        taped contact-print angles (-1.5deg to +2deg), faint ink bleed on stamps.
+      - Real, crisp, museum-quality graphic design work (50 genuine pieces!).
+      - Real weight & momentum in every transition — curtains feel heavy like velvet;
+        paper slides smoothly like 300gsm cotton rag; brass dials glide with damped inertia.
+
+================================================================================
+PART 03 — CINEMATIC FILM DIRECTION — SOFT, SLOW, EMOTIONAL PACING & FOLEY
+================================================================================
+
+Think of this website as a 3-minute animated short film titled:
+  "FRAME BY FRAME — A Study in Quiet Precision"
+
+PACING PHILOSOPHY:
+  - Soft and slow does NOT mean sluggish or unresponsive.
+  - Controls (buttons, links, tabs, modals, Vault search) respond IMMEDIATELY (<120ms).
+  - Environmental storytelling (curtain drapes, light sweeps, paper reveals, 3D prop
+    rotation, camera dollies) moves with filmic calm (0.9s – 1.8s duration, heavy
+    deceleration curves like `cubic-bezier(0.16, 1, 0.3, 1)` or springs with high
+    damping `{ stiffness: 85, damping: 24, mass: 1.1 }`).
+  - Leave generous vertical "quiet beats" (negative space acts like silence between
+    shots in a movie — gives the viewer's eye room to exhale before the next curtain!).
+  - NEVER force the user to wait before reading or scrolling. The opening curtain
+    completes in ~1.1s while text is already legible by 0.45s, and any click/scroll
+    immediately proceeds naturally.
+
+MOTION CURVE VOCABULARY (ASSIGNED BY MATERIAL, NOT RANDOM):
+  - Velvet / Curtain Drape  : heavy ease-out `[0.22, 1, 0.36, 1]`, 1.2s–1.6s, slight
+                              secondary pleat lag (`+0.08s` per drape column!)
+  - Optical Glass / Lens    : silky continuous lerp `0.045`–`0.065` per frame
+  - Brushed Brass / Dials   : critically damped mechanical spring `{ stiffness: 140, damping: 26 }`
+  - 300gsm Archival Paper   : crisp slide with subtle deceleration `[0.19, 1, 0.22, 1]`, 0.85s
+  - QA Rubber Stamp         : quick downward strike (0.09s) + zero bounce ink settle (0.25s)
+  - Darkroom Flashlight     : velvety lag lerp `0.08` so the beam glides softly behind cursor
+  - Film Gate / Shutter     : crisp mechanical snap `[0.32, 0.72, 0, 1]`, 0.55s–0.75s
+
+EXPANDED TACTILE FOLEY / WEB AUDIO ENGINE (`src/utils/feedbackEngine.js`):
+  Keep existing studio DynamicsCompressorNode + noise buffer + zero-GC discipline.
+  Add soft, museum-quiet procedural Foley sounds (all under -18 dB peak, respects mute!):
+  1. `playCurtainPart()`    — filtered warm low-mid pink-noise swell simulating heavy
+                              fabric gliding across a brass curtain rod (~0.9s).
+  2. `playLampClick()`      — authentic crisp mechanical brass pull-chain double click
+                              when switching lighting modes (Daylight Table <-> Darkroom).
+  3. `playPaperSlide()`     — delicate dry brush whisper when opening a design plate or
+                              turning brochure spreads (~0.24s).
+  4. `playProjectorClick()` — soft Kodak Carousel slide advance click + tiny solenoid thud
+                              when navigating Next/Prev inside the 50-Design Vault!
+  5. `playStampPress()`     — satisfying damped rubber-stamp thump on matte paper when
+                              entering the QA Inspect step or opening the Invica section!
+  6. `playLoupeFocus()`     — whisper-soft high micro-tick as the optical zoom snaps to 1.75x/2.5x.
+  7. `playReelSpin()`       — subtle muted film-sprocket flutter when switching to 60fps Reels.
+  Provide a crisp tactile sound indicator (`SOUND: ON / OFF`) — respect autoplay rules
+  (unlock AudioContext cleanly on first gesture).
+
+DIEGETIC TYPOGRAPHY RULE (2 FAMILIES MAX + GUJARATI FALLBACK):
+  Choose ONE distinct, non-cliché 2-font system (hosted locally in `public/fonts/`
+  or optimized Google Fonts with `font-display: swap`):
+  - Option A (Recommended — Swiss Cinema & Archival Catalog):
+      Display & UI  : `Syne` OR `Archivo` (upright tight-tracked geometric/grotesk)
+                      OR `Space Grotesk` + `DM Sans`
+      Numbers/Index : System `ui-monospace` (or `IBM Plex Mono` strictly if kept to 2!)
+      Editorial     : Upright `Newsreader` or `Cormorant` (NO italic overuse!)
+  - Option B (Pure Architectural Neo-Grotesk — zero serif cliché!):
+      Display       : `Plus Jakarta Sans` or `Instrument Sans` (weight 300/600/700 contrast!)
+      Metadata/Tech : `IBM Plex Mono` (precision calibration ticks, coordinates, film timecodes!)
+      Gujarati      : `Noto Sans Gujarati` (unicode-range subset only when `data-lang="gu"`)
+  Option B feels **DRAMATICALLY fresher** and completely escapes the "Claude Serif Italic" look!
+
+================================================================================
+PART 04 — SIGNATURE CINEMATIC EFFECTS — CURTAINS, FLASHLIGHT, PROPS & ATMOSPHERE
+================================================================================
+
+These are the signature physical moments Ved specifically asked for. Every single
+one must feel BELIEVABLE, SOFT, SLOW, LIGHTWEIGHT, and OPTIONAL/GRACEFUL on mobile!
+
+### 4.1 THEATRICAL CURTAINS & STAGE DRAPES (`CurtainStage.jsx`)
+  Design TWO distinct curtain experiences (never overused on every single div!):
+  A) Opening Act Proscenium Drape (Hero Entrance):
+     - Two tall, soft, heavily pleated dark-smoked-velvet/linen stage panels frame
+       the opening screen edge-to-edge for the first 0.2s–1.15s.
+     - Vertical procedural pleat folds built purely with layered CSS repeating linear
+       gradients (`rgba(255,255,255,0.03)` highlights + `rgba(0,0,0,0.45)` valleys)
+       + faint woven fabric texture (tiny SVG `feTurbulence` pattern). Zero heavy PNGs!
+     - As the page mounts, the center seam softens and BOTH drapes part gently outward
+       (`transform: translate3d(-102%, 0, 0)` and `translate3d(102%, 0, 0)`) with a
+       subtle slight bottom skew/lag simulating real fabric weight pulling at the bottom!
+     - Soft tungsten light spills through the widening gap onto the 3D scene behind it.
+     - IMPORTANT: Text & header are NEVER blocked or unclickable — `pointer-events: none`
+       and automatic removal (`display: none` / unmount) right after 1.25s so zero
+       composite overhead remains during scrolling! Respect `prefers-reduced-motion`
+       (skip animation instantly).
+  B) Mid-Film Scene Curtain / Scroll-Scrubbed Aperture Gate (`SceneCurtain.jsx`):
+     - Between major lighting shifts (e.g., entering Act IV: The Screening Room &
+       50-Design Vault, and entering Epilogue: The Last Light), a smooth scroll-linked
+       **horizontal linen/velvet wipe OR soft circular iris aperture** parts smoothly
+       as you scroll past (`useScroll` + `useTransform` on `clip-path`, GPU-composited).
+     - Feels like stepping through a doorway from a sunlit drafting room into a quiet
+       screening theater — zero page-locking, zero sticky annoyance!
+  C) Vault Drawer Velvet Pull (`VaultCurtainOverlay`):
+     - Clicking `"Enter Full 50-Design Vault"` smoothly draws a darkroom curtain across
+       the stage (0.45s), opens the full-screen deep-dive Archive Contact Room, and
+       parts softly to reveal all 50 works laid across an illuminated light table!
+
+### 4.2 DARKROOM FLASHLIGHT & VOLUMETRIC SPOTLIGHT (`FlashlightOverlay.jsx`)
+  Give the darkroom acts (Hero subtle beam, Screening Room / Secret Contact-Sheet Wall,
+  and Closing Room) an UNFORGETTABLE soft flashlight / projector-beam feel!
+  - Technical implementation (60fps, zero React re-renders!):
+    * Track pointer `(mx, my)` inside `requestAnimationFrame` with velvety lerp `0.075`.
+    * Write CSS custom properties `--lx` and `--ly` directly onto the section DOM node.
+    * Render a soft feathered dual-cone radial mask overlay:
+        - Ambient outer darkness: `rgba(8, 8, 7, 0.78)` (never pitch-black unreadable!).
+        - Wide soft penumbra: transparent feather radius `340px–420px`.
+        - Warm subtle tungsten inner spill: `rgba(212, 180, 131, 0.09)` at center!
+    * **Interactive Secret Layer**: Place subtle, authentic hidden details that come alive
+      when your flashlight beam sweeps across them:
+        - Faint drafting crop marks & millimeter grid lines
+        - Handwritten QA redline annotations (`"checked 1440/390"`, `"optical center +2px"`,
+          `"contrast 5.8:1 PASS"`, `"60fps verified"`)
+        - Film rebate numbers (`KODAK 400 · FRAME 14A · SURAT 2026`)
+        - Soft photographic dust motes visible STRICTLY INSIDE the flashlight radius!
+    * **Light Switch / Flashlight Mode Toggle**:
+        - Let visitors toggle **`LAMP: BEAM / FULL`** with one crisp brass switch icon
+          (or keyboard `[L]`) so anyone who prefers full uniform brightness can immediately
+          turn the house lights up!
+    * **Mobile / Touch Graceful Behavior**:
+        - Disable mouse flashlight on touch screens — replace with a slow, whisper-soft
+          auto-drifting projector spotlight beam OR clean house-lights-up reading mode
+          plus tap-to-toggle lamp button!
+
+### 4.3 DIEGETIC LIGHT-BEAM DUST MOTES (`BeamDustCanvas.jsx`)
+  Unlike banned random floating neon dots, real cinema theaters & darkrooms have
+  faint warm dust floating **ONLY inside a cone of projector/flashlight light**!
+  - tiny `<canvas>` (`<= 45` soft warm dust specks, `alpha <= 0.22`) masked dynamically
+    to the flashlight circle (`ctx.globalCompositeOperation = "destination-in"` with a
+    radial gradient centered at `(lx, ly)`!).
+  - Outside the beam = 100% invisible darkness. Inside the beam = magically alive cinema!
+  - Pauses instantly via `IntersectionObserver` + `document.hidden` + reduced motion!
+
+### 4.4 PHYSICAL PROPS & TACTILE STUDIO ARTIFACTS (FEELS LIKE A REAL DESK!)
+  Layer carefully restrained, ultra-authentic props across scenes (never cluttered!):
+  01. **Film Rebate Edge Markings**: Ultra-fine border strips along the Screening Room
+      reel strip (`FRAME 01A`, `24FPS`, `16.12.26`, faint sprocket notches).
+  02. **Grease-Pencil Markings (SVG hand-drawn strokes)**: Subtle crimson `#A63A2E`
+      hand-drawn circle around `DAY 14` or `"PASS"` underline beside the QA check step,
+      animating stroke-draw via `pathLength` when entering view!
+  03. **Physical Rubber QA Stamp (`QAStamp.jsx`)**: Crisp imperfect distressed stamp
+      graphic (`VERIFIED · QA PASS · VED M. · SURAT`) rotating `-6deg` with ink-grain
+      SVG displacement mask — strikes smoothly once on entering the QA process step!
+  04. **Archival Masking Tape & Brass Push-Pins**: Tiny translucent cream drafting tape
+      strips holding contact prints slightly askew (`-1.2deg` / `+1.5deg`) inside the
+      Vault pinboard view — zero sterile uniformity!
+  05. **Precision Brass Caliper Scroll Ruler**: Razor-thin hairline ruler tucked cleanly
+      along the right desktop edge (`>= 1280px`) with engraved millimeter ticks and a
+      sliding brass playhead + real scroll timecode (`00:00` → `03:00` film duration!).
+  06. **Slide-Projector Frame Loupe**: Hovering any thumbnail inside the Contact Room
+      smoothly shifts a crisp subtle optical border + miniature metadata tag (`A4 · 6P`,
+      `3D LABEL`, `1080×1350`) with zero flashy bounce.
+  07. **Daylight / Darkroom Desk Lamp Pull-Chain**: Subtle physical pull-string SVG in
+      the top-right or desk scene corner — pull gently down (spring physics!) to toggle
+      house lights / beam mode with a real mechanical brass lamp click Foley sound!
+  08. **Embossed Paper Watermark / Blind Deboss**: Ultra-faint `inset` letterpress text
+      embossed into archival cotton paper dividers (`V.M. ARCHIVE · SURAT`).
+  09. **Handwritten Margin Notes**: Sparse 1-line pencil notes in `rgba(20,20,18,0.45)`
+      beside key portfolio pieces (e.g., `"real glass label warp"`, `"zero stock logos"`,
+      `"tested on 390px phone"`).
+  10. **Folded Brochure Corner Shadow**: Subtle paper-stack layered back-edge shadows
+      under multi-page brochure plates (Aurex 6p, Vastu 4p, NexaGrid 4p) so they visually
+      feel like 3–6 physical printed sheets resting on a table!
+
+### 4.5 SOFT, SLOW STORYBOARD TRANSITIONS BETWEEN ACTS
+  Never repeat the exact same fade-up twice in a row! Use a varied transition palette:
+  - Opening -> Act I      : Velvet curtain part + soft rack-focus dissolve
+  - Act I -> Act II       : Soft paper sheet sliding up smoothly over the dark frame
+  - Act II -> Act III     : Horizontal registration hairline draw + split dual parallax
+  - Act III -> Act IV     : Slow circular cinema iris / darkened stage dim-down transition
+  - Act IV -> 50 Vault    : Full darkroom curtain draw + illuminated light-table reveal
+  - Act IV -> Act V       : Film-gate horizontal wipe back onto daylight drafting paper
+  - Act V -> Act VI       : Blueprint grid faint cross-fade + angled 3D desk monitor settle
+  - Act VI -> Epilogue    : Slow dimmer fade to a single warm tungsten closing desk lamp!
+
+================================================================================
+PART 05 — LIGHTWEIGHT REALISTIC 3D ARCHITECTURE & 7 PHYSICAL PROPS
+================================================================================
+
+Rule of thumb: 20% 3D & spatial depth, 40% typography & editorial layout,
+30% cinematic scroll motion, 10% micro-interactions.
+Do NOT turn the whole page into a heavy sluggish video-game canvas!
+
+ENGINEERING INVARIANTS (HARD BUDGETS):
+  - Use raw `three` core ESM (already installed & split into `three-vendor` chunk!).
+  - NO React Three Fiber, NO drei, NO post-processing EffectComposer bloat unless
+    strictly justified and measured <35kB gzip!
+  - Target <= 12,000 triangles per hero prop, <= 25,000 total active triangles.
+  - Procedural 512x512 canvas PBR textures (roughnessMap, bumpMap, dial albedo)
+    generated in <10ms with ZERO external HDR/texture HTTP requests!
+  - Single-pass physical materials (`MeshStandardMaterial` / `MeshPhysicalMaterial`
+    with `clearcoat` instead of expensive multi-pass `transmission` on software GPUs)
+    so frame time stays <8ms on laptops & mid-range Android phones!
+  - ONE shared WebGL renderer context where possible, OR max 1–2 active contexts
+    with strict `IntersectionObserver` pausing (zero `requestAnimationFrame` when
+    offscreen or when `document.hidden === true`)!
+  - Defer heavy WebGL initialization via `requestIdleCallback` so FCP/LCP stays <0.8s!
+  - Always handle `webglcontextlost`, dispose ALL geometries/materials/textures/PMREM
+    targets on unmount, and ship a crisp handcrafted SVG fallback when WebGL is off
+    or `prefers-reduced-motion` is enabled.
+
+CATALOG OF 7 LIGHTWEIGHT, MEANINGFUL 3D PROPS:
+
+  PROP 01 — "The Studio Film Projector / Optical Loupe" (Hero Centerpiece — Three.js PBR)
+    - Upgrade existing `StudioSculpture3D.jsx` OR build a sleek new cinematic desk
+      composition: dark brushed-titanium optical aperture lens assembly paired with
+      a warm tungsten rim backlight & tiny articulated brass focus arm.
+    - Materials: brushed anodized aluminum (`metalness: 0.9, roughness: 0.3`), satin
+      machined brass (`#c4a265, metalness: 0.92, roughness: 0.24`), deep optical glass
+      dome (`clearcoat: 1, ior: 1.54`), subtle etched dark glass reticle.
+    - Motion: gentle breathing focus rotation, damped pointer gaze, scroll-linked
+      camera dolly pushing closer to the aperture as you leave the hero!
+    - Mobile: clean compact 280x280 centered stage, DPR capped at 1.5.
+
+  PROP 02 — "The Dual-Track Archival Folio" (Act II: Invica x GTU — CSS 3D preserve-3d)
+    - Physically believable 2-panel hinged leather/linen presentation folio resting on
+      the drafting desk — NO Three.js needed (60fps CSS 3D!).
+    - Left inside panel: Embossed **Invica Infotech** QA Tester appointment pass with
+      live `DAY N` stamp & official `512px` Invica mark.
+    - Right inside panel: Embossed **Gujarat Technological University** academic card
+      with official GTU lockup (ZERO SSASIT college logo!) & `FY BBA · 2026–2030`.
+    - Motion: unfolds softly from a subtle 18deg closed V-angle straight into flat
+      readable editorial spread as you scroll into Act II!
+
+  PROP 03 — "The Paper Stock & Pantone Swatch Fan" (Act III: About & Tools — CSS 3D)
+    - 5 tactile physical paper sample cards (unbleached rag, bone linen, graphite matte,
+      kraft board, newsprint) fanned softly behind a machined brass screw rivet.
+    - Fans open slowly via scroll progress (`rotateZ` stagger) demonstrating Ved's real
+      design/print sensibilities alongside his factual ledger.
+
+  PROP 04 — "35mm Brass Film Reel / Slide Tray" (Act IV: Screening Room — Three.js or SVG+CSS 3D)
+    - Compact minimalist matte-black metal 35mm reel spool with chamfered spoke cutouts
+      and warm brass center hub sitting softly beside the `All Designs / 60fps Reels` switch.
+    - Spins gently with damped inertia whenever you scroll or click to switch tabs or
+      advance through the 6 video reels! (Pauses immediately when idle/offscreen.)
+
+  PROP 05 — "Tactile Brochure Stack Mockups" (Act IV: Top 15 Flagship Showcase — CSS 3D)
+    - Give multi-page publications (`Aurex 6p`, `Vastu 4p`, `NexaGrid 4p`) subtle
+      3D page thickness — fanned back sheets peeking out 6px/12px at offset angles
+      with realistic soft table contact shadows!
+    - Hovering gently lifts the cover sheet by `+12px` in `translateZ` / `rotateY(-4deg)`
+      like picking a printed brochure off a studio table!
+
+  PROP 06 — "Angled Drafting Monitor / Lightbox" (Act VI: Docs Formify — CSS 3D)
+    - Matte dark-anodized thin aluminum frame resting gently on an angled desktop tilt
+      with a soft tabletop shadow beneath, straightening crisply as you scroll in.
+    - Clicking opens the real Docs Formify walkthrough video or live site.
+
+  PROP 07 — "Desk Call-Card & Wax-Sealed Dossier Envelope" (Epilogue: Contact — CSS 3D)
+    - Tactile textured heavy cardstock business card (`Ved Mangukiya · QA Tester · Surat`)
+      paired beside a folded linen envelope with a muted crimson embossed monogram seal (`V`).
+    - Subtle cursor-tracked tilt with soft edge specular highlight — clicking copies email
+      or triggers the replayable handwritten `VedSignature`!
+
+  OPTIONAL HERO 3D UPGRADE (IF HARDWARE PERMITS ON OFFICE PC):
+    - Replace raw procedural canvas textures with crisp 1024px mipmapped anisotropic
+      textures lazily generated in a Web Worker (`OffscreenCanvas` if supported!) so
+      main-thread TBT drops below 200ms while looking ultra-sharp on 4K displays!
+
+================================================================================
+PART 06 — COMPLETE FRAME-BY-FRAME STORYBOARD (PROLOGUE + 6 ACTS + EPILOGUE)
+================================================================================
+
+Design the site like a real storyboarded animated film. Below is the exact shot
+list and emotional arc from scroll 0% to scroll 100%.
+
+PROLOGUE — "THE CURTAINS PART" (Scroll 0% – 3% | Timecode 00:00 – 00:08)
+  Lighting  : Smoked Umber-Black #0D0C0B -> Soft warm tungsten spill widening center
+  Transition: Two heavily pleated velvet stage curtains part smoothly left/right (1.2s)
+              while warm dust motes catch the emerging beam. No text blocked!
+  Foley     : Soft `playCurtainPart()` velvet glide (only if sound enabled).
+  Fallback  : Instant clear open frame on `prefers-reduced-motion`.
+
+ACT I — "THE OPENING FRAME" (Hero `#top` | Scroll 0% – 14% | 00:08 – 00:28)
+  Lighting  : Warm Silver Charcoal #161513 + soft subtle flashlight beam following cursor
+  3D Prop   : Prop 01 (Brushed Titanium & Optical Glass Aperture Loupe, right-balanced)
+  Copy      : Upright architectural display (NO italic cliché word!):
+                Small index: `SURAT, GUJARAT · 21.1702 N, 72.8311 E · REEL 2026`
+                Headline   : `VED MANGUKIYA` (tight neo-grotesk, weight contrast 300 / 700
+                             or monumental wide stack — sharp, human, unforgettable!)
+                Thesis     : "QA Tester at Invica Infotech. FY BBA student under GTU.
+                              Designer, 60fps editor, and frontend builder — checking
+                              what ships before anyone else sees it."
+                Actions    : `Enter the Archive` | `View Full 50-Design Vault` | Email copy
+  Props     : Subtle film-gate corner crop brackets + quiet bottom credit strip:
+              `Invica Infotech (Day N)` [real logo] · `GTU (SSASIT)` [GTU logo ONLY] · `Scroll ↓`
+  Mobile    : Clean stacked composition — sculpture 280x280 centered, curtains fast 0.6s,
+              bottom credits clearly above mobile dock!
+
+ACT II — "TWO PARALLEL WORLDS" (`#journey` | Scroll 14% – 27% | 00:28 – 00:54)
+  Lighting  : Hard cinematic cut OR soft vertical paper-sheet rise onto Cool Linen #ECEAE4!
+  Transition: Prop 02 (Hinged Dual-Track Archival Folio) unfolds slowly as you scroll in.
+  Left Leaf : `A / INDUSTRY` — Official `invica-infotech.png` + crisp wordmark
+              Role: `QA Tester`, Start: `16 Dec 2026 – Present`, Live grease-pencil
+              circled `DAY N`, Silver Business Point, Uttran, Surat, honest QA scope tags,
+              link `invicainfotech.com`.
+  Divider   : Vertical brass caliper line drawing downward on scroll (`scaleY`).
+  Right Leaf: `B / ACADEMICS` — Official `gtu-lockup.png` blended directly onto paper
+              (`mix-blend-mode: multiply`, STRICTLY NO SSASIT college logo!).
+              Degree: `FY BBA (2026–2030)`, Institute text: `SSASIT, Surat`, University:
+              `Gujarat Technological University, Estd. 2007`, Prior: `95.31 PR (GSEB)`.
+  Prop      : Hand-drawn subtle crimson circle around `DAY N` + quiet pencil note:
+              `"working & studying side-by-side"`.
+
+ACT III — "THE CRAFT & INSTRUMENTS" (`#about` | Scroll 27% – 39% | 00:54 – 01:18)
+  Lighting  : Unbleached Rag Ivory #E4E0D6 with delicate cotton-paper fiber texture
+  Transition: Prop 03 (Pantone / Paper Stock Swatch Fan) fans softly along left margin.
+  Typography: Upright monumental editorial statement (NO cliché italics!):
+              "Seven years behind a desktop taught one rule: speed only counts
+               when the second check passes."
+              Beside a clean hairline-ruled 6-row factual ledger (`7+`, `~70`, `95.31`,
+              `50 + 6`, `17 repos`, `EN / GU / HI`).
+  Below     : Open 3-column ruled Tool Index (AI Models, Code Editors, Production Suite)
+              displaying ALL real official SVG/PNG brand logos with zero truncation and
+              clean horizontal spacing (note: test `"Firebase & Vercel"` carefully!).
+
+ACT IV — "THE SCREENING ROOM — TOP 15 CURATED" (`#work` | Scroll 39% – 64% | 01:18 – 02:02)
+  Lighting  : Soft circular cinema iris dims daylight -> Matte Graphite Darkroom #141619!
+  Atmosphere: Optional soft flashlight spotlight (`LAMP: BEAM / FULL`, `[L]`) gently
+              illuminating work plates & revealing hidden faint crop marks + QA notes!
+  EXACT CURATION RULE (SUPER IMPORTANT — PER VED'S EXPLICIT REQUEST):
+    * SHOW ONLY THE **TOP 15 FLAGSHIP DESIGNS** on the main scrolling portfolio stage!
+    * Frame them like real film chapters, NOT 15 identical small grid boxes:
+        - Beat 4A (3 Monumental Full-Width Asymmetric Plates — #01, #02, #03):
+          `Aurex Biopharma (6p)`, `Vastu & Void (4p)`, `NexaGrid Systems (4p)`
+          with Prop 05 fanned paper-stack shadows & interactive page peek!
+        - Beat 4B (Offset Editorial Diptych — #04, #05):
+          `Soléa Atelier (3 Looks)` + `VeriFlow QA (5 Slides)`
+        - Beat 4C (Asymmetric Poster Triptych — #06, #07, #08):
+          `Kinetic Form '26`, `Terra & Roast`, `Monolith 04 3D Watch`
+        - Beat 4D (Curated Spotlight Strip — #09–#15):
+          `Aura Botanicals`, `Vogue Luxury Nails Campaign`, `Completion Certificate`,
+          plus 4 top curated new flagship pieces from the 50-design studio batch!
+    * RIGHT BELOW THE TOP 15: A dramatic, unmistakable **Archive Gate Composition**
+      showing faint blurred/dimmed contact-sheet previews of the **remaining 35 works**
+      sitting under warm darkroom glass with a crisp tactile trigger:
+        **`[ OPEN FULL 50-DESIGN VAULT (+35 UNSEEN WORKS) ]`**
+      Plus quick direct category entry buttons:
+        `[ Brochures & Editorial ]`  `[ Posters & Print ]`  `[ Brand & Packaging ]`
+        `[ Digital & UI Systems ]`   `[ Real Client Work ]`
+    * **THE DEEP-DIVE 50-DESIGN VAULT (DRAWER / FULL-SCREEN LIGHT TABLE)**:
+      - Opens with a soft velvet curtain pull (`playCurtainPart()`).
+      - Displays ALL **50 designs** laid across a calm darkroom light table (toggle
+        between `Contact Sheet Grid` and `Pinboard Wall` with subtle masking tape &
+        tactile `-1.5deg/+1.5deg` resting angles!).
+      - Includes instant client-side search, filter by Discipline / Format / Industry /
+        `Top 15` vs `Vault #16–#50` vs `Real Client Work (6)`, keyboard `←/→/Esc`,
+        multi-page spread browser, full Case Study panel (Brief, Objective, Concept,
+        Typography, HEX Swatches, Stock Source Credit, Techniques, Tools), AND
+        lossless Full-Res PNG Zoom & Pan Inspector!
+      - PERFORMANCE RULE: Lazy-load Vault #16–#50 thumbnail images ONLY after the
+        user clicks to open the Vault (keeps initial page weight tiny & Lighthouse fast!).
+
+ACT V — "60FPS FILM REEL THEATER" (`#reels` | Scroll 64% – 73% | 02:02 – 02:20)
+  Lighting  : Deep Projector Dark #101112 + faint 35mm film rebate border strip
+  3D Prop   : Prop 04 (Matte Metal & Brass 35mm Film Reel spool spinning softly with scroll)
+  Content   : All 6 real verified client 60fps reels (`SSASIT MBA 3D FPV`, `M & K Advisor`,
+              `SSASIT Cinematic FPV`, `CMAT Help Desk`, `Campus Promo`, `CMAT Explainer`).
+  Motion    : Gentle horizontal screening-room track on desktop (native overflow scroll +
+              prev/next brass arrows + zero scroll-hijacking!); clean vertical cards on mobile.
+              Clicking any reel launches the clean Cinema Screening Modal (preserving real
+              Google Drive embed + direct Drive link!).
+
+ACT VI — "PROCESS, QA & THE LABORATORY" (`#process` & `#lab` | Scroll 73% – 90% | 02:20 – 02:48)
+  Lighting  : Clean return to Blueprint Slate #171C22 OR Crisp Drafting Linen #ECEAE4
+  Process   : Sticky giant upright numeral (`01`..`05`) advancing through:
+              `01 Frame` -> `02 Structure` -> `03 Craft` -> `04 Inspect (QA)` -> `05 Ship`
+              When step `04 Inspect (QA)` enters center view, trigger the physical
+              **QA Rubber Stamp** (`VERIFIED · QA PASS · VED M.`) strike + subtle Foley!
+  Caps      : Clean 2-column ruled index (`QA & Software Testing` first!).
+  Lab       : `Docs Formify` presented on Prop 06 (angled drafting monitor straightening on
+              scroll) + real 6-frame strip + Demo MP4 walkthrough modal + archival
+              GitHub contribution heatmap (strict `min-width: 0` scrollable wrapper —
+              NO horizontal blowout!) + 4 real repos.
+
+EPILOGUE — "THE LAST LIGHT" (`#contact` | Scroll 90% – 100% | 02:48 – 03:00)
+  Lighting  : Smoked Bronze #12100E lit by one soft warm overhead desk lamp pool!
+  3D Prop   : Prop 07 (Textured Cardstock Business Card + Linen Envelope with crimson seal)
+  Copy      : Upright monumental closing line (NO cliché italic!):
+              `READY FOR THE NEXT FRAME.` (or calm human `Let's make the next thing count.`)
+              Direct honest contact matrix (single-line email, phone, WhatsApp, Surat),
+              live fountain-pen `VedSignature` (click to replay with pen-grain Foley!),
+              verified links (`LinkedIn`, `GitHub`, `Instagram`, `X`, `Docs Formify`,
+              `ProjectUnifyX`, `Drive Archive`).
+  Colophon  : Minimal film end-credits bar:
+              `© 2026 Ved Mangukiya · Surat, Gujarat`
+              `[1–6] Acts · [V] 50-Design Vault · [L] Lamp/Beam · [G] EN/ગુજરાતી · [S] Sound · [P] Print PDF`
+
+================================================================================
+PART 07 — THE 50-DESIGN PRODUCTION PIPELINE (NON-WATERMARKED STOCK ONLY)
+================================================================================
+
+Ved explicitly wants ~50 real, high-craft portfolio designs added into the repo
+using NON-WATERMARKED stock photography + real layered graphic design effects,
+typography, photo grading, perspective mapping, and art direction!
+
+APPROVED ROYALTY-FREE, NON-WATERMARKED PHOTOGRAPHY SOURCES:
+  1. Pexels API / direct download   (https://www.pexels.com — CC0/Pexels License, zero watermark)
+  2. Unsplash direct downloads      (https://unsplash.com — Unsplash License, zero watermark)
+  3. Wikimedia Commons              (https://commons.wikimedia.org — CC/Public Domain, check license)
+  4. NASA Image & Video Library     (https://images.nasa.gov — Public Domain, ultra-high-res space/tech)
+  5. Met Museum Open Access API     (https://metmuseum.github.io — CC0 fine art/botanical/ceramics!)
+  6. Smithsonian Open Access        (https://www.si.edu/openaccess — CC0 natural history/archival!)
+  7. Existing verified client files (Vogue Luxury Nails 6 files already inside repo!)
+
+STRICTLY FORBIDDEN PHOTO SOURCES (ZERO TOLERANCE):
+  [X] Shutterstock, Getty Images, iStock, Alamy, Dreamstime, 123RF, Adobe Stock previews
+  [X] Freepik/Vecteezy watermarked or attribution-locked low-res scrapes
+  [X] Low-resolution thumbnails (<900px wide for square/hero use)
+  [X] Watermarked images, diagonal stock patterns, blurred faces, text-baked AI images
+  [X] Any stolen copyrighted brand logo or fake certification badge (FDA/ISO/Award seals)
+
+HOW TO ART-DIRECT & RENDER ALL 35 NEW DESIGNS AT REAL STUDIO QUALITY:
+  Build a clean, reproducible generator workspace OUTSIDE `src/` (e.g.,
+  `tools/design-studio/` — excluded from Vite bundle!):
+    tools/design-studio/
+      sources.json          — Verified URL, license, author, dimensions & download checksum per photo
+      photos/               — Cached real non-watermarked stock photography (>=1200px)
+      templates/*.html      — Individual bespoke HTML+CSS+SVG compositions (NO cookie-cutter template!)
+      render.mjs            — Headless Chromium (Playwright/Puppeteer) renderer exporting:
+                              * public/portfolio/masters/<id>.png      (2x lossless PNG master)
+                              * public/portfolio/posts/<id>.webp       (1400px display WebP q=86)
+                              * public/portfolio/posts/<id>-600.webp   (600px card thumb WebP q=80)
+                              * Multi-page spreads (`-p1.webp`, `-p2.webp`, ...) where specified!
+      verify.mjs            — Automated QA script verifying:
+                              1. Zero missing files across all 50 items
+                              2. Zero zero-byte or corrupt images
+                              3. Zero broken image tags during Chromium render
+                              4. Zero horizontal/text overflow clipping inside any artwork
+                              5. Generates a 5x10 visual contact sheet PNG so Claude inspects
+                                 EVERY SINGLE DESIGN visually before committing!
+
+ART-DIRECTION QUALITY GATES (EVERY DESIGN MUST PASS ALL 10):
+  1. NO two neighboring designs share the same layout skeleton OR same color palette!
+  2. Real photographic color grading (duotone, silver-gelatin, warm film LUT, split-tone,
+     vignette, grain, multiply/screen blending — never raw ungraded pasted photo rectangles!).
+  3. Physical integration where applicable: CSS 3D perspective label warp onto blank
+     bottles/boxes/books/totes/vinyl sleeves, realistic curved shadows, die-cut windows,
+     crumpled paper/kraft textures, screen glare!
+  4. Disciplined grid & bleed awareness (Swiss 6/12-col grids, safe margins, baseline rhythm,
+     page folios, real editorial crop marks on print specs!).
+  5. Intentional, varied font pairings across the 50 pieces (e.g., Syne, Space Grotesk,
+     Instrument Sans, Cormorant Garamond, Unbounded, Archivo Black, Bricolage Grotesque,
+     IBM Plex Sans/Mono, DM Sans, Playfair Display, Bebas Neue — loaded inside Chromium
+     at render time ONLY so the live portfolio itself keeps strictly 2 web fonts!).
+  6. Crisp typographic hierarchy & contrast (real readable headlines, decks, specs, micro-data).
+  7. Authentic, grounded fictional brand copy (zero "Lorem ipsum dolor sit amet"!).
+  8. Honest labeling (`projectType: "Self-Initiated Concept"` vs `"Client Work"`).
+  9. Deterministic SVG details where helpful (QR blocks, barcodes, topographic contour lines,
+     grid hairlines, registration crosshairs, monogram seals, chart paths).
+ 10. Visual contact-sheet inspection completed — fix any misaligned text, cropped headline,
+     or awkward photo crop before marking the design done!
+
+REPO SIZE & BANDWIDTH MANAGEMENT FOR 50 DESIGNS:
+  - Keep `public/portfolio/posts/*-600.webp` compact (~18–45 KB each -> 50 thumbs ~1.6 MB total).
+  - Keep `public/portfolio/posts/*.webp` sharp & lean (~60–180 KB each -> loaded ONLY on click!).
+  - Keep `public/portfolio/masters/*.png` lossless for Zoom Inspector (loaded ONLY on zoom click!).
+  - Note: If total `masters/` grows large for Git (>80–100 MB), optimize PNG with `oxipng`/`sharp`
+    palette/compression OR cap lossless masters at `1800px` wide (still razor crisp at 2.5x zoom)
+    and track the Drive archive URL cleanly so GitHub stays fast and healthy!
+
+================================================================================
+PART 08 — MASTER CATALOG — ALL 50 DESIGNS (TOP 15 ON SCREEN + 35 IN VAULT)
+================================================================================
+
+Legend:
+  [TOP 15]   — Shown directly on the main scrolling portfolio stage (curated flagship cinema!)
+  [VAULT]    — Accessible via "Open Full 50-Design Vault" & discipline filter buttons!
+  [EXISTING] — Already built & verified in repo (preserve assets; refine framing as desired)
+  [NEW]      — Design & render via tools/design-studio/ with real non-watermarked stock!
+
+Summary Breakdown:
+  - 6  Real Client Works (existing Vogue Luxury Nails series)
+  - 9  Existing Studio Flagship Concepts (already rendered!)
+  - 35 Brand-New Studio Concepts spanning Print, Packaging, Posters, Branding,
+       Editorial, Music/Film, Hospitality, Architecture, Digital/UI, Type Lab,
+       Cultural/Festival, & Information Design
+  = 50 TOTAL VERIFIED DESIGNS!
+[01/50] TOP 15 · EXISTING | id: aurex-brochure
+  Title     : Aurex Biopharma — 6-Page A4 Corporate Brochure
+  Format    : Brochure / Print (6 A4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing 6-page pharma monograph & curved glass vial label mapping (zero fake approvals).
+  Typography: Space Grotesk + IBM Plex Sans/Mono
+  Palette   : #0A2239 / #0891B2 / #F4F7FA / #D97706
+  Stock Src : Existing masters in public/portfolio/masters/aurex-brochure*.png
+  Technique : 3D vial perspective label wrap, 4-stage QA diagram, fanned paper-stack presentation
+[02/50] TOP 15 · EXISTING | id: vastu-brochure
+  Title     : Vastu & Void — 4-Page A4 Architecture Monograph
+  Format    : Brochure / Print (4 A4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing sunlit concrete & limestone Surat architecture studio profile.
+  Typography: Cormorant Garamond + Plus Jakarta Sans + Space Mono
+  Palette   : #EAE6DF / #181715 / #9E5A3C / #6E6A63
+  Stock Src : Existing masters in public/portfolio/masters/vastu-brochure*.png
+  Technique : Architectural tonal grading, folio margins, balanced 50/50 studio spread
+[03/50] TOP 15 · EXISTING | id: nexa-brochure
+  Title     : NexaGrid Systems — 4-Page A4 IT Capabilities Dossier
+  Format    : Brochure / Print (4 A4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing B2B software & UI QA capabilities dossier with dual-contrast covers.
+  Typography: Space Grotesk + IBM Plex Sans + JetBrains Mono
+  Palette   : #0B1120 / #2563EB / #F8FAFC / #10B981
+  Stock Src : Existing masters in public/portfolio/masters/nexa-brochure*.png
+  Technique : Modular B2B hairline dossier, 4-column sector matrix, QR dossier block
+[04/50] TOP 15 · EXISTING | id: solea-editorial
+  Title     : Soléa Atelier — SS '26 Linen Lookbook (3 Looks)
+  Format    : Editorial / Fashion (3 Frames)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing coastal linen editorial lookbook with off-canvas serif & drapery.
+  Typography: Instrument Serif + Plus Jakarta Sans + Space Mono
+  Palette   : #ECE5D8 / #1F1813 / #B45338 / #5F6F52
+  Stock Src : Existing masters in public/portfolio/masters/solea-editorial*.png
+  Technique : Soft paper-fade mask blending portrait photo into archival backdrop
+[05/50] TOP 15 · EXISTING | id: veriflow-carousel
+  Title     : VeriFlow QA — 5-Slide Technical Carousel
+  Format    : Social Carousel (5 Slides)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing darkroom blueprint responsive QA carousel with continuous datum line.
+  Typography: Bricolage Grotesque + IBM Plex Mono
+  Palette   : #0D0F12 / #F5B700 / #F4F4F0 / #22C55E
+  Stock Src : Existing masters in public/portfolio/masters/veriflow-s*.png
+  Technique : Continuous 2px datum line across 5 slides, real 118% overflow leak diagram
+[06/50] TOP 15 · EXISTING | id: swiss-poster
+  Title     : Kinetic Form '26 — Experimental Swiss A3 Poster
+  Format    : Poster / Exhibition (A3)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing brutalist concrete silver-gelatin exhibition poster & diagonal slash.
+  Typography: Syne + Archivo Black + JetBrains Mono
+  Palette   : #F1EFEA / #0B0B0C / #E12D1B / #8C8B88
+  Stock Src : Existing master swiss-poster.png
+  Technique : Multiply blend-mode headline intersecting concrete geometry, 6-col hairline grid
+[07/50] TOP 15 · EXISTING | id: terra-packaging
+  Title     : Terra & Roast — Coffee Brand Identity & Pouches
+  Format    : Packaging / Identity (Front+Back)  |  Type: Self-Initiated Concept
+  Brief     : Keep existing kraft coffee pouches with oval bean window, brew guide & stationery.
+  Typography: Cormorant Garamond + Space Grotesk + IBM Plex Mono
+  Palette   : #C8A986 / #231712 / #F7F2EA / #C84B31
+  Stock Src : Existing master terra-packaging.png
+  Technique : Procedural kraft fiber grain, recessed inset die-cut bean window, crimped seal
+[08/50] TOP 15 · EXISTING | id: monolith-3d-poster
+  Title     : Monolith 04 — 3D Extruded Horology Poster
+  Format    : Poster / 3D Typography  |  Type: Self-Initiated Concept
+  Brief     : Keep existing macro chronograph dial with 13-step 3D extruded brass '04' numerals.
+  Typography: Unbounded + IBM Plex Mono
+  Palette   : #090A0D / #D4D8DF / #C99A49 / #E63928
+  Stock Src : Existing master monolith-3d-poster.png
+  Technique : Z-axis sandwich depth layering + directional CSS 3D text extrusion
+[09/50] TOP 15 · EXISTING | id: aura-campaign
+  Title     : Aura Botanicals — Label-Mapped Skincare Ad
+  Format    : Advertising / Photo Comp  |  Type: Self-Initiated Concept
+  Brief     : Keep existing sunlit amber apothecary bottle with 3D warped label typography.
+  Typography: Playfair Display + DM Sans
+  Palette   : #0D261F / #F5F0E4 / #D4A338 / #111312
+  Stock Src : Existing master aura-campaign.png
+  Technique : Perspective rotateY/Z multiply label warp catching natural glass shadows
+[10/50] TOP 15 · EXISTING | id: marketing-poster
+  Title     : Course Campaign — Vogue Luxury Nails
+  Format    : Instagram Ad Creative  |  Type: Real Client Work
+  Brief     : Preserve real delivered client ad creative ('From Learner to Earner').
+  Typography: Client original
+  Palette   : Gold / Blush / Charcoal
+  Stock Src : Existing client master marketing-poster.png
+  Technique : Real client deliverable — tiered pricing & clear call/DM CTA
+[11/50] TOP 15 · EXISTING | id: certificate
+  Title     : Course Completion Certificate — Luxury Print
+  Format    : Print Certificate  |  Type: Real Client Work
+  Brief     : Preserve real delivered print-ready luxury certificate design.
+  Typography: Client original
+  Palette   : Ivory / Gold / Blush
+  Stock Src : Existing client master certificate-design.png
+  Technique : Real client deliverable — floral framing & dual signature blocks
+[12/50] TOP 15 · NEW | id: nocturne-vinyl-sleeve
+  Title     : Nocturne 09 — Analog Jazz Vinyl Sleeve & Inner Booklet
+  Format    : Music Packaging (Gatefold + Disc)  |  Type: Self-Initiated Concept
+  Brief     : Midnight Tokyo/Mumbai vinyl record sleeve featuring brass saxophone macro photo protruding disk.
+  Typography: Instrument Sans + Newsreader + IBM Plex Mono
+  Palette   : #101012 / #D4A857 / #EAE5D9 / #7A2326
+  Stock Src : Pexels/Unsplash: 'jazz saxophone moody dark lighting' + 'vinyl record texture'
+  Technique : Circular die-cut slipcase window, vinyl groove SVG rings, worn sleeve edge noise
+[13/50] TOP 15 · NEW | id: kaveri-spice-tins
+  Title     : Kaveri Heritage Spices — Cylindrical Tin Trio Packaging
+  Format    : FMCG Packaging (3 SKUs)  |  Type: Self-Initiated Concept
+  Brief     : Artisanal Gujarati/Indian spice tins (Cardamom, Kashmiri Chilli, Haldi) with woodblock band motif.
+  Typography: Fraunces + Plus Jakarta Sans + Space Mono
+  Palette   : #F4ECE0 / #7F1D1D / #B45309 / #1C4532
+  Stock Src : Pexels/Unsplash: 'indian spices flatlay macro overhead'
+  Technique : Cylindrical gradient shading wrap, gold foil micro-rules, perforated batch label
+[14/50] TOP 15 · NEW | id: deccan-film-festival
+  Title     : Deccan Frames '26 — Independent Film Festival Key Art
+  Format    : Cultural Poster (A2 + Tickets)  |  Type: Self-Initiated Concept
+  Brief     : Atmospheric 35mm cinema festival poster pairing wet street reflection photo with perforated stubs.
+  Typography: Bebas Neue + Inter + IBM Plex Mono
+  Palette   : #0B0D0F / #E6E1D6 / #B8422C / #4A5B6B
+  Stock Src : Unsplash: 'rainy night cinema street neon subtle silhouette'
+  Technique : Halftone shadow fade, serrated SVG ticket perforation, vertical timecode edge strip
+[15/50] TOP 15 · NEW | id: solstice-tea-lookbook
+  Title     : Solstice Estate — Darjeeling Loose-Leaf Editorial Zine
+  Format    : Editorial Spread (4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Tactile high-altitude tea estate magazine spread with misty hillside photography & tasting wheel.
+  Typography: Newsreader + Work Sans + Space Mono
+  Palette   : #E8E3D9 / #213026 / #8C5A3C / #B7C0AE
+  Stock Src : Unsplash/Pexels: 'darjeeling misty tea plantation aerial'
+  Technique : Layered matte paper shadows, SVG flavor radar wheel, blind-emboss estate monogram
+[16/50] VAULT · EXISTING | id: nails-1
+  Title     : Course Comparison — Basic vs Full
+  Format    : Instagram Post (Square)  |  Type: Real Client Work
+  Brief     : Preserve real delivered comparison post with hand-cut question mark.
+  Typography: Client original
+  Palette   : Blush / Gold / Ink
+  Stock Src : Existing client asset nails-post-1.webp
+  Technique : Real client deliverable — syllabus callouts & swipe prompt
+[17/50] VAULT · EXISTING | id: nails-2
+  Title     : Basic Course — Syllabus Carousel #1
+  Format    : Carousel Spread  |  Type: Real Client Work
+  Brief     : Preserve real delivered open-book syllabus carousel page.
+  Typography: Client original
+  Palette   : Blush / Cream / Gold
+  Stock Src : Existing client asset nails-post-2.webp
+  Technique : Real client deliverable — pricing & schedule blocks
+[18/50] VAULT · EXISTING | id: nails-3
+  Title     : Full Course — Syllabus Carousel #2
+  Format    : Carousel Spread  |  Type: Real Client Work
+  Brief     : Preserve real delivered advanced course syllabus carousel page.
+  Typography: Client original
+  Palette   : Blush / Cream / Gold
+  Stock Src : Existing client asset nails-post-3.webp
+  Technique : Real client deliverable — certificate & booking block
+[19/50] VAULT · EXISTING | id: nails-4
+  Title     : Course Announcement — Single Post
+  Format    : Instagram Post (Square)  |  Type: Real Client Work
+  Brief     : Preserve real delivered single-image booking announcement.
+  Typography: Client original
+  Palette   : Blush / Charcoal / Gold
+  Stock Src : Existing client asset nails-post-4.webp
+  Technique : Real client deliverable — close-up framing & CTA
+[20/50] VAULT · NEW | id: saffron-bakery-menu
+  Title     : Saffron & Crumb — Folded Artisan Bakery Menu
+  Format    : Hospitality Print (Trifold)  |  Type: Self-Initiated Concept
+  Brief     : Warm sourdough bakery trifold menu with flour-dusted crust photography & engraved pricing table.
+  Typography: Playfair Display + DM Sans + Space Mono
+  Palette   : #F5EFE6 / #2C1E16 / #C26B3E / #8B7E6F
+  Stock Src : Pexels: 'artisan sourdough bread dark moody bakery'
+  Technique : Trifold crease shadow lines, leader-dot price alignment, oven-stamp emblem
+[21/50] VAULT · NEW | id: kora-ceramics-book
+  Title     : Kora Kiln — Handmade Stoneware Book Jacket
+  Format    : Book Design (Front + Spine + Back)  |  Type: Self-Initiated Concept
+  Brief     : Tactile ceramicist monograph dust jacket featuring unglazed clay wheel portrait & ISBN bar.
+  Typography: Cormorant + Inter + IBM Plex Mono
+  Palette   : #D8D0C3 / #1D1A16 / #7C513D / #EFECE5
+  Stock Src : Unsplash: 'pottery wheel hands clay minimalist studio'
+  Technique : Full wrap-around spine fold creases, linen cloth texture filter, ISBN barcode SVG
+[22/50] VAULT · NEW | id: helios-solar-report
+  Title     : Helios Grid — Annual Sustainability Report Cover
+  Format    : Corporate Report (4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Clean renewable-energy annual report with solar-farm geometry & crisp SVG energy-mix charts.
+  Typography: Space Grotesk + Inter + IBM Plex Mono
+  Palette   : #F2F4F2 / #102A22 / #D49A2A / #4B6A5E
+  Stock Src : Unsplash: 'solar panel array aerial geometric minimalism'
+  Technique : Geometric diagonal photo mask, SVG stacked area chart, zero fake real-world claims
+[23/50] VAULT · NEW | id: monsoon-photo-zine
+  Title     : Monsoon 21°N — Surat Rainy Street Photo Zine
+  Format    : Photography Zine (4 Spreads)  |  Type: Self-Initiated Concept
+  Brief     : Raw 35mm black-and-white coastal monsoon zine with contact-sheet rebates & rain-grain overlay.
+  Typography: Archivo + IBM Plex Mono
+  Palette   : #141414 / #E6E3DC / #8F8A81 / #B23A2E
+  Stock Src : Pexels/Unsplash: 'indian monsoon rain street black and white'
+  Technique : Silver-gelatin split-tone grading, frame numbers 18A–22A, grease-pencil crop marks
+[24/50] VAULT · NEW | id: veloce-cycling-kit
+  Title     : Veloce 07 — Gravel Cycling Brand & Race Bib
+  Format    : Sports Identity & Apparel Board  |  Type: Self-Initiated Concept
+  Brief     : Alpine gravel cycling club brand featuring topographic contour lines, water bottle & race bib.
+  Typography: Unbounded + DM Sans + Space Mono
+  Palette   : #161B1A / #D6E14B / #EAEAE6 / #43524E
+  Stock Src : Unsplash: 'road cyclist mountain pass fog sunrise'
+  Technique : Procedural topographic SVG contour map, safety-pin race bib mockup, matte reflective tag
+[25/50] VAULT · NEW | id: orbit-nasa-poster
+  Title     : Apollo Telemetry — Archival Space Mission Poster
+  Format    : Museum Poster (A2)  |  Type: Self-Initiated Concept
+  Brief     : Authentic public-domain NASA lunar imagery framed inside Swiss mission-control grid & orbit math.
+  Typography: Space Grotesk + IBM Plex Mono
+  Palette   : #090B0E / #F0EFEA / #C99A49 / #3A4454
+  Stock Src : NASA Image Library (PD): 'apollo moon horizon earthrise'
+  Technique : Orbital arc SVG diagram, mission timeline column, subtle aged halftone paper edge
+[26/50] VAULT · NEW | id: atelier-mora-furniture
+  Title     : Atelier Mora — Sculptural Timber Chair Catalog
+  Format    : Furniture Catalog (4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Scandinavian-meets-Indian teak joinery catalog with studio chair cutouts & dimension blueprints.
+  Typography: Archivo + Newsreader + Space Mono
+  Palette   : #EDE9E1 / #1E1A16 / #8C5C38 / #ABA49A
+  Stock Src : Unsplash: 'minimalist wooden chair studio neutral background'
+  Technique : Orthographic wireframe side/front dimension callouts, soft floor contact shadow
+[27/50] VAULT · NEW | id: tactile-sound-festival
+  Title     : Modular Dusk — Ambient Synth Concert Poster
+  Format    : Event Poster + Wristband Mockup  |  Type: Self-Initiated Concept
+  Brief     : Analog synthesizer night poster built with oscilloscope SVG waveforms & blurred tungsten photo.
+  Typography: Syne + IBM Plex Mono
+  Palette   : #111014 / #E6D9C3 / #A85432 / #2C303A
+  Stock Src : Pexels: 'analog modular synthesizer knobs macro dark'
+  Technique : Fine oscilloscope Lissajous vector curve, metallic foil edge highlight, grain pass
+[28/50] VAULT · NEW | id: botanica-herbal-tea
+  Title     : Met Flora — Botanical Herbarium Exhibition Cards
+  Format    : Museum Postcard Series (4 Cards)  |  Type: Self-Initiated Concept
+  Brief     : Public-domain Met Museum botanical plates re-framed with Latin specimen indices & deckle borders.
+  Typography: Cormorant Garamond + IBM Plex Mono
+  Palette   : #F4EFE4 / #1F261E / #6B7B58 / #9B5439
+  Stock Src : Met Museum Open Access (CC0): 'botanical illustration vintage plate'
+  Technique : Archival deckle paper edge mask, specimen catalog stamp, museum folio layout
+[29/50] VAULT · NEW | id: maritime-museum-sign
+  Title     : Port of Lothal — Museum Wayfinding & Signage System
+  Format    : Environmental / Signage (3 Views)  |  Type: Self-Initiated Concept
+  Brief     : Brushed bronze & concrete directional pylon system inspired by Gujarat's ancient dockyard.
+  Typography: Instrument Sans + Space Mono
+  Palette   : #CFC9BE / #1E201D / #8F673B / #384952
+  Stock Src : Unsplash: 'brutalist concrete museum corridor sunlight'
+  Technique : Perspective-mapped architectural signage overlay, pictographic SVG compass arrows
+[30/50] VAULT · NEW | id: pulse-run-app-ui
+  Title     : Cadence — Minimalist Running App Case Study
+  Format    : UI/UX Case Study (3 Screens)  |  Type: Self-Initiated Concept
+  Brief     : Clean daylight-readable interval running UI with pace splits, elevation curve & typography spec.
+  Typography: Plus Jakarta Sans + IBM Plex Mono
+  Palette   : #F7F7F5 / #121212 / #C84E28 / #6E716D
+  Stock Src : Unsplash: 'runner morning bridge mist minimalist'
+  Technique : Perspective-angled phone frames, SVG elevation sparkline, contrast audit badge
+[31/50] VAULT · NEW | id: alankar-jewelry-box
+  Title     : Alankar Fine Silver — Rigid Keepsake Box & Card
+  Format    : Luxury Packaging  |  Type: Self-Initiated Concept
+  Brief     : Minimal charcoal linen rigid ring box paired with blind-debossed letterpress care card.
+  Typography: Cormorant + Inter
+  Palette   : #1D1D1E / #DCD7CC / #BFA880 / #4A4A4C
+  Stock Src : Pexels: 'minimalist silver jewelry dark stone macro'
+  Technique : Blind-deboss inset shadow monogram, soft directional box drop-shadow, tissue texture
+[32/50] VAULT · NEW | id: bharat-rail-map
+  Title     : Western Line — Clean Commuter Transit Diagram
+  Format    : Information Design / Poster  |  Type: Self-Initiated Concept
+  Brief     : Vignelli-inspired schematic transit map diagram for regional Gujarat rail corridor (conceptual!).
+  Typography: Archivo + IBM Plex Mono
+  Palette   : #F3F2EE / #141414 / #1E4E79 / #B8422C / #2B6B46
+  Stock Src : Pure vector SVG schematic map + subtle folded paper crease texture
+  Technique : 45-degree geometric transit routing, realistic horizontal/vertical map fold shadows
+[33/50] VAULT · NEW | id: cinder-ramen-poster
+  Title     : Cinder Ramen — Late-Night Noodle Bar Poster
+  Format    : Hospitality Poster (A3)  |  Type: Self-Initiated Concept
+  Brief     : Steaming dark ceramic bowl macro paired with bold vertical condensed katakana-inspired English grid.
+  Typography: Bebas Neue + Noto Sans + Space Mono
+  Palette   : #14110F / #F1EADF / #C94A2A / #8C7355
+  Stock Src : Unsplash: 'ramen bowl dark moody steam overhead'
+  Technique : Soft steam highlight gradient, red hanko-style square concept stamp, matte grain
+[34/50] VAULT · NEW | id: obsidian-perfume-ad
+  Title     : No. 14 Cedar — Editorial Fragrance Billboard
+  Format    : Advertising / Luxury  |  Type: Self-Initiated Concept
+  Brief     : Stark stone-and-shadow fragrance bottle still life framed for urban bus-shelter print.
+  Typography: Instrument Sans + Cormorant + Space Mono
+  Palette   : #E2DFD9 / #161616 / #5F5448 / #9E978B
+  Stock Src : Pexels: 'glass perfume bottle harsh shadow stone'
+  Technique : Hard sunlight shadow play, subtle frosted glass typographic overlay, billboard crop
+[35/50] VAULT · NEW | id: type-specimen-archivo
+  Title     : Archivo Brutal — Interactive Printed Type Specimen
+  Format    : Typography Specimen (4 Pages)  |  Type: Self-Initiated Concept
+  Brief     : Giant letterform anatomy poster analyzing bowls, serifs, apertures, kerning pairs & weights.
+  Typography: Archivo + IBM Plex Mono
+  Palette   : #F5F3EE / #111111 / #D43B27 / #70706C
+  Stock Src : Pure vector typography + subtle drafting baseline overlay
+  Technique : Annotated x-height / cap-height / baseline redlines, optical size waterfall
+[36/50] VAULT · NEW | id: coastal-surf-board
+  Title     : Tide 23 — Coastal Surfboard Shaper Brand & Decal
+  Format    : Brand Identity & Decal  |  Type: Self-Initiated Concept
+  Brief     : Sun-bleached surf collective identity pairing ocean foam aerial shot with stamped surfboard decal.
+  Typography: Space Grotesk + DM Sans + Space Mono
+  Palette   : #EBF0F0 / #17303C / #D66840 / #7A9AA3
+  Stock Src : Unsplash: 'ocean wave aerial turquoise foam minimal'
+  Technique : Curved surfboard glass-coat reflection decal, rubberized fin-box stencil typography
+[37/50] VAULT · NEW | id: inkpress-zine-cover
+  Title     : Offset 08 — Independent Risograph Design Zine
+  Format    : Editorial / Risograph Print  |  Type: Self-Initiated Concept
+  Brief     : Two-ink soy risograph style cover (Deep Teal + Fluorescent Vermilion simulated via multiply).
+  Typography: Bricolage Grotesque + IBM Plex Mono
+  Palette   : #F4F0E6 / #0E5A5E / #D84838 / #1A1A1A
+  Stock Src : Pexels: 'abstract brutalist staircase geometry shadows'
+  Technique : Halftone dot-screen CSS pattern, intentional 1.5px ink misregistration effect
+[38/50] VAULT · NEW | id: vortex-sneaker-drop
+  Title     : Strata Run — Technical Footwear Drop Poster
+  Format    : Sportswear Ad Campaign  |  Type: Self-Initiated Concept
+  Brief     : Studio sneaker macro isolated over giant exploded-spec typography & outsole grip diagram.
+  Typography: Unbounded + Space Mono
+  Palette   : #EBEBE8 / #131314 / #C54E2A / #6D6F72
+  Stock Src : Unsplash: 'running shoe minimalist studio neutral'
+  Technique : Floating heel-drop callout lines, weight-in-grams spec table, subtle floor reflection
+[39/50] VAULT · NEW | id: folio-stationery-set
+  Title     : K. Desai Architects — Complete Stationery System
+  Format    : Corporate Identity (Flatlay)  |  Type: Self-Initiated Concept
+  Brief     : Business card, letterhead, C5 envelope, compliment slip & embossed brass folder flatlay.
+  Typography: Newsreader + Inter + IBM Plex Mono
+  Palette   : #EAE6DE / #1B1C1E / #8B7355 / #5B5E62
+  Stock Src : Pure layered CSS 3D stationery flatlay + subtle marble/linen surface texture
+  Technique : Realistic stacked card thickness shadows, corner blind emboss, exact mm cut marks
+[40/50] VAULT · NEW | id: alpine-cabin-hotel
+  Title     : Pine & Slate — Boutique Mountain Stay Keycard Kit
+  Format    : Hospitality Collateral  |  Type: Self-Initiated Concept
+  Brief     : Minimal wooden-cabin retreat collateral: embossed room key envelope, trail map & Do Not Disturb tag.
+  Typography: Cormorant Garamond + DM Sans + Space Mono
+  Palette   : #232A26 / #EAE5DA / #9E7C52 / #6D7A71
+  Stock Src : Unsplash: 'minimalist dark wooden cabin pine forest mist'
+  Technique : Door-hanger die-cut outline SVG, textured kraft key-sleeve fold, trail contour lines
+[41/50] VAULT · NEW | id: cinema-criterion-box
+  Title     : Kino Archive — Classic World Cinema Boxset Sleeve
+  Format    : Film Packaging (Slipcase)  |  Type: Self-Initiated Concept
+  Brief     : Collector's 3-disc Blu-ray slipcase with stark B&W silhouette, spine numbering & booklet band.
+  Typography: Instrument Sans + IBM Plex Mono
+  Palette   : #0E0E0E / #F0ECE3 / #B8422C / #7A766E
+  Stock Src : Wikimedia/Unsplash (PD/CC0): 'classic cinema silhouette shadow'
+  Technique : Spine catalog numbering (`ARCHIVE #041`), matte linen slipcase wrap shadow
+[42/50] VAULT · NEW | id: olive-oil-bottle
+  Title     : Oleum 1924 — Cold-Pressed Olive Oil Bottle Label
+  Format    : Food Packaging (Label Map)  |  Type: Self-Initiated Concept
+  Brief     : Mediterranean dark-glass bottle label featuring engraved olive branch illustration & harvest batch.
+  Typography: Playfair Display + Work Sans + Space Mono
+  Palette   : #F2ECE0 / #2A3520 / #A68A48 / #161812
+  Stock Src : Unsplash: 'olive oil dark glass bottle wooden table'
+  Technique : Curved glass bottle label warp, cream cotton paper stock edge, stamped harvest year
+[43/50] VAULT · NEW | id: metro-jazz-calendar
+  Title     : Blue Quarter — Monthly Live Concert Calendar Poster
+  Format    : Typographic Poster (Swiss Grid)  |  Type: Self-Initiated Concept
+  Brief     : 31-day modular Swiss concert calendar balancing strict tabular dates with bold diagonal accent.
+  Typography: Archivo + IBM Plex Mono
+  Palette   : #F4F2EC / #122136 / #C84D32 / #7D8B99
+  Stock Src : Pure modular Swiss grid + subtle vintage paper halftone texture
+  Technique : Zero photo needed — pure typographic rhythm, numbered gigs, perforated bottom strip
+[44/50] VAULT · NEW | id: prism-glasses-ad
+  Title     : Optik 02 — Minimalist Eyewear Lookbook Ad
+  Format    : Fashion / Optical Campaign  |  Type: Self-Initiated Concept
+  Brief     : Sharp macro tortoiseshell frame resting on textured travertine with diopter calibration grid.
+  Typography: Plus Jakarta Sans + IBM Plex Mono
+  Palette   : #E8E2D8 / #161614 / #8A6240 / #4F5459
+  Stock Src : Pexels: 'minimalist eyeglasses shadow stone surface'
+  Technique : Optical cross-hair lens callouts, subtle glass refraction ring, editorial spread ratio
+[45/50] VAULT · NEW | id: kite-uttarayan-poster
+  Title     : Uttarayan Sky — Surat Kite Festival Art Poster
+  Format    : Regional Cultural Poster (A3)  |  Type: Self-Initiated Concept
+  Brief     : Tribute to Ved's home city Surat — vivid paper kites silhouetted against winter dawn gradient.
+  Typography: Unbounded + Noto Sans Gujarati + Space Mono
+  Palette   : #E6DFD3 / #1B2C3B / #C84E28 / #D49E3B
+  Stock Src : Unsplash: 'colorful paper kites blue sky minimalist india'
+  Technique : Bilingual EN + Gujarati typographic lockup ('ઉત્તરાયણ'), geometric kite-tail SVG
+[46/50] VAULT · NEW | id: ledger-fintech-carousel
+  Title     : ClearLedger — 5-Slide Personal Finance Carousel
+  Format    : Social Carousel (5 Slides)  |  Type: Self-Initiated Concept
+  Brief     : Clean newspaper-style educational carousel explaining compound math & budget ratios simply.
+  Typography: Newsreader + Inter + IBM Plex Mono
+  Palette   : #F6F3EC / #14191F / #1E5A3E / #B45309
+  Stock Src : Clean editorial charts (pure SVG bar/line curves) + newspaper column rules
+  Technique : Continuous bottom progress rail across 5 slides, real verified math examples only
+[47/50] VAULT · NEW | id: ceramic-matchbox
+  Title     : Hearth — Minimalist Apothecary Matchbox Series (3)
+  Format    : Packaging (3 Collectible Boxes)  |  Type: Self-Initiated Concept
+  Brief     : Three pocket matchboxes featuring stripped geometric emblems, striker edge texture & foil ink.
+  Typography: Space Grotesk + IBM Plex Mono
+  Palette   : #1D1A18 / #E8DFCE / #9E3E2F / #3B544B
+  Stock Src : Pure procedural vector emblems + textured paperboard & rough striker strip
+  Technique : Isometric 3-box tabletop layout, realistic sliding drawer reveal, embossed grain
+[48/50] VAULT · NEW | id: studio-notebook-grid
+  Title     : Grid 05 — Dot-Grid Architect Notebook Cover Series
+  Format    : Stationery / Product Design  |  Type: Self-Initiated Concept
+  Brief     : Set of 3 linen-bound notebooks (Blank / Ruled / 5mm Dot) with debossed spine tape & belly band.
+  Typography: Archivo + IBM Plex Mono
+  Palette   : #DCD6CB / #262A2E / #5D6E5C / #8E4A36
+  Stock Src : Unsplash: 'minimalist linen notebook desk sunlight'
+  Technique : Woven bookcloth texture overlay, crisp paper belly-band wrap shadow, flat-lay trio
+[49/50] VAULT · NEW | id: soundwave-podcast-cover
+  Title     : Quiet Builds — Podcast Cover Art & Episode Cards
+  Format    : Digital Identity (Square 3000px)  |  Type: Self-Initiated Concept
+  Brief     : Podcast cover art combining studio condenser mic macro with bold geometric waveform bars.
+  Typography: Syne + DM Sans + IBM Plex Mono
+  Palette   : #111214 / #EDE9DF / #C99A49 / #3A4046
+  Stock Src : Pexels: 'studio condenser microphone dark minimal lighting'
+  Technique : Subtle duotone charcoal-gold grading, crisp mobile-thumb legibility check at 64px
+[50/50] VAULT · NEW | id: surat-diamond-monograph
+  Title     : Facet — Surat Precision Craft Pictorial Monograph
+  Format    : Editorial Cover (Museum Plate)  |  Type: Self-Initiated Concept
+  Brief     : Architectural tribute to Surat's cutting & polishing precision — macro light-refraction study.
+  Typography: Instrument Sans + Cormorant + Space Mono
+  Palette   : #0E0F11 / #F1EFE9 / #C7B28E / #4A5058
+  Stock Src : Unsplash: 'light refraction glass prism dark minimal macro'
+  Technique : Geometric facet SVG overlay aligned to real light rays, blind-emboss monograph title
+
+================================================================================
+PART 09 — DATA SCHEMA, CURATION LOGIC & DEEP-DIVE 50-DESIGN VAULT UI
+================================================================================
+
+Extend `src/config/portfolioData.js` cleanly without breaking existing fields:
+
+  {
+    id: "nocturne-vinyl-sleeve",
+    archiveTier: "flagship",        // "flagship" (15 shown on main site) | "vault" (35 in vault)
+    featuredSlot: 12,               // 1..15 order on main scroll cinema
+    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+    discipline: "packaging",        // brochures | editorial | posters | packaging | branding |
+                                    // campaigns | digital | typography | regional | client
+    year: 2026,
+    badge: { en: "Gatefold LP", gu: "ગેટફોલ્ડ LP" },
+    title: { en: "...", gu: "..." },
+    category: { en: "...", gu: "..." },
+    summary: { en: "...", gu: "..." },
+    image: "portfolio/posts/<id>.webp",
+    thumb: "portfolio/posts/<id>-600.webp",
+    ratio: "landscape" | "square" | "portrait",
+    fit: "contain" | "cover",
+    marginNote: { en: "real sleeve noise grain", gu: "રિયલ પેપર ગ્રેઇન" },
+    stockCredit: {
+      source: "Pexels",
+      author: "Verified Photographer Name",
+      url: "https://www.pexels.com/photo/...",
+      license: "Pexels License (Free, Non-Watermarked)",
+    },
+    gallery: [ { label: "...", image: "..." } ],
+    caseStudy: {
+      brief: "...", objective: "...", audience: "...", concept: "...",
+      typography: "...", palette: [{ hex: "#...", role: "..." }],
+      composition: "...", techniques: "...", tools: "...",
+    },
+  }
+
+CRITICAL CURATION & PERFORMANCE CONTRACT:
+  - Main page (`#work`) renders strictly:
+      const flagshipPosts = posts.filter((p) => p.archiveTier === "flagship").slice(0, 15);
+      // Assert length === 15!
+  - Below flagship #15, render a tactile Darkroom Archive Vault Trigger:
+      * Total count badge: `50` (`15 on stage · 35 inside the vault`)
+      * Primary trigger button: `Open Full 50-Design Vault` (hotkey `[V]`)
+      * 5 direct discipline shortcut doors (`Print & Brochures`, `Posters & Art`,
+        `Packaging & Identity`, `Digital & Carousels`, `Real Client Work (6)`)
+        which open the Vault pre-filtered straight to that room!
+  - Inside `DesignVaultModal.jsx`:
+      * Velvet curtain entrance/exit (`0.45s` soft drape!).
+      * Search bar (live title / discipline / tool / font search).
+      * Filter tabs (`All 50`, `Top 15`, `Vault 35`, `Client 6`, + disciplines).
+      * View switch: **`Contact Sheet` (crisp darkroom grid)** vs **`Studio Pinboard`
+        (slightly askew taped prints with faint push-pins & grease-pencil numbers!)**.
+      * Lazy thumbnail rendering (`IntersectionObserver` / `loading="lazy"`) so opening
+        the Vault only fetches images currently in viewport!
+      * Clicking ANY of the 50 opens the unified Lightbox + Case Study Drawer + Stock
+        Attribution Credit + Lossless Full-Res PNG Zoom & Pan Inspector!
+
+BILINGUAL (EN / ગુજરાતી) STANDARDS:
+  - Preserve natural, spoken Surat Gujarati (no stiff machine-translated Sanskritized
+    prose, and ZERO stray Devanagari Hindi words like "तभी"!).
+  - Keep brand names, tech specs, HEX codes, URLs, GTU, SSASIT, and Invica Infotech
+    verbatim in English script inside Gujarati sentences for natural readability.
+
+================================================================================
+PART 10 — PERFORMANCE BUDGETS, ACCESSIBILITY, RESPONSIVE & QA CHECKLIST
+================================================================================
+
+MEASURED TARGETS (REPORT ACTUAL NUMBERS — NEVER INVENT!):
+  - Lighthouse Performance  : >= 90 on real GPU; >= 80–85+ even on headless SwiftShader
+                              (keep Three.js idle-scheduled & single-pass PBR!)
+  - Lighthouse Accessibility: 100 (maintain AA contrast >= 4.5:1 across EVERY surface!)
+  - Lighthouse Best Practices: 100
+  - Lighthouse SEO          : 100 (preserve public/robots.txt + OG tags + semantic h1–h4)
+  - FCP / LCP               : <= 0.8s desktop / <= 1.8s mobile 4G
+  - CLS                     : <= 0.01 (explicit width/height or aspect-ratio on ALL media!)
+  - Initial JS (excl. lazy) : <= 220 kB gzip total
+  - Initial CSS             : <= 20 kB gzip total
+  - Initial page images     : Load ONLY Hero logos + visible flagship plates lazily!
+                              ZERO Vault #16–#50 bytes downloaded until Vault is opened!
+
+ACCESSIBILITY INVARIANTS:
+  - `prefers-reduced-motion: reduce` disables curtains, flashlight tracking, dust motes,
+    Three.js continuous spinning (shows static SVG sculpture), and Lenis smooth scrolling.
+  - `[L]` toggles Flashlight Beam <-> Full House Lights for maximum reading comfort.
+  - All modals trap focus (`Tab`/`Shift+Tab`), close on `Esc`, and restore focus to trigger.
+  - Zero `role="grid"` violations, zero `target-size` violations on tiny buttons, zero
+    `label-content-name-mismatch` warnings, crisp visible `:focus-visible` outlines.
+  - Every `<img>` has meaningful `alt` text (decorative props marked `aria-hidden="true"`).
+  - Never hijack scrolling; never block text selection; never trap users in curtains.
+
+MULTI-VIEWPORT VISUAL QA MATRIX (MUST ACTUALLY SCREENSHOT & INSPECT!):
+  - 1920 x 1080 (Large studio monitor)
+  - 1440 x 900  (Primary desktop composition)
+  - 1280 x 720  (Standard laptop fold check!)
+  - 1024 x 768  (Tablet landscape)
+  -  768 x 1024 (Tablet portrait)
+  -  390 x 844  (Mobile portrait — zero horizontal overflow, bottom dock clearance!)
+  -  360 x 740  (Small mobile — header fit, single-line email, crisp buttons!)
+  - Print Preview (4-page A4 white PDF CV — zero dark background leak, crisp logos!)
+
+CROSS-CUTTING QA CHECKS:
+  [ ] Confirm ZERO SSASIT college logo exists anywhere (text mention only; GTU logo ONLY!).
+  [ ] Confirm Invica Infotech QA Tester role shows `16 Dec 2026` start & dynamic `DAY N`.
+  [ ] Confirm ZERO italic-accent headline clichés across the site!
+  [ ] Confirm ZERO generic purple/blue gradients, glowing blobs, or random floating stars!
+  [ ] Confirm curtain opens softly (<1.25s) and never blocks interaction or gets stuck!
+  [ ] Confirm flashlight glides smoothly with zero lag and turns off cleanly via `[L]`!
+  [ ] Confirm ALL 50 designs render crisply inside the 5x10 studio contact sheet!
+  [ ] Confirm ONLY Top 15 appear on the main scroll stage; all 50 live inside the Vault!
+  [ ] Confirm GitHub heatmap stays strictly contained (`min-width: 0`) with zero blowout!
+  [ ] Confirm 0 console errors, 0 failed HTTP requests, 0 broken images across EN & GU!
+  [ ] Confirm ALL 26+ tool logos render crisply (no blank white squares, no text overlap!).
+  [ ] Confirm solid/clean sticky header with zero noisy headline ghosting behind nav links!
+  [ ] Confirm print CV stays immaculate white A4 with Invica + GTU logos (no SSASIT logo!).
+
+================================================================================
+PART 11 — SEQUENTIAL EXECUTION PLAN & FINAL DELIVERY CHECKLIST
+================================================================================
+
+Execute these phases sequentially. Commit logically between major milestones:
+
+PHASE 0 — AUDIT & VERIFY STARTING STATE
+  [ ] Read `CLAUDE_ULTRA_PROMPT.txt` (this file) completely.
+  [ ] Inspect `package.json`, `vite.config.js`, `src/config/portfolioData.js`,
+      `src/App.jsx`, `src/styles/cinema.css`, and `public/portfolio/`.
+  [ ] Run `npm run build` once to verify clean baseline build.
+
+PHASE 1 — NON-WATERMARKED STOCK SOURCING & 50-DESIGN STUDIO PIPELINE
+  [ ] Build `tools/design-studio/` (`sources.json`, `render.mjs`, `verify.mjs`).
+  [ ] Download & verify 35+ unique, high-resolution, non-watermarked stock photos
+      (Pexels / Unsplash / Wikimedia Commons / NASA / Met Open Access).
+  [ ] Author 35 distinct bespoke HTML/CSS/SVG design compositions (`#12–#15` & `#20–#50`).
+  [ ] Render 2x PNG masters + 1400px WebP + 600px thumbs for every piece.
+  [ ] Generate & visually inspect the 5x10 contact sheet; refine any flawed crop/spacing!
+  [ ] Update `src/config/portfolioData.js` with all 50 verified entries (15 flagship + 35 vault),
+      real stock attributions, distinct HEX tokens, typography notes, and EN/GU copy.
+
+PHASE 2 — ANTI-GENERIC COLOR SCRIPT & ANTI-ITALIC TYPOGRAPHY SYSTEM
+  [ ] Update `index.html` & `src/styles/cinema.css` to the original Smoked Umber /
+      Warm Silver Charcoal / Archival Linen / Cotton Rag / Tungsten Brass / Muted Crimson
+      cinema color script (eliminating Claude-default italic serif & terracotta look!).
+  [ ] Refine typography to strictly 2 distinct Latin fonts + Gujarati fallback,
+      relying on upright weight contrast, scale, spacing, and alignment (0–1 italic max!).
+
+PHASE 3 — CURTAINS, DARKROOM FLASHLIGHT, BEAM DUST & PHYSICAL PROPS
+  [ ] Implement `CurtainStage.jsx` (soft pleated opening velvet drape + scene curtain).
+  [ ] Implement `FlashlightOverlay.jsx` (feathered soft beam + `[L]` lamp switch +
+      mobile graceful fallback + secret crop marks / QA redlines revealed by light!).
+  [ ] Implement `BeamDustCanvas.jsx` (tiny warm motes clipped STRICTLY inside beam!).
+  [ ] Craft physical props: grease-pencil SVG strokes, distressed `QAStamp.jsx`,
+      film rebate notches, brass push-pins & masking tape, folded brochure stack shadows,
+      paper-swatch fan, desk-lamp pull chain toggle, brass caliper scroll ruler!
+  [ ] Expand `src/utils/feedbackEngine.js` with soft Foley (curtain, lamp click,
+      paper slide, Kodak carousel click, rubber stamp press, loupe focus).
+
+PHASE 4 — LIGHTWEIGHT REALISTIC 3D PROPS
+  [ ] Refine `StudioSculpture3D.jsx` (offscreen-paused PBR optical aperture/projector
+      with tuned lighting, crisp anodized brass/titanium response, reduced TBT!).
+  [ ] Add CSS 3D `preserve-3d` interactions for Prop 02 (Dual-Track Archival Folio),
+      Prop 03 (Paper Swatch Fan), Prop 05 (Brochure Stacks), Prop 06 (Drafting Monitor),
+      Prop 07 (Desk Call-Card & Wax-Sealed Envelope), plus lightweight 35mm Reel spool!
+
+PHASE 5 — 6-ACT STORYBOARD ASSEMBLY & 50-DESIGN VAULT
+  [ ] Assemble Prologue -> Act I -> Act II -> Act III -> Act IV (Top 15 ONLY!) ->
+      Act V (60fps Film Reel Theater) -> Act VI (Process/QA/Lab/GitHub) -> Epilogue.
+  [ ] Build `DesignVaultModal.jsx` (velvet curtain open, Contact Sheet <-> Studio Pinboard
+      view switch, live search, discipline/tier filters, lazy thumbnails, full Lightbox,
+      Case Study Drawer, stock credit, lossless PNG Zoom & Pan Inspector, `[V]` shortcut).
+  [ ] Wire `PrintCV.jsx` cleanly (preserve 4-page A4 print layout with Invica + GTU logos,
+      summary note referencing full 50-design archive on the live web portfolio!).
+
+PHASE 6 — EN / GUJARATI QA, PERFORMANCE & MULTI-VIEWPORT AUDIT
+  [ ] Verify complete natural Surat Gujarati copy (zero Hindi Devanagari leaks!).
+  [ ] Run `npm run build` and audit every chunk size (confirm Vault lazy-loads!).
+  [ ] Run real Lighthouse desktop + mobile audits (`npx lighthouse ...`).
+  [ ] Perform visual screenshot QA across `1920`, `1440`, `1280`, `768`, `390`, `360`,
+      plus Print Preview, Lightbox, Zoom Viewer, Vault Contact Sheet & Pinboard,
+      Flashlight Beam on/off, Curtains, Gujarati mode, and Reduced Motion mode!
+  [ ] Fix every discovered visual, contrast, overflow, or performance issue!
+
+PHASE 7 — FINAL REPORT & CLEAN GIT SYNC
+  When finished, report honestly:
+    1. Creative direction chosen (color script, typography — confirming zero Claude clichés!)
+    2. Curtains, flashlight, props & 3D assets implemented
+    3. Summary of all 50 designs (Top 15 flagship list + 35 Vault list + stock source audit)
+    4. Exact bundle sizes & real measured Lighthouse Desktop + Mobile scores
+    5. Screenshots verified & issues fixed
+    6. Remaining limitations (if any) & commit SHA pushed to GitHub.
+
+================================================================================
+END OF CLAUDE ULTRA MASTER PROMPT
+Remember: Make it soft, slow, human, tactile, and unforgettable — like stepping
+into a real filmmaker & designer's quiet darkroom studio at midnight.
+Never imitate an AI template. Craft every frame with genuine care.
+================================================================================
+
+================================================================================
+PART 12 — APPENDIX A — DETAILED PER-SCENE CHOREOGRAPHY & BEAT SHEETS
+================================================================================
+
+
+### PROLOGUE: CURTAIN RISE  [0.0s -> 1.3s | Dark Umber #0D0C0B]
+---------------------------------------------------------------
+  Beat 0.1 (0.00s)   : Left and right pleated velvet panels span 50.5vw each with 1px center seam overlap so zero gap flickers on mount.
+  Beat 0.2 (0.12s)   : Soft vertical tungsten glow stripe warms behind the center seam (`opacity: 0 -> 0.65`, `scaleX: 0.4 -> 1`).
+  Beat 0.3 (0.22s)   : Drapes begin slow weighted outward glide (`translate3d(-102%,0,0)` / `translate3d(102%,0,0)`, cubic-bezier(0.22,1,0.36,1), 1.15s).
+  Beat 0.4 (0.30s)   : Bottom drape shadow lags by +80ms (`transform-origin: top center; skewX(±1.8deg -> 0deg)`) giving authentic cloth inertia.
+  Beat 0.5 (0.55s)   : Hero optical loupe/projector is already visible and crisp as seam widens past 40vw; warm dust specks catch light cone.
+  Beat 0.6 (0.70s)   : Upright display headline `VED MANGUKIYA` settles line-by-line from tight vertical clip mask (`y: 36px -> 0`, 0.72s).
+  Beat 0.7 (0.95s)   : Thesis line, archive CTA, and bottom live credit strip (`Invica Infotech Day N` + `GTU`) fade gently in (`opacity: 0 -> 1`).
+  Beat 0.8 (1.30s)   : Curtain component unmounts cleanly from DOM — zero lingering layers, zero pointer obstruction, zero compositor drag.
+
+### ACT I: THE OPENING FRAME  [Scroll 0% -> 14% | Warm Silver Charcoal #161513]
+----------------------------------------------------------------------------
+  Beat 1.1           : Primary focal point sits right-balanced: brushed dark titanium optical aperture / projector lens with warm tungsten rim.
+  Beat 1.2           : Moving pointer sweeps soft feathered flashlight penumbra (inner 180px clear, outer 420px fade) across faint drafting grid ticks.
+  Beat 1.3           : Faint film-gate corner L-brackets (`24px x 24px`, 1px rgba(212,180,131,0.28)) anchor viewport edges without feeling boxy.
+  Beat 1.4           : Hovering `Invica Infotech` credit reveals tiny crisp tooltip with first day (`16 Dec 2026`) and Uttran, Surat office coordinates.
+  Beat 1.5           : Hovering `GTU (SSASIT)` credit shows affiliation subtitle `Gujarat Technological University · Estd. 2007` (NO SSASIT logo!).
+  Beat 1.6           : Scrolling past 2% smoothly pushes 3D camera closer (`z: 7.6 -> 6.1`) and slowly rotates the brass vernier thumbwheel.
+  Beat 1.7           : Scrolling past 10% lets the hero title gently drift upward at `0.85x` speed while paper surface rises seamlessly from below.
+  Beat 1.8           : Keyboard `[L]` toggles ambient house lights up for users who want uniform illumination immediately.
+
+### ACT II: TWO PARALLEL WORLDS  [Scroll 14% -> 27% | Cool Archival Linen #ECEAE4]
+----------------------------------------------------------------------------
+  Beat 2.1           : Unbleached linen ground slides up sharply over charcoal with a 2px tactile top deckle edge shadow.
+  Beat 2.2           : Massive ultra-subtle SVG watermark `WORK / STUDY` glides softly left-to-right behind the section header (`0.04` opacity).
+  Beat 2.3           : Dual-track hinged archival folio unfolds flat from slight 3D V-tilt (`rotateY(±7deg) -> 0deg`) with balanced column baselines.
+  Beat 2.4           : Official `invica-infotech.png` + crisp green wordmark wipe cleanly left-to-right; no blank box or drop-shadow sticker.
+  Beat 2.5           : Crimson hand-drawn SVG grease-pencil circle strokes smoothly around live `DAY N` index (`pathLength: 0 -> 1`, 0.7s).
+  Beat 2.6           : Center vertical brass caliper line (`1px`) draws downward tracking scroll progress, anchoring Work beside Study.
+  Beat 2.7           : Official `gtu-lockup.png` sits cleanly on linen paper with `mix-blend-mode: multiply` so ink feels printed on paper.
+  Beat 2.8           : Tiny quiet handwritten margin note reads: `working & studying side-by-side — Surat, 2026`.
+
+### ACT III: THE CRAFT & INSTRUMENTS  [Scroll 27% -> 39% | Cotton Rag Ivory #E4E0D6]
+----------------------------------------------------------------------------
+  Beat 3.1           : Paper-stock swatch fan (5 tactile strips: bone, slate, kraft, graphite, crimson) fans smoothly outward on scroll.
+  Beat 3.2           : Upright editorial statement spans 8 columns with stark weight contrast (`300` lead into `700` punchline — zero cliché italics!).
+  Beat 3.3           : 6-row hairline factual ledger reveals cleanly via staggered horizontal hairline draws (`7+`, `~70`, `95.31`, `50 + 6`, `17`, `3 langs`).
+  Beat 3.4           : 3-column ruled Tool Index displays ALL 26 tool rows / 27 official logos with generous breathing room and zero truncation.
+  Beat 3.5           : Hovering any tool row plays a delicate soft pentatonic chime (`playPuckHover`) and subtly shifts a 2px brass left indicator.
+  Beat 3.6           : Zero percentage bars, zero fake proficiency badges, zero rounded pill soup — pure honest Swiss indexing.
+
+### ACT IV: THE SCREENING ROOM (TOP 15)  [Scroll 39% -> 64% | Matte Graphite Darkroom #141619]
+----------------------------------------------------------------------------
+  Beat 4.1           : Soft circular cinema iris dims linen paper down into calm darkroom graphite (`#141619`).
+  Beat 4.2           : Optional flashlight beam illuminates top margin film rebate numbers (`KODAK 400 · REEL 01–15`).
+  Beat 4.3           : Flagships #01–#03 (`Aurex 6p`, `Vastu 4p`, `NexaGrid 4p`) render as huge asymmetric brochure stacks with fanned back sheets.
+  Beat 4.4           : Hovering a brochure stack gently lifts the top cover sheet (`translateY(-6px) rotate(-0.8deg)`) like lifting real paper.
+  Beat 4.5           : Flagships #04–#05 (`Soléa Atelier`, `VeriFlow QA`) pair in a staggered offset diptych with pencil margin captions.
+  Beat 4.6           : Flagships #06–#08 (`Kinetic Form '26`, `Terra & Roast`, `Monolith 04`) land in a dramatic asymmetric poster triptych.
+  Beat 4.7           : Flagships #09–#15 complete the main stage in a calm curated editorial rhythm (Aura, Client Ads, Nocturne LP, Kaveri, Deccan, Solstice).
+  Beat 4.8           : Right after #15 sits the frosted darkroom glass Archive Gate peeking at blurred frames #16–#50 + unmistakable Vault trigger!
+  Beat 4.9           : Clicking `Open Full 50-Design Vault` pulls the soft velvet curtain across screen and reveals all 50 works on a light table.
+
+### VAULT: THE 50-DESIGN LIGHT TABLE  [Modal / Overlay [V] | Illuminated Darkroom #0F1012]
+----------------------------------------------------------------------------
+  Beat V.1           : Curtain slides open in 0.45s revealing calm top control rail: search, tier pills (`All 50 / Top 15 / Vault 35 / Client 6`), disciplines.
+  Beat V.2           : Toggle `Contact Sheet` (crisp uniform editorial grid) vs `Studio Pinboard` (taped prints with gentle -1.5deg to +1.8deg rest angles!).
+  Beat V.3           : Thumbnails #16–#50 begin lazy network fetch ONLY once Vault opens — zero wasted bandwidth on initial page load!
+  Beat V.4           : Each tile displays exact index (`01`..`50`), discipline, format badge (`6 A4 Pages`, `Gatefold LP`, `A3 Poster`), and `Client` / `Concept` tag.
+  Beat V.5           : Clicking any piece opens the Lightbox + slide/page tabs + Case Study panel + stock photo credit + lossless PNG Zoom Inspector.
+  Beat V.6           : Arrow keys (`<-` / `->`) advance with soft Kodak carousel click Foley; `Esc` closes Vault cleanly returning focus to trigger button.
+
+### ACT V: 60FPS FILM REEL THEATER  [Scroll 64% -> 73% | Deep Projector Black #101112]
+----------------------------------------------------------------------------
+  Beat 5.1           : Top and bottom subtle 35mm film-sprocket rebate borders establish screening-room framing.
+  Beat 5.2           : Compact matte-black + brass 35mm reel spool rotates gently with scroll velocity or tab switch.
+  Beat 5.3           : 6 verified real client reels display true vertical poster aspect ratios, exact durations (`0:45`–`1:48`), FPS, and client labels.
+  Beat 5.4           : Clicking Play opens the spacious Cinema Screening Modal with native Google Drive iframe embed + direct Drive link.
+
+### ACT VI: PROCESS, QA & THE LAB  [Scroll 73% -> 90% | Drafting Linen #ECEAE4 -> Slate #171C22]
+----------------------------------------------------------------------------
+  Beat 6.1           : Oversized upright numeral (`01`..`05`) stays pinned cleanly on the left while methodology steps cross-fade active opacity.
+  Beat 6.2           : Reaching `04 Inspect (QA)` triggers the physical crimson distressed rubber stamp (`VERIFIED · QA PASS · VED M.`) strike + damped thump!
+  Beat 6.3           : Below sits the clean 2-column ruled Capabilities ledger (`01 QA & Software Testing` first — honestInvica alignment!).
+  Beat 6.4           : `Docs Formify` renders inside a subtle CSS 3D angled matte aluminum desk monitor flattening cleanly on scroll + 6-frame strip.
+  Beat 6.5           : Archival GitHub archive displays live/snapshot 2024–2026 heatmap inside a strict `min-width: 0` scroll wrapper + 4 real repos.
+
+### EPILOGUE: THE LAST LIGHT  [Scroll 90% -> 100% | Smoked Bronze #12100E + Warm Lamp Pool]
+----------------------------------------------------------------------------
+  Beat 7.1           : Slow dimmer cross-fade settles into one quiet overhead warm tungsten cone lighting a desk call-card & envelope.
+  Beat 7.2           : Calm, upright monumental headline (no hype, no cliché italic!): `READY FOR THE NEXT FRAME.`
+  Beat 7.3           : Hairline-separated contact matrix (single-line email, phone, location) + direct WhatsApp, Call, Copy buttons.
+  Beat 7.4           : Live handwritten `VedSignature` strokes smoothly with pen-grain paper Foley; tap anywhere on it to replay.
+  Beat 7.5           : Minimal film end-credits bar lists verified links + keyboard shortcuts `[1-6]`, `[V]`, `[L]`, `[G]`, `[S]`, `[P]`.
+
+================================================================================
+PART 13 — APPENDIX B — THREE.JS PBR MATERIAL, LIGHTING & SHADER RECIPES
+================================================================================
+
+All 3D assets must feel physically photographed in a quiet studio, NEVER plastic.
+
+MATERIALS TABLE (MeshStandardMaterial / MeshPhysicalMaterial):
+  1. Anodized Dark Titanium (housing, reel arms, bezel):
+       color: "#262523", metalness: 0.90, roughness: 0.30,
+       roughnessMap: brushed512Tex, bumpMap: brushed512Tex, bumpScale: 0.012,
+       envMapIntensity: 1.25
+  2. Machined Satin Brass (vernier wheels, push-pins, caliper hubs, accents):
+       color: "#c4a265", metalness: 0.93, roughness: 0.23,
+       bumpMap: brushed512Tex, bumpScale: 0.008, envMapIntensity: 1.50
+  3. Brushed Raw Steel (hex fasteners, aperture collar, lens ring):
+       color: "#b7bcc2", metalness: 0.95, roughness: 0.19,
+       bumpMap: brushed512Tex, bumpScale: 0.007, envMapIntensity: 1.45
+  4. Optical Clearcoat Glass (lens dome — single-pass for 60fps!):
+       color: "#e9edf2", metalness: 0.06, roughness: 0.04,
+       ior: 1.54, reflectivity: 0.96, clearcoat: 1.0, clearcoatRoughness: 0.025,
+       transparent: true, opacity: 0.26, envMapIntensity: 1.90
+  5. Matte Engraved Optical Reticle (internal plate behind lens):
+       map: reticle512Tex, metalness: 0.32, roughness: 0.48, envMapIntensity: 0.80
+  6. Smoked Velvet / Darkroom Matte (drum interiors, light-baffle rings):
+       color: "#151413", metalness: 0.02, roughness: 0.92, envMapIntensity: 0.30
+  7. Muted Crimson Anodized Index (tiny shutter dot / ring ONLY):
+       color: "#a63a2e", metalness: 0.65, roughness: 0.28, envMapIntensity: 1.10
+
+STUDIO SOFTBOX PMREM LIGHT-TENT RECIPE:
+  - Background  : #0d0c0b (warm smoked umber-black)
+  - Overhead Key: PlaneGeometry(10, 6) at [-5, 7, 5], color #fff1dc, intensity 3.4
+  - Rim Strip   : PlaneGeometry(2.0, 11) at [8, 2.5, -2], color #f2f4f6, intensity 4.2
+  - Cool Fill   : PlaneGeometry(9, 7) at [-8, -1, -3], color #cbd5de, intensity 1.4
+  - Warm Bounce : PlaneGeometry(14, 14) at [0, -7, 2], color #d4b483, intensity 0.6
+  - Kicker      : PlaneGeometry(1.4, 4.5) at [6, -3, 4], color #a63a2e, intensity 1.3
+  - Camera      : PerspectiveCamera(32, aspect, 0.1, 40) at [0, 0.12, 7.6]
+                  (Telephoto 32deg FOV eliminates cheap wide-angle bulge!)
+  - ToneMapping : ACESFilmicToneMapping, exposure 1.06, SRGBColorSpace.
+
+PERFORMANCE SAFETY RULES:
+  - `renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2))`
+  - Pause RAF loop whenever `!inView || document.hidden`.
+  - Initialize inside `requestIdleCallback(boot, { timeout: 350 })`.
+  - Dispose `envTarget`, all `CanvasTexture`s, all geometries, all materials, and call
+    `renderer.dispose()` on React unmount.
+  - On `webglcontextlost`, preventDefault and swap cleanly to crisp SVG fallback.
+
+================================================================================
+PART 14 — APPENDIX C — REFERENCE CSS RECIPES (CURTAINS, FLASHLIGHT, TAPE & STAMP)
+================================================================================
+
+Use these exact lightweight CSS blueprints as creative starting points:
+
+/* 1. Heavily Pleated Velvet Curtain Panels (zero image download!) */
+.curtain-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50.6vw;
+  z-index: 450;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 220, 0.032) 0px,
+      rgba(0, 0, 0, 0.42) 26px,
+      rgba(255, 240, 220, 0.025) 54px,
+      rgba(0, 0, 0, 0.48) 82px
+    ),
+    linear-gradient(180deg, #1b1714 0%, #0d0b0a 72%, #080706 100%);
+  box-shadow: inset -24px 0 60px rgba(0, 0, 0, 0.65);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.curtain-panel--left  { left: 0;  transform-origin: left top; }
+.curtain-panel--right { right: 0; transform-origin: right top; }
+.curtain-stage.is-open .curtain-panel--left  { transform: translate3d(-104%, 0, 0) skewX(-1.2deg); }
+.curtain-stage.is-open .curtain-panel--right { transform: translate3d(104%, 0, 0) skewX(1.2deg); }
+
+/* 2. Soft Feathered Darkroom Flashlight Beam (pure CSS variables, 60fps!) */
+.flashlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.55s ease;
+  background: radial-gradient(
+    circle 360px at var(--lx, 62%) var(--ly, 44%),
+    rgba(212, 180, 131, 0.07) 0%,
+    rgba(14, 13, 12, 0.08) 38%,
+    rgba(10, 9, 8, 0.64) 76%,
+    rgba(8, 8, 7, 0.80) 100%
+  );
+}
+.flashlight-layer.is-house-lights-up { opacity: 0; }
+
+/* 3. Distressed Rubber QA Inspection Stamp */
+.qa-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 14px;
+  border: 2px solid #a63a2e;
+  outline: 1px solid rgba(166, 58, 46, 0.55);
+  outline-offset: 2px;
+  color: #a63a2e;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-6deg) scale(1.18);
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+}
+.qa-stamp.is-stamped {
+  transform: rotate(-6deg) scale(1);
+  opacity: 0.86;
+}
+
+/* 4. Archival Masking Tape Strip for Vault Pinboard Prints */
+.masking-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(232, 224, 200, 0.58);
+  border-inline: 1px dashed rgba(20, 20, 18, 0.16);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+/* 5. Fanned Printed Brochure Stack Shadow (Prop 05) */
+.brochure-stack {
+  position: relative;
+}
+.brochure-stack::before,
+.brochure-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e6e2da;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  z-index: -1;
+  transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.brochure-stack::before { transform: translate(6px, 6px) rotate(0.9deg); opacity: 0.6; }
+.brochure-stack::after  { transform: translate(12px, 12px) rotate(1.8deg); opacity: 0.35; }
+.brochure-stack:hover::before { transform: translate(10px, 8px) rotate(1.8deg); }
+.brochure-stack:hover::after  { transform: translate(18px, 14px) rotate(3.2deg); }
+
+/* 6. Diegetic Film Rebate Border Strip */
+.film-rebate {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(212, 180, 131, 0.48);
+  border-block: 1px dashed rgba(212, 180, 131, 0.16);
+}
+
+================================================================================
+PART 15 — APPENDIX D — PROCEDURAL WEB AUDIO FOLEY SYNTHESIS RECIPES
+================================================================================
+
+Extend `src/utils/feedbackEngine.js` using the existing DynamicsCompressorNode
+limiter and pre-baked 1.0s pink noise buffer (zero runtime GC allocation!):
+
+  playCurtainPart():
+    - Bandpass noise sweep: freq 220Hz -> 620Hz -> 280Hz, Q = 1.4, duration = 0.95s,
+      gain = 0.08 (gentle tactile velvet rustle — never harsh!).
+    - Pair with subtle soft brass rod slide: triangle 940Hz -> 1080Hz, duration 0.45s,
+      gain = 0.025, delay = 0.06s.
+
+  playLampClick():
+    - Two micro mechanical brass clicks separated by 55ms:
+      Click 1 (pull): sine 2800Hz -> 620Hz, 0.012s, gain 0.14
+      Click 2 (latch): sine 1900Hz -> 410Hz, 0.018s, gain 0.18, delay 0.055s
+    - Micro haptic(10).
+
+  playPaperSlide():
+    - High-bandpass dry paper brush: freq 2600Hz -> 4200Hz, Q = 2.0, duration = 0.19s,
+      gain = 0.07. Subtle and realistic when flipping brochure spreads!
+
+  playProjectorClick():
+    - Mechanical Kodak Carousel solenoid advance:
+      Thud: sine 135Hz -> 48Hz, 0.045s, gain 0.16
+      Latch: triangle 3200Hz -> 1200Hz, 0.011s, gain 0.09, delay 0.03s
+      Micro haptic(11).
+
+  playStampPress():
+    - Firm damped rubber stamp hitting 300gsm archival cardstock:
+      Body: sine 110Hz -> 38Hz, 0.09s, gain 0.24
+      Paper slap: bandpass noise 900Hz -> 480Hz, Q = 1.2, 0.04s, gain 0.13
+      Micro haptic([16, 18, 8]).
+
+  playLoupeFocus():
+    - Crisp precision optical detent click:
+      sine 1480Hz -> 920Hz, 0.014s, gain 0.08.
+
+  playReelSpin():
+    - Three micro film-sprocket ticks spaced by 38ms:
+      noise bursts 1800Hz, Q = 3.2, 0.012s, gain 0.06.
+
+SAFETY RULES:
+  - Honor `isSfxEnabled()` and `prefers-reduced-motion` default.
+  - Guard `navigator.vibrate` with `userActivation.hasBeenActive` check.
+  - Never throw errors inside Safari/Firefox where AudioContext may suspend.
+
+================================================================================
+PART 16 — APPENDIX E — STOCK ATTRIBUTION MANIFEST & 50-DESIGN QA RUBRIC
+================================================================================
+
+Create `tools/design-studio/sources.json` recording EVERY external stock photo:
+
+  {
+    "nocturne-vinyl-sleeve": {
+      "provider": "Pexels",
+      "photoId": "1234567",
+      "photographer": "Exact Name",
+      "pageUrl": "https://www.pexels.com/photo/...",
+      "license": "Pexels License — free commercial/portfolio, zero watermark",
+      "dimensions": "2400x1600",
+      "downloadedAt": "2026-12-29",
+      "localFile": "tools/design-studio/photos/nocturne-sax.jpg",
+      "sha256": "..."
+    }
+  }
+
+AUTOMATED PRE-COMMIT AUDIT (`tools/design-studio/verify.mjs`):
+  Run BEFORE adding the 50 designs to `portfolioData.js`:
+  [ ] Confirm count === 50 unique `id` values.
+  [ ] Confirm `archiveTier === "flagship"` count === 15.
+  [ ] Confirm `archiveTier === "vault"` count === 35.
+  [ ] Confirm `projectType.en === "Client Work"` count === 6 (existing real works ONLY!).
+  [ ] Confirm every `thumb` (`-600.webp`) exists and is between 5 KB and 150 KB.
+  [ ] Confirm every `image` (`.webp`) exists and is >= 800px wide.
+  [ ] Confirm every `master` (`.png`) referenced by `MASTER_PNGS` exists on disk.
+  [ ] Confirm zero external watermarked domains appear in `sources.json` (regex ban:
+      shutterstock|gettyimages|istockphoto|alamy|dreamstime|123rf|vecteezy|depositphotos).
+  [ ] Confirm zero duplicate `sha256` stock photo hashes used lazily across unrelated briefs.
+  [ ] Confirm zero `Lorem ipsum` / placeholder gibberish inside rendered HTML templates.
+  [ ] Confirm all generated images pass headless Chromium load with `naturalWidth > 0`.
+  [ ] Generate `tools/design-studio/contact-sheet-50.png` (5 columns x 10 rows grid)
+      and inspect it visually via read_file! Fix any clipping, overlap, low contrast,
+      awkward face crop, or muddied typography before moving forward!
+
+GUJARATI (`gu`) COPY QUALITY GLOSSARY (NATURAL SPOKEN SURAT TONE):
+  - QA Tester                 -> QA ટેસ્ટર
+  - First day                 -> પ્રથમ દિવસ
+  - Working side-by-side      -> જોબ અને અભ્યાસ સાથે
+  - Full 50-Design Vault      -> બધી 50 ડિઝાઇનનો વોલ્ટ
+  - Top 15 Flagship Works     -> ટોપ 15 સિલેક્ટેડ કામ
+  - Flashlight Beam           -> ફ્લેશલાઇટ બીમ
+  - Full Lights               -> પૂરી લાઇટ
+  - Open Contact Sheet        -> કોન્ટેક્ટ શીટ ખોલો
+  - Pinboard View             -> પિનબોર્ડ વ્યૂ
+  - Self-Initiated Concept    -> સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ
+  - Real Client Work          -> ક્લાયન્ટ કામ
+  - Stock Photo Credit        -> ફોટો ક્રેડિટ
+  - Zero Hindi Devanagari leaks (check regex `[ऀ-ॿ]` returns 0 matches!).
+
+================================================================================
+PART 17 — APPENDIX F — INDIVIDUAL ART-DIRECTION SPEC SHEETS (35 NEW DESIGNS)
+================================================================================
+
+  DESIGN #12 — nocturne-vinyl-sleeve  [12in Gatefold LP (1600x1000 presentation board)]
+    - Left: 1200x1200 matte black front jacket with die-cut 36% circular window showing vinyl grooves.
+    - Right: Vinyl disc pulled 40% out revealing brushed brass center label ('SIDE A · 33 RPM').
+    - Center bleed: Subtle warm tungsten saxophone macro graded dark-amber duotone.
+    - Micro detail: Tracklist A1–A4 / B1–B4, catalog index 'NCT-009', faint sleeve ring-wear texture.
+  DESIGN #13 — kaveri-spice-tins  [Packaging Board (1600x1066, 3 cylindrical SKU tins)]
+    - Three realistic matte cylindrical tin cans arranged front-left, center-raised, front-right.
+    - Each SKU has distinct botanical pigment band: Cardamom (#1C4532), Chilli (#7F1D1D), Haldi (#B45309).
+    - Curved horizontal gradient lighting simulating metallic seam reflections & rolled lid rim.
+    - Woodblock geometric divider band, net weight '100g', batch code, origin 'Gujarat & Kerala'.
+  DESIGN #14 — deccan-film-festival  [A2 Cultural Poster + 2 Stub Tickets (1400x1980)]
+    - Full-bleed moody rainy night cinema street reflection graded cool slate + tungsten highlights.
+    - Monumental condensed uppercase header 'DECCAN FRAMES 26' locked across upper third.
+    - Bottom-pinned 2 angled SVG-perforated admission stubs ('SCREEN 02 · 19:30 · ROW F').
+    - Vertical left-edge film-timecode strip & realistic subtle halftone dot grain.
+  DESIGN #15 — solstice-tea-lookbook  [4-Page Editorial Zine (Cover + 3 spreads @ 1240x1754)]
+    - Page 1: Full-bleed misty Darjeeling hillside with quiet centered serif masthead & blind monogram.
+    - Page 2: Elevation & harvest narrative (First Flush / 1,900m) + cropped tea-leaf macro.
+    - Page 3: Bespoke SVG flavor radar chart (Floral, Muscatel, Crisp, Honey, Mineral) + steep specs.
+    - Page 4: Minimal brewing ritual table (85°C · 3m · 2.5g) & back colophon.
+  DESIGN #20 — saffron-bakery-menu  [Trifold Hospitality Menu (1600x1066 open view)]
+    - Three equal panels separated by soft realistic vertical fold shadows (left, center, right).
+    - Flour-dusted dark sourdough loaf overhead crop anchoring left panel.
+    - Clean leader-dot price table (`Sourdough Country .... Rs 220`, etc. — concept menu).
+    - Bottom circular oven-stamp emblem + subtle warm parchment paper noise.
+  DESIGN #21 — kora-ceramics-book  [Full Wrap Dust Jacket (1600x1000: Back / Spine / Front)]
+    - Left back panel: author bio note, clean quote, deterministic SVG ISBN barcode.
+    - Center spine: vertical title 'KORA KILN' + tiny studio vessel silhouette + folio mark.
+    - Right front panel: hands-on-clay wheel studio photo masked neatly into warm bone linen.
+    - Realistic vertical hinge crease shadows marking front/spine/back folds.
+  DESIGN #22 — helios-solar-report  [4-Page Annual Report (1240x1754 each + cover spread)]
+    - Page 1: Aerial geometric solar farm cropped inside diagonal architectural mask.
+    - Page 2: Executive overview column + 3 clean SVG KPI glyphs (concept illustrative figures labeled!).
+    - Page 3: Custom SVG multi-series energy mix area chart + grid efficiency footnote.
+    - Page 4: Governance ledger & dark forest back cover with clean embossed emblem.
+  DESIGN #23 — monsoon-photo-zine  [4-Spread B&W Photo Zine (1600x1000 spreads)]
+    - Silver-gelatin monochrome wet-street photography with subtle split-tone warm shadow.
+    - Authentic dark contact-sheet borders with frame rebate numbers (`18A`, `19A`, `20A`).
+    - Subtle muted crimson grease-pencil circle accenting one rain-drop reflection detail.
+    - Sparse typographic captions aligned strictly to a 6-column baseline grid.
+  DESIGN #24 — veloce-cycling-kit  [Identity & Race Collateral Board (1600x1066)]
+    - Topographic SVG contour pattern sweeping across slate background.
+    - Centered Tyvek race bib mockup (`#047`) with 4 realistic corner safety-pin grommets.
+    - Side matte bidon bottle silhouette curved label wrap + jersey swatch palette tokens.
+    - Elevation profile strip along bottom margin (`112 KM · +1,840M`).
+  DESIGN #25 — orbit-nasa-poster  [Museum A2 Archival Poster (1400x1980)]
+    - Public-domain NASA Earthrise / lunar horizon imagery centered inside crisp border mat.
+    - Fine golden-brass orbital transfer trajectory SVG plotted neatly across the dark void.
+    - Structured telemetry ledger bottom band (Apogee, Inclination, Frame ID — exact NASA public data!).
+    - Zero watermarks, proper NASA public domain credit line tucked cleanly in bottom folio.
+  DESIGN #26 — atelier-mora-furniture  [4-Page Furniture Catalog (1240x1754 + spread mockup)]
+    - Page 1: Sculptural solid teak chair studio photo floating cleanly over warm limestone.
+    - Page 2: Joinery detail crop + clean architectural story of mortise-and-tenon craft.
+    - Page 3: Minimalist orthographic side/front vector line drawing with exact mm dimension arrows.
+    - Page 4: Timber finish swatches (Teak, Smoked Oak, Raw Ash) + contact index.
+  DESIGN #27 — tactile-sound-festival  [Concert Poster + Wristband (1400x1800)]
+    - Macro modular synthesizer knobs graded warm smoked tungsten.
+    - Sharp crisp SVG Lissajous oscilloscope waveform slicing horizontally across middle third.
+    - Realistic cloth-woven festival wristband laid angled below main poster edge.
+    - Clean lineup grid using tabular start times (`20:00`, `21:15`, `22:40`).
+  DESIGN #28 — botanica-herbal-tea  [Museum Postcard Quartet (1600x1100)]
+    - Four staggered archival CC0 Met Museum botanical plates resting with deckle paper edges.
+    - Each card bears clean Latin specimen title, plate catalog index, and stamp cancel mark.
+    - Warm bone linen backdrop with gentle overlapping cast shadows.
+    - Proper Met Open Access CC0 credit in micro colophon line.
+  DESIGN #29 — maritime-museum-sign  [Environmental Signage Board (1600x1066, 3 views)]
+    - Brutalist museum corridor concrete photo with perspective-mapped bronze directional pylon.
+    - Close-up detail of engraved compass-rose SVG pictogram arrow system.
+    - Height/scale human silhouette reference diagram (`1,750mm` eye level).
+    - Clear finish chips: Weathered Bronze, Honed Basalt, Ceramic Enamel.
+  DESIGN #30 — pulse-run-app-ui  [UI/UX Case Study Board (1600x1066, 3 phone screens)]
+    - Three thin bezel-less mobile frames angled gently across neutral warm stone ground.
+    - Screen 1: High-contrast outdoor interval timer (`04:12 /km` — legible in sunlight!).
+    - Screen 2: SVG elevation & cadence split graph.
+    - Screen 3: Post-run summary plate + color/type accessibility contrast verification note.
+  DESIGN #31 — alankar-jewelry-box  [Luxury Packaging Still Life (1600x1066)]
+    - Minimal matte charcoal linen rigid box rendered with realistic lid/base shadow separation.
+    - Paired beside silver jewelry dark-stone macro photo with soft rim highlight.
+    - Blind-debossed inner care card (`inset` letterpress shadow, zero flashy gloss!).
+    - Delicate brushed foil hairline emblem + neutral tonal swatch strip.
+  DESIGN #32 — bharat-rail-map  [Conceptual Transit Map Poster (1600x1120)]
+    - Pure schematic Vignelli-style vector transit diagram (strictly 0/45/90-degree lines!).
+    - Color-coded corridor trunks (Coastal, Express, Intercity) with circular interchange nodes.
+    - Realistic subtle horizontal & vertical paper-fold crease shading across whole poster.
+    - Clearly labeled `CONCEPTUAL DIAGRAM — NOT FOR NAVIGATION` in honest colophon!
+  DESIGN #33 — cinder-ramen-poster  [A3 Hospitality Poster (1400x1980)]
+    - Dark ceramic ramen bowl overhead steam photo graded warm soot + ember red.
+    - Monumental upright condensed headline stacked vertically beside left column margin.
+    - Square vermilion concept seal stamp + clean micro opening hours footer.
+    - Zero cheesy clip-art — raw moody food editorial photography.
+  DESIGN #34 — obsidian-perfume-ad  [Urban Billboard Campaign (1600x1066)]
+    - Stark hard-shadow sunlit glass bottle resting on raw travertine stone slab.
+    - Ultra-restrained neo-grotesque typography positioned deliberately inside calm negative space.
+    - Subtle bottom transit-shelter glass reflection vignette & bleed framing.
+    - Note specification `EDP · 100 ML · NO. 14 CEDAR` in razor-clean mono micro-line.
+  DESIGN #35 — type-specimen-archivo  [4-Page Type Specimen (1240x1754 + spread)]
+    - Oversized monumental uppercase glyph `'Aa'` cropped boldly across Page 1.
+    - Fine horizontal redline annotations illustrating Cap Height, X-Height, Baseline & Descender.
+    - Weight waterfall (`300 / 400 / 500 / 600 / 700 / 800 / 900`) set in real crisp pangrams.
+    - Kerning pair examination table & tabular numeral alignment grid.
+  DESIGN #36 — coastal-surf-board  [Surf Brand & Decal Board (1600x1066)]
+    - Turquoise ocean foam aerial shot sliced asymmetrically with sun-bleached ivory panel.
+    - Minimalist surfboard outline SVG displaying curved glass-coat brand decal & fin-box mark.
+    - Hand-stamped tide table coordinates & waxed-board texture accents.
+    - Muted terracotta + deep slate coastal palette (zero neon tropical clichés!).
+  DESIGN #37 — inkpress-zine-cover  [Risograph Cover Print (1400x1850)]
+    - Brutalist geometric staircase monochrome photo separated into two simulated soy-ink plates.
+    - Deep Teal (#0E5A5E) + Warm Vermilion (#D84838) layered with `mix-blend-mode: multiply`.
+    - Intentional 1.5px x-axis ink misregistration giving unmistakable risograph authenticity!
+    - Fine SVG halftone dot screen mask + numbered edition stamp `EDITION 008 / 250`.
+  DESIGN #38 — vortex-sneaker-drop  [Sportswear Launch Poster (1400x1800)]
+    - Clean minimalist studio running shoe cropped crisp against raw light-stone sweep.
+    - Architectural giant background numeral `02` sliced cleanly behind shoe midsole silhouette.
+    - Hairline technical callout lines pointing to upper mesh, heel drop (`8mm`), outsole geometry.
+    - Subtle realistic contact floor reflection + clean campaign date footer.
+  DESIGN #39 — folio-stationery-set  [Full Stationery Flatlay (1600x1066)]
+    - Layered CSS 3D overhead flatlay: A4 letterhead, C5 envelope, twin stacked business cards.
+    - Realistic paper edge thickness (`box-shadow` stacks) simulating 350gsm cotton cardstock.
+    - Fine blind-embossed monogram seal & minimalist brass paperclip vector detail.
+    - Exact print dimension legend tucked subtly inside outer presentation border.
+  DESIGN #40 — alpine-cabin-hotel  [Hospitality Collateral Trio (1600x1066)]
+    - Misty dark pine cabin background frame grounding three matte collateral pieces.
+    - Die-cut wooden-texture door hanger tag (`QUIET PLEASE`), folded keycard sleeve, trail card.
+    - Thin gold-brass contour elevation map lines printed across keycard sleeve flap.
+    - Serene serif + mono balance conveying slow quiet mountain rest.
+  DESIGN #41 — cinema-criterion-box  [Collector's Film Slipcase (1600x1066)]
+    - 3/4 oblique presentation of collector's clothbound Blu-ray slipcase + spine + disc tray.
+    - Stark high-contrast B&W classic cinema silhouette graded warm archival silver.
+    - Distinct vertical spine index (`ARCHIVE #041`) + vermilion collector stripe.
+    - Clean fold-out liner booklet peeking out 18% from open slipcase side.
+  DESIGN #42 — olive-oil-bottle  [Label-Mapped Bottle Packaging (1400x1800)]
+    - Dark-glass olive oil bottle photo with cream textured cotton label warped in 3D perspective.
+    - Botanical monochrome olive branch line engraving (Wikimedia/Met CC0 or crisp SVG).
+    - Embossed stamped harvest code (`FIRST PRESS · AUTUMN`) + acidity note.
+    - Natural glass highlight falloff preserved over printed label via `multiply` blend.
+  DESIGN #43 — metro-jazz-calendar  [Modular Swiss Calendar Poster (1400x1980)]
+    - Strict 7-column x 5-row Swiss hairline calendar grid occupying lower 68% of canvas.
+    - Monumental upright grotesk month headline + diagonal muted vermilion bar.
+    - Crisp tabular dates housing fictional evening set titles (`20:30 · Quartet in D`).
+    - Perforated bottom RSVP strip + subtle aged newsprint grain.
+  DESIGN #44 — prism-glasses-ad  [Optical Lookbook Spread (1600x1066)]
+    - Macro tortoiseshell eyewear frame casting crisp directional shadow over raw travertine.
+    - Minimal diopter calibration crosshairs & subtle concentric optical lens ring SVG.
+    - Split asymmetric column listing bridge/temple/lens specs (`49 - 21 - 145 mm`).
+    - Calm quiet fashion restraint with zero noisy promotional stickers.
+  DESIGN #45 — kite-uttarayan-poster  [Bilingual Surat Festival Poster (1400x1980)]
+    - Minimal sky shot of soaring paper kites graded soft dawn stone-blue + warm amber.
+    - Bilingual monumental lockup pairing crisp Gujarati `ઉત્તરાયણ` with upright `UTTARAYAN`.
+    - Fine geometric kite-string arcs sweeping symmetrically from corner pins.
+    - Honest local pride tribute to Ved's home city: `SURAT · 14 JAN · ROOFTOPS AT DAWN`.
+  DESIGN #46 — ledger-fintech-carousel  [5-Slide Editorial Finance Carousel (5 x 1080x1350)]
+    - Crisp newspaper-style warm ivory stock ground + dark charcoal ink + forest green accent.
+    - Slide 1: Strong upright typographic hook on steady compounding math (accurate real formula!).
+    - Slides 2–4: Pure SVG bar & curve comparisons with explicit honest assumptions noted.
+    - Slide 5: Actionable 4-point checklist + continuous bottom slide datum rail.
+  DESIGN #47 — ceramic-matchbox  [3-Box Packaging Trio (1600x1066)]
+    - Isometric studio tabletop arrangement of three collectible matte pocket matchboxes.
+    - Realistic dark textured side striker strips + inner sliding tray peeking out showing wood sticks.
+    - Three stark geometric emblems (Sun, Arch, Vessel) in muted cream/crimson/sage.
+    - Soft overhead directional shadows + subtle raw paperboard speck grain.
+  DESIGN #48 — studio-notebook-grid  [Stationery Cover Trio (1600x1066)]
+    - Overhead studio trio: Linen Blank, Ruled, and 5mm Dot-Grid architect notebooks.
+    - Fine woven bookcloth micro-texture overlay + black debossed cloth spine tape.
+    - Crisp cream belly-band paper strip wrapping lower third with clean technical specs.
+    - Natural soft diagonal desk sunlight streak across left notebook corner.
+  DESIGN #49 — soundwave-podcast-cover  [Podcast Cover + 2 Episode Cards (1600x1066)]
+    - Main 3000px-ratio square cover: studio condenser mic macro graded charcoal + brushed brass.
+    - Clean geometric vertical audio-bar waveform motif slicing across center lower band.
+    - Small 64px preview circle proof confirming instant legibility at mobile podcast scale!
+    - Two companion episode thumbnail templates (`EP 01`, `EP 02`) resting beside cover.
+  DESIGN #50 — surat-diamond-monograph  [Museum Monograph Cover Plate (1400x1850)]
+    - Dark studio macro glass-prism light refraction photograph (real non-watermarked stock).
+    - Precision architectural SVG diamond-cut facet geometry aligned straight over light rays.
+    - Quiet blind-embossed monumental title `FACET` + tiny subtitle `On Precision & Light · Surat`.
+    - Closing capstone piece tying together light, geometry, Surat roots, and optical QA!
+
+================================================================================
+PART 18 — APPENDIX G — LIGHTHOUSE & MULTI-VIEWPORT VERIFICATION MATRIX
+================================================================================
+
+Fill in actual MEASURED numbers (never guess!) in your final handoff report:
+
+  +--------------------------+-------------+-------------+-------------+-------------+
+  | Metric / Check           | Desktop V0  | Desktop V1  | Mobile V0   | Mobile V1   |
+  +--------------------------+-------------+-------------+-------------+-------------+
+  | Lighthouse Performance   | 72 (SW-GPU) | [measure]   | [measure]   | [measure]   |
+  | Lighthouse Accessibility | 100         | [measure]   | [measure]   | [measure]   |
+  | Lighthouse Best Practices| 100         | [measure]   | [measure]   | [measure]   |
+  | Lighthouse SEO           | 100         | [measure]   | [measure]   | [measure]   |
+  | First Contentful Paint   | 0.6s        | [measure]   | [measure]   | [measure]   |
+  | Largest Contentful Paint | 0.6s        | [measure]   | [measure]   | [measure]   |
+  | Total Blocking Time      | 840ms       | [measure]   | [measure]   | [measure]   |
+  | Cumulative Layout Shift  | 0.002       | [measure]   | [measure]   | [measure]   |
+  | Main CSS (gzip)          | 10.98 kB    | [measure]   | —           | —           |
+  | Main JS (gzip, excl 3D)  | 51.17 kB    | [measure]   | —           | —           |
+  | Three.js Lazy Chunk (gz) | 144.88 kB   | [measure]   | —           | —           |
+  | Console Errors           | 0           | [verify]    | [verify]    | [verify]    |
+  | Failed Network Requests  | 0           | [verify]    | [verify]    | [verify]    |
+  | Broken Visible Images    | 0           | [verify]    | [verify]    | [verify]    |
+  | Horizontal Overflow px   | 0           | [verify]    | 0           | [verify]    |
+  +--------------------------+-------------+-------------+-------------+-------------+
+
+VIEWPORT SIGN-OFF TABLE:
+  [ ] 1920x1080 — Hero balance, curtains full-bleed, Top 15 rhythm, Vault light table
+  [ ] 1440x900  — Primary storyboard check across every single act (Prologue -> Epilogue)
+  [ ] 1280x720  — Laptop above-the-fold check (headline + 3D prop + CTAs + credit strip)
+  [ ] 1024x768  — Compact laptop / tablet landscape (nav links single-line, zero overlap)
+  [ ]  768x1024 — Tablet portrait (dual tracks clean, Vault 2–3 cols, readable captions)
+  [ ]  390x844  — Primary mobile check (curtains, no clip, GitHub contained, dock clearance)
+  [ ]  360x740  — Small Android check (single-line email, crisp header controls, buttons)
+  [ ] Reduced Motion (`prefers-reduced-motion: reduce`) — instant calm static fallbacks
+  [ ] Gujarati (`data-lang="gu"`) — natural copy, zero clipping, zero Hindi Devanagari
+  [ ] Lamp Toggle (`[L]`) — Flashlight Beam <-> Full Lights instant smooth switch
+  [ ] Sound Toggle (`[S]`) — Web Audio Foley plays softly on interaction & mutes cleanly
+  [ ] Print Preview (`[P]`) — 4-page crisp white A4 CV with Invica + GTU (NO SSASIT logo!)
+
+================================================================================
+ANTI-SLOP FINAL SELF-AUDIT (ASK YOURSELF BEFORE PUSHING):
+  1. If I cover Ved's name, could someone mistake this for an AI template?
+     -> If YES, push the originality further! Strip any remaining generic pattern.
+  2. Did I accidentally sneak italic serif accent words into multiple headings?
+     -> If YES, straighten them! Let scale, weight, space, and composition speak.
+  3. Does the curtain feel heavy and soft, and does the flashlight reveal real texture?
+     -> If it feels cheesy or laggy, soften the curve, feather the beam, lower opacity.
+  4. Would a real art director print these 50 designs and pin them on a studio wall?
+     -> Re-render any weak design! Quality over speed — every single piece counts.
+  5. Are ALL facts about Ved, Invica Infotech (16 Dec 2026), and GTU (NO SSASIT logo!)
+     100% honest, accurate, and respectfully represented?
+     -> Verify against Part 01 line by line before final commit.
+  6. Is every image non-watermarked and attributed inside `sources.json`?
+     -> Confirm `verify.mjs` exits 0 with zero banned stock domains.
+  7. Does scrolling feel slow, calm, silky, and responsive at 60fps on desktop & mobile?
+     -> Verify zero scroll locking, zero forced reflow spikes, zero GPU thrashing.
+  8. Is the main page disciplined (ONLY Top 15 shown!) while the Vault feels like
+     discovering a hidden archival gallery containing all 50 works?
+     -> Test clicking EVERY category doorway and searching across all 50 entries!
+
+END OF FILE — READY FOR CLAUDE ULTRA EXECUTION.
+================================================================================
+
+================================================================================
+PART 19 — APPENDIX H — COMPONENT CONTRACTS & HEADLESS RENDERER BLUEPRINT
+================================================================================
+
+Use these exact lightweight component APIs to keep architecture modular,
+readable, and fast:
+
+### 1. src/components/stage/CurtainStage.jsx
+  Props:
+    mode        : "opening" | "vault" | "scene"
+    isOpen      : boolean
+    onComplete  : () => void
+    durationMs  : number (default 1200 for opening, 450 for vault)
+  Behavior:
+    - Unmounts completely when `mode === "opening"` finishes so zero GPU layer stays alive.
+    - Plays `playCurtainPart()` once when user audio is active.
+    - Renders instant open state under `prefers-reduced-motion`.
+    - Keeps `pointer-events: none` at all times so clicks and scrolls never jam.
+
+### 2. src/components/stage/FlashlightOverlay.jsx
+  Props:
+    enabled     : boolean (bound to `[L]` lamp switch state)
+    intensity   : "soft" | "darkroom" | "warm-lamp"
+    revealLayer : ReactNode (optional secret crop marks / QA redlines revealed in beam!)
+  Behavior:
+    - Updates `--lx` / `--ly` CSS custom properties on its container inside RAF using
+      lerp factor `0.075` (zero React state updates during pointermove!).
+    - On touch devices, gently drifts beam along a calm Lissajous path OR renders
+      clean full-lights mode depending on `[L]` state.
+    - Never obscures readable buttons or breaks contrast for screen readers.
+
+### 3. src/components/stage/BeamDustCanvas.jsx
+  Props:
+    active      : boolean
+    pointerRef  : MutableRefObject<{ x: number, y: number }>
+    beamRadius  : number (default 340)
+    count       : number (default 38 desktop, 18 mobile)
+  Behavior:
+    - Draws faint warm dust specks masked STRICTLY inside the flashlight circle via
+      `ctx.globalCompositeOperation = "destination-in"`.
+    - Zero specks visible outside the light beam (never random page-wide stars!).
+    - Pauses automatically when `!inView || document.hidden || !active`.
+
+### 4. src/components/stage/QAStamp.jsx
+  Props:
+    label       : string (default "VERIFIED")
+    subline     : string (default "QA PASS · VED M.")
+    dateText    : string (e.g. "16.12.26")
+    triggered   : boolean
+  Behavior:
+    - Fires `playStampPress()` once when `triggered` flips true while scrolled in view.
+    - Slight distressed ink texture achieved via lightweight inline SVG `feTurbulence`
+      filter (no heavy raster overlay).
+
+### 5. src/components/stage/BrassLampChain.jsx
+  Props:
+    lightsUp    : boolean
+    onToggle    : () => void
+  Behavior:
+    - Minimal physical vertical pull-chain SVG anchored delicately in the darkroom corner.
+    - Spring pull feedback (`y: 0 -> 14 -> 0`) triggers `playLampClick()` + toggles `[L]`.
+
+### 6. src/components/sections/DesignVaultModal.jsx
+  Props:
+    isOpen          : boolean
+    initialFilter   : string ("all" | "flagship" | "vault" | "client" | discipline)
+    lang            : "en" | "gu"
+    posts           : Post[] (all 50 items)
+    onClose         : () => void
+    onSelectPost    : (globalIndex: number) => void
+  Behavior:
+    - Opens cleanly behind a 0.45s velvet curtain draw (`playCurtainPart()`).
+    - Traps keyboard focus (`Tab` / `Shift+Tab`), closes on `Esc`, restores opener focus.
+    - Switches smoothly between `Contact Sheet` (uniform crisp grid) and `Studio Pinboard`
+      (slightly rotated masking-taped physical prints with tiny brass push-pins!).
+    - Instant client-side search across title, category, discipline, typography, tools.
+    - Lazily loads `#16-#50` thumbnails ONLY when mounted so initial load stays tiny!
+
+### 7. tools/design-studio/render.mjs (Minimal Reference Pattern)
+  Dependencies (dev-only outside src bundle — never shipped to browser!):
+    playwright (or puppeteer-core pointing at installed Chrome/Edge) + sharp
+  Core Loop:
+    for (const brief of NEW_BRIEFS) {
+      await page.setViewportSize({ width: brief.w, height: brief.h, deviceScaleFactor: 2 });
+      await page.goto(`file://${templatePath}`, { waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      const pngPath = `public/portfolio/masters/${brief.id}.png`;
+      await page.screenshot({ path: pngPath, fullPage: false });
+      await sharp(pngPath).resize({ width: 1400, withoutEnlargement: true })
+        .webp({ quality: 86 }).toFile(`public/portfolio/posts/${brief.id}.webp`);
+      await sharp(pngPath).resize({ width: 600, withoutEnlargement: true })
+        .webp({ quality: 80 }).toFile(`public/portfolio/posts/${brief.id}-600.webp`);
+    }
+  Post-Check:
+    Build a 5x10 studio contact sheet with sharp composite() -> visually inspect EVERY
+    single generated design before modifying portfolioData.js!
+
+### 8. Final File Checksum & Rollback Safety
+  - Keep original 6 real client deliverables untouched byte-for-byte.
+  - Keep `public/logos/invica-infotech.png`, `gtu-logo.png`, `gtu-lockup.png` untouched.
+  - Never add an SSASIT college logo anywhere in `public/` or `src/`.
+  - Keep `CLAUDE_ULTRA_PROMPT.txt` at the repo root so every continuation session
+    (including future office PC runs) can re-read the exact canon & 50-design spec.

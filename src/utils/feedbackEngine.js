@@ -312,6 +312,10 @@ export function playCarouselSnap() {
  */
 export function initScrollSoundEngine() {
   if (typeof window === "undefined") return () => {};
+  
+  // Check if Lenis is active (smooth scroll) - if so, don't run native scroll listener
+  const hasLenis = document.documentElement.classList.contains("lenis");
+  if (hasLenis) return () => {};
 
   let lastY = window.scrollY;
   let lastTs = performance.now();
@@ -329,7 +333,6 @@ export function initScrollSoundEngine() {
     lastY = y;
     lastTs = now;
 
-    // Ignore initial layout stabilization or idle resume jumps
     if (!hasScrolledOnce) {
       hasScrolledOnce = true;
       return;
@@ -339,7 +342,7 @@ export function initScrollSoundEngine() {
       return;
     }
 
-    const vel = (dy / dt) * 1000; // px per second
+    const vel = (dy / dt) * 1000;
     accumDist += dy;
 
     if (vel < 80) return;
@@ -365,25 +368,16 @@ export function initScrollSoundEngine() {
     if (tier === "low") {
       const f = 420 + Math.min(120, ((vel - 80) / 370) * 120);
       playTone({ type: "triangle", freqStart: f, freqEnd: f * 0.85, duration: 0.016, gain: 0.11 });
-      if (now - lastHapticAt >= 120) {
-        lastHapticAt = now;
-        haptic(5);
-      }
+      if (now - lastHapticAt >= 120) { lastHapticAt = now; haptic(5); }
     } else if (tier === "mid") {
       const f = 640 + Math.min(340, ((vel - 450) / 950) * 340);
       playTone({ type: "sine", freqStart: f, freqEnd: f * 0.92, duration: 0.018, gain: 0.14 });
-      if (now - lastHapticAt >= 100) {
-        lastHapticAt = now;
-        haptic(6);
-      }
+      if (now - lastHapticAt >= 100) { lastHapticAt = now; haptic(6); }
     } else {
       const f = 1150 + Math.min(600, ((vel - 1400) / 1800) * 600);
       playTone({ type: "sine", freqStart: f, freqEnd: f * 0.88, duration: 0.02, gain: 0.15 });
       playNoiseBurst({ freqStart: 1200, freqEnd: 2600, q: 2.2, duration: 0.055, gain: 0.13 });
-      if (now - lastHapticAt >= 90) {
-        lastHapticAt = now;
-        haptic(8);
-      }
+      if (now - lastHapticAt >= 90) { lastHapticAt = now; haptic(8); }
     }
   };
 

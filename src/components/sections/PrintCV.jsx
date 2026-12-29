@@ -5,6 +5,7 @@ import {
   driveFolder,
   driveView,
   education,
+  experience,
   githubRepoCount,
   githubRepos,
   githubUsername,
@@ -114,6 +115,30 @@ export function PrintCV({ lang = "en" }) {
             </section>
 
             <section className="p-section">
+              <h2>{t("background.exp", lang)}</h2>
+              {experience.map((exp) => (
+                <div key={exp.id} className="p-edu p-exp-row">
+                  <img
+                    className="p-org-logo"
+                    src={asset(exp.logo)}
+                    alt={`${exp.company} logo`}
+                    width="22"
+                    height="22"
+                    loading="eager"
+                  />
+                  <div>
+                    <strong>
+                      {exp.role?.[lang] || exp.role?.en} — {exp.company} ({exp.period?.[lang] || exp.period?.en})
+                    </strong>
+                    <span>
+                      {exp.location?.[lang] || exp.location?.en} · {exp.summary?.[lang] || exp.summary?.en}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </section>
+
+            <section className="p-section">
               <h2>{isGu ? "મુખ્ય સ્કિલ્સ" : "Core Skills"}</h2>
               <div className="p-skills-grid">
                 {skills.map((skill) => (
@@ -156,11 +181,23 @@ export function PrintCV({ lang = "en" }) {
             <section className="p-section">
               <h2>{t("background.edu", lang)}</h2>
               {education.map((edu) => (
-                <div key={edu.id} className="p-edu">
-                  <strong>
-                    {edu.degree?.[lang] || edu.degree?.en} ({edu.detail?.[lang] || edu.detail?.en})
-                  </strong>
-                  <span>{edu.school?.[lang] || edu.school?.en}</span>
+                <div key={edu.id} className="p-edu p-edu-row">
+                  {edu.universityLogo ? (
+                    <img
+                      className="p-org-logo"
+                      src={asset(edu.universityLogo)}
+                      alt="Gujarat Technological University logo"
+                      width="20"
+                      height="24"
+                      loading="eager"
+                    />
+                  ) : null}
+                  <div>
+                    <strong>
+                      {edu.degree?.[lang] || edu.degree?.en} ({edu.detail?.[lang] || edu.detail?.en})
+                    </strong>
+                    <span>{edu.school?.[lang] || edu.school?.en}</span>
+                  </div>
                 </div>
               ))}
             </section>

@@ -131,7 +131,7 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
               <path
                 key={idx}
                 d={s.d}
-                stroke="#1c1917"
+                stroke="currentColor"
                 strokeWidth={s.width}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -140,7 +140,7 @@ export function VedSignature({ compact = false, className = "", lang = "en" }) {
               <motion.path
                 key={idx}
                 d={s.d}
-                stroke="#1c1917"
+                stroke="currentColor"
                 strokeWidth={s.width}
                 strokeLinecap="round"
                 strokeLinejoin="round"

@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles/main.css";
+import "./styles/cinema.css";
+import "./styles/print.css";
 import { PerformanceTierProvider } from "./hooks/usePerformanceTier";
 import App from "./App";
 

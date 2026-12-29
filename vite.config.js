@@ -12,8 +12,21 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: "react-vendor", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 20 },
-            { name: "motion-vendor", test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/, priority: 15 },
+            {
+              name: "react-vendor",
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 25,
+            },
+            {
+              name: "motion-vendor",
+              test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: "three-vendor",
+              test: /[\\/]node_modules[\\/]three[\\/]/,
+              priority: 15,
+            },
           ],
         },
       },
