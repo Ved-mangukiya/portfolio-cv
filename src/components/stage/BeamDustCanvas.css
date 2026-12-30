@@ -1,0 +1,7 @@
+.beamdust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+}

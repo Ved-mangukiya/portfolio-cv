@@ -1,0 +1,228 @@
+/* What lies between two acts. Without scroll timelines, or with reduced motion, each kind is a plain clean edge. */
+.scurtain {
+  position: relative;
+  overflow: clip;
+  background: var(--from);
+}
+
+/* ---------- Iris: paper to darkroom ----------
+   The outside of a regular nine-sided opening divides exactly into nine equal wedges of 40 degrees. A blade is one
+   such wedge: a skewed rectangle in a single flat colour with its tip on a corner of the opening. All nine turn and
+   move in together, so every blade lies over the next one all the way round, as in a lens. */
+.scurtain__line {
+  display: grid;
+  place-items: center;
+  padding: 16vh var(--gutter);
+  text-align: center;
+  font-size: clamp(21px, 2vw, 30px);
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.scurtain__line > * {
+  max-width: 20ch;
+}
+.scurtain__iris {
+  display: none;
+}
+/* The page above is rag paper with its fibres at half strength (Craft.css). The blades close over the same sheet. */
+.scurtain--iris[data-tone="paper"] .scurtain__frame {
+  background: linear-gradient(color-mix(in srgb, var(--from) 50%, transparent) 0 0), url("/textures/fibre.png"), var(--from);
+}
+
+/* ---------- Sheet: paper sliding up over the dark ---------- */
+.scurtain--sheet {
+  height: clamp(190px, 34vh, 380px);
+}
+.scurtain__paper {
+  position: absolute;
+  inset: 42% 0 -1px;
+  background: var(--to);
+  color: var(--to);
+}
+/* The next act is the same sheet, so its fibres run on from the bottom edge without a join. */
+.scurtain__paper:last-child {
+  background: url("/textures/fibre.png") 0 calc(100% - 1px), var(--to);
+}
+.scurtain__paper--under {
+  top: calc(42% - 11px);
+  background: color-mix(in srgb, var(--to) 90%, #4a3f2e);
+  color: color-mix(in srgb, var(--to) 90%, #4a3f2e);
+}
+.scurtain__paper > canvas {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 36px;
+}
+
+/* ---------- Dimmer: the lights go down ---------- */
+.scurtain--dimmer {
+  height: clamp(380px, 64vh, 640px);
+  background: linear-gradient(var(--from), var(--to) 90%);
+}
+.scurtain__lamps {
+  position: absolute;
+  inset: 0 var(--gutter);
+  display: flex;
+  justify-content: space-between;
+}
+.scurtain__lamps > i {
+  position: relative;
+  width: 24px;
+  height: var(--cord);
+  /* the cord */
+  background: linear-gradient(rgba(236, 231, 220, 0.05), rgba(236, 231, 220, 0.2)) 50% 0 / 1px calc(100% - 21px) no-repeat;
+}
+/* brass socket, then the dead bulb */
+.scurtain__lamps > i::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 6.5px;
+  width: 11px;
+  height: 22px;
+  background:
+    linear-gradient(90deg, #3a2a10, #d8b26a 34%, #8a672f 62%, #33240c) 50% 0 / 6px 8px no-repeat,
+    radial-gradient(5px 6.5px at 50% 14px, #4b443b 0 62%, #2a2622 88%, transparent);
+}
+/* the light: bulb, halo and the little it throws, painted once and only faded */
+.scurtain__lamps b {
+  position: absolute;
+  bottom: -92px;
+  left: -88px;
+  width: 200px;
+  height: 200px;
+  background:
+    radial-gradient(4.6px 6px at 50% 50%, #fffaf0 0 60%, #ffe3a8 86%, transparent),
+    radial-gradient(closest-side, rgba(255, 206, 128, 0.5) 3%, rgba(240, 172, 92, 0.17) 14%, rgba(226, 150, 74, 0.055) 40%, transparent);
+}
+.scurtain__lamps > i:not([data-stays]) b {
+  opacity: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scurtain--iris {
+      --d: calc(50vw + 38lvh);
+      --rest: clamp(132px, 15vw, 230px);
+      height: 150lvh;
+      overflow: visible;
+      view-timeline: --iris block;
+    }
+    @supports (width: hypot(1px, 1px)) {
+      .scurtain--iris {
+        --d: calc(hypot(50vw, 50lvh) * 1.1);
+      }
+    }
+    .scurtain__frame {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+      overflow: clip;
+      background: var(--from);
+    }
+    .scurtain__line {
+      height: 100%;
+      padding-block: 0;
+    }
+    .scurtain__iris {
+      display: block;
+    }
+    .scurtain__iris > * {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--d) * 1.12);
+      transform-origin: 0 0;
+      /* Longhands on purpose: the minifier turns a shorthand without a name into "none". */
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --iris;
+      animation-range: contain 0% contain 97%;
+    }
+    .scurtain__blade {
+      height: calc(var(--d) * 0.74);
+      background: var(--tone);
+      animation-name: scurtain-blade;
+    }
+    /* The shadow a blade lets fall on whatever is beneath it: the next blade, and the paper in the opening.
+       Slanted, so that it starts along the edge of the blade before it. */
+    .scurtain__cast {
+      height: 30px;
+      background: linear-gradient(rgba(4, 4, 5, var(--cast)), rgba(4, 4, 5, calc(var(--cast) * 0.34)) 38%, transparent);
+      animation-name: scurtain-cast;
+    }
+    .scurtain__glint {
+      height: 1.4px;
+      margin-top: -1.4px;
+      transform-origin: 0 100%;
+      background: rgba(255, 246, 226, var(--catch));
+      animation-name: scurtain-glint;
+    }
+    /* Shut, it is the wall of the next act, with the same grain. */
+    .scurtain__iris > .scurtain__shut {
+      inset: 0;
+      width: auto;
+      background: var(--to) url("/textures/grain.png") 0 100%;
+      animation-name: scurtain-shut;
+      animation-range: contain 95% contain 100%;
+    }
+
+    .scurtain--sheet {
+      view-timeline: --sheet block;
+    }
+    .scurtain__paper {
+      animation: scurtain-slide linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 10% cover 62%;
+    }
+    .scurtain__paper--under {
+      animation-range: entry 0% cover 56%;
+    }
+
+    .scurtain--dimmer {
+      view-timeline: --house block;
+    }
+    .scurtain__lamps > i:not([data-stays]) b {
+      animation: scurtain-out linear both;
+      animation-timeline: --house;
+      animation-range: cover calc(32% + var(--turn) * 5.5%) cover calc(37% + var(--turn) * 5.5%);
+    }
+  }
+}
+@keyframes scurtain-blade {
+  0% { transform: rotate(calc(var(--a) - 78deg)) translateX(var(--d)) rotate(70deg) skewX(50deg); }
+  54% { transform: rotate(calc(var(--a) - 20deg)) translateX(var(--rest)) rotate(70deg) skewX(50deg); }
+  70% { transform: rotate(calc(var(--a) - 16deg)) translateX(calc(var(--rest) * 0.94)) rotate(70deg) skewX(50deg); }
+  100% { transform: rotate(var(--a)) translateX(-2px) rotate(70deg) skewX(50deg); }
+}
+@keyframes scurtain-glint {
+  0% { transform: rotate(calc(var(--a) - 78deg)) translateX(var(--d)) rotate(110deg); }
+  54% { transform: rotate(calc(var(--a) - 20deg)) translateX(var(--rest)) rotate(110deg); }
+  70% { transform: rotate(calc(var(--a) - 16deg)) translateX(calc(var(--rest) * 0.94)) rotate(110deg); }
+  100% { transform: rotate(var(--a)) translateX(-2px) rotate(110deg); }
+}
+@keyframes scurtain-cast {
+  0% { transform: rotate(calc(var(--a) - 78deg)) translateX(var(--d)) rotate(110deg) skewX(-50deg); }
+  54% { transform: rotate(calc(var(--a) - 20deg)) translateX(var(--rest)) rotate(110deg) skewX(-50deg); }
+  70% { transform: rotate(calc(var(--a) - 16deg)) translateX(calc(var(--rest) * 0.94)) rotate(110deg) skewX(-50deg); }
+  100% { transform: rotate(var(--a)) translateX(-2px) rotate(110deg) skewX(-50deg); }
+}
+@keyframes scurtain-shut {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* A filament does not fade evenly: it drops, catches for a moment, and dies. */
+@keyframes scurtain-out {
+  0% { opacity: 1; }
+  40% { opacity: 0.34; }
+  55% { opacity: 0.46; }
+  100% { opacity: 0; }
+}
+@keyframes scurtain-slide {
+  from { transform: translate3d(0, 92%, 0); }
+  to { transform: none; }
+}

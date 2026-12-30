@@ -1,0 +1,30 @@
+:where(.qstamp) {
+  position: relative;
+  display: block;
+}
+.qstamp {
+  width: 232px;
+  height: 148px;
+  pointer-events: none;
+}
+.qstamp > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.qstamp__print {
+  rotate: -6deg;
+  opacity: 0;
+}
+.qstamp[data-struck] .qstamp__print {
+  opacity: 1;
+}
+/* The shadow of the block coming down. Painted once, only moved. */
+.qstamp__tool {
+  inset: 4% 2%;
+  width: 96%;
+  height: 92%;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(16, 12, 8, 0.62) 0 58%, rgba(16, 12, 8, 0.28) 78%, transparent);
+}

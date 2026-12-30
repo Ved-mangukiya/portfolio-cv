@@ -1,0 +1,69 @@
+/* The edge of 35mm film at true proportions, from one number: the height of the band (5.5mm on real film).
+   Perforations are 1.98 by 2.8mm on a 4.75mm pitch, 2.01mm in from the edge. */
+.filmedge {
+  --h: var(--film-h, 40px);
+  --mm: calc(var(--h) / 5.5);
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  font: 400 max(12px, calc(var(--mm) * 1.2)) / 1 var(--mono);
+  color: #dba14c;
+}
+/* The base has the holes cut out of it, so whatever lies underneath shows through. `round` fits a whole number of
+   holes to any width, and the strip starts and ends halfway between two of them, so strips can be joined. */
+.filmedge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Warm brown-black, a little lighter than any dark act, so the holes read as holes there too.
+     The film has a thickness: light from the top left catches the far rim of every hole. */
+  background:
+    var(--rim) 0 0 / calc(var(--mm) * 4.75) 100% round,
+    linear-gradient(#352c25, #221c18 7%, #1b1613 40%, #1a1512 84%, #251e19);
+  --rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4.75 5.5' preserveAspectRatio='none'%3E%3Cpath d='M3.41 2.45v1.86c0 .3-.25.545-.545.545H1.8' fill='none' stroke='%23fff0d2' stroke-opacity='.42' stroke-width='.09'/%3E%3C/svg%3E");
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4.75 5.5' preserveAspectRatio='none'%3E%3Crect x='1.385' y='2.01' width='1.98' height='2.8' rx='.5'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0), var(--hole) 0 0 / calc(var(--mm) * 4.75) 100% round;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0), var(--hole) 0 0 / calc(var(--mm) * 4.75) 100% round;
+  mask-composite: exclude;
+}
+.filmedge--bottom::before {
+  transform: scaleY(-1);
+}
+.filmedge--plain::before {
+  --rim: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.filmedge__print {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--mm) * 2.01);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  white-space: nowrap;
+}
+.filmedge--bottom .filmedge__print {
+  inset: auto 0 0;
+}
+.filmedge__cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-left: calc(var(--mm) * 1.1);
+  overflow: hidden;
+}
+.filmedge__cell i {
+  flex: none;
+  width: 0;
+  border: solid transparent;
+  border-width: 0.25em 0 0.25em 0.42em;
+  border-left-color: currentColor;
+}
+.filmedge__stock {
+  margin-left: auto;
+  padding-right: calc(var(--mm) * 1.6);
+  opacity: 0.72;
+}

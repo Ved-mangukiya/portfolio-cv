@@ -1,0 +1,116 @@
+/* Layers inside the positioned parent: 0–1 waits in the dark, this overlay is 2, 3 and up is always lit. */
+.torch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+/* A light with no dark around it lies over the act's pictures and lights them. Words stand above it. */
+.torch[data-bare] {
+  z-index: 6;
+}
+.torch__reveal {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: var(--torch-lit, 0.55);
+  transition: opacity 0.5s linear;
+}
+.torch[data-on] .torch__reveal {
+  opacity: 1;
+}
+/* At most one screen tall and sticky, so in a long act the beam stays under the pointer while the page moves,
+   without a line of JavaScript. */
+.torch__stage {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  max-height: 100lvh;
+  overflow: clip;
+  container-type: size;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s linear, visibility 0s 0.5s;
+}
+.torch[data-on] .torch__stage {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+/* A point on the stage's top left corner until it is moved. Everything hangs around it. */
+.torch__dark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: translate3d(calc(var(--home-x) * 100cqw), calc(var(--home-y) * 100cqh), 0);
+}
+.torch__dark > canvas {
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  max-width: none;
+  height: var(--size);
+}
+/* Not painted yet. Laid out as a dot first, its growth would count as a layout shift across the whole screen. */
+.torch__dark > canvas[width="1"] {
+  display: none;
+}
+/* The rest of the dark, for screens the processor draws: plain sheets, wide enough for a light in any corner. */
+.torch__dark > i {
+  --far: max(100cqw, 100cqh);
+  position: absolute;
+  background: var(--veil);
+}
+.torch__over,
+.torch__under {
+  left: calc(var(--far) * -1);
+  width: calc(var(--far) * 2);
+  height: calc(var(--far) - var(--size) / 2);
+}
+.torch__left,
+.torch__right {
+  top: calc(var(--size) / -2);
+  width: calc(var(--far) - var(--size) / 2);
+  height: var(--size);
+}
+.torch__over {
+  bottom: calc(var(--size) / 2);
+}
+.torch__under {
+  top: calc(var(--size) / 2);
+}
+.torch__left {
+  right: calc(var(--size) / 2);
+}
+.torch__right {
+  left: calc(var(--size) / 2);
+}
+.torch[data-calm] .torch__dark {
+  transform: translate3d(round(var(--home-x) * 100cqw, 1px), round(var(--home-y) * 100cqh, 1px), 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .torch[data-drift]:not([data-calm]) .torch__dark {
+    animation: torch-drift 34s ease-in-out infinite alternate;
+  }
+  .torch[data-intensity="warm-lamp"]:not([data-calm]) .torch__dark {
+    animation: torch-sway 7s ease-in-out infinite alternate;
+  }
+  .torch[data-asleep] .torch__dark {
+    animation-play-state: paused;
+  }
+}
+@keyframes torch-drift {
+  0% { transform: translate3d(calc(var(--home-x) * 100cqw), calc(var(--home-y) * 100cqh), 0); }
+  22% { transform: translate3d(26cqw, 30cqh, 0); }
+  46% { transform: translate3d(58cqw, 62cqh, 0); }
+  71% { transform: translate3d(80cqw, 34cqh, 0); }
+  100% { transform: translate3d(34cqw, 70cqh, 0); }
+}
+@keyframes torch-sway {
+  from { transform: translate3d(calc(var(--home-x) * 100cqw - 5px), calc(var(--home-y) * 100cqh), 0) rotate(-0.35deg); }
+  to { transform: translate3d(calc(var(--home-x) * 100cqw + 5px), calc(var(--home-y) * 100cqh + 1px), 0) rotate(0.35deg); }
+}

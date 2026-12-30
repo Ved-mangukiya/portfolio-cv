@@ -1,0 +1,66 @@
+.reel {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The shadow on the page: away from the light, and a little all round. */
+.reel::before {
+  content: "";
+  position: absolute;
+  inset: -3% -7% -7% -3%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6) 82%, transparent);
+}
+.reel__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+/* One spoke, standing at the top. The middle of the reel, which it turns about, lies below its box. */
+.reel__spoke {
+  position: absolute;
+  top: 0.25%;
+  left: 39%;
+  width: 22%;
+  height: 39.75%;
+  transform-origin: 50% 125.157%;
+}
+.reel__key {
+  position: absolute;
+  top: 43.5%;
+  left: 43.5%;
+  width: 13%;
+  height: 13%;
+}
+/* The white leaders between the films are matt: they are as bright as the light that falls on them. */
+.reel__leaders {
+  -webkit-mask: linear-gradient(141deg, #000 34%, rgba(0, 0, 0, 0.3) 72%);
+  mask: linear-gradient(141deg, #000 34%, rgba(0, 0, 0, 0.3) 72%);
+}
+.reel__shadow {
+  transform: translate(1.7%, 2.3%);
+}
+.reel__bevel {
+  transform: translate(-0.22%, -0.3%);
+}
+.reel__hub {
+  position: absolute;
+  inset: 39.25%;
+  border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, transparent 54%, #000 55.5%);
+  mask: radial-gradient(closest-side, transparent 54%, #000 55.5%);
+}
+.reel__bush {
+  position: absolute;
+  inset: 44%;
+  border-radius: 50%;
+  opacity: 0.55;
+  -webkit-mask: radial-gradient(closest-side, transparent 65%, #000 67%);
+  mask: radial-gradient(closest-side, transparent 65%, #000 67%);
+}
+.reel__falloff {
+  background: linear-gradient(141deg, transparent 38%, rgba(6, 5, 5, 0.62));
+}

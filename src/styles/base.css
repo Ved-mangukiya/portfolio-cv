@@ -1,0 +1,277 @@
+/* Reset, type, shared parts and reveals. Each act owns its own stylesheet beside its component. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--umber);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+}
+html.modal-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--umber);
+  font: 400 17px/1.55 var(--font);
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+h1, h2, h3, h4 {
+  font: inherit;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ul, ol {
+  list-style: none;
+}
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+img, video {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button, input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--accent, var(--brass));
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--brass);
+  color: #17130c;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.act {
+  position: relative;
+  padding-block: var(--act-pad);
+  background-color: var(--bg);
+}
+.act--fibre {
+  background-image: url("/textures/fibre.png");
+}
+
+/* ---------- Type ----------
+   Width is the voice: 62% shouts, 100% talks, 118% breathes. */
+.t-poster {
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+.t-wide {
+  font-weight: 300;
+  font-stretch: 118%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.t-title {
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+}
+.t-lead {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+}
+.t-small {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.t-mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.muted {
+  color: var(--muted);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Gujarati has no width axis, stands taller and must never be letter-spaced or uppercased. */
+html[data-lang="gu"] :is(.t-poster, .t-wide) {
+  letter-spacing: 0;
+  line-height: 1.16;
+  text-transform: none;
+}
+html[data-lang="gu"] :is(.opening__thesis, .craft-ledger tbody th, .parallel-film__side li b, .scurtain__line, .reels__label h3 b) {
+  letter-spacing: 0;
+}
+/* The space between two words comes from the mono face, which is too wide for them. */
+html[data-lang="gu"] .slate > :not(b) {
+  word-spacing: -0.28em;
+}
+html[data-lang="gu"] body {
+  line-height: 1.7;
+}
+
+/* ---------- Actions ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 16px;
+  font-weight: 600;
+  font-stretch: 96%;
+  white-space: nowrap;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+}
+.btn:hover {
+  border-color: var(--ink);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.btn--solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.35s var(--ease-paper), color 0.18s;
+}
+.link:hover {
+  color: var(--accent);
+  background-size: 34% 1px;
+}
+
+/* ---------- Film edge that opens each act: act, title and its real place in the running time ---------- */
+.slate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 36px);
+  min-height: 34px;
+  padding: 0 var(--gutter);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.slate b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.slate__time {
+  margin-left: auto;
+  color: var(--accent);
+}
+.act > .slate {
+  margin-top: calc(var(--act-pad) * -1);
+  margin-bottom: var(--act-pad);
+}
+
+/* ---------- Reveals ----------
+   One shared observer marks [data-reveal] with data-in once. Transform and opacity only.
+   Each material moves in its own way; do not use the same one twice in a row. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not([data-in]) {
+    will-change: transform, opacity;
+  }
+  html.js [data-reveal="ink"] {
+    opacity: 0;
+    transition: opacity 0.9s linear var(--delay, 0s);
+  }
+  html.js [data-reveal="paper"] {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) rotate(0.6deg);
+    transition: transform 0.95s var(--ease-paper) var(--delay, 0s), opacity 0.35s linear var(--delay, 0s);
+  }
+  html.js [data-reveal="slide"] {
+    opacity: 0;
+    transform: translate3d(-46px, 0, 0);
+    transition: transform 0.9s var(--ease-paper) var(--delay, 0s), opacity 0.4s linear var(--delay, 0s);
+  }
+  html.js [data-reveal="gate"] {
+    opacity: 0;
+    transform: scale(1.045);
+    transition: transform 1.2s var(--ease-velvet) var(--delay, 0s), opacity 0.5s linear var(--delay, 0s);
+  }
+  html.js [data-reveal="rule"] {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.1s var(--ease-shutter) var(--delay, 0s);
+  }
+  html.js [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--line-strong);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,36 @@
+/* The bitmap is 6px larger than the tape on every side (torn fibres, shadow), so padding makes room for it
+   and a negative margin takes that room back. :where keeps placement easy to override. */
+:where(.dtape) {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 1;
+  height: 21px;
+  translate: calc(-50% + 6px) 0;
+}
+.dtape {
+  display: block;
+  box-sizing: content-box;
+  margin: -6px;
+  padding: 6px;
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+:where(.dpin) {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  translate: calc(-50% + 14px) 0;
+}
+.dpin {
+  display: block;
+  box-sizing: content-box;
+  margin: -14px;
+  padding: 14px;
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}

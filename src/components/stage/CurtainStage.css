@@ -1,0 +1,45 @@
+.drape {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  pointer-events: none;
+}
+.drape--scene {
+  position: absolute;
+  z-index: 5;
+}
+.drape > * {
+  position: absolute;
+  top: 0;
+}
+/* The dark behind the cloth. It hides the page through the folds of the hem and dissolves as the light arrives. */
+.drape__back {
+  inset: 0;
+  background: #0d0c0b;
+}
+/* The stage light. It stands behind the cloth, so it is only ever seen through the gap. */
+.drape__light {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(58% 86% at 50% 40%, rgba(255, 216, 152, 0.92), rgba(240, 168, 90, 0.68) 34%, rgba(188, 106, 44, 0.3) 68%, transparent);
+}
+/* The page fits every canvas to its parent. A strip that hangs over the edge of the stage must keep its size. */
+.drape__strip > canvas {
+  max-width: none;
+}
+/* What gets round the edge and catches the first folds. */
+.drape__spill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}

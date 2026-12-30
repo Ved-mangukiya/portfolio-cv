@@ -1,0 +1,12 @@
+/* :where keeps this at zero specificity, so the class you pass in always wins. */
+:where(.gpencil) {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+.gpencil > canvas {
+  position: absolute;
+  top: -28px;
+  left: -28px;
+  max-width: none;
+}
