@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Kaveri, printed tinplate sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Anek+Gujarati:wdth,wght@75..125,100..800&display=block" rel="stylesheet">
+<style>
+html, body { margin: 0; width: 1240px; height: 1754px; overflow: hidden; background: #b9bcb8; }
+canvas { position: absolute; inset: 0; width: 1240px; height: 1754px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<script src="labels.js"></script>
+<script>
+(async () => {
+  await labelFonts();
+  const S = 2; const W = 1240 * S; const H = 1754 * S;
+  const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
+  const x = c.getContext("2d");
+  const rnd = seeded(41);
+  // Bare tinplate: a cool sheet with rolling marks and one long reflection.
+  const g = x.createLinearGradient(0, 0, W, H * 0.8);
+  [[0, "#c9ccc8"], [0.18, "#eef0ec"], [0.32, "#b4b8b4"], [0.52, "#d9dcd7"], [0.7, "#a5aaa6"], [0.86, "#e6e8e3"], [1, "#b0b4b0"]].forEach(([t, k]) => g.addColorStop(t, k));
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i += 1) {
+    x.fillStyle = `rgba(${rnd() > 0.5 ? "255,255,255" : "40,48,46"},${rnd() * 0.055})`;
+    x.fillRect(rnd() * W * 1.2 - W * 0.1, rnd() * H, W * (0.1 + rnd() * 0.7), 1 + rnd() * 1.6);
+  }
+  const k = (1096 * S) / C_MM; const lw = C_MM * k; const lh = H_MM * k;
+  const left = (W - lw) / 2; const tops = [96 * S, 96 * S + lh + 36 * S, 96 * S + 2 * (lh + 36 * S)];
+  ["chilli", "elchi", "haldi"].forEach((name, i) => {
+    const art = Object.assign(document.createElement("canvas"), { width: Math.round(lw), height: Math.round(lh) });
+    const a = art.getContext("2d");
+    paintLabel(a, name, k);
+    // Holes go clean through: the sheet below is in shadow, with a bright burr on the lower lip.
+    a.scale(k, k);
+    for (const d of holes(name)) {
+      a.fillStyle = "#1a1512"; a.beginPath(); a.arc(d.x, d.y, d.r * 0.5, 0, TAU); a.fill();
+      a.strokeStyle = "rgba(255,255,255,.8)"; a.lineWidth = 0.13; a.beginPath(); a.arc(d.x, d.y, d.r * 0.5, 0.2, 1.9); a.stroke();
+    }
+    x.save(); x.translate(left, tops[i]);
+    x.drawImage(art, 0, 0, lw, lh);
+    // Ink on metal: a whisper of the sheet's reflection comes through.
+    x.globalCompositeOperation = "soft-light"; x.globalAlpha = 0.5; x.drawImage(c, left, tops[i], lw, lh, 0, 0, lw, lh);
+    x.restore();
+    // Trim marks.
+    x.strokeStyle = "#20231f"; x.lineWidth = 1.4 * S;
+    for (const [px, sx] of [[left, -1], [left + lw, 1]]) for (const [py, sy] of [[tops[i], -1], [tops[i] + lh, 1]]) {
+      x.beginPath(); x.moveTo(px + sx * 8 * S, py); x.lineTo(px + sx * 34 * S, py); x.stroke();
+      if ((i === 0 && sy < 0) || (i === 2 && sy > 0)) { x.beginPath(); x.moveTo(px, py + sy * 8 * S); x.lineTo(px, py + sy * 34 * S); x.stroke(); }
+    }
+  });
+  // Six inks and a register cross, printed on the gripper edge.
+  const y = tops[2] + lh + 22 * S;
+  [INK.white, INK.yellow, INK.red, INK.green, INK.indigo, INK.black].forEach((ink, i) => { x.fillStyle = ink; x.fillRect(W / 2 - 150 * S + i * 50 * S, y, 50 * S, 24 * S); });
+  for (const px of [W / 2 - 200 * S, W / 2 + 200 * S]) {
+    x.strokeStyle = "#20231f"; x.lineWidth = 1.2 * S; x.beginPath(); x.arc(px, y + 12 * S, 8 * S, 0, TAU); x.moveTo(px - 14 * S, y + 12 * S); x.lineTo(px + 14 * S, y + 12 * S); x.moveTo(px, y - 2 * S); x.lineTo(px, y + 26 * S); x.stroke();
+  }
+  document.body.append(c);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

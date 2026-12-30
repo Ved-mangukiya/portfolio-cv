@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Helios Grid, sustainability report 2026: opening page</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+  .page { background: var(--sun); }
+  .say { left: 72px; top: 76px; width: 590px; font-weight: 500; font-size: 35px; line-height: 43px; letter-spacing: -.026em; }
+  .say + .say { top: 230px; }
+  .from { right: 72px; top: 84px; width: 210px; font-weight: 500; font-size: 17px; line-height: 23px; letter-spacing: -.01em; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg id="art" viewBox="0 0 1240 1754" xmlns="http://www.w3.org/2000/svg"></svg>
+  <p class="t say">This is how far north of the equator<br>we live. It is also how far our<br>panels lean.</p>
+  <p class="t say">Tilt a panel by its own latitude and it looks straight at the noon sun on the day of the equinox.</p>
+  <p class="t from">The farm in the picture is near Mead, Nebraska, seen from a plane.</p>
+  <div class="sheet tooth"></div>
+  <div class="sheet left"></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+import { LATITUDE, tooth } from "./sun.js";
+document.documentElement.style.setProperty("--tooth", tooth(4, 80));
+document.querySelector(".tooth").style.backgroundImage = "var(--tooth)";
+
+/** One line crosses the page at the latitude. Below it the picture shows through seven rows, each half as deep again as the one behind. */
+const TRACK = -0.022, LEFT = 1034, tilt = `translate(0 ${LEFT}) rotate(${-LATITUDE})`;
+let v = 13, depth = 46, gap = 7, rows = "";
+for (let i = 0; i < 8; i++) { rows += `<rect transform="${tilt}" x="-520" y="${v.toFixed(1)}" width="2300" height="${depth.toFixed(1)}"/>`; v += depth + gap; depth *= 1.5; gap *= 1.24; }
+
+document.getElementById("art").innerHTML = `
+  <defs><clipPath id="rows">${rows}</clipPath></defs>
+  <g clip-path="url(#rows)"><image href="farm.jpg" x="-262" y="330" width="1540" preserveAspectRatio="none" height="1432.7"/></g>
+  <text id="angle" data-bleed="" data-overlap="" transform="${tilt}" x="0" y="0" font-family="Space Grotesk" font-weight="700" letter-spacing="${TRACK}em" fill="var(--forest)">21.17°</text>`;
+await document.fonts.load('700 400px "Space Grotesk"', "21.17°");
+await document.fonts.ready;
+
+// The number stands on that line and fills it, margin to margin. A leaning letter has no useful box,
+// so the ink itself is measured: draw it once at 400 px and find the first and the last inked column.
+const lean = (LATITUDE * Math.PI) / 180, TRY = 400, PAD = 400;
+const c = document.createElement("canvas"); c.width = 1240 + 2 * PAD; c.height = 1754;
+const g = c.getContext("2d", { willReadFrequently: true });
+g.translate(PAD, LEFT); g.rotate(-lean);
+g.font = `700 ${TRY}px "Space Grotesk"`; g.letterSpacing = `${TRY * TRACK}px`;
+g.fillText("21.17°", 0, 0);
+const ink = g.getImageData(0, 0, c.width, c.height).data;
+let first = c.width, last = 0;
+for (let i = 3; i < ink.length; i += 4) if (ink[i] > 127) { const col = ((i - 3) / 4) % c.width; first = Math.min(first, col); last = Math.max(last, col); }
+const size = (TRY * 1096) / (last + 1 - first), t = document.getElementById("angle");
+t.setAttribute("font-size", size);
+t.setAttribute("x", (72 - ((first - PAD) * size) / TRY) / Math.cos(lean));
+await document.querySelector("image").decode?.().catch(() => {});
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "crust",
+    "provider": "Wikimedia Commons",
+    "title": "French Boule Bread.jpg",
+    "author": "Lehightrails",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:French_Boule_Bread.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/French_Boule_Bread.jpg/3840px-French_Boule_Bread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2880",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/saffron-bakery-menu/crust.jpg",
+    "sha256": "7cf450af944969c6d72b99ed3984156c1584c07c0b5ebd08da7ab3f058eeae8e"
+  }
+]

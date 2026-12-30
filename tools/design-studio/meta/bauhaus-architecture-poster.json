@@ -1,0 +1,79 @@
+{
+  "id": "bauhaus-architecture-poster",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "bauhaus",
+  "year": 2026,
+  "badge": {
+    "en": "A2 Die-Cut Poster",
+    "gu": "A2 ડાઇ-કટ પોસ્ટર"
+  },
+  "title": {
+    "en": "Load / Span / Void — Architecture Lecture Poster",
+    "gu": "Load / Span / Void — આર્કિટેક્ચર લેક્ચર પોસ્ટર"
+  },
+  "category": {
+    "en": "Poster · architecture",
+    "gu": "પોસ્ટર · આર્કિટેક્ચર"
+  },
+  "summary": {
+    "en": "A poster for three evening lectures on structure, where each word is built the way it behaves. LOAD is the leaning column, SPAN is the beam it carries from edge to edge, and VOID is cut out of the paper. LOAD and VOID share one O, so there is a hole straight through the column.",
+    "gu": "બિલ્ડિંગ શેના પર ઊભી છે એના ત્રણ લેક્ચરનું પોસ્ટર, જેમાં દરેક શબ્દ પોતાનું કામ કરી બતાવે છે. LOAD ત્રાંસી કોલમ છે, SPAN એના પર ટેકવેલો બીમ છે જે એક ધારથી બીજી ધાર સુધી જાય છે, અને VOID કાગળમાંથી કાપી કાઢેલો છે. LOAD અને VOID નો O એક જ છે, એટલે કોલમની આરપાર કાણું છે."
+  },
+  "marginNote": {
+    "en": "Nothing in the O. Still standing.",
+    "gu": "વચ્ચે કાણું, તોય ઊભું છે"
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "An A2 poster for an invented lecture series at an invented school of building in Surat: three Thursdays, three ideas, LOAD, SPAN and VOID.",
+    "objective": "Teach something before anyone attends. After a few seconds with the letters you should know what a column, a beam and an opening do.",
+    "audience": "First-year architecture students, site engineers, and anyone who passes the school gate on a scooter.",
+    "concept": "The three words cross like a crossword. LOAD runs down the column and gets heavier towards the ground. SPAN is a girder across the full width of the sheet, and its A is the frame that hands the weight back to the column. VOID is die-cut, so its letters are the yellow board behind the poster. The O belongs to LOAD and VOID at once. A small line printed inside it says the rest: this much of the column is missing, nothing fell down.",
+    "typography": "The big words are drawn from scratch with a square, a triangle and a circle, then sheared onto the diagonal. Everything else is Jost, lower case only, with every line starting or ending on the column's edge.",
+    "composition": "One steep diagonal, from three quarters along the top edge to one quarter along the bottom, and nothing else leans. The hole sits on it a third of the way down. SPAN touches both edges of the sheet, and the D of VOID is exactly half of the hole.",
+    "techniques": "Three printing plates drawn on canvas, red, blue and black, each a little out of register, with starved patches and a slight bite into the paper. The inks multiply where they overlap. The white lines are solved from Laplace's equation for a strip with a round hole in it, so they crowd together where the column is thinnest. The cut letters have paper thickness, a cast shadow and a board behind them.",
+    "tools": "HTML and canvas, rendered in Chrome · no photographs",
+    "palette": [
+      { "hex": "#D5DBE0", "role": "Cool grey paper" },
+      { "hex": "#D4211B", "role": "Red, the column" },
+      { "hex": "#113AAC", "role": "Cobalt, the beam" },
+      { "hex": "#FCC806", "role": "Yellow board behind the holes" },
+      { "hex": "#151417", "role": "Black, slab and base" }
+    ]
+  },
+  "framework": {
+    "primary": "dynamic-symmetry",
+    "spiralOrigin": { "x": 58.33, "y": 33.33, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [58.33, 33.33],
+    "columns": 4,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "A2 portrait, 420 × 594 mm · 1 : 1.414",
+    "bleedMm": 3,
+    "trimMm": [420, 594],
+    "guides": [
+      { "type": "line", "from": [25, 100], "to": [75, 0], "tone": "signal", "label": "axis" },
+      { "type": "poly", "points": [[59.29, 0], [90.71, 0], [40.71, 100], [9.29, 100]], "label": "column" },
+      { "type": "circle", "x": 58.33, "y": 33.33, "r": 13.43, "tone": "signal", "label": "shared O" },
+      { "type": "rect", "x": 0, "y": 46.67, "w": 100, "h": 22.02, "label": "beam" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 58.3, "y": 33.3, "label": "The hole" },
+      { "step": 2, "x": 30, "y": 13.5, "label": "Title" },
+      { "step": 3, "x": 21, "y": 57, "label": "SPAN" },
+      { "step": 4, "x": 30, "y": 84, "label": "Base of the column" },
+      { "step": 5, "x": 70, "y": 76, "label": "Three dates" }
+    ],
+    "rationale": {
+      "en": "One line runs from three quarters along the top edge to one quarter along the bottom, so it passes through the exact centre, where the sheet's own diagonals cross. It is the axis of the red column, and every upright in the big letters is parallel to it. The hole sits on that line at one third of the height. The D of VOID is half of the same circle, and SPAN starts at the left edge and ends at the right one.",
+      "gu": "એક લાઇન ઉપરની ધારના પોણા ભાગેથી નીચેની ધારના પા ભાગ સુધી જાય છે, એટલે શીટના બરાબર સેન્ટરમાંથી નીકળે છે, જ્યાં શીટના બે ડાયગોનલ મળે છે. લાલ કોલમની વચ્ચેની લાઇન એ જ છે, અને મોટા અક્ષરોની દરેક ઊભી દાંડી એને સમાંતર છે. કાણું એ જ લાઇન પર, ઊંચાઈના ત્રીજા ભાગે છે. VOID નો D એ જ ગોળનો અડધો ભાગ છે, અને SPAN ડાબી ધારથી શરૂ થઈને જમણી ધારે પૂરો થાય છે."
+    }
+  }
+}

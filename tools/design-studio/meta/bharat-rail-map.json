@@ -1,0 +1,70 @@
+{
+  "id": "bharat-rail-map",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "regional",
+  "style": "blueprint",
+  "year": 2026,
+  "badge": { "en": "Pocket rail diagram", "gu": "ખિસ્સામાં રહે એવો રેલ નકશો" },
+  "title": { "en": "Western Line — Clean Commuter Transit Diagram", "gu": "Western Line — ગુજરાતની રેલનો સીધોસાદો નકશો" },
+  "category": { "en": "Map design · rail", "gu": "નકશા ડિઝાઇન · રેલવે" },
+  "summary": {
+    "en": "Forty-eight Western Railway stations in their true order, drawn with three angles and one dot a stop. Five coloured lines meet in one black diamond, Surat, on a sheet that has been folded in eight and carried in a pocket.",
+    "gu": "વેસ્ટર્ન રેલવેનાં 48 સ્ટેશન, સાચા ક્રમમાં: ફક્ત ત્રણ ખૂણા અને દરેક સ્ટોપે એક ટપકું. પાંચ રંગની લાઇન એક કાળા હીરામાં ભેગી થાય છે, એ જ સુરત. કાગળ આઠ પડમાં વાળીને ખિસ્સામાં ફેરવેલો છે."
+  },
+  "marginNote": { "en": "home gets the diamond", "gu": "ઘરને મળ્યો હીરો" },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "A pocket map of the railway through Surat, for someone who already knows where home is and wants to see where the lines go.",
+    "objective": "Show five long lines and every main stop on them at one glance, without a timetable.",
+    "audience": "Families in Surat with someone in Bhuj, Rajkot or Dahod, and visitors who only know the line between Mumbai and Ahmedabad.",
+    "concept": "Most rail maps have no centre. This one has a home. Five colours leave side by side from one black diamond, the mark of a city that cuts diamonds, and peel off one at a time: green at Vadodara, red at Ahmedabad, yellow at Viramgam, until the last two part at Rajkot. The rest follows the strict rules Massimo Vignelli set for transit diagrams: three angles, one colour a line, one dot a stop.",
+    "typography": "Hind Vadodara throughout. It was drawn for Gujarati and Latin together, and it shares its name with a station on the map. Every stop is written twice, English at 17 px over Gujarati at 15. Surat is written twice at 152 px, one size for both, because the Gujarati letters in this face stand exactly as tall as the Latin capitals.",
+    "composition": "The folds came first: three down, one across, eight panels. The small names are kept off the creases so none of them is lost in a fold; only Surat is big enough to cross one. The two panels at the bottom left are the covers, one in each language, and they sit on the sea.",
+    "techniques": "Each line is an axis with a fixed place in the bundle. A script draws the parallel copies with concentric bends, so all five leave by one face of the diamond, run together to Vadodara and part without ever crossing. Then the sheet is worked as paper: each panel tilts its own way, ink has cracked off along the creases, holes have opened where two folds meet, and one soft bend comes back mirrored in all eight panels, because the folded packet was bent in the pocket as one.",
+    "tools": "HTML, CSS, SVG and Canvas 2D (JavaScript), rendered in Chrome · station order and distances checked against published route diagrams of each line",
+    "palette": [
+      { "hex": "#141414", "role": "Type, dots and the diamond" },
+      { "hex": "#D9281F", "role": "Umargam Road to Palanpur" },
+      { "hex": "#009150", "role": "Navapur to Dahod" },
+      { "hex": "#1463CC", "role": "Surat to Okha" },
+      { "hex": "#FABC05", "role": "Surat to Bhuj" },
+      { "hex": "#F4761B", "role": "Surat to Somnath" }
+    ]
+  },
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": { "x": 55, "y": 66.8, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [55, 66.8],
+    "columns": 4,
+    "gutterPct": 0,
+    "marginPct": 0.875,
+    "baselines": 2,
+    "ratioLabel": "Pocket sheet · 420 × 292 mm, folds to 105 × 146 mm",
+    "bleedMm": 3,
+    "trimMm": [420, 292],
+    "foldLinesPct": [25.4, 50, 74.6],
+    "guides": [
+      { "type": "line", "from": [0.9, 50], "to": [99.1, 50], "label": "the fold across" },
+      { "type": "poly", "points": [[55,60.9],[59.1,66.8],[55,72.7],[50.9,66.8]], "label": "Surat" },
+      { "type": "line", "from": [55, 66.8], "to": [72.75, 41.4], "label": "" },
+      { "type": "line", "from": [72.75, 41.4], "to": [61.6, 25.5], "label": "45°" },
+      { "type": "line", "from": [61.6, 25.5], "to": [45, 25.5], "label": "" },
+      { "type": "line", "from": [40.5, 27.1], "to": [29.8, 42.3], "label": "45°" },
+      { "type": "line", "from": [62.75, 23], "to": [62.75, 5.5], "label": "" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 55, "y": 66.8, "label": "The diamond" },
+      { "step": 2, "x": 81, "y": 62, "label": "Surat, twice" },
+      { "step": 3, "x": 66, "y": 51, "label": "All five, as far as Vadodara" },
+      { "step": 4, "x": 62.7, "y": 21, "label": "Red turns north" },
+      { "step": 5, "x": 3.8, "y": 38.6, "label": "Okha, the longest ride" },
+      { "step": 6, "x": 13, "y": 83, "label": "Five lines, one home" }
+    ],
+    "rationale": {
+      "en": "The sheet was folded before it was drawn. Three folds down and one across give eight pocket-size panels, and each has a job: two covers at the bottom left, distances at the top right, small print at the bottom right, the network across the rest. Surat sits just right of the middle fold, so the diamond is never creased.",
+      "gu": "નકશો દોરતાં પહેલાં કાગળની ગડી નક્કી કરી. ત્રણ ઊભી અને એક આડી ગડીથી ખિસ્સામાં આવે એવાં આઠ પાનાં બને છે, અને દરેકનું પોતાનું કામ છે: નીચે ડાબે બે કવર, ઉપર જમણે અંતર, નીચે જમણે ઝીણી વિગત, બાકીનામાં આખું નેટવર્ક. સુરત વચલી ગડીની જરાક જમણે છે, એટલે હીરા પર ક્યારેય કરચલી પડતી નથી."
+    }
+  }
+}

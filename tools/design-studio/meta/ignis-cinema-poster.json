@@ -1,0 +1,178 @@
+{
+  "id": "ignis-cinema-poster",
+  "archiveTier": "flagship",
+  "featuredSlot": 13,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "nolan-cinema",
+  "year": 2026,
+  "badge": {
+    "en": "Film One-Sheet",
+    "gu": "ફિલ્મ વન-શીટ"
+  },
+  "title": {
+    "en": "IGNIS — 70mm Film One-Sheet",
+    "gu": "IGNIS — 70mm ફિલ્મ પોસ્ટર"
+  },
+  "category": {
+    "en": "Poster · cinema",
+    "gu": "પોસ્ટર · સિનેમા"
+  },
+  "summary": {
+    "en": "A one-sheet for an invented film about a lamplighter and a light nobody can turn off. The whole poster is a strip of 70mm film stuck in the projector and burning through: the hole is the sunrise, and he is standing on its charred edge.",
+    "gu": "એક કાલ્પનિક ફિલ્મનું પોસ્ટર: દીવા પ્રગટાવનાર માણસ અને એક એવો પ્રકાશ જેને કોઈ ઓલવી શકતું નથી. આખું પોસ્ટર પ્રોજેક્ટરમાં અટકીને સળગી રહેલી 70mm ફિલ્મની પટ્ટી છે. એમાં પડેલું કાણું એ જ સૂર્યોદય, અને એની બળેલી ધાર પર એ માણસ ઊભો છે."
+  },
+  "marginNote": {
+    "en": "The film is on fire. Literally.",
+    "gu": "ફિલ્મ ખરેખર સળગે છે."
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Design a cinema one-sheet with the scale and dread of a large-format thriller, for a film that does not exist, using only charcoal and tungsten orange.",
+    "objective": "Work from across a street as one shape, a blinding hole with a tiny man under it, and still give people something to find when they stand in front of it.",
+    "audience": "Night-time pedestrians first. Then the film crowd who stop to read the billing block.",
+    "concept": "Nitrate film burned when it stuck in the gate. So the poster is the film: a 70mm strip at 20 times life size, melting where the lamp hits it. The burn becomes the sunrise, the burnt lower edge becomes the ground, and a lamplighter stands there with his pole in the light. The tagline is set as the film's own subtitle, and it works for him and for the projectionist: someone has to put it out.",
+    "typography": "League Gothic at its narrowest width for the title, one letter roughly every 240px across the picture. Six Caps for the billing block, tracked line by line so all four rows end on the same edge. Archivo for the subtitle and the edge print.",
+    "composition": "The horizon sits on the lower golden section and the man stands where it meets the left one. The centre of the light is on the upper golden line. His pole links the two. The title gets the next frame of the strip, below the frame line, so the picture is never covered.",
+    "techniques": "The melt is calculated per pixel in a WebGL shader as light passing through film, then mapped to one colour ramp from ash to white-hot. The ground is a USGS photo of cooling lava crust, combed outward from the light. The sparks are two real spark photos bent round the rim. The perforations follow the real 70mm spacing: 4.75mm, which is 95px here.",
+    "tools": "HTML, CSS and a hand-written WebGL shader, rendered in Chrome · photos from USGS (public domain) and Wikimedia Commons / Unsplash (CC0)",
+    "palette": [
+      {
+        "hex": "#0A0909",
+        "role": "Ground · charcoal"
+      },
+      {
+        "hex": "#3A1A0C",
+        "role": "Scorched emulsion"
+      },
+      {
+        "hex": "#FF7F22",
+        "role": "Title · tungsten orange"
+      },
+      {
+        "hex": "#FFD98F",
+        "role": "Edge of the light"
+      },
+      {
+        "hex": "#FFF6DE",
+        "role": "White-hot centre"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": {
+      "x": 38.2,
+      "y": 61.8,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      38.2,
+      60.2
+    ],
+    "columns": 5,
+    "gutterPct": 2,
+    "marginPct": 12.5,
+    "baselines": 22,
+    "ratioLabel": "27 × 40 in one-sheet · 1 : 1.48",
+    "bleedMm": 3,
+    "trimMm": [
+      686,
+      1016
+    ],
+    "guides": [
+      {
+        "type": "circle",
+        "x": 52.9,
+        "y": 38.2,
+        "r": 41.8,
+        "label": "burn"
+      },
+      {
+        "type": "rect",
+        "x": 12.5,
+        "y": 2.8,
+        "w": 75,
+        "h": 67.8,
+        "label": "one 15-perforation frame"
+      },
+      {
+        "type": "line",
+        "from": [
+          43.2,
+          45.4
+        ],
+        "to": [
+          39.15,
+          59.5
+        ],
+        "label": "pole"
+      },
+      {
+        "type": "line",
+        "from": [
+          9.8,
+          0
+        ],
+        "to": [
+          9.8,
+          100
+        ],
+        "label": "perforations, 95px apart"
+      },
+      {
+        "type": "line",
+        "from": [
+          90.2,
+          0
+        ],
+        "to": [
+          90.2,
+          100
+        ]
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 55,
+        "y": 32,
+        "label": "The burn"
+      },
+      {
+        "step": 2,
+        "x": 38.2,
+        "y": 60,
+        "label": "Lamplighter"
+      },
+      {
+        "step": 3,
+        "x": 50,
+        "y": 68.5,
+        "label": "Subtitle"
+      },
+      {
+        "step": 4,
+        "x": 50,
+        "y": 80,
+        "label": "IGNIS"
+      },
+      {
+        "step": 5,
+        "x": 50,
+        "y": 92,
+        "label": "Billing block"
+      }
+    ],
+    "rationale": {
+      "en": "The ground line is the lower golden section and the lamplighter stands exactly where it crosses the left one, so a figure 6% of the sheet high still holds the picture. The light is centred on the upper golden line. The frame and perforations keep the real proportions of 70mm film at 20 to 1.",
+      "gu": "જમીનની લાઇન નીચલા ગોલ્ડન સેક્શન પર છે અને માણસ બરાબર ત્યાં ઊભો છે જ્યાં ડાબી ગોલ્ડન લાઇન એને કાપે છે, એટલે પોસ્ટરની માત્ર 6% ઊંચાઈનો માણસ પણ આખું ચિત્ર પકડી રાખે છે. પ્રકાશનું સેન્ટર ઉપરની ગોલ્ડન લાઇન પર છે. ફ્રેમ અને કાણાં અસલી 70mm ફિલ્મના માપ પ્રમાણે છે, 20 ગણાં મોટાં."
+    }
+  }
+}

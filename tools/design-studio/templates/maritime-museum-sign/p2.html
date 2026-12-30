@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1320">
+<title>Port of Lothal, scale drawing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Anek+Gujarati:wdth,wght@75..125,300..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #cfc9be; --ink: #1e201d; --bronze: #8f673b; --sea: #384952; }
+  html, body { margin: 0; background: var(--paper); }
+  .board { position: relative; width: 1600px; height: 1320px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: "Instrument Sans", sans-serif; }
+  canvas, svg { position: absolute; left: 0; top: 0; }
+  h1 { position: absolute; left: 80px; top: 62px; margin: 0; font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -.028em; white-space: nowrap; }
+  .gu { position: absolute; left: 82px; top: 140px; margin: 0; font: 500 31px/1.2 "Anek Gujarati", sans-serif; white-space: nowrap; }
+  svg text { font-family: "Instrument Sans", sans-serif; font-size: 19px; font-weight: 550; fill: var(--ink); }
+  svg .d { font-family: "Space Mono", monospace; font-size: 17px; font-weight: 400; letter-spacing: -.02em; }
+  svg .g { font-family: "Anek Gujarati", sans-serif; }
+  .why { position: absolute; left: 826px; top: 238px; width: 262px; margin: 0; font-size: 18.5px; line-height: 1.42; font-weight: 450; }
+  .note { position: absolute; left: 80px; top: 1270px; margin: 0; font-size: 16px; line-height: 1.3; font-weight: 450; white-space: nowrap; }
+  .chips { position: absolute; left: 1262px; top: 222px; width: 300px; }
+  .chip { position: absolute; left: 1316px; width: 260px; font-size: 19px; line-height: 1.3; font-weight: 600; }
+  .chip span { display: block; font-weight: 450; }
+</style>
+</head>
+<body>
+<main class="board">
+  <canvas id="paper" width="1600" height="1320"></canvas>
+  <h1>The sign is the dock, a hundred times smaller.</h1>
+  <p class="gu">સાઇન એટલે એ જ ગોદી, સો ગણી નાની.</p>
+  <svg id="s" width="1600" height="1320" viewBox="0 0 1600 1320"></svg>
+  <p class="why">The basin is 240&nbsp;mm deep at the foot and 5&nbsp;mm at the top. A deep floor holds a wide shadow and a shallow floor a thin one, so the shadow always narrows upward, to the word.</p>
+  <img class="chips" src="chips.png" alt="Three samples: weathered bronze, honed basalt and white enamel">
+  <div class="chip" style="top:474px">Weathered Bronze<span>the body, sand cast</span></div>
+  <div class="chip" style="top:794px">Honed Basalt<span>the foot</span></div>
+  <div class="chip" style="top:1114px">Ceramic Enamel<span>the letters</span></div>
+  <p class="note">Dock measurements from S. R. Rao's excavation, drawn with square corners. The dock walls stand 3.3&nbsp;m, which would be 33&nbsp;mm here. The deep, sloping floor is ours.</p>
+</main>
+<script>
+/* one scale for everything: 4 px is a metre of the dock and 10 mm of the sign, so both come out the same size */
+const M = 4, S = 0.4, G = 1176, svg = document.getElementById("s"), out = [];
+const add = (s) => out.push(s), INK = "#1e201d", BR = "#8f673b", SEA = "#384952";
+const line = (x1, y1, x2, y2, w = 1.4, c = INK, x = "") => add(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${x}/>`);
+const text = (x, y, t, k = "", a = "start", x2 = "") => add(`<text x="${x}" y="${y}" class="${k}" text-anchor="${a}" ${x2}>${t}</text>`);
+const poly = (p, f, x = "") => add(`<polygon points="${p.map((q) => q.map((v) => v.toFixed(2)).join()).join(" ")}" fill="${f}" ${x}/>`);
+const dimV = (x, y1, y2, t, side = -1) => { line(x, y1, x, y2, 1.2); for (const y of [y1, y2]) line(x - 6, y + 6, x + 6, y - 6, 1.6); const m = (y1 + y2) / 2; text(x + side * 9, m, t, "d", "middle", `transform="rotate(-90 ${x + side * 9} ${m})" ${side > 0 ? 'dominant-baseline="hanging"' : ""}`); };
+const dimH = (y, x1, x2, t, up = true) => { line(x1, y, x2, y, 1.2); for (const x of [x1, x2]) line(x - 6, y + 6, x + 6, y - 6, 1.6); text((x1 + x2) / 2, up ? y - 11 : y + 24, t, "d", "middle"); };
+const yb = G - (70 + 16) * S, yt = yb - 214.87 * M;           // the basin, from its south wall to its north wall
+
+/* 1. the dock */
+{ const x0 = 236, x1 = x0 + 37.26 * M, w = 1.6 * M, cx = (x0 + x1) / 2, gap = 12.21 * M, gx = x0 + 34;
+  poly([[x0 - w, yt - w], [x0 - w - 13 * M, yt - w], [x0 - w - 20 * M, yb + w], [x0 - w, yb + w]], "#b3a68f");                      // mud-brick wharf, 13 to 20 m wide
+  add(`<rect x="${x0 - w}" y="${yt - w}" width="${x1 - x0 + 2 * w}" height="${yb - yt + 2 * w}" fill="${BR}"/><rect x="${x0}" y="${yt}" width="${x1 - x0}" height="${yb - yt}" fill="${SEA}"/><rect x="${gx}" y="${yt - w - 1}" width="${gap}" height="${w + 2}" fill="${SEA}"/>`);
+  poly([[gx, yt - w], [gx + gap, yt - w], [gx + gap + 7, yt - 34], [gx - 7, yt - 34]], SEA, 'opacity=".34"');
+  const ship = (x, y, r, L, B) => add(`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 ${-L / 2} C ${B * 0.62} ${-L * 0.22} ${B * 0.56} ${L * 0.26} ${B * 0.30} ${L / 2} L ${-B * 0.30} ${L / 2} C ${-B * 0.56} ${L * 0.26} ${-B * 0.62} ${-L * 0.22} 0 ${-L / 2} Z" fill="#cfc9be"/><path d="M0 ${-L * 0.36} V ${L * 0.42}" stroke="${BR}" stroke-width="1.6"/><path d="M ${-B * 0.36} ${-L * 0.02} H ${B * 0.36}" stroke="${BR}" stroke-width="1.6"/></g>`);
+  ship(x0 + 16, yt + 292, 0, 20 * M, 5 * M); ship(cx + 18, yt + 118, 14, 18 * M, 4.4 * M);
+  line(x0 + 46, yt + 292, x0 + 58, yt + 292, 1.2, "#cfc9be"); add(`<text x="${x0 + 63}" y="${yt + 287}" class="d" style="fill:#cfc9be;font-size:15px">ship</text><text x="${x0 + 63}" y="${yt + 306}" class="d" style="fill:#cfc9be;font-size:15px">20 m</text>`);
+  const px = x0 - w - 42, py = yt + 520; add(`<circle cx="${px}" cy="${py}" r="2" fill="${INK}"/>`); line(px - 6, py, px - 62, py, 1.2); text(px - 68, py - 2, "you,", "", "end"); text(px - 68, py + 19, "1:1000", "d", "end");
+  { const wx = x0 - w - 34, wy = yb - 150; text(wx, wy, "wharf", "", "middle", `transform="rotate(-90 ${wx} ${wy})"`); }
+  dimV(130, yt, yb, "214.87 m"); line(124, yt, x0 - w - 13 * M - 8, yt, .8); line(124, yb, x0 - w - 20 * M - 6, yb, .8);
+  dimH(yt - 52, x0, x1, "37.26 m"); text(gx + gap + 14, yt - 18, "12.21 m inlet", "d");
+  text(x0 - w - 20 * M, G + 40, "Dock at Lothal, plan"); text(x0 - w - 20 * M, G + 64, "1:1000", "d");
+  add(`<path d="M 78 ${yt - 2} l 9 26 l -9 -6 l -9 6 z" fill="${INK}"/>`); text(78, yt + 46, "N", "", "middle"); }
+
+/* 2. the sign */
+{ const X = 540, bx = (v) => X + v * S, by = (v) => G - (70 + v) * S;
+  add(`<rect x="${bx(-30)}" y="${G - 28}" width="${614 * S}" height="28" fill="${INK}"/><rect x="${bx(0)}" y="${by(2181)}" width="${554 * S}" height="${2181 * S}" fill="${BR}"/><rect x="${bx(165)}" y="${by(2165)}" width="${373 * S}" height="${2149 * S}" fill="#7fa298"/><rect x="${bx(250)}" y="${by(2182)}" width="${122 * S}" height="${17 * S}" fill="#7fa298"/>`);
+  poly([[bx(538), by(16)], [bx(538 - 270), by(16)], [bx(538 - 6), by(2165)], [bx(538), by(2165)]], SEA);
+  add(`<rect x="${bx(11)}" y="${by(1404.8)}" width="${143 * S}" height="${24.8 * S}" fill="#7fa298"/>`); poly([[bx(154), by(1404.8)], [bx(154), by(1380)], [bx(11), by(1404)], [bx(11), by(1404.8)]], SEA);
+  const fit = (t, x, w, y, k) => add(`<text x="${bx(x)}" y="${by(y)}" class="${k} fit" data-overlap data-w="${w * S}" style="fill:#f4f1e8;font-weight:600">${t}</text>`);
+  fit("ગોદી", 193, 250, 1788, "g"); fit("Dock", 193, 250, 1652, ""); fit("મણકા", 14, 136, 1500, "g"); fit("Beads", 14, 136, 1432, "");
+  dimH(by(2181) - 45.6, bx(165), bx(538), "373 mm"); dimV(bx(554) + 26, by(2165), by(16), "2,149 mm", 1); line(bx(554) + 4, by(2165), bx(554) + 34, by(2165), .8); line(bx(554) + 4, by(16), bx(554) + 34, by(16), .8);
+  text(bx(0), G + 40, "Sign, front"); text(bx(0), G + 64, "1:10", "d");
+  /* the same four corners, a thousand and ten */
+  for (const v of [16, 2165]) line(236 + 37.26 * M + 14, by(v), bx(0) - 8, by(v), 1, INK, 'stroke-dasharray="1 7" stroke-linecap="round"'); }
+
+/* 3. you, and the sign cut open */
+{ const X = 1112, D = (y) => 240 - 235 * (y - 16) / 2134, sx = (d) => X + d * S, sy = (v) => G - (70 + v) * S;
+  add(`<rect x="${sx(-30)}" y="${G - 28}" width="${345 * S}" height="28" fill="${INK}"/>`);
+  poly([[sx(0), sy(16)], [sx(240), sy(16)], [sx(5), sy(2165)], [sx(0), sy(2165)]], SEA);
+  poly([[sx(0), sy(0)], [sx(285), sy(0)], [sx(285), sy(2181)], [sx(0), sy(2181)], [sx(0), sy(2165)], [sx(5), sy(2165)], [sx(240), sy(16)], [sx(0), sy(16)]], "#c4ad8a", `stroke="${BR}" stroke-width="4" stroke-linejoin="miter"`);
+  for (const [a, b] of [[1788, 1920], [1652, 1745]]) poly([[sx(D(a) - 1), sy(a)], [sx(D(b) - 1), sy(b)], [sx(D(b) - 11), sy(b)], [sx(D(a) - 11), sy(a)]], "#f4f1e8"); // the letters stand on the sloping floor
+  { const y = sy(16) - 34, a = sx(0) + 2, b = sx(D(100)), w = "#f4f1e8"; line(a, y, b, y, 1.2, w); for (const x of [a, b]) line(x - 5, y + 5, x + 5, y - 5, 1.6, w); text((a + b) / 2 - 1, y - 11, "240 mm", "d", "middle", `style="fill:${w}"`); }
+  text(sx(0) - 4, sy(2181) - 12, "5 mm", "d");
+  const ex = 946, ey = G - 1640 * S; line(ex + 58, ey, sx(D(1570)) - 3, ey, 1.4, INK, 'stroke-dasharray="7 6"');
+  text(ex + 66, ey - 36, "eye level", "d"); text(ex + 66, ey - 11, "1,640 mm", "d");
+  add(`<g transform="translate(${ex} ${G}) scale(${S} ${-S})">${FIG()}</g>`);
+  dimV(ex - 104, G - 1750 * S, G, "1,750 mm"); line(ex - 110, G - 1750 * S, ex - 30, G - 1750 * S, .8);
+  text(ex - 104, G + 40, "You"); text(ex - 104, G + 64, "1:10", "d"); text(sx(-30), G + 40, "Sign, cut open"); text(sx(-30), G + 64, "1:10", "d"); }
+line(80, G, 1240, G, 2);
+
+function FIG() { // a visitor from the side, hands behind the back, in millimetres, y up
+  return `<g fill="${INK}">
+  <path d="M -66 1512 C -84 1536 -100 1580 -98 1636 C -96 1704 -52 1750 8 1750 C 62 1750 96 1716 98 1668 C 98 1656 95 1648 96 1640 C 104 1622 116 1606 122 1594 C 124 1588 114 1585 106 1584 C 106 1576 108 1570 104 1564 C 108 1558 104 1550 100 1546 C 102 1530 96 1516 82 1512 C 70 1508 56 1508 50 1500 L 50 1420 L -70 1420 Z"/>
+  <path d="M -58 1466 C -100 1452 -128 1408 -132 1340 C -136 1250 -112 1170 -104 1090 C -108 1020 -128 960 -132 880 C -136 760 -140 640 -146 540 L 146 540 C 148 660 140 800 134 910 C 140 1000 138 1090 132 1180 C 130 1290 118 1390 58 1462 Z"/>
+  <path d="M -112 560 C -108 400 -96 240 -92 96 L -20 96 C -14 240 -4 400 4 560 Z"/><path d="M 6 560 C 14 400 22 250 26 92 L 98 92 C 104 250 112 400 118 560 Z"/>
+  <path d="M -96 100 C -104 60 -104 30 -98 8 L 118 8 C 120 30 106 40 80 48 C 44 58 0 78 -18 100 Z"/><path d="M 22 96 C 14 60 14 30 20 0 L 238 0 C 240 24 226 34 198 42 C 162 52 116 74 100 96 Z"/></g>
+  <path d="M -38 1410 C -96 1396 -150 1290 -204 1170 C -214 1146 -208 1124 -186 1108 C -150 1078 -122 1020 -100 960 C -92 940 -66 944 -66 968 C -74 1040 -108 1110 -134 1156 C -104 1220 -60 1290 -24 1340 Z" fill="${INK}" stroke="#cfc9be" stroke-width="7"/>
+  <path d="M 30 1452 C 60 1330 84 1130 84 940" fill="none" stroke="${BR}" stroke-width="17"/>
+  <path d="M -6 946 L 172 938 C 180 860 184 790 180 726 C 178 712 170 706 158 706 L 12 712 C 0 713 -8 720 -8 734 C -10 800 -10 870 -6 946 Z" fill="${BR}"/>`; }
+svg.innerHTML = out.join("");
+
+/* lettering on the sign is fitted to its real width in millimetres */
+window.__ready = false;
+Promise.all([document.fonts.load('600 40px "Instrument Sans"'), document.fonts.load('600 40px "Anek Gujarati"', "ગોદી"), document.fonts.load('17px "Space Mono"')]).then(() => document.fonts.ready).then(() => {
+  for (const t of document.querySelectorAll(".fit")) { t.style.fontSize = "100px"; const w = t.getComputedTextLength(); t.style.fontSize = (100 * Number(t.dataset.w)) / w + "px"; }
+  const c = document.getElementById("paper").getContext("2d"), im = c.createImageData(1600, 1320); let s = 1965; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < im.data.length; i += 4) { const n = (r() + r() - 1) * 7; im.data[i] = 207 + n; im.data[i + 1] = 201 + n; im.data[i + 2] = 190 + n; im.data[i + 3] = 255; } c.putImageData(im, 0, 0);
+  window.__ready = true; });
+</script>
+</body>
+</html>

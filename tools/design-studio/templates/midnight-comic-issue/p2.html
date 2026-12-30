@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x2100">
+<title>Midnight Regression no. 1, page 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,-100..100,0..100;1,300..800,-100..100,0..100&family=Jersey+10&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#131015;overflow:hidden}.say{font-variation-settings:"BNCE" 8,"INFM" 30}</style>
+</head>
+<body>
+<script src="comic.js"></script>
+<script src="cast.js"></script>
+<script src="scenes.js"></script>
+<script>
+inked(() => {
+const W = 1400, H = 2100;
+/* The last panel has the size, the camera and the crop of the first panel on page 1. */
+const FR = {
+  A: [[56, 56], [884, 56], [816, 500], [56, 536]],
+  B: [[912, 56], [1344, 56], [1344, 475], [844, 499]],
+  C: [[56, 564], [1344, 502], [1344, 1148], [56, 1212]],
+  D: [[56, 1240], [690, 1209], [624, 1524], [56, 1552]],
+  E: [[718, 1208], [1344, 1177], [1344, 1489], [652, 1523]],
+  F: [[56, 1580], [1344, 1517], [1344, 2044], [56, 2044]],
+};
+const panel = (k, art, bg = INK) => clip(DZ(FR[k]), P(DZ(FR[k]), bg) + art);
+let art = '', over = '', words = '';
+
+/* A. On the floor. Every leg stops at the edge of the light and starts again on the far side. */
+{
+  const cam = camera({ eye: [0, .62, -1.5], look: [0, .2, 1.2], f: 640, c: [470, 226] });
+  const grid = () => { let g = ''; for (let x = -8; x <= 8; x += 1) g += S(D([cam([x * .5, 0, -.9]), cam([x * .5, 0, 12])]), INK, 3); for (let z = -.9; z < 12; z += .5) g += S(D([cam([-6, 0, z]), cam([6, 0, z])]), INK, Math.max(1, 4 / (z + 2))); return g; };
+  let s = P('M40 40H900V560H40Z', COB) + grid();
+  s += P(dots([40, 40, 900, 560], (x, y) => clamp(1.05 - (y - 40) / 96, 0, .95) + clamp((y - 440) / 200, 0, .5), { p: 13 }), INK);
+  [[232, 174], [392, 176], [560, 178], [636, 166], [806, 166]].forEach(([x, y], i) => { s += leg([[x + (i % 2 ? 60 : -50), 10], [x + (i % 2 ? 34 : -34), 78], [x, y]], [20, 16, 5], { seed: 90 + i, shine: .8, hair: .7 }); });
+  s += leg([[960, 40], [770, 116], [706, 300], [752, 520]], [66, 56, 40, 10], { seed: 97, light: 1 });
+  s += leg([[640, -20], [502, 96], [544, 280], [484, 490]], [60, 50, 36, 9], { seed: 98 });
+  s += leg([[30, 150], [132, 196], [96, 260], [128, 330]], [50, 42, 28, 8], { seed: 99, light: -1 });
+  s += leg([[440, -10], [336, 100], [366, 200], [326, 270]], [46, 40, 28, 7], { seed: 100 });
+  const L = [330, 404];
+  const beam = DZ([[L[0], L[1] - 34], [960, 176], [960, 484], [L[0], L[1] + 30]]);
+  let lit = P('M40 40H960V600H40Z', YEL) + grid();
+  lit += P(dots([300, 160, 900, 560], (x, y) => clamp(1.2 - Math.hypot(x - L[0], y - L[1]) / 250), { p: 12 }), PAPER);
+  /* one paper clip, one pen cap: the whole harvest of the light */
+  lit += at(616, 344, S('M-34 6L22 -10a11 11 0 0 1 6 21L-36 30a17 17 0 0 1 -9 -33L20 -22a24 24 0 0 1 14 46L-12 34', INK, 6), 1, 4);
+  lit += at(744, 286, P(blob([[-40, -12, 1], [32, -9], [42, 0], [32, 9], [-40, 12, 1]]), RED, `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`) + P(DZ([[-30, -22], [12, -16], [12, -9], [-30, -12]]), RED, `stroke="${INK}" stroke-width="5"`), 1.05, -14);
+  s += P(beam, INK, `stroke="${INK}" stroke-width="12"`) + clip(beam, lit);
+  s += P(blob([[60, 464], [200, 438], [360, 446], [330, 476], [160, 494], [40, 494]]), INK) + at(L[0] - 6, L[1], droppedTorch(), .56, -6) + splinters(L[0] + 40, L[1] + 40, { n: 13, r0: 20, r1: 190, a0: -.9, a1: 1.5, seed: 7, sy: .35 });
+  art += panel('A', s);
+  words += caption(['WHERE THE LIGHT FELL, *NOTHING.*'], 78, 78, 0, 0, { size: 31, seed: 21, pad: 18 });
+  words += caption(['EVERYWHERE ELSE, *LEGS.*'], 794, 438, 0, 0, { size: 31, seed: 22, pad: 18, anchor: 'end' });
+}
+
+/* B. The one idea of the night. */
+{
+  let s = P('M820 40H1360V570H820Z', RED);
+  s += P(rays(1176, 320, { r0: 180, r1: 700, n: 46, w: 24, jit: .35, seed: 8 }), INK);
+  s += P(dots([820, 280, 1360, 540], (x, y) => clamp((y - 350) / 200), { p: 14 }), INK);
+  s += at(1068, 354, fistTorch({ v: [-24, 34], light: PAPER, mid: YEL, on: false, press: 7 }), .94, -12);
+  art += panel('B', s);
+  over += sfx(letters('KLIK', envelope([1158, 408], [1352, 372], [1348, 470], [1168, 494]), { jump: (i) => ({ r: [-.06, .05, -.04, .07][i], y: [0, 6, -4, 4][i] }) }), { fill: YEL, ext: [7, 9], stroke: 7, shine: 6 });
+  words += balloon(["YOU'RE NOT *RANDOM.*"], 1118, 108, 0, 0, null, { size: 32 });
+  words += balloon(["*YOU'RE SHY.*"], 1190, 184, 0, 0, [1000, 262], { size: 38, from: 170, tw: 20, bend: -.1 });
+}
+
+/* C. No light at all. */
+{
+  const C0 = [700, 790];
+  let s = P('M40 480H1360V1240H40Z', INK);
+  s += P(dots([40, 480, 1360, 1240], (x, y) => clamp(.42 - Math.abs(Math.hypot((x - 700) / 1.5, y - 820) - 300) / 420, 0, .22), { p: 18 }), COB);
+  const o = (i, l) => ({ seed: 120 + i, light: l, fill: COB, hl: COBL, rim: INK, hair: 1.05, shine: 1.15 });
+  const side = [
+    [[250, -60], [420, -330], [640, -120], [742, 210]], [[250, 0], [470, -210], [620, 60], [668, 420]], [[240, 50], [430, -90], [560, 170], [560, 450]], [[250, -120], [330, -420], [560, -330], [760, -30]], [[230, 100], [380, 20], [470, 230], [430, 440]],
+  ];
+  const width = [[74, 60, 42, 10], [82, 68, 48, 11], [78, 64, 44, 10], [62, 50, 34, 8], [66, 54, 38, 9]];
+  [3, 0, 4, 2, 1].forEach((i) => { s += leg(side[i].map(([x, y]) => [C0[0] - x, C0[1] + y]), width[i], o(i, 1)) + (i === 4 ? '' : leg(side[i].map(([x, y], k) => [C0[0] + x * (1 + i * .012), C0[1] + y + (k === 3 ? 0 : i * 7 - 12)]), width[i], o(i + 9, -1))); }); /* five and four: nine */
+  s += at(C0[0], C0[1], bugHead({ skin: COB, rim: COBL, edge: PAPER }), .86);
+  s += at(700, 1112, testerShy(), 1.16);
+  /* on the desk, wide awake */
+  s += P(DZ([[1020, 1200], [1040, 1132], [1360, 1096], [1360, 1200]]), INK, `stroke="${COBL}" stroke-width="5"`);
+  s += P(DZ([[1118, 948], [1300, 916], [1322, 1100], [1142, 1128]]), COB, `stroke="${INK}" stroke-width="16" stroke-linejoin="round"`) + P(DZ([[1118, 948], [1300, 916], [1322, 1100], [1142, 1128]]), INK, `stroke="${COBL}" stroke-width="5" stroke-linejoin="round"`);
+  s += clip(DZ([[1124, 953], [1296, 922], [1317, 1096], [1147, 1122]]), P(dots([1110, 910, 1330, 1130], (x, y) => clamp((x + y - 2140) / 340), { p: 11 }), COB));
+  s += P(DZ([[1142, 1128], [1322, 1100], [1356, 1126], [1180, 1158]]), COBL, `stroke="${INK}" stroke-width="6" stroke-linejoin="round"`);
+  s += P(DZ(ell(1208, 930, 9)), RED) + S('M1206 908V888M1186 914L1172 898M1228 908L1240 890', RED, 6);
+  art += panel('C', s);
+  words += balloon(["OK! I'M", '*NOT LOOKING!*'], 212, 1106, 0, 0, [648, 1074], { size: 42, from: -8, tw: 26, bend: .1 });
+}
+
+/* D. The webcam never blinks. */
+{
+  let s = P('M40 1190H720V1570H40Z', INK);
+  s += P(dots([40, 1190, 720, 1570], (x, y) => clamp(.5 - Math.abs(y - 1400) / 260 + (x - 300) / 1500), { p: 13 }), COB);
+  const C = [204, 1430], r = 106;
+  s += [[1.32, INK], [1.26, COB], [1.12, INK], [1.0, COBL], [.95, INK]].map(([k, c]) => P(DZ(ell(C[0], C[1], r * k)), c, k === 1.32 ? `stroke="${COBL}" stroke-width="5"` : '')).join('');
+  const glass = DZ(ell(C[0], C[1], r * .88));
+  let g = P(glass, YEL) + P(dots([C[0] - r, C[1] - r, C[0] + r, C[1] + r], (x, y) => clamp(Math.hypot(x - C[0], y - C[1]) / r - .42), { p: 9 }), INK);
+  for (let i = 0; i < 9; i += 1) { const a = -PI + (i + .5) * 2 * PI / 9, p = (q, b) => [C[0] + cos(b) * q, C[1] + 6 + sin(b) * q * .9]; g += leg([p(20, a), p(62, a - .2), p(98, a + .15)], [15, 11, 4], { seed: 140 + i, hair: .4, shine: 0 }); }
+  g += at(C[0], C[1] + 2, bugHead({ rim: INK, edge: INK }), .125);
+  g += P(blob([[C[0] - 70, C[1] - 38], [C[0] - 40, C[1] - 72], [C[0] - 4, C[1] - 82], [C[0] - 26, C[1] - 58], [C[0] - 54, C[1] - 26]]), PAPER) + P(DZ(ell(C[0] + 46, C[1] + 50, 12, 9)), PAPER);
+  s += clip(glass, g);
+  s += P(DZ(ell(96, 1346, 13)), RED, `stroke="${PAPER}" stroke-width="4"`) + S('M120 1338L132 1334M116 1360L126 1368M96 1372V1382', RED, 5);
+  art += panel('D', s);
+  words += caption(['*EXCEPT THE WEBCAM.*'], 78, 1262, 0, 0, { size: 32, seed: 24, pad: 18 });
+  const word = letters('SNAP!', bowed([336, 1372], [688, 1318], [694, 1478], [322, 1540], -12, 5), { gap: 7, jump: (i) => ({ r: [-.06, .05, -.05, .05, .1][i], y: [4, -6, 5, -4, -4][i] }) });
+  over += P(DZ(star(512, 1428, 17, 178, 246, 9, 1.12, .6)), INK) + P(DZ(star(512, 1428, 17, 166, 232, 9, 1.12, .6)), PAPER);
+  over += sfx(word, { fill: RED, ext: [11, 13], stroke: 9, shine: 8, tone: dots([310, 1300, 720, 1560], (x, y) => clamp((1450 - y) / 120), { p: 12 }), toneFill: YEL });
+}
+
+/* E. Reproduced. */
+{
+  let s = P('M630 1160H1360V1540H630Z', COB);
+  s += P(dots([1060, 1160, 1360, 1540], (x, y) => clamp((x - 1180) / 420 + (1260 - y) / 300, 0, .8), { p: 14 }), INK);
+  s += P(DZ([[640, 1150], [1108, 1150], [1090, 1534], [600, 1560]]), INK);
+  s += P(DZ([[640, 1150], [1086, 1150], [1069, 1494], [600, 1520]]), PAPER);
+  const t = (str, x, y, size, fill) => `<text x="${x}" y="${y}" font-family="'Jersey 10'" font-size="${size}" fill="${fill}" data-overlap>${str}</text>`;
+  s += G(t('BUG 4096', 790, 1274, 62, INK) + P('M790 1290H1056V1295H790Z', INK) + P(DZ([[788, 1310], [1058, 1307], [1056, 1370], [787, 1374]]), RED) + t('REPRODUCED', 797, 1359, 61, PAPER) + t('1 VIDEO', 926, 1424, 38, INK) + t('ATTACHED', 926, 1458, 38, INK), 'transform="rotate(-1.4 920 1370)"');
+  const shot = DZ([[790, 1396], [914, 1392], [912, 1478], [788, 1483]]);
+  s += P(shot, COB, `stroke="${INK}" stroke-width="7"`) + clip(shot, P(dots([780, 1390, 920, 1490], (x, y) => clamp((y - 1400) / 100), { p: 8 }), INK) + at(851, 1428, bugHead({ rim: INK, edge: INK }), .1)) + P(DZ([[838, 1416], [838, 1460], [876, 1437]]), PAPER, `stroke="${INK}" stroke-width="5" stroke-linejoin="round"`);
+  const cam = camera({ eye: [0, 1.25, -2.6], look: [0, .6, 0], f: 440, c: [1212, 1392] });
+  s += P(DZ(ell(1212, 1474, 96, 12)), INK) + officeChair(cam, 0, 0, { turn: .5, hi: RED });
+  s += S('M1128 1398q-24 -40 18 -66M1108 1412q-38 -64 26 -104M1296 1420q28 36 -12 66M1316 1400q42 54 -12 100', PAPER, 6);
+  art += panel('E', s);
+  words += balloon(['FILED! *CHAI.*'], 1216, 1236, 0, 0, [1352, 1300], { size: 38, from: 24, tw: 18, bend: -.12 });
+}
+
+/* F. Same desk, same camera, thirty-nine minutes later. The glass has gone. So has the tester. */
+{
+  const c = [654, 1816];
+  const { art: d, cam } = deskScene(c, [40, 1500, 1360, 2060], { chai: false, screen: [['BUG 4096: CLOSED', INK, 1.25, 2.1, 2.42], ['REASON: CANNOT REPRODUCE', RED, 1.25, 2.1, 1.12]] });
+  let s = d;
+  const ring = cam([18.7, 0, 1.7]);
+  s += S(DZ(ell(ring[0], ring[1], 40, 19)), YEL, 6) + P(DZ(ell(ring[0] + 58, ring[1] + 14, 6, 4)), YEL);
+  const key = (x, z) => cam([x, .46, z]);
+  const reach = [
+    [[-30, 1960], [92, 1782], [240, 1752], [1.5, 4.5]], [[40, 2070], [176, 1862], [292, 1806], [2.9, 2.5]], [[236, 2110], [316, 1890], [424, 1790], [4.6, 3.5]], [[418, 2120], [452, 1944], [506, 1868], [5.8, 1.5]],
+    [[800, 2120], [796, 1956], [742, 1890], [8.3, .5]], [[900, 2120], [880, 1880], [812, 1788], [9.6, 3.5]], [[1010, 2110], [990, 1868], [914, 1804], [11.2, 2.5]], [[1130, 2110], [1104, 1836], [990, 1744], [12.6, 4.5]], [[1360, 2050], [1236, 1830], [1106, 1790], [14.1, 2.5]],
+  ];
+  s += reach.map(([, , , k]) => { const q = key(...k); return P(DZ(ell(q[0] + 6, q[1] + 2, 21, 9)), INK); }).join('');
+  s += reach.map(([a, b, m, k], i) => leg([a, b, m, key(...k)], [52, 42, 28, 6], { seed: 160 + i, light: i < 4 ? 1 : -1, hl: COBL, rim: PAPER, hair: 1, shine: 1 })).join('');
+  art += panel('F', s);
+  over += taps([[356, 1704, .5, -10], [812, 1712, .5, 6], [1040, 1806, .5, 12]]);
+  words += caption(['2:46 A.M.'], 78, 1606, 0, 0, { size: 34, weight: 800, pad: 20, seed: 1 });
+  words += caption(['*NOBODY WAS LOOKING.*'], 1322, 1962, 0, 0, { size: 38, seed: 26, pad: 24, anchor: 'end' });
+}
+
+art += Object.keys(FR).map((k) => P(DZ(FR[k]), 'none', `stroke="${INK}" stroke-width="9"`) + P(DZ(FR[k]), 'none', `stroke="${PAPER}" stroke-width="3.2"`)).join('');
+words += textLines(['2'], 700, 2074, 27, { fill: PAPER, weight: 800 }) + textLines(['NEXT ISSUE: *WORKS ON MY MACHINE!*'], 1340, 2074, 25, { fill: YEL, weight: 800, anchor: 'end' });
+publish(P(`M0 0H${W}V${H}H0Z`, INK) + G(art, 'filter="url(#rough)"') + over + words + pressWork(W, H, { fibre: .3 }), W, H);
+});
+</script>
+</body>
+</html>

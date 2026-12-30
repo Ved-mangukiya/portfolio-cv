@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Teenager does nothing for 50 years</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&family=Inter:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --page: #fbdcc8; --ink: #14191f; --green: #1e5a3e; }
+  html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; background: var(--page); }
+  .page { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: var(--page); color: var(--ink); }
+  h1 { position: absolute; left: 27px; top: 10px; margin: 0; font: 680 122px/120px Newsreader, serif; letter-spacing: -.03em; white-space: nowrap; }
+  h1 b { font-weight: 680; color: var(--green); }
+  /* the nameplate shares the headline's first baseline and the standfirst ends on its third; both stand in the fifth column, over its table */
+  .name { position: absolute; right: 24px; top: 67.8px; font: 650 42px/42px Newsreader, serif; letter-spacing: -.012em; }
+  .rule { position: absolute; left: 1304px; top: 134px; width: 272px; height: 3px; background: var(--ink); }
+  .stand { position: absolute; left: 1304px; bottom: 654.5px; width: 274px; font: 500 18.5px/27px Inter, sans-serif; }
+  .strip { position: absolute; left: 0; top: 372px; width: 1600px; height: 400px; filter: drop-shadow(0 16px 13px rgba(70, 30, 12, .36)) drop-shadow(0 2px 2px rgba(70, 30, 12, .35)); }
+  .leaf { position: absolute; top: 0; width: 320.6px; height: 400px; transform-origin: 0 0; }
+  .leaf svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .leaf::after { content: ""; position: absolute; inset: 0; }
+  .leaf.down::after { background: linear-gradient(90deg, rgba(255, 246, 238, .34), rgba(255, 246, 238, 0) 14%, rgba(60, 25, 8, .05) 60%, rgba(60, 25, 8, .24)); }
+  .leaf.up::after { background: linear-gradient(90deg, rgba(60, 25, 8, .20), rgba(60, 25, 8, .02) 26%, rgba(255, 246, 238, .10) 88%, rgba(255, 246, 238, .36)); }
+  table { position: absolute; top: 796px; border-collapse: collapse; font: 500 12.2px/15.1px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+  th { font: 650 12.3px/17px Inter, sans-serif; text-align: right; padding: 0 0 2px; border-bottom: 1.5px solid var(--ink); }
+  td { text-align: right; padding: 0; }
+  tr > :nth-child(1) { width: 34px; text-align: left; } tr > :nth-child(2) { width: 100px; } tr > :nth-child(3) { width: 138px; }
+  tr.last td { font-weight: 600; color: var(--green); }
+  canvas { position: absolute; inset: 0; width: 1600px; height: 1000px; mix-blend-mode: multiply; pointer-events: none; }
+</style>
+<script src="slides.js"></script>
+</head>
+<body>
+<div class="page">
+  <h1>Teenager does nothing<br>for 50 years, ends up<br>with <b id="end"></b></h1>
+  <div class="name">ClearLedger</div><div class="rule"></div>
+  <div class="stand">₹10,000 went in once, at 17. Nobody added to it and nobody touched it. At 7.2% a year it doubled every ten years, five times. Every year is in the tables below. 7.2% is assumed, not promised.</div>
+  <div class="strip" id="strip" data-micro data-overlap></div>
+  <div id="tables"></div>
+  <canvas id="grain"></canvas>
+</div>
+<script>
+  const L = LEDGER, SKEW = 1.9, D = 320 * Math.tan((SKEW * Math.PI) / 180);
+  document.getElementById("end").textContent = L.rs(L.worth(L.END));
+  // the strip is one sheet folded like an accordion: each leaf leans the other way, and the edges meet
+  document.getElementById("strip").innerHTML = Array.from({ length: L.N }, (_, i) =>
+    `<div class="leaf ${i % 2 ? "up" : "down"}" style="left:${i * 320}px;transform:translateY(${i % 2 ? D : 0}px) skewY(${i % 2 ? -SKEW : SKEW}deg)">${L.slide(i)}</div>`).join("");
+  document.getElementById("tables").innerHTML = Array.from({ length: L.N }, (_, i) => {
+    const from = L.AGE + i * L.SPAN, rows = Array.from({ length: L.SPAN }, (_, k) => from + k);
+    return `<table style="left:${i * 320 + 24}px"><tr><th>Age</th><th>Money</th><th>Interest that year</th></tr>${rows.map((a) => `<tr><td>${a}</td><td>${L.num(L.worth(a))}</td><td>${L.num(L.worth(a + 1) - L.worth(a))}</td></tr>`).join("")}${i === L.N - 1 ? `<tr class="last"><td>${L.END}</td><td>${L.num(L.worth(L.END))}</td><td></td></tr>` : ""}</table>`;
+  }).join("");
+  L.newsprint(document.getElementById("grain"), 1600, 1000, 0.9);
+</script>
+</body>
+</html>

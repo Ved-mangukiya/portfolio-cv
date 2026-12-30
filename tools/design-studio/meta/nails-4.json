@@ -1,0 +1,63 @@
+{
+  "id": "nails-4",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "editorial-fashion",
+  "driveId": "1Khcxza4IvkBXC2vXOHtSp7hdd3hbvlVK",
+  "badge": {
+    "en": "Single Post",
+    "gu": "સિંગલ પોસ્ટ"
+  },
+  "title": {
+    "en": "Course announcement — single post",
+    "gu": "કોર્સ એનાઉન્સમેન્ટ — સિંગલ પોસ્ટ"
+  },
+  "category": {
+    "en": "Instagram post design",
+    "gu": "Instagram પોસ્ટ ડિઝાઇન"
+  },
+  "summary": {
+    "en": "Single-image announcement with a clean headline treatment, nail close-up and direct booking CTA.",
+    "gu": "સિંગલ-ઇમેજ એનાઉન્સમેન્ટ — ચોખ્ખી હેડલાઇન, નેઇલ ક્લોઝ-અપ અને સીધું બુકિંગ CTA."
+  },
+  "marginNote": {
+    "en": "One nail does all the talking.",
+    "gu": "એક જ નખ બધું કહી દે"
+  },
+  "image": "portfolio/posts/nails-post-4.webp",
+  "thumb": "portfolio/posts/nails-post-4-600.webp",
+  "ratio": "square",
+  "framework": {
+    "primary": "dynamic-symmetry",
+    "spiralOrigin": { "x": 48.6, "y": 55.1, "rotation": 90, "flipX": false, "flipY": false },
+    "focalPoint": [48.6, 55.1],
+    "columns": 12,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "1 : 1 Instagram post · 1200 × 1200 px",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "poly", "points": [[8.4, 29.33], [91.7, 29.33], [91.7, 38.3], [83.6, 38.3], [83.6, 45.33], [16.5, 45.33], [16.5, 38.3], [8.4, 38.3]] },
+      { "type": "rect", "x": 45, "y": 47.3, "w": 10.2, "h": 23.1 },
+      { "type": "line", "from": [15.5, 0], "to": [0, 21], "tone": "signal" },
+      { "type": "line", "from": [85.5, 100], "to": [100, 85.5], "tone": "signal" },
+      { "type": "line", "from": [50, 97], "to": [50, 4.5], "tone": "faint", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 49.7, "y": 10.5, "label": "Logo" },
+      { "step": 2, "x": 50, "y": 37.3, "label": "Headline" },
+      { "step": 3, "x": 49, "y": 57, "label": "Nail" },
+      { "step": 4, "x": 50, "y": 77.5, "label": "Book your seat" },
+      { "step": 5, "x": 50.3, "y": 94, "label": "Instagram handle" }
+    ],
+    "rationale": {
+      "en": "Two blossom sprays hold opposite ends of one diagonal, top left and bottom right, and the other two corners only get a pink wash. Everything else stacks on the centre line. The diagonals cross at the top of the nail, just under the headline. The pink label behind the headline steps in by one twelfth of the width on each side.",
+      "gu": "ફૂલોની બે ડાળી એક ડાયગોનલના બે છેડા પર છે, ઉપર ડાબે અને નીચે જમણે; બાકીના બે ખૂણામાં ફક્ત આછો પિંક રંગ છે. બાકી બધું વચ્ચેની લાઇન પર છે. બે ડાયગોનલ નખના ઉપરના ભાગ પાસે મળે છે, હેડલાઇનની બરાબર નીચે. હેડલાઇન પાછળનું પિંક લેબલ બંને બાજુ પહોળાઈના બારમા ભાગ જેટલું અંદર જાય છે."
+    }
+  }
+}

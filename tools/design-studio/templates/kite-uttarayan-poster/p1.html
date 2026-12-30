@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Uttarayan Sky, the terraces up close</title>
+<style>
+  html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; background: #f79a4e; }
+  /* the same poster, seen from the next terrace: 760 x 475 px of it, enlarged */
+  iframe { position: absolute; left: 0; top: 0; width: 1400px; height: 1980px; border: 0; transform-origin: 0 0; transform: scale(2.10526) translate(-637px, -1504px); }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<iframe id="poster" src="main.html#v=637,1504,760,475,2060"></iframe>
+<script>
+const frame = document.getElementById("poster");
+frame.onload = async () => { const w = frame.contentWindow; await w.document.fonts.ready; while (w.__ready !== true) await new Promise((r) => setTimeout(r, 150)); window.__ready = true; };
+</script>
+</body>
+</html>

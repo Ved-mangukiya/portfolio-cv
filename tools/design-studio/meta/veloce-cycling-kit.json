@@ -1,0 +1,68 @@
+{
+  "id": "veloce-cycling-kit",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "branding",
+  "style": "blueprint",
+  "year": 2026,
+  "badge": { "en": "Race Kit", "gu": "રેસ કિટ" },
+  "title": {
+    "en": "Veloce 07 — Gravel Cycling Brand & Race Bib",
+    "gu": "Veloce 07 — ગ્રેવલ સાયકલ રેસની બ્રાન્ડ અને બિબ"
+  },
+  "category": { "en": "Branding · sport", "gu": "બ્રાન્ડિંગ · સ્પોર્ટ" },
+  "summary": {
+    "en": "A kit for an invented gravel race where your number is the course. The 047 on the bib is not type: it is all the ground above 1,000 m on the race map, and the route rides along the top of it.",
+    "gu": "એક કાલ્પનિક ગ્રેવલ સાયકલ રેસની કિટ, જેમાં તમારો નંબર એ જ રેસનો રસ્તો છે. બિબ પરનો 047 ટાઇપ કરેલો નથી: નકશામાં 1,000 m થી ઊંચી બધી જમીન કાળી કરી એટલે નંબર દેખાયો, અને રસ્તો એની ટોચ પરથી જ જાય છે."
+  },
+  "marginNote": { "en": "The mountain spells your number.", "gu": "પહાડ જ નંબર લખે છે." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Design the kit for an invented gravel race, Veloce 07: a race bib, a jersey print, a water bottle and a course profile that clearly belong to one event.",
+    "objective": "Give a rider a reason to keep the bib after the race, and let one picture explain the whole day: where you go, how high it gets, and where the water is.",
+    "audience": "Weekend gravel riders who pin on a number a few times a year and throw it away each time.",
+    "concept": "Every race has a number and a map. Here they are the same thing. The land is shaped so that everything above 1,000 m spells 047, and the bib prints that rule in plain words. One line rides the 0, then the 4, then the 7. The profile on the hem is that same line cut open, so every digit is also a climb. The bottle carries one line for each kilometre to the first feed, which tells you how fast to drink.",
+    "typography": "Unbounded Black for the name and the numerals, because its wide, round shapes agree with the contour rings. DM Sans for everything a tired rider has to read. Space Mono for heights and kilometres.",
+    "composition": "The 4 is centred on the upper left golden crossing, and the route crosses itself there. The bib is turned 5.5 degrees one way and the bottle leans 9 degrees the other, so the two big objects push against each other. The hem runs dead level under both and starts halfway through the lower golden section.",
+    "techniques": "A seeded noise field is pushed up along the route, then marching squares trace true contour lines every 25 m. The relief is scaled until the climbing adds up to exactly 1,840 m. The number, the route, the kilometre marks and the profile all read from that one field. A WebGL shader folds the Tyvek along 73 creases and lights the cloth, the bib and the bottle from the same side.",
+    "tools": "HTML, canvas and a hand-written WebGL shader, rendered in Chrome. No photographs.",
+    "palette": [
+      { "hex": "#D3E636", "role": "Bib and hem · acid" },
+      { "hex": "#121715", "role": "Above 1,000 m · near-black" },
+      { "hex": "#1B2421", "role": "Jersey cloth" },
+      { "hex": "#43524E", "role": "Folds in the light" },
+      { "hex": "#F1F2EA", "role": "Route · bone" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 38.2, "y": 38.2, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [38.2, 38.2],
+    "columns": 5,
+    "gutterPct": 1.5,
+    "marginPct": 3,
+    "baselines": 12,
+    "ratioLabel": "Bib 240 × 166 mm · board 3 : 2",
+    "bleedMm": 3,
+    "trimMm": [300, 200],
+    "guides": [
+      { "type": "poly", "points": [[5.6, 12.5], [67.8, 3.5], [71.9, 67.9], [9.7, 76.9]], "label": "bib, turned 5.5°" },
+      { "type": "line", "from": [18.9, 41], "to": [58.3, 35.3], "label": "0, 4 and 7 on one line" },
+      { "type": "line", "from": [94.7, 1.6], "to": [86.8, 75.3], "label": "bottle, 9°" },
+      { "type": "line", "from": [0, 80.9], "to": [100, 80.9], "label": "hem" },
+      { "type": "line", "from": [3, 88.6], "to": [97, 88.6], "label": "1,000 m", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 38.2, "y": 38.2, "label": "The number" },
+      { "step": 2, "x": 61.7, "y": 57, "label": "The route" },
+      { "step": 3, "x": 74.9, "y": 71.5, "label": "Finish" },
+      { "step": 4, "x": 53.8, "y": 92, "label": "The same line, cut open" },
+      { "step": 5, "x": 89.5, "y": 50, "label": "Bottle" }
+    ],
+    "rationale": {
+      "en": "The route crosses itself inside the 4, so the 4 is centred on the golden crossing and the other digits follow the tilt of the bib. The hem starts halfway through the lower golden section. Its 1,000 m line is the same line that draws the number above it.",
+      "gu": "રસ્તો 4 ની અંદર પોતાને જ કાપે છે, એટલે 4 નું કેન્દ્ર બરાબર ગોલ્ડન ક્રોસિંગ પર મૂક્યું છે અને બાકીના આંકડા બિબના ઢાળ પ્રમાણે ગોઠવાયા છે. નીચેની પટ્ટીમાં 1,000 m ની જે લાઇન દેખાય છે, એ જ લાઇન ઉપરનો નંબર પણ બનાવે છે."
+    }
+  }
+}

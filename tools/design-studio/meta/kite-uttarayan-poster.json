@@ -1,0 +1,276 @@
+{
+  "id": "kite-uttarayan-poster",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "regional",
+  "style": "indian-heritage",
+  "year": 2026,
+  "badge": {
+    "en": "Festival poster",
+    "gu": "ઉત્તરાયણ પોસ્ટર"
+  },
+  "title": {
+    "en": "Uttarayan Sky — Surat Kite Festival Poster",
+    "gu": "ઉત્તરાયણનું આકાશ — સુરતનું પતંગ પોસ્ટર"
+  },
+  "category": {
+    "en": "Regional · festival poster",
+    "gu": "દેશી · તહેવારનું પોસ્ટર"
+  },
+  "summary": {
+    "en": "An A3 poster for 14 January in Surat, where the word ઉત્તરાયણ leaves the page as five tissue-paper kites. Each letter is held by one tiny person on one rooftop, and the English name hangs off the second kite as its paper tail.",
+    "gu": "સુરતની 14 જાન્યુઆરી માટેનું A3 પોસ્ટર, જેમાં ‘ઉત્તરાયણ’ શબ્દ પોતે પાંચ પતંગ બનીને ઊડે છે. દરેક અક્ષરની દોરી નીચે અગાસી પર ઊભેલા એક નાનકડા માણસના હાથમાં છે, અને અંગ્રેજી નામ બીજા પતંગની પૂંછડી બનીને લટકે છે."
+  },
+  "marginNote": {
+    "en": "Gujarati has no headline to cut",
+    "gu": "ગુજરાતી અક્ષર છૂટા, એટલે ઊડે"
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Poster",
+      "image": "portfolio/posts/kite-uttarayan-poster.webp"
+    },
+    {
+      "label": "The terraces, up close",
+      "image": "portfolio/posts/kite-uttarayan-poster-p1.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Make a poster for Uttarayan that a Surat family would keep on the wall after the festival is over.",
+    "objective": "Let the Gujarati word do the work of the picture, so nobody has to read a headline before they feel the day.",
+    "audience": "Everyone who spends 14 January on a terrace in Surat, and anyone far from home who misses it.",
+    "concept": "Gujarati letters have no line joining them along the top, so the word can come apart and still be read. Each of its five letter groups gets its own kite and its own flyer. The sizes fall from huge to small because we are up in the air beside the first kite, looking down the string at the roofs.",
+    "typography": "Shrikhand for the kite letters and the UTTARAYAN tail, because its heavy slant already looks like wind. Anek Gujarati for the date and the two small lines, in both scripts.",
+    "composition": "Four kites are centred on the four golden lines of the sheet: ત્ત and રા on the horizontals, ય and ણ on the verticals. ઉ is too big to obey and runs off the left edge. The roofs take up only the last eighth of the height, and the tallest person on them is 44 px in a 1980 px poster.",
+    "techniques": "Every sheet of tissue is a colour multiplied over a lit white base, so glued hems, patches and overlaps darken the way two layers of real paper do. The creases are a texture worked out from a small paper-folding script and multiplied in; bamboo, bow shadow, packet folds and the strings behind the paper are separate layers. The people are drawn as stick skeletons with clothes, a reel and one thorn branch for catching cut kites.",
+    "tools": "HTML, SVG and canvas drawn with a seeded script, plus a crease texture from a small C program of our own. Rendered in Chrome. No photographs.",
+    "palette": [
+      {
+        "hex": "#101637",
+        "role": "Last of the night"
+      },
+      {
+        "hex": "#E42A6C",
+        "role": "Rani pink tissue"
+      },
+      {
+        "hex": "#F4712A",
+        "role": "Orange tissue"
+      },
+      {
+        "hex": "#2B8FD0",
+        "role": "Blue tissue"
+      },
+      {
+        "hex": "#2AA468",
+        "role": "Parrot green tissue"
+      },
+      {
+        "hex": "#F79A4E",
+        "role": "Apricot horizon"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": {
+      "x": 81.4,
+      "y": 90.9,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      32.3,
+      25.3
+    ],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 4.4,
+    "baselines": 18,
+    "ratioLabel": "A3 portrait · 1 : 1.414",
+    "bleedMm": 3,
+    "trimMm": [
+      297,
+      420
+    ],
+    "guides": [
+      {
+        "type": "poly",
+        "points": [
+          [
+            25.4,
+            2.3
+          ],
+          [
+            70.7,
+            18.2
+          ],
+          [
+            39.8,
+            50.2
+          ],
+          [
+            -6.9,
+            29.8
+          ]
+        ],
+        "label": "kite 1"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            81.1,
+            22.1
+          ],
+          [
+            103.4,
+            41.8
+          ],
+          [
+            70.1,
+            55.7
+          ],
+          [
+            48.9,
+            32.9
+          ]
+        ],
+        "label": "kite 2"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            31.9,
+            48.9
+          ],
+          [
+            50.0,
+            64.4
+          ],
+          [
+            23.8,
+            75.8
+          ],
+          [
+            6.4,
+            57.8
+          ]
+        ],
+        "label": "kite 3"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            58.3,
+            55.7
+          ],
+          [
+            79.5,
+            62.8
+          ],
+          [
+            65.5,
+            77.8
+          ],
+          [
+            43.7,
+            68.6
+          ]
+        ],
+        "label": "kite 4"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            39.7,
+            72.6
+          ],
+          [
+            51.2,
+            81.1
+          ],
+          [
+            36.6,
+            88.5
+          ],
+          [
+            25.4,
+            78.5
+          ]
+        ],
+        "label": "kite 5"
+      },
+      {
+        "type": "circle",
+        "x": 81.4,
+        "y": 90.9,
+        "r": 4.3,
+        "label": "sun"
+      },
+      {
+        "type": "line",
+        "from": [
+          0,
+          92.0
+        ],
+        "to": [
+          100,
+          92.0
+        ],
+        "label": "tallest terraces"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 32.3,
+        "y": 25.3,
+        "label": "First letter"
+      },
+      {
+        "step": 2,
+        "x": 75.9,
+        "y": 38.2,
+        "label": "Second"
+      },
+      {
+        "step": 3,
+        "x": 28,
+        "y": 61.8,
+        "label": "Third"
+      },
+      {
+        "step": 4,
+        "x": 61.8,
+        "y": 66.3,
+        "label": "Fourth"
+      },
+      {
+        "step": 5,
+        "x": 38.2,
+        "y": 80.2,
+        "label": "Fifth"
+      },
+      {
+        "step": 6,
+        "x": 81.4,
+        "y": 91.2,
+        "label": "The flyer in the sun"
+      }
+    ],
+    "rationale": {
+      "en": "The second and third kites are centred on the horizontal golden lines, the fourth and fifth on the vertical ones, so the word steps down the sheet in a steady zigzag. The first kite breaks the grid on purpose: it is the one nearest to us. Its string ends at the smallest thing on the poster, a flyer standing against the sun.",
+      "gu": "બીજો અને ત્રીજો પતંગ આડી ગોલ્ડન લાઇન પર છે, ચોથો અને પાંચમો ઊભી લાઇન પર, એટલે શબ્દ વાંકોચૂંકો નીચે ઊતરતો વંચાય છે. પહેલો પતંગ જાણી જોઈને ગ્રિડ તોડે છે, કારણ કે એ આપણી સૌથી નજીક છે. એની દોરી પોસ્ટરની સૌથી નાની વસ્તુ પર પૂરી થાય છે: સૂરજ સામે ઊભેલો પતંગબાજ."
+    }
+  }
+}

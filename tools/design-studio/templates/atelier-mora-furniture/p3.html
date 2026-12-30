@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Atelier Mora, the drawing</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="sheet.css">
+<style>
+html, body { width: 1240px; height: 1754px; }
+h1 { position: absolute; left: 60px; top: 58px; font-size: 92px; line-height: .95; font-weight: 700; font-stretch: 92%; letter-spacing: -.035em; }
+h1 b { font-weight: inherit; color: #d9563a; }
+table { position: absolute; left: 708px; top: 1254px; width: 472px; border-collapse: collapse; font-family: "Space Mono"; font-size: 18.5px; line-height: 1; }
+td { padding: 11px 0 10px; border-top: 1px solid rgba(237,233,225,.35); white-space: nowrap; }
+tr:last-child td { border-bottom: 1px solid rgba(237,233,225,.35); }
+td:first-child { width: 34px; } td:last-child { text-align: right; }
+.red td { color: #e8745a; }
+.foot { position: absolute; left: 708px; top: 1642px; width: 472px; font-size: 20px; line-height: 1.36; color: #ddd3c3; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<svg class="art" id="art" width="1240" height="1754" viewBox="0 0 1240 1754"></svg>
+<h1>Fourteen pieces,<br>four of them red.</h1>
+<table id="list"></table>
+<p class="foot news">Sizes in millimetres, drawn at one sixth of life size. Dashed red is pin you cannot see.</p>
+<script src="joinery.js"></script><script src="corner.js"></script><script src="sheets.js"></script><script src="stock.js"></script>
+<script>
+const ink = { chalk: "#EDE9E1", red: "#D04B30", wash: "rgba(237,233,225,.05)", end: "rgba(237,233,225,.24)", back: "#63493630" };
+const F = [166, 660]; const S = [708, 660]; const N = [166, 1206];
+const v = views({ ink: { ...ink, back: "#5B4231" }, at: { front: F, side: S, plan: N } }); const k = v.k; const c = ink; const W = MM.wide; const o = [];
+const A = (...a) => o.push(arrow(k, ...a)); const X = (x) => F[0] + x * k; const Y = (t) => F[1] + t * k; const U = (y) => S[0] + y * k;
+const crest = -(MM.open + MM.backH); const foot = Y(MM.legLen);
+A("h", X(0), X(W), Y(crest) - 36, Y(crest), c);
+A("h", X(0), X(MM.leg), foot + 34, foot, c); A("h", X(MM.leg), X(W - MM.leg), foot + 34, foot, c); A("h", X(W - MM.leg), X(W), foot + 34, foot, c);
+A("v", Y(0), foot, X(0) - 36, X(0), c); A("v", Y(-MM.open), Y(0), X(0) - 36, X(0), c); A("v", Y(crest), Y(-MM.open), X(0) - 36, X(0), c); A("v", Y(crest), foot, X(0) - 84, X(0), c);
+A("v", Y(MM.seat), Y(MM.seat + MM.railH), X(W / 2), X(W / 2), c);
+A("h", U(0), U(W), foot + 34, foot, c); A("h", U(IN), U(MM.leg - IN), Y(crest) - 36, Y(crest), c);
+A("v", Y(-MM.open - MM.bite), Y(MM.pinShort), U(MM.leg) + 40, U(MM.leg - IN), { ...c, side: 1 }); A("v", Y(0), Y(MM.pinShort), U(W - MM.leg) - 36, U(W - MM.leg + IN), c);
+A("h", N[0] + MID * k, N[0] + (W - MID) * k, N[1] + W * k + 34, N[1] + W * k, c); A("v", N[1], N[1] + W * k, X(0) - 36, X(0), c);
+document.getElementById("art").innerHTML = v.svg + o.join("");
+const rows = [[4, "legs", `${MM.leg} × ${MM.leg} × ${MM.legLen}`], [2, "side rails", `${MM.rail} × ${MM.railH} × ${W}`], [2, "front, back rails", `${MM.rail} × ${MM.railH} × ${W}`], [1, "seat", `${MM.seatPanel} × ${MM.seatPanel} × ${MM.seat}`], [1, "backrest", `${MM.rail} × ${MM.backH} × ${W}`], [2, "short pins", `Ø${MM.pin} × ${MM.pinShort}`, 1], [2, "long pins", `Ø${MM.pin} × ${MM.pinLong}`, 1]];
+document.getElementById("list").innerHTML = rows.map(([n, name, size, red]) => `<tr${red ? ' class="red"' : ""}><td>${n}</td><td>${name}</td><td>${size}</td></tr>`).join("");
+document.body.append(stock(1240, 1754, { folds: [{ x: 20 }], seed: 23, crack: 0 }));
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

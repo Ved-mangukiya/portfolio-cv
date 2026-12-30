@@ -1,0 +1,30 @@
+[
+  {
+    "name": "rain",
+    "provider": "Wikimedia Commons",
+    "title": "Raindrops (232823269).jpg",
+    "author": "Till Krech from Berlin, Germany",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Raindrops_(232823269).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Raindrops_%28232823269%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "3456x2304",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/y2k-minidisc-sleeve/rain.jpg",
+    "sha256": "f4950a7fa9f961490eb6dfc2930adac2ce439ea94bfe72c147e9fadb6ffd3b82"
+  },
+  {
+    "name": "sky",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Clouds in the stratosphere (Unsplash).jpg",
+    "author": "Kaushik Panchal kaushikpanchal",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Clouds_in_the_stratosphere_(Unsplash).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Clouds_in_the_stratosphere_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "3667x2455",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/y2k-minidisc-sleeve/sky.jpg",
+    "sha256": "d8141fce76a262c822641bd45a1a263c19ad61b571a7945c79204d9ab60fda44"
+  }
+]

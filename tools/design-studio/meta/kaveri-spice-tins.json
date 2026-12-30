@@ -1,0 +1,74 @@
+{
+  "id": "kaveri-spice-tins",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "packaging",
+  "style": "indian-heritage",
+  "year": 2026,
+  "badge": { "en": "3 Tins + Flat Sheet", "gu": "3 ડબ્બા + ફ્લેટ શીટ" },
+  "title": {
+    "en": "Kaveri Heritage Spices — Tins That Roll a Rangoli",
+    "gu": "Kaveri Heritage Spices — રંગોળી પાડતા ડબ્બા"
+  },
+  "category": { "en": "Packaging · spices", "gu": "પેકેજિંગ · મસાલા" },
+  "summary": {
+    "en": "Three 100 g spice tins whose bandhani dots are holes punched right through the metal. When the masala runs out you fill the tin with rangoli powder and roll it, and the label prints itself on the doorstep.",
+    "gu": "મસાલાના 100 ગ્રામના ત્રણ ડબ્બા, જેમાં બાંધણીનાં ટપકાં ધાતુમાં આરપાર પાડેલાં કાણાં છે. મસાલો પૂરો થાય એટલે અંદર રંગોળીનો રંગ ભરો, ઉંબરે ગબડાવો, અને લેબલની ડિઝાઇન જમીન પર છપાઈ જાય."
+  },
+  "marginNote": { "en": "Empty tin, full doorstep.", "gu": "ખાલી ડબ્બો, ભરેલો ઉંબરો." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Three tins, three prints", "image": "portfolio/posts/kaveri-spice-tins.webp" },
+    { "label": "Flat tinplate sheet", "image": "portfolio/posts/kaveri-spice-tins-p1.webp" }
+  ],
+  "caseStudy": {
+    "brief": "Design a three-tin range for an invented Gujarati spice brand: Kashmiri chilli, green cardamom and ground turmeric, 100 g each, loud enough to shout across a kirana shop.",
+    "objective": "Give the tin a reason to stay in the house after the spice is finished, and make the pattern do a job instead of only decorating.",
+    "audience": "Families who buy masala loose, refill at the corner shop and never throw away a good tin.",
+    "concept": "Every Diwali market sells perforated rollers that print rangoli on the floor. So the label is one. Each white bandhani ring has a hole in the middle; one turn of the tin prints 22.6 cm, which is simply its own circumference. The line round the base is a Gujarati pun: મસાલો પૂરો? રંગોળી પૂરો! The word પૂરો means both \"finished\" and \"fill it in\".",
+    "typography": "Shrikhand for the shouted names, because it comes from hand-painted Gujarati shop signs. Anek Gujarati, 500 to 800, for everything that has to be read small, in both scripts.",
+    "composition": "Three powder bands run out of one vanishing point above the board and stop at the three tins. The rolling chilli tin is centred on the lower-left golden crossing, and the cardamom tin stands on the same golden horizontal.",
+    "techniques": "One list of hole positions draws the rings on the label, the holes in the metal and the powder on the floor, so all three agree. Chilli is a spinning ring of eight pods, turmeric is an Ajrakh star, cardamom is a trellis of six. The wraps are projected on real cylinders and lit by one sun; the loose spice is cut out of photographs, graded, and shaded by the tins' own shadows.",
+    "tools": "HTML and canvas for the label artwork, a small WebGL path tracer for the tins and the floor, rendered in Chrome · photos from Wikimedia Commons (CC BY 4.0, CC BY 2.0 and public domain)",
+    "palette": [
+      { "hex": "#F6AE0C", "role": "Turmeric floor" },
+      { "hex": "#D9101A", "role": "Chilli red" },
+      { "hex": "#0A7D3C", "role": "Cardamom green" },
+      { "hex": "#232C9E", "role": "Indigo" },
+      { "hex": "#FFF6DF", "role": "Resist white" },
+      { "hex": "#150709", "role": "Block black" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 38.2, "y": 61.8, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [38.2, 61.8],
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 5,
+    "baselines": 16,
+    "ratioLabel": "Tin 72 × 120 mm · label 226.2 × 104 mm · board 3 : 2",
+    "bleedMm": 3,
+    "trimMm": [300, 200],
+    "guides": [
+      { "type": "line", "from": [39, 76], "to": [73.3, 0], "label": "chilli print" },
+      { "type": "line", "from": [19.5, 47.6], "to": [63.6, 0], "label": "turmeric print" },
+      { "type": "line", "from": [77.4, 61.8], "to": [81.2, 0], "label": "cardamom print" },
+      { "type": "rect", "x": 3.8, "y": 5.2, "w": 24, "h": 48.6, "label": "turmeric tin" },
+      { "type": "rect", "x": 67.5, "y": 10.9, "w": 29, "h": 60.1, "label": "cardamom tin" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 38.2, "y": 61.8, "label": "Chilli tin, mid-roll" },
+      { "step": 2, "x": 63, "y": 24, "label": "The powder print" },
+      { "step": 3, "x": 80, "y": 46, "label": "Cardamom tin" },
+      { "step": 4, "x": 88, "y": 85, "label": "Loose pods" },
+      { "step": 5, "x": 18, "y": 90, "label": "Chillies" },
+      { "step": 6, "x": 15, "y": 32, "label": "Turmeric tin" }
+    ],
+    "rationale": {
+      "en": "The rolling tin does the explaining, so its centre sits exactly where the golden lines cross at lower left. The cardamom tin's foot stands on the same horizontal, and the three prints pull the eye up to a point just above the board.",
+      "gu": "આખી વાત ગબડતો ડબ્બો સમજાવે છે, એટલે એનું કેન્દ્ર ડાબે નીચે જ્યાં ગોલ્ડન લાઇન મળે ત્યાં જ મૂક્યું છે. એલચીનો ડબ્બો પણ એ જ આડી લાઇન પર ઊભો છે, અને ત્રણેય રંગોળીના પટ્ટા નજરને ઉપર એક જ બિંદુ તરફ ખેંચી જાય છે."
+    }
+  }
+}

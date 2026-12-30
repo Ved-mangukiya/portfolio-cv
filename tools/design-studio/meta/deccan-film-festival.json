@@ -1,0 +1,208 @@
+{
+  "id": "deccan-film-festival",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "nolan-cinema",
+  "year": 2026,
+  "badge": {
+    "en": "A2 Poster + Ticket Stubs",
+    "gu": "A2 પોસ્ટર + ટિકિટ સ્ટબ"
+  },
+  "title": {
+    "en": "Deccan Frames '26 — Independent Film Festival Key Art",
+    "gu": "Deccan Frames '26 — ઇન્ડિપેન્ડન્ટ ફિલ્મ ફેસ્ટિવલનું મુખ્ય પોસ્ટર"
+  },
+  "category": {
+    "en": "Posters · film festival",
+    "gu": "પોસ્ટર · ફિલ્મ ફેસ્ટિવલ"
+  },
+  "summary": {
+    "en": "A festival poster where the city exists only inside a puddle. The photograph is printed upside down, so the reflection stands upright and the title stands in the water with it. The strip on the left is a working timetable, and two torn stubs for the 19:30 show lie on top.",
+    "gu": "એવું ફેસ્ટિવલ પોસ્ટર જેમાં શહેર ફક્ત ખાબોચિયામાં જ છે. ફોટો ઊંધો છાપ્યો છે, એટલે પ્રતિબિંબ સીધું દેખાય અને ટાઇટલ પણ એની સાથે પાણીમાં ઊભું રહે. ડાબી પટ્ટી સાચું ટાઇમટેબલ છે, અને ઉપર 19:30 ના શોની બે ફાડેલી ટિકિટ પડી છે."
+  },
+  "marginNote": {
+    "en": "Turn it over. It's a street.",
+    "gu": "ઊંધું કરો, રસ્તો દેખાશે."
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Key art for an invented four-night festival of independent films at the end of the monsoon: one A2 poster and two ticket stubs.",
+    "objective": "Say film festival without a clapperboard, a reel or a face, and still read from across a wet road.",
+    "audience": "People who will sit through a 94-minute film about umbrellas on a Saturday night, and bring one.",
+    "concept": "A puddle is the cheapest screen in any city. Everything worth looking at is in the water: the towers, the lit rooms, the title. The street around it is only the dark of the hall. The approach is quiet on purpose, because rain has already cleared the road.",
+    "typography": "Bebas Neue for the title, bent by the same ripple function as the photograph. Inter for sentences. IBM Plex Mono for every time and running length, so the minutes line up.",
+    "composition": "Rule of thirds on an A2 sheet. The title fills the upper two thirds, 26 stands on the lower third line between two buildings like a third building, and the dry ground below carries the programme and the stubs.",
+    "techniques": "The daylight photograph is flipped, given a taller sky from its own water texture, and regraded from day to night. Rooms are lit one by one in perspective. The near tower stands in front of the letters and the wet bank covers their tops. The asphalt breaks into a 45 degree halftone and then into flat ink. On the strip, one film hole is five minutes, and every start time is the last start plus running time plus tea.",
+    "tools": "HTML, CSS, SVG and JavaScript, photograph retouched pixel by pixel in Node with sharp · Photo: JasonParis, CC BY 2.0, Wikimedia Commons",
+    "palette": [
+      {
+        "hex": "#0B0D0F",
+        "role": "Night ink"
+      },
+      {
+        "hex": "#3A546A",
+        "role": "Wet slate blue"
+      },
+      {
+        "hex": "#F59A38",
+        "role": "Sodium light"
+      },
+      {
+        "hex": "#E6E1D6",
+        "role": "Ticket stock"
+      },
+      {
+        "hex": "#B8422C",
+        "role": "Ticket red"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": {
+      "x": 59.1,
+      "y": 56.9,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      59.1,
+      56.9
+    ],
+    "columns": 6,
+    "gutterPct": 0,
+    "marginPct": 7.14,
+    "baselines": 30,
+    "ratioLabel": "A2 · 1 : √2",
+    "bleedMm": 3,
+    "trimMm": [
+      420,
+      594
+    ],
+    "foldLinesPct": [
+      50
+    ],
+    "guides": [
+      {
+        "type": "line",
+        "from": [
+          7.1,
+          25.6
+        ],
+        "to": [
+          97.3,
+          25.6
+        ],
+        "label": "baseline 1"
+      },
+      {
+        "type": "line",
+        "from": [
+          7.1,
+          45.8
+        ],
+        "to": [
+          97.3,
+          45.8
+        ],
+        "label": "baseline 2"
+      },
+      {
+        "type": "rect",
+        "x": 0,
+        "y": 0,
+        "w": 4.86,
+        "h": 100,
+        "label": "10 hours, 120 holes"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            4.9,
+            11.4
+          ],
+          [
+            16,
+            11
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            33,
+            9
+          ],
+          [
+            41,
+            6.1
+          ],
+          [
+            43,
+            3.9
+          ],
+          [
+            51,
+            4.2
+          ],
+          [
+            60,
+            4.6
+          ],
+          [
+            74,
+            2.6
+          ],
+          [
+            77,
+            0
+          ]
+        ],
+        "label": "near bank"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 30,
+        "y": 16.5,
+        "label": "Title comes out of the bank"
+      },
+      {
+        "step": 2,
+        "x": 24.6,
+        "y": 55,
+        "label": "Lit rooms"
+      },
+      {
+        "step": 3,
+        "x": 59.1,
+        "y": 56.9,
+        "label": "26 stands between towers"
+      },
+      {
+        "step": 4,
+        "x": 59.1,
+        "y": 69.6,
+        "label": "A drop has just landed"
+      },
+      {
+        "step": 5,
+        "x": 74,
+        "y": 86,
+        "label": "Seats F11 and F12"
+      }
+    ],
+    "rationale": {
+      "en": "The poster splits at the lower third line. Above it is water, with the baseline of 26 sitting on the line. Below it is dry ground for the programme. The left third line runs down the corner of the tall tower and the right one passes through the middle of the 6, so the two buildings frame the number. The three title lines sit 26 pixels apart.",
+      "gu": "પોસ્ટર નીચેની 1/3 લાઇન પર બે ભાગમાં વહેંચાય છે. ઉપર પાણી છે અને 26 ની બેઝલાઇન બરાબર એ લાઇન પર બેસે છે. નીચે કોરી જમીન પર કાર્યક્રમ છે. ડાબી 1/3 લાઇન ઊંચા ટાવરના ખૂણે ઊતરે છે અને જમણી લાઇન 6 ની વચ્ચેથી જાય છે, એટલે બે બિલ્ડિંગ વચ્ચે આંકડો ફ્રેમ થઈ જાય. ટાઇટલની ત્રણ લાઇન વચ્ચે 26 પિક્સેલનું અંતર છે."
+    }
+  }
+}

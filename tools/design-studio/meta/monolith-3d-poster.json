@@ -1,0 +1,100 @@
+{
+  "id": "monolith-3d-poster",
+  "archiveTier": "flagship",
+  "featuredSlot": 8,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "sculptural-3d",
+  "driveId": "1rMTMjjGWVkYcHV4Aqb_NX2-Q7ctVIJjI",
+  "badge": {
+    "en": "3D + Photo",
+    "gu": "3D + ફોટો"
+  },
+  "method": {
+    "en": "3D Extruded Type + 4K Macro",
+    "gu": "3D એક્સ્ટ્રુડેડ ટાઇપ + 4K મેક્રો"
+  },
+  "title": {
+    "en": "Monolith 04 — 3D Extruded Horology Poster",
+    "gu": "Monolith 04 — 3D આંકડાવાળું ઘડિયાળનું પોસ્ટર"
+  },
+  "category": {
+    "en": "3D typography & luxury ad",
+    "gu": "3D ટાઇપોગ્રાફી અને લક્ઝરી એડ"
+  },
+  "summary": {
+    "en": "Experimental depth poster combining a 4K macro mechanical chronograph dial with perspective-extruded 3D brass '04' numerals and fine technical lettering.",
+    "gu": "ઘડિયાળનો 4K મેક્રો ફોટો, અને એની ઉપર પિત્તળ જેવો 3D ‘04’, ઘડિયાળના માપની ઝીણી વિગતો સાથે."
+  },
+  "marginNote": {
+    "en": "Follow the minute hand down.",
+    "gu": "મિનિટ કાંટો બતાવે ત્યાં નીચે જુઓ."
+  },
+  "image": "portfolio/posts/monolith-3d-poster.webp",
+  "thumb": "portfolio/posts/monolith-3d-poster-600.webp",
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Design an experimental luxury timepiece campaign poster demonstrating 3D typographic depth combined with macro product photography.",
+    "objective": "Create physical depth layering where sculptural numerals interact with the bezel silhouette rather than sitting passively in a margin.",
+    "audience": "Luxury retail brands, watch collectors, and creative agencies.",
+    "concept": "Mechanical Precision: pair a heavily graded 4K chronograph macro shot with multi-layered perspective-extruded '04' brass numerals set over the upper bezel rim and anchored by crisp foreground display type.",
+    "typography": "Unbounded (900 extruded numerals, 700 headline) · IBM Plex Mono (500 technical lettering)",
+    "palette": [
+      {
+        "hex": "#090A0D",
+        "role": "Background · Studio Obsidian"
+      },
+      {
+        "hex": "#D4D8DF",
+        "role": "Primary · Brushed Silver"
+      },
+      {
+        "hex": "#C99A49",
+        "role": "Accent · Warm Brass"
+      },
+      {
+        "hex": "#E63928",
+        "role": "Detail · Dial Red"
+      }
+    ],
+    "composition": "Z-axis depth sandwich (background macro photo -> extruded 3D numeral plane -> crisp bottom headline).",
+    "techniques": "13-step directional CSS 3D text extrusion + perspective rotation + high-contrast radial vignette grading.",
+    "tools": "HTML5 · CSS3 · Wikimedia 4K Chronograph Macro · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "radial",
+    "spiralOrigin": { "x": 48, "y": 47.6, "rotation": 270, "flipX": false, "flipY": false },
+    "focalPoint": [48, 47.6],
+    "columns": 1,
+    "gutterPct": 0,
+    "marginPct": 4.5,
+    "baselines": 0,
+    "rings": 5,
+    "spokes": 4,
+    "ratioLabel": "4 : 5 portrait poster · 1200 × 1500 px",
+    "bleedMm": 3,
+    "trimMm": [400, 500],
+    "guides": [
+      { "type": "circle", "x": 48, "y": 47.6, "r": 30.9, "label": "minute track" },
+      { "type": "circle", "x": 63.43, "y": 48.54, "r": 12.8, "label": "small seconds" },
+      { "type": "circle", "x": 48.45, "y": 48.1, "r": 44.75, "label": "bezel" },
+      { "type": "line", "from": [48, 47.4], "to": [9.2, 80.3], "tone": "signal" },
+      { "type": "line", "from": [1.8, 77.1], "to": [12.98, 77.1], "label": "minute hand", "tone": "signal" },
+      { "type": "poly", "points": [[6.5, 22.3], [6.5, 7.44], [52, 4.47], [52, 21.39]], "label": "04, front face" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 29.5, "y": 13.5, "label": "04" },
+      { "step": 2, "x": 48, "y": 47.6, "label": "Hub" },
+      { "step": 3, "x": 34.5, "y": 85, "label": "Headline" },
+      { "step": 4, "x": 87.5, "y": 5.8, "label": "Specs" }
+    ],
+    "rationale": {
+      "en": "Everything turns around the hub of the watch, 48% across and 48% down. The minute track, the bezel and the small seconds dial are true circles, and the third ring of this framework falls inside the minute track. The minute hand points straight at the M of “Mechanical”, so the dial leads down into the headline. The 04 sits over the bezel, and its extrusion falls 45° down and to the right.",
+      "gu": "આખું પોસ્ટર ઘડિયાળના સેન્ટર (48%, 48%)ની આસપાસ ફરે છે. મિનિટ ટ્રેક, બેઝલ અને નાની સેકન્ડ ડાયલ સાચાં વર્તુળ છે, અને ફ્રેમવર્કનું ત્રીજું વર્તુળ મિનિટ ટ્રેકની અંદર જ આવે છે. મિનિટ કાંટો સીધો “Mechanical”ના M તરફ જાય છે, એટલે નજર ડાયલથી હેડલાઇન પર ઊતરે છે. 04 બેઝલની ઉપર બેઠો છે અને તેની 3D જાડાઈ 45° નીચે-જમણે પડે છે."
+    }
+  }
+}

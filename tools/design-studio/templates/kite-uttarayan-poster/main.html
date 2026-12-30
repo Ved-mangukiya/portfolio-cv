@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1980">
+<title>Uttarayan Sky</title>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Anek+Gujarati:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1400px; height: 1980px; overflow: hidden; background: #141a3a; }
+  canvas, svg { display: block; position: absolute; left: 0; top: 0; }
+  .letter { font-family: "Shrikhand"; text-anchor: middle; }
+  .t { font-family: "Anek Gujarati"; }
+</style>
+</head>
+<body>
+<canvas id="art"></canvas>
+<svg id="words" width="1400" height="1980" viewBox="0 0 1400 1980" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+window.__ready = false;
+/* One seeded generator, so every render is the same poster. */
+let seed = 20270114;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const R = (a, b) => a + rnd() * (b - a);
+const pick = (a) => a[Math.floor(rnd() * a.length)];
+const f = (n) => Math.round(n * 100) / 100;
+const scale = (d, s) => d.replace(/-?\d*\.?\d+/g, (n) => f(Number(n) * s));
+const rad = Math.PI / 180;
+
+/* ---------- 1. tissue kites ----------
+   Local space: nose up, 1 unit = half the spine. The sheet is a warm white that the sun lights from
+   behind; each dyed sheet is multiplied over it, so two layers are darker than one, like real tissue. */
+const N = [0, -0.92], RT = [1.1, -0.05], T = [0, 1.0], LT = [-1.1, -0.05];
+const bow = (p, q, b) => {
+  const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+  return `Q ${f(mx + (dy / l) * b)} ${f(my - (dx / l) * b)} ${q[0]} ${q[1]}`;
+};
+const OUT = `M ${N[0]} ${N[1]} ${bow(N, RT, 0.03)} ${bow(RT, T, -0.03)} ${bow(T, LT, -0.03)} ${bow(LT, N, 0.03)} Z`;
+const SPAR = "M -1.09 -0.05 C -0.74 -0.33 -0.36 -0.57 0 -0.57 C 0.36 -0.57 0.74 -0.33 1.09 -0.05";
+const FIN = "M 0 0.86 L 0.17 1.22 L 0.06 1.17 L 0 1.24 L -0.06 1.17 L -0.17 1.22 Z";
+const circle = (x, y, r) => `M ${f(x - r)} ${y} C ${f(x - r)} ${f(y - r * 0.552)} ${f(x - r * 0.552)} ${f(y - r)} ${x} ${f(y - r)} C ${f(x + r * 0.552)} ${f(y - r)} ${f(x + r)} ${f(y - r * 0.552)} ${f(x + r)} ${y} C ${f(x + r)} ${f(y + r * 0.552)} ${f(x + r * 0.552)} ${f(y + r)} ${x} ${f(y + r)} C ${f(x - r * 0.552)} ${f(y + r)} ${f(x - r)} ${f(y + r * 0.552)} ${f(x - r)} ${y} Z`;
+
+const KITES = [
+  { k: "a", g: "ઉ",  x: 452,  y: 500,  s: 505, r: -12, ls: 1.04, lx: 0.03,  ly: 0.43, dye: "#e42a6c",
+    pieces: [["M 1.12 -0.05 L 0.6 -0.5 L 0.6 0.5 Z", "#ffc24a"], ["M -1.12 -0.05 L -0.6 -0.5 L -0.6 0.5 Z", "#ffc24a"], [circle(0, 0.05, 0.6), "#cb1f5c"]] },
+  { k: "b", g: "ત્ત", x: 1062, y: 756,  s: 356, r: 13,  ls: 1.16, lx: 0.02,  ly: 0.34, dye: "#f4712a",
+    pieces: [["M 0 -0.95 L 0.42 -0.6 L 0 -0.24 L -0.42 -0.6 Z", "#ffcb58"], ["M 0 1.02 L 0.3 0.68 L 0 0.42 L -0.3 0.68 Z", "#ffcb58"]] },
+  { k: "c", g: "રા", x: 392,  y: 1224, s: 284, r: 12,  ls: 1.14, lx: 0.02,  ly: 0.32, dye: "#2b8fd0",
+    pieces: [["M -0.7 0.35 L 0.7 0.35 L 0.54 0.5 L -0.54 0.5 Z", "#f7e47c"], ["M -0.4 0.62 L 0.4 0.62 L 0.24 0.77 L -0.24 0.77 Z", "#f7e47c"]] },
+  { k: "d", g: "ય",  x: 865,  y: 1312, s: 234, r: -13, ls: 1.2,  lx: 0.02,  ly: 0.34, dye: "#2aa468",
+    pieces: [[circle(-0.68, -0.09, 0.14), "#f8ebb0"], [circle(0.68, -0.09, 0.14), "#f8ebb0"], [circle(-0.68, -0.09, 0.065), "#dc3d33"], [circle(0.68, -0.09, 0.065), "#dc3d33"]] },
+  { k: "e", g: "ણ",  x: 535,  y: 1588, s: 166, r: 8,   ls: 1.1,  lx: 0.0,   ly: 0.30, dye: "#da4030",
+    pieces: [["M 0 -0.95 L 0.5 -0.5 L -0.5 -0.5 Z", "#ffcb58"]] },
+];
+
+const defs = [], halo = [], base = [], dye = [], relief = [], frame = [];
+KITES.forEach((q, i) => {
+  const s = q.s, m = `translate(${q.x} ${q.y}) rotate(${q.r})`;
+  const shape = scale(OUT, s), fin = scale(FIN, s), px = (n) => f(n * s);
+  const box = `x="${px(-1.3)}" y="${px(-1.1)}" width="${px(2.6)}" height="${px(2.5)}"`;
+  defs.push(`<clipPath id="c-${q.k}"><path d="${shape}"/></clipPath>`);
+  halo.push(`<path transform="${m}" d="${shape}" fill="${q.dye}"/>`);
+  base.push(`<g transform="${m}"><path d="${shape}" fill="url(#light)"/><path d="${fin}" fill="#fff1d4"/></g>`);
+  dye.push(`<g class="mul" transform="${m}">
+      <path d="${fin}" fill="${q.pieces[0][1]}"/>
+      <path d="M 0 ${px(1.02)} L 0 ${px(1.22)} M ${px(0.03)} ${px(1.02)} L ${px(0.1)} ${px(1.19)} M ${px(-0.03)} ${px(1.02)} L ${px(-0.1)} ${px(1.19)}" stroke="#7a4a2a" stroke-width="1.4" opacity=".5"/>
+      <g clip-path="url(#c-${q.k})">
+        <rect ${box} fill="${q.dye}"/>
+        ${q.pieces.map(([d, c]) => `<path d="${scale(d, s)}" fill="${c}"/><path d="${scale(d, s)}" fill="none" stroke="${q.dye}" stroke-width="${px(0.016)}" class="mul" opacity=".55"/>`).join("")}
+        <path d="${shape}" fill="none" stroke="${q.dye}" stroke-width="${px(0.05)}" class="mul" opacity=".7"/>
+        <text class="letter" x="${px(q.lx)}" y="${px(q.ly)}" font-size="${px(q.ls)}" fill="#fffbf0" stroke="#e9d3b6" stroke-width="${px(0.012)}" paint-order="stroke">${q.g}</text>
+      </g></g>`);
+  // fold creases from the packet
+  let folds = "";
+  for (const c of [-0.42, 0.38]) folds += `<path d="M ${px(c)} ${px(-1)} L ${px(c + 0.02)} ${px(1)}"/>`;
+  for (const c of [-0.3, 0.3]) folds += `<path d="M ${px(-1.2)} ${px(c)} L ${px(1.2)} ${px(c + 0.015)}"/>`;
+  relief.push(`<g class="mul" transform="${m}" opacity=".5"><g clip-path="url(#c-${q.k})"><image href="tissue.jpg" x="${px(-1.45)}" y="${px(-1.45)}" width="${px(2.9)}" height="${px(2.9)}" transform="rotate(${[0, 200, 95, 290, 40][i]})"/></g></g>
+    <g transform="${m}" clip-path="url(#c-${q.k})" fill="none"><g stroke="#3a1b20" opacity=".13" stroke-width="1.5">${folds}</g><g stroke="#fff" opacity=".22" stroke-width="1.3" transform="translate(1.6 1.4)">${folds}</g></g>`);
+  relief.push(`<g transform="${m}" clip-path="url(#c-${q.k})">
+      <path class="mul" d="${scale("M 0 -0.95 L -1.15 -0.05 L 0 1.02 Z", s)}" fill="url(#shadeL)"/>
+      <path class="mul" d="${scale("M -1.2 -1 L 1.2 -1 L 1.2 -0.05 L 1.09 -0.05 C 0.74 -0.33 0.36 -0.57 0 -0.57 C -0.36 -0.57 -0.74 -0.33 -1.09 -0.05 L -1.2 -0.05 Z", s)}" fill="#6d3a52" opacity=".13"/>
+      <path class="mul" d="${scale(SPAR, s)}" transform="translate(0 ${px(0.03)})" fill="none" stroke="#5a2238" stroke-width="${px(0.05)}" opacity=".22" filter="url(#blur8)"/>
+      <ellipse class="scr" cx="${px(0.42)}" cy="${px(0.34)}" rx="${px(0.8)}" ry="${px(0.62)}" fill="url(#glow)" transform="rotate(${-q.r})"/></g>`);
+  let nodes = "";
+  for (let v = -0.78; v < 0.95; v += 0.21) nodes += `<path d="M ${px(-0.012)} ${px(v)} h ${px(0.024)}" stroke-width="${f(1.2 + s / 260)}"/>`;
+  frame.push(`<g class="mul" transform="${m}" fill="none" stroke-linecap="round" stroke="#8c6a50">
+      <path d="M 0 ${px(-0.92)} L 0 ${px(1.0)}" stroke-width="${px(0.016)}" opacity=".72"/>
+      <path d="${scale(SPAR, s)}" stroke-width="${px(0.013)}" opacity=".72"/><g stroke="#4d3324" opacity=".55">${nodes}</g>
+      <g fill="${q.dye}" stroke="none" opacity=".55"><path d="${scale("M -0.06 -0.64 L 0.06 -0.64 L 0.06 -0.52 L -0.06 -0.52 Z", s)}"/><path d="${scale("M 0 0.72 L 0.11 0.86 L 0 0.99 L -0.11 0.86 Z", s)}"/></g></g>`);
+});
+
+/* ---------- 2. people: strokes on a 1-unit-tall skeleton, feet at 0,0 ---------- */
+const INK = "#16163a";
+function person(x, y, h, pose, o = {}) {
+  const d = o.flip ? -1 : 1, P = (u, v) => `${f(x + u * h * d)} ${f(y + v * h)}`;
+  const line = (pts, w) => `<path d="M ${pts.map((p) => P(...p)).join(" L ")}" stroke-width="${f(w * h)}"/>`;
+  const POSES = {
+    fly:   { lean: -0.05, legs: [[-0.12, 0], [0.13, 0]], arms: [[[0.14, -0.95], [0.27, -1.13]], [[0.12, -0.66], [0.2, -0.86]]] },
+    pull:  { lean: -0.1, legs: [[-0.17, 0], [0.14, 0]], arms: [[[0.1, -0.98], [0.2, -1.2]], [[-0.18, -0.66], [-0.1, -0.5]]] },
+    reel:  { lean: 0.0, legs: [[-0.08, 0], [0.09, 0]], arms: [[[0.1, -0.6], [0.26, -0.62]], [[0.08, -0.56], [0.26, -0.56]]], reel: [0.31, -0.59] },
+    point: { lean: -0.02, legs: [[-0.08, 0], [0.1, 0]], arms: [[[0.17, -0.94], [0.34, -1.08]], [[-0.17, -0.62], [-0.07, -0.48]]] },
+    cheer: { lean: 0.0, legs: [[-0.16, 0.02], [0.12, -0.02]], arms: [[[0.16, -0.98], [0.14, -1.18]], [[-0.16, -0.98], [-0.17, -1.18]]] },
+    shade: { lean: 0.02, legs: [[-0.07, 0], [0.08, 0]], arms: [[[0.2, -0.86], [0.1, -0.98]], [[-0.13, -0.6], [-0.06, -0.46]]] },
+    pole:  { lean: -0.03, legs: [[-0.13, 0], [0.13, 0]], arms: [[[0.14, -0.72], [0.24, -0.86]], [[0.06, -0.58], [0.2, -0.6]]], pole: true },
+  };
+  const q = POSES[pose], hip = [0, -0.46], sh = [q.lean, -0.8];
+  let out = `<g stroke="${INK}" fill="${INK}" stroke-linecap="round" stroke-linejoin="round">`;
+  if (o.skirt) out += `<path stroke="none" d="M ${P(sh[0] - 0.09, -0.8)} L ${P(sh[0] + 0.09, -0.8)} L ${P(0.15, -0.05)} L ${P(-0.17, -0.05)} Z"/>`;
+  else out += `<g fill="none">${q.legs.map((l) => line([hip, [l[0] * 0.75, -0.24], l], 0.085)).join("")}</g>`;
+  out += `<path stroke-width="${f(0.05 * h)}" d="M ${P(sh[0] - 0.08, -0.79)} L ${P(sh[0] + 0.08, -0.79)} L ${P(0.075, o.kurta ? -0.32 : -0.45)} L ${P(-0.075, o.kurta ? -0.32 : -0.45)} Z"/>`;
+  out += `<circle stroke="none" cx="${f(x + (sh[0] + 0.01) * h * d)}" cy="${f(y - 0.925 * h)}" r="${f(0.075 * h)}"/>`;
+  if (o.hair) out += `<path stroke="none" d="M ${P(sh[0] - 0.08, -0.96)} L ${P(sh[0] + 0.04, -1.0)} L ${P(sh[0] - 0.03, -0.7)} L ${P(sh[0] - 0.12, -0.72)} Z"/>`;
+  out += `<g fill="none">${q.arms.map((m, i) => line([[sh[0] + (i ? -0.06 : 0.06), -0.78], ...m], 0.058)).join("")}`;
+  if (q.pole) out += `<path stroke-width="1.3" d="M ${P(0.12, -0.3)} L ${P(0.62, -2.35)} M ${P(0.54, -2.02)} L ${P(0.72, -2.25)} M ${P(0.57, -2.15)} L ${P(0.45, -2.36)} M ${P(0.6, -2.25)} L ${P(0.76, -2.42)}"/>`;
+  out += "</g></g>";
+  if (q.reel) { const r = q.reel; out += `<path d="M ${P(r[0], r[1] - 0.06)} L ${P(r[0], r[1] + 0.09)}" stroke="#e8447c" stroke-width="${f(0.1 * h)}"/><path d="M ${P(r[0] - 0.07, r[1] - 0.07)} L ${P(r[0] + 0.07, r[1] - 0.07)} M ${P(r[0] - 0.07, r[1] + 0.1)} L ${P(r[0] + 0.07, r[1] + 0.1)}" stroke="${INK}" stroke-width="1.6"/>`; }
+  return out;
+}
+const FLYERS = { // one person per letter: roof height is the feet
+  a: { x: 1139, y: 1822, h: 44, pose: "fly", flip: true, kurta: true },
+  b: { x: 312, y: 1828, h: 40, pose: "fly" },
+  c: { x: 742, y: 1816, h: 41, pose: "pull", flip: true },
+  d: { x: 116, y: 1840, h: 38, pose: "fly" },
+  e: { x: 906, y: 1836, h: 39, pose: "fly", flip: true, skirt: true, hair: true },
+};
+const hand = (p) => { const m = { fly: [0.27, -1.13], pull: [0.2, -1.2] }[p.pose]; return [p.x + m[0] * p.h * (p.flip ? -1 : 1), p.y + m[1] * p.h]; };
+
+/* ---------- 3. strings: bridle -> knot -> long sag -> hand ---------- */
+const at = (q, u, v) => { const a = q.r * rad, x = u * q.s, y = v * q.s; return [q.x + x * Math.cos(a) - y * Math.sin(a), q.y + x * Math.sin(a) + y * Math.cos(a)]; };
+const BEND = { a: [150, 190], b: [-190, 210], c: [-60, 190], d: [-150, 150], e: [-20, 80] };
+let strings = "", bridles = "";
+KITES.forEach((q) => {
+  const top = at(q, 0, -0.58), low = at(q, 0, 0.42), knot = at(q, 0.06, 0.02), e = hand(FLYERS[q.k]), g = BEND[q.k];
+  const mid = [(knot[0] + e[0]) / 2 + g[0], (knot[1] + e[1]) / 2 + g[1]];
+  strings += `<path d="M ${f(knot[0])} ${f(knot[1])} Q ${f(mid[0])} ${f(mid[1])} ${f(e[0])} ${f(e[1])}"/>`;
+  bridles += `<path d="M ${f(top[0])} ${f(top[1])} L ${f(knot[0])} ${f(knot[1])} L ${f(low[0])} ${f(low[1])}"/><circle cx="${f(knot[0])}" cy="${f(knot[1])}" r="2.6" fill="#fff8e6" stroke="none"/>`;
+});
+
+/* ---------- 4. the tail spells it in English, one slip of paper per letter ---------- */
+const TAIL = "M 982 1103 C 1000 1200 1120 1130 1196 1176 C 1262 1216 1290 1300 1258 1392 C 1230 1474 1156 1504 1162 1590 C 1168 1664 1262 1676 1264 1750";
+const tp = document.createElementNS("http://www.w3.org/2000/svg", "path"); tp.setAttribute("d", TAIL);
+const TL = tp.getTotalLength(), WORD = "UTTARAYAN", SLIP = ["#ffcb58", "#ff9dba", "#fff0cd", "#93d3f0", "#ffb27d", "#fff0cd", "#a8dd96", "#ffcb58", "#ff9dba"];
+let slipsBase = "", slips = "";
+[...WORD].forEach((ch, i) => {
+  const l = TL * (0.245 + i * 0.091), p = tp.getPointAtLength(l), n = tp.getPointAtLength(l + 2), ang = Math.atan2(n.y - p.y, n.x - p.x) / rad - 90;
+  const r = f(ang * 0.42 + R(-5, 5)), w = R(38, 42), h = R(27, 30), j = () => f(R(-2.5, 2.5));
+  const d = `M ${f(-w)} ${f(-h + Number(j()))} L ${f(w + Number(j()))} ${f(-h)} L ${f(w - 8)} ${j()} L ${f(w + Number(j()))} ${f(h)} L ${f(-w)} ${f(h + Number(j()))} L ${f(-w + 8)} ${j()} Z`;
+  const m = `translate(${f(p.x)} ${f(p.y)}) rotate(${r})`;
+  slipsBase += `<path transform="${m}" d="${d}" fill="#fffdf4"/>`;
+  slips += `<g transform="${m}"><path class="mul" d="${d}" fill="${SLIP[i]}"/><path class="mul" d="M -6 ${f(-h)} L 6 ${f(-h)} L 4 ${f(h)} L -5 ${f(h)} Z" fill="${SLIP[i]}" opacity=".8"/><text class="letter" y="17" font-size="50" fill="#1b1f52">${ch}</text></g>`;
+});
+
+/* ---------- 5. rooftops ---------- */
+const rect = (x, y, w, h, c = INK) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${c}"/>`;
+const tank = (x, y, w = 26, h = 25) => `<path d="M ${x} ${y} v ${-h + 5} q 0 -4 ${w / 2 - 5} -5 v -3 h 10 v 3 q ${w / 2 - 5} 1 ${w / 2 - 5} 5 v ${h - 5} z" fill="${INK}"/>`;
+const dish = (x, y, fl = 1) => `<g fill="none" stroke="${INK}" stroke-width="2"><path d="M ${x} ${y} v -12"/><path d="M ${x - 9 * fl} ${y - 22} q ${-2 * fl} 15 ${15 * fl} 15" stroke-width="3"/><path d="M ${x - 2 * fl} ${y - 14} l ${8 * fl} -7" stroke-width="1.3"/></g>`;
+const aerial = (x, y, h = 36) => `<path d="M ${x} ${y} v ${-h} M ${x - 11} ${y - h + 3} h 22 M ${x - 8} ${y - h + 9} h 16 M ${x - 5} ${y - h + 15} h 10" stroke="${INK}" stroke-width="1.6" fill="none"/>`;
+const speakers = (x, y) => `${rect(x, y - 22, 15, 22)}${rect(x + 1.5, y - 40, 12, 17)}<circle cx="${x + 7.5}" cy="${y - 11}" r="5" fill="#4a3658"/><circle cx="${x + 7.5}" cy="${y - 32}" r="3.6" fill="#4a3658"/>`;
+const palm = (x, y, h, l) => { let o = `<path d="M ${x} ${y} q ${l * 0.2} ${-h * 0.5} ${l} ${-h}" stroke="${INK}" stroke-width="4" fill="none"/>`; for (let i = 0; i < 9; i++) { const a = -200 + i * 27.5, r = R(24, 32), ex = x + l + Math.cos(a * rad) * r, ey = y - h + Math.sin(a * rad) * r * 0.7 + 6; o += `<path d="M ${x + l} ${y - h} Q ${f(x + l + Math.cos(a * rad) * r * 0.6)} ${f(y - h + Math.sin(a * rad) * r * 0.75 - 6)} ${f(ex)} ${f(ey)}" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`; } return o; };
+const gable = (x, y, w, h) => `<path d="M ${x - 5} ${y} L ${x + w * 0.5} ${y - h} L ${x + w + 5} ${y} v 14 h ${-w - 10} Z" fill="${INK}"/>`;
+const rail = (x, y, w) => { let o = `<path d="M ${x} ${y - 9} h ${w}" stroke="${INK}" stroke-width="2.4"/>`; for (let i = 0; i <= w / 9; i++) o += `<path d="M ${f(x + i * 9)} ${y} v -9" stroke="${INK}" stroke-width="1.5"/>`; return o; };
+const ROOFS = [[-10, 74, 1866], [60, 196, 1840], [190, 252, 1878], [246, 392, 1828], [386, 474, 1870], [468, 566, 1850], [560, 660, 1886], [650, 806, 1816], [800, 858, 1866], [850, 996, 1836], [990, 1062, 1880], [1054, 1222, 1822], [1214, 1304, 1862], [1296, 1412, 1842]];
+const TONE = ["#1b1a42", "#16163a", "#1f1c47", "#16163a", "#1c1b43", "#17173c", "#201d49", "#16163a", "#1d1b45", "#16163a", "#201d49", "#16163a", "#1c1b43", "#17173c"];
+const house = (tone) => ROOFS.map(([x0, x1, y], i) => rect(x0, y, x1 - x0, 1990 - y, tone ? tone[i] : INK)).join("");
+let near = "";
+near += gable(190, 1878, 60, 26) + gable(562, 1886, 94, 30) + gable(992, 1880, 70, 24) + rect(-10, 1836, 34, 40);
+near += rail(60, 1840, 34) + rail(140, 1840, 54) + rail(330, 1828, 60) + rail(652, 1816, 60) + rail(780, 1816, 24) + rail(930, 1836, 64) + rail(1058, 1822, 50) + rail(1172, 1822, 48) + rail(1300, 1842, 110);
+near += rect(470, 1816, 44, 40) + rect(466, 1813, 52, 5) + tank(478, 1813) + rect(356, 1806, 4, 24) + rect(378, 1806, 4, 24) + rect(352, 1804, 34, 4) + tank(356, 1804);
+near += rect(664, 1786, 34, 32) + rect(660, 1783, 42, 5) + tank(1232, 1862, 30, 28) + tank(1266, 1862, 26, 24) + rect(1356, 1808, 44, 36) + rect(1352, 1805, 50, 5);
+near += dish(536, 1850) + dish(830, 1866, -1) + aerial(690, 1783) + aerial(170, 1840, 44) + aerial(970, 1836, 40) + aerial(1386, 1805, 34) + speakers(1312, 1842) + speakers(1064, 1822);
+near += palm(438, 1874, 74, 12) + palm(1022, 1900, 92, -14);
+near += `<path d="M 392 1846 Q 430 1858 468 1844" stroke="${INK}" stroke-width="1.4" fill="none"/>${rect(391, 1838, 2.4, 34)}`;
+let ledges = ""; ROOFS.forEach(([x0, x1, y], i) => { ledges += rect(x0, y + 5, x1 - x0, 1.4, "#2b2958"); if (x1 - x0 > 90) ledges += rect(x0 + 8, y + 74, x1 - x0 - 16, 1.4, "#29274f"); });
+let cloth = [["#e8447c", 402, 1849, 11, 17], ["#ffcb58", 416, 1851, 9, 13], ["#3a94c8", 428, 1852, 13, 16], ["#f4f0e0", 444, 1850, 9, 12]].map(([c, x, y, w, h]) => rect(x, y, w, h, c)).join("");
+let windows = ""; [[84, 1884], [122, 1884], [276, 1872], [338, 1872], [500, 1892], [686, 1862], [726, 1862], [884, 1880], [1090, 1868], [1180, 1868], [1336, 1886]].forEach(([x, y], i) => { windows += rect(x, y, 11, 16, i % 4 === 1 ? "#ffb45e" : "#2c2a55") + rect(x + 14, y, 11, 16, i % 5 === 2 ? "#ffb45e" : "#2c2a55"); });
+let crowd = Object.values(FLYERS).map((p) => person(p.x, p.y, p.h, p.pose, p)).join("");
+crowd += person(1112, 1822, 36, "reel", { flip: true, skirt: true, hair: true }) + person(1186, 1822, 37, "point", { flip: true }) + person(1204, 1822, 25, "cheer");
+crowd += person(284, 1828, 34, "reel", { kurta: true }) + person(262, 1828, 22, "point") + person(716, 1816, 35, "reel", { flip: false }) + person(772, 1816, 36, "shade", { flip: true, skirt: true, hair: true }) + person(792, 1816, 24, "cheer");
+crowd += person(88, 1840, 33, "reel", {}) + person(880, 1836, 34, "reel", {}) + person(938, 1836, 23, "point", { flip: true }) + person(1338, 1842, 38, "cheer", {}) + person(1364, 1805, 36, "pole", { flip: true }) + person(549, 1850, 36, "pole", {}) + person(222, 1853, 0.1, "point");
+
+const far = `<g fill="#c07a55" opacity=".55"><path d="M 0 1990 V 1812 h 40 v -26 h 46 v 40 h 60 v -52 h 38 v 60 h 70 v -34 h 52 v 26 h 80 v -58 h 30 v -10 h 22 v 74 h 84 v -30 h 60 v 24 h 66 v -48 h 44 v 40 h 76 v -22 h 40 v 30 h 100 v -44 h 34 v 44 h 60 v -28 h 40 v 44 h 206 v -40 h 42 v -26 h 40 v 34 h 100 V 1990 Z"/></g>`;
+const temple = `<g fill="#7b4a55" opacity=".85"><path d="M 578 1890 v -46 h 10 q 4 -44 22 -66 q 18 22 22 66 h 10 v 46 z"/><path d="M 610 1780 v -24" stroke="#7b4a55" stroke-width="2"/><path d="M 610 1757 l 17 5 l -17 6 z" fill="#d8402f"/><path d="M 1246 1880 v -22 q -2 -26 22 -34 q 24 8 22 34 v 22 z"/><path d="M 1268 1826 v -12" stroke="#7b4a55" stroke-width="2"/><rect x="1300" y="1772" width="11" height="90"/><path d="M 1297 1772 q 8.5 -18 17 0 z"/></g>`;
+
+/* ---------- 6. the rest of the sky ---------- */
+const COL = ["#e8447c", "#ffcb58", "#2b8fd0", "#2aa468", "#da4030", "#f4712a", "#fff0cd", "#7a4fa8"];
+const tiny = (x, y, s, r, c, c2) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(r)})"><path d="${scale(OUT, s)}" fill="${c}"/><path d="${scale("M 0 -0.92 L 1.1 -0.05 L 0 1 Z", s)}" fill="${c2}"/>${s > 9 ? `<path d="${scale("M 0 1 L 0.2 1.5 L -0.2 1.5 Z", s)}" fill="${c2}"/>` : ""}</g>`;
+let flock = "";
+for (let i = 0; i < 84; i++) { const y = 1080 + 690 * Math.pow(rnd(), 0.62), s = R(3, 6) + (1 - (y - 1080) / 700) * R(2, 9); const x = R(14, 1386), busy = [[50, 1420, 270, 1660], [780, 1690, 990, 1775], [1090, 1130, 1330, 1790]].some(([a, b, c, d]) => x > a && x < c && y > b && y < d), art = tiny(x, y, s, R(-28, 28), pick(COL), pick(COL)); if (!busy) flock += art; }
+for (let i = 0; i < 9; i++) flock += tiny(R(930, 1380), R(350, 560), R(5, 9), R(-28, 28), pick(COL), pick(COL));
+let clouds = "", stars = "";
+[[180, 1420, 190, 5, "#ffc9a8"], [330, 1452, 260, 4, "#ffd2ae"], [1180, 1500, 240, 5, "#ffd9ae"], [980, 1532, 170, 4, "#ffdcb0"], [90, 1660, 210, 5, "#ffd08e"], [760, 1650, 260, 5, "#ffe0a8"], [1330, 1150, 150, 4, "#e9b9b4"], [60, 1010, 130, 4, "#93a0bd"]].forEach(([x, y, w, h, c]) => { clouds += `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}" opacity=".5"/><ellipse cx="${x + w * 0.3}" cy="${y - 9}" rx="${w * 0.5}" ry="${h * 0.6}" fill="${c}" opacity=".45"/>`; });
+for (let i = 0; i < 26; i++) stars += `<circle cx="${f(R(0, 1400))}" cy="${f(320 * Math.pow(rnd(), 1.5))}" r="${f(R(0.7, 1.5))}" opacity="${f(R(0.25, 0.7))}"/>`;
+const bird = (x, y, s, k) => `<path d="M ${x - s} ${y - s * 0.35 * k} q ${s * 0.55} ${-s * 0.3} ${s} ${s * 0.35 * k} q ${s * 0.45} ${-s * 0.65 * k} ${s} ${-s * 0.35 * k}" fill="none" stroke="#2b2a55" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const birds = [[92, 1492, 13, 1], [128, 1470, 14, 0.6], [166, 1452, 13, 1.1], [150, 1498, 11, 0.8], [204, 1440, 12, 0.7], [120, 1522, 10, 1], [196, 1474, 10, 1]].map((b) => bird(...b)).join("");
+const loose = `<g transform="translate(1262 398) rotate(38)"><path d="${scale(OUT, 34)}" fill="#ffcb58"/><path d="${scale("M 0 -0.92 L 1.1 -0.05 L 0 1 Z", 34)}" fill="#e8447c"/><path d="M 0 -31 V 34 ${scale(SPAR, 34)}" stroke="#7a4a2a" stroke-width="1.6" fill="none"/></g><path d="M 1262 402 q 26 34 8 66 q -18 34 12 60 q 22 22 6 48" fill="none" stroke="#fff3d6" stroke-width="1.4"/>`;
+
+const S = [];
+S.push(`<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#101637"/><stop offset=".2" stop-color="#1c2b5e"/><stop offset=".4" stop-color="#3d5588"/>
+    <stop offset=".57" stop-color="#8590ad"/><stop offset=".71" stop-color="#d3aa9f"/><stop offset=".83" stop-color="#f3b27a"/><stop offset=".93" stop-color="#f79a4e"/><stop offset="1" stop-color="#ee7f37"/>
+  </linearGradient>
+  <radialGradient id="sun" gradientUnits="userSpaceOnUse" cx="1140" cy="1800" r="760"><stop offset="0" stop-color="#fff0bd" stop-opacity=".95"/><stop offset=".16" stop-color="#ffd48a" stop-opacity=".62"/><stop offset=".5" stop-color="#ffb068" stop-opacity=".2"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="light" cx=".6" cy=".78" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff6e6"/><stop offset="1" stop-color="#e9d8c8"/></radialGradient>
+  <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a6" stop-opacity="0"/><stop offset=".6" stop-color="#ffd9a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="shadeL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#7a4258" stop-opacity=".19"/><stop offset=".45" stop-color="#7a4258" stop-opacity=".05"/><stop offset="1" stop-color="#7a4258" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".42"/><stop offset=".5" stop-color="#ffb76a" stop-opacity=".18"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="1080" x2="0" y2="1780"><stop offset="0" stop-color="#fff3d6"/><stop offset=".45" stop-color="#c98d92"/><stop offset="1" stop-color="#6d1f45"/></linearGradient>
+  <filter id="blur8" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="blur4" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="9 3"/></filter>
+  <clipPath id="kites">${KITES.map((q) => `<path transform="translate(${q.x} ${q.y}) rotate(${q.r})" d="${scale(OUT, q.s)}"/>`).join("")}</clipPath>
+  <filter id="blur30" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>
+  ${defs.join("")}
+</defs>
+<rect width="1400" height="1980" fill="url(#sky)"/><rect width="1400" height="1980" fill="url(#sun)"/>
+<circle cx="1140" cy="1800" r="60" fill="#fff6d2"/>`);
+S.push(`<g fill="#e8ecff">${stars}</g><g filter="url(#blur4)">${clouds}</g>`, far, `<rect y="1690" width="1400" height="190" fill="url(#mist)"/>`, temple, flock);
+S.push(`<g class="scr" opacity=".26" filter="url(#blur30)">${halo.join("")}</g>`);
+S.push(`<g fill="none" stroke="url(#line)" stroke-width="1.9">${strings}</g>`);
+S.push(`<g style="isolation:isolate">${base.join("")}${slipsBase}${dye.join("")}${relief.join("")}${frame.join("")}<g clip-path="url(#kites)"><g class="mul" fill="none" stroke="#6b3a52" stroke-width="2.4" opacity=".36">${strings}</g></g></g>`);
+S.push(`<path d="${TAIL}" fill="none" stroke="#fff3d6" stroke-width="2.2"/>`);
+S.push(`<g style="isolation:isolate">${slipsBase}${slips}</g>`);
+S.push(`<g fill="none" stroke="#fff8e6" stroke-width="1.6" opacity=".92">${bridles}</g>`);
+S.push(loose, birds);
+S.push(`<g transform="translate(0 -1.6)">${(near + house()).replaceAll(INK, "#ffae45")}</g>`);
+S.push(near, house(TONE), ledges, windows, cloth, crowd);
+
+/* ---------- 7. words ---------- */
+let words = "";
+words += `<g class="t" fill="#fff1d6" text-anchor="end" data-overlap>
+  <text x="1338" y="128" font-size="62" font-weight="700" style="font-stretch:112%">૧૪ જાન્યુઆરી</text>
+  <text x="1338" y="184" font-size="33" font-weight="500">સુરતની અગાસીએ અગાસીએ</text>
+  <text x="1338" y="221" font-size="21.5" font-weight="500" opacity=".86">14 January, on every terrace in Surat</text></g>`;
+words += `<g class="t" fill="#2b2a55" data-overlap><text x="78" y="1570" font-size="28" font-weight="700">પંખીઓને</text><text x="78" y="1603" font-size="28" font-weight="700">રસ્તો આપજો</text><text x="78" y="1632" font-size="17.5" font-weight="500">Give way to the birds</text></g>`;
+words += `<text class="letter" x="884" y="1752" font-size="28" fill="#8a1a3c" transform="rotate(-8 884 1752)">કાઇપો છે!</text>`;
+words += `<g class="t" fill="#ffe3b8"><text x="60" y="1950" font-size="25" font-weight="600">૧૫મીએ વાસી ઉત્તરાયણ: ઊંધિયું વાસી, પવન તાજો.</text><text x="1340" y="1950" text-anchor="end" font-size="18.5" font-weight="500" opacity=".9">15 January, Vasi Uttarayan: yesterday’s undhiyu, today’s wind.</text></g>`;
+
+document.getElementById("words").innerHTML = words;
+
+/* ---------- 8. print it ----------
+   The drawing has some two hundred blended layers. Handed to the page as live SVG, a busy graphics card
+   drops a few of them, so it is painted once, in plain memory, onto one canvas.
+   #v=x,y,w,h,pixels paints only that part of the poster, for the close-up. */
+const [vx, vy, vw, vh, out] = (location.hash.match(/^#v=([\d.,]+)$/)?.[1] ?? "0,0,1400,1980,1800").split(",").map(Number);
+const k = out / vw, art = document.getElementById("art");
+art.width = out; art.height = Math.round(vh * k); art.style.cssText = `left:${vx}px;top:${vy}px;width:${vw}px;height:${vh}px`;
+const base64 = async (url, type) => { const b = new Uint8Array(await (await fetch(url)).arrayBuffer()); let t = ""; for (let n = 0; n < b.length; n += 8192) t += String.fromCharCode(...b.subarray(n, n + 8192)); return `data:${type};base64,${btoa(t)}`; };
+const picture = async (src) => { const im = new Image(); im.src = src; await im.decode(); return im; };
+(async () => {
+  let faces = await (await fetch("https://fonts.googleapis.com/css2?family=Shrikhand&display=swap")).text();
+  for (const url of new Set(faces.match(/https:[^)]+\.woff2/g))) faces = faces.replaceAll(url, await base64(url, "font/woff2"));
+  const sheet = await picture("tissue.jpg"), sc = document.createElement("canvas"); sc.width = sheet.naturalWidth; sc.height = sheet.naturalHeight; sc.getContext("2d", { willReadFrequently: true }).drawImage(sheet, 0, 0);
+  const css = `${faces} .mul{mix-blend-mode:multiply}.scr{mix-blend-mode:screen}.letter{font-family:"Shrikhand";text-anchor:middle}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${art.width}" height="${art.height}" viewBox="${vx} ${vy} ${vw} ${vh}"><style><![CDATA[${css}]]></style>${S.join("").replaceAll("tissue.jpg", sc.toDataURL("image/jpeg", 0.94))}</svg>`;
+  const bad = new DOMParser().parseFromString(svg, "image/svg+xml").querySelector("parsererror"); if (bad) throw new Error(bad.textContent.slice(0, 200));
+  const im = await picture(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })));
+  await new Promise((r) => setTimeout(r, 250)); // the letters' font settles inside the picture
+  const c = art.getContext("2d", { willReadFrequently: true });
+  c.drawImage(im, 0, 0, art.width, art.height);
+
+  const tile = document.createElement("canvas"); tile.width = tile.height = 360; const tc = tile.getContext("2d", { willReadFrequently: true }), px4 = tc.createImageData(360, 360);
+  for (let n = 0; n < px4.data.length; n += 4) { const v = 128 + (rnd() + rnd() + rnd() - 1.5) * 92; px4.data[n] = px4.data[n + 1] = px4.data[n + 2] = v; px4.data[n + 3] = 255; }
+  tc.putImageData(px4, 0, 0);
+  const paper = c.createPattern(tile, "repeat"); paper.setTransform(new DOMMatrix().scale((k * 240) / 360));
+  c.globalCompositeOperation = "soft-light"; c.globalAlpha = 0.3; c.fillStyle = paper; c.fillRect(0, 0, art.width, art.height);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

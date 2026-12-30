@@ -1,0 +1,64 @@
+{
+  "id": "y2k-minidisc-sleeve",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "packaging",
+  "style": "y2k",
+  "year": 2026,
+  "badge": { "en": "Mini Disc + Insert", "gu": "મિની ડિસ્ક + ઇન્સર્ટ" },
+  "title": { "en": "Tomorrow, Sunny — Mini Disc Sleeve", "gu": "Tomorrow, Sunny — મિની ડિસ્ક સ્લીવ" },
+  "category": { "en": "Packaging · music", "gu": "પેકેજિંગ · મ્યુઝિક" },
+  "summary": {
+    "en": "An electronic album about the night before good weather, packed as a mini disc. The frosted case is the cloud, the acid-lime disc is the sun coming up over its edge, and it all lies on a surface still wet from today's rain.",
+    "gu": "સારા હવામાનની આગલી રાત વિશેનું એક ઇલેક્ટ્રોનિક આલ્બમ, મિની ડિસ્કના પેકમાં. ઝાંખું પ્લાસ્ટિકનું કવર એટલે વાદળ, ચમકતી લીલી ડિસ્ક એટલે એની ધાર પરથી ઊગતો સૂરજ, અને નીચેની સપાટી હજી આજના વરસાદથી ભીની છે."
+  },
+  "marginNote": { "en": "Pull the sun out yourself.", "gu": "સૂરજ જાતે બહાર ખેંચો." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Package an invented electronic album, Tomorrow, Sunny by Miss Barometer, as if it had come out in 1999: mini disc, frosted slip case, paper obi and a fold-out insert.",
+    "objective": "Let the packaging act out the title, so that sliding the disc out of its case feels like the sun coming up.",
+    "audience": "People who used to choose music by the look of the case, and people too young to have done it who wish they had.",
+    "concept": "A weather forecast you can hold. The case is frosted like cloud. The disc is printed as a sun with 48 rays, and the thumb notch you grip it by leaves a clear half circle round its middle. The insert is tomorrow's weather on television: rain tonight, cloud at dawn, then sun. The obi says it once more in Japanese: 明日、晴れ。, tomorrow, sunny.",
+    "typography": "The title is drawn for this sleeve as single strokes with round ends, then inflated and given a mirror skin. M PLUS Rounded 1c sets the obi and the disc. DotGothic16, a bitmap face, is used for everything on the television.",
+    "composition": "Everything turns round the hole in the disc. Rings at equal steps from that point give the hub, the tips of the printed rays and the rim. The case leans one way and the insert leans the other, so they cross behind the sun.",
+    "techniques": "The chrome is computed: the letters swell like a drop under tension, and every pixel reflects a painted sky, a horizon, a window and the lime disc. The plastic blurs whatever really lies behind it. The photo on the insert is rebuilt line by line as a television would show it, bright lines fat, dark lines thin, with a little colour drift. The eight track times add up to exactly 40:00.",
+    "tools": "HTML, CSS, SVG and canvas, rendered in Chrome · photos from Wikimedia Commons (CC BY 2.0 and CC0)",
+    "palette": [
+      { "hex": "#C8FF14", "role": "Acid lime, the sun" },
+      { "hex": "#D8F3FF", "role": "Ice" },
+      { "hex": "#7FC4EE", "role": "Wet blue" },
+      { "hex": "#1650B0", "role": "Television blue" },
+      { "hex": "#0A2A66", "role": "Navy ink" }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "spiralOrigin": { "x": 38.2, "y": 31.9, "rotation": 0, "flipX": true, "flipY": true },
+    "focalPoint": [38.2, 31.9],
+    "rings": 6,
+    "spokes": 24,
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 4,
+    "baselines": 11,
+    "ratioLabel": "Case 84 × 77 mm · disc 64 mm · board 16 : 11",
+    "bleedMm": 3,
+    "guides": [
+      { "type": "circle", "x": 38.2, "y": 31.9, "r": 7.04, "label": "thumb notch", "tone": "signal" },
+      { "type": "line", "from": [15.8, 35.3], "to": [60.7, 28.4], "label": "edge of the case: horizon", "tone": "signal" },
+      { "type": "line", "from": [0, 42.3], "to": [100, 55.6], "label": "insert leans the other way" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 38.2, "y": 31.9, "label": "The sun, half risen" },
+      { "step": 2, "x": 40.5, "y": 60.7, "label": "Sunny, in chrome" },
+      { "step": 3, "x": 42.1, "y": 81.2, "label": "Obi" },
+      { "step": 4, "x": 79.4, "y": 50, "label": "Track list" },
+      { "step": 5, "x": 6, "y": 40, "label": "The forecast" }
+    ],
+    "rationale": {
+      "en": "The sleeve is built outwards from the hole in the disc. Six equal rings from that point set the hub, the tips of the printed rays and the rim, and the top edge of the case runs exactly through the centre, so the sun is always half risen.",
+      "gu": "આખી સ્લીવ ડિસ્કના વચલા કાણાથી શરૂ થઈને બહારની તરફ બની છે. ત્યાંથી સરખા અંતરે દોરેલાં છ વર્તુળ પર વચલો ભાગ, સૂરજનાં કિરણોની અણી અને ડિસ્કની ધાર ગોઠવાય છે. કવરની ઉપરની ધાર બરાબર કેન્દ્રમાંથી પસાર થાય છે, એટલે સૂરજ કાયમ અડધો ઊગેલો દેખાય."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "marketing-poster",
+  "archiveTier": "flagship",
+  "featuredSlot": 10,
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "art-deco",
+  "driveId": "12Fu5BomHwlUIBd8pMmi7dAThBtK9_RhK",
+  "badge": {
+    "en": "Course Ad",
+    "gu": "કોર્સ એડ"
+  },
+  "title": {
+    "en": "Course campaign — Vogue Luxury Nails",
+    "gu": "કોર્સ કેમ્પેન — Vogue Luxury Nails"
+  },
+  "category": {
+    "en": "Instagram ad creative",
+    "gu": "Instagram એડ ક્રિએટિવ"
+  },
+  "summary": {
+    "en": "“From Learner to Earner” promo with tiered course pricing, duration badges and a clear call-or-DM CTA.",
+    "gu": "“From Learner to Earner” પ્રોમો — બંને કોર્સની ફી, દિવસ, અને સીધો કૉલ કે DM કરવાનું આમંત્રણ."
+  },
+  "marginNote": {
+    "en": "Price and days, same spot twice.",
+    "gu": "ફી અને દિવસ, બંને બાજુ સામસામે."
+  },
+  "image": "portfolio/posts/marketing-poster.webp",
+  "thumb": "portfolio/posts/marketing-poster-600.webp",
+  "ratio": "square",
+  "fit": "contain",
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 49.8, "y": 27.3, "rotation": 90, "flipX": true, "flipY": false },
+    "focalPoint": [49.8, 27.3],
+    "columns": 2,
+    "gutterPct": 2.6,
+    "marginPct": 8.5,
+    "baselines": 0,
+    "ratioLabel": "Near-square post · 0.987 : 1",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "rect", "x": 14.2, "y": 20.7, "w": 71.2, "h": 13.3 },
+      { "type": "line", "from": [14.2, 20.7], "to": [85.4, 20.7], "label": "gold plaque" },
+      { "type": "rect", "x": 8.5, "y": 37, "w": 83, "h": 36 },
+      { "type": "line", "from": [50, 70.9], "to": [50, 37.1], "label": "centre axis", "dash": true },
+      { "type": "line", "from": [41.5, 52.7], "to": [65.7, 52.7], "label": "same row", "tone": "signal" },
+      { "type": "line", "from": [45.2, 63.2], "to": [63.4, 63.2], "tone": "signal" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 48.7, "y": 8, "label": "Logo" },
+      { "step": 2, "x": 49.8, "y": 27.3, "label": "Promise" },
+      { "step": 3, "x": 33.6, "y": 52.7, "label": "Basic price" },
+      { "step": 4, "x": 73.6, "y": 52.7, "label": "Full price" },
+      { "step": 5, "x": 50, "y": 77, "label": "Book your seat" },
+      { "step": 6, "x": 49, "y": 91, "label": "Phone and handle" }
+    ],
+    "rationale": {
+      "en": "Three bands. The logo and the promise fill the top third: the gold plaque ends at 34%. Both courses sit in the middle third, down to the day badges at 67%. Booking sits in the bottom third. The ornament on the centre axis splits Basic from Full, and price and days sit on the same rows on both sides.",
+      "gu": "ત્રણ ભાગ છે. ઉપરના ત્રીજા ભાગમાં લોગો અને પ્રોમિસ: ગોલ્ડ ફ્રેમ 34% પર પૂરી થાય છે. વચ્ચેના ભાગમાં બંને કોર્સ, 67% પર દિવસના બેજ સુધી. નીચેના ભાગમાં બુકિંગ. વચ્ચેનું ઓર્નામેન્ટ Basic અને Fullને અલગ કરે છે, અને ફી તથા દિવસ બંને બાજુ એક જ લાઇનમાં છે."
+    }
+  }
+}

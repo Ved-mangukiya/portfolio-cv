@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x2100">
+<title>Midnight Regression no. 1, cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,-100..100,0..100;1,300..800,-100..100,0..100&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#131015;overflow:hidden}.say{font-variation-settings:"BNCE" 8,"INFM" 30}</style>
+</head>
+<body>
+<script src="comic.js"></script>
+<script src="cast.js"></script>
+<script>
+inked(() => {
+const W = 1400, H = 2100;
+
+/* The office. Camera stands behind the tester at eye level, so every ceiling line runs to the torch. */
+const cam = camera({ eye: [0, 1.5, 0], look: [0, 1.5, 10], f: 1000, c: [640, 1590] });
+const CEIL = 4;
+
+/* The beam: apex at the lens, left edge 18 degrees off vertical, right edge 30 degrees above level. */
+const FIG = [318, 2042], FS = 1.08;
+const T = [FIG[0] + 184 * FS, FIG[1] - 415 * FS];
+const ray = (deg, r) => [T[0] + cos(deg * PI / 180) * r, T[1] + sin(deg * PI / 180) * r];
+const beam = DZ([[T[0] - 14, T[1] - 8], ray(-72, 1720), [W + 60, -60], ray(-30, 1100), [T[0] + 10, T[1] + 14]]);
+
+/* Ceiling grid and light panels, the same lines in the dark and in the light. */
+const ceiling = (col, w) => {
+  let s = '';
+  for (let x = -9; x <= 9; x += 1) { const a = cam([x * .75, CEIL, .9]), b = cam([x * .75, CEIL, 14]); s += P(DZ([[a[0] - w, a[1]], [a[0] + w, a[1]], [b[0] + .8, b[1]], [b[0] - .8, b[1]]]), col); }
+  for (let z = 1; z < 15; z += .75) { const a = cam([-8, CEIL, z]), b = cam([8, CEIL, z]); s += S(D([a, b]), col, Math.max(1.2, w * 1.9 / z)); }
+  return s;
+};
+const panel = (x, z, col) => {
+  const q = (m) => quad3(cam, [[x + m, CEIL, z + m], [x + .75 - m, CEIL, z + m], [x + .75 - m, CEIL, z + 1.5 - m], [x + m, CEIL, z + 1.5 - m]]);
+  return P(q(0), INK) + P(q(.05), col) + S(D([cam([x + .375, CEIL, z + .06]), cam([x + .375, CEIL, z + 1.44])]), INK, 4);
+};
+/* A desk with a dead monitor on it: black, with the top edge caught by the light. */
+const desk = (x, z) => {
+  const o = { any: INK };
+  let s = drawBox(cam, [x, 0, z], [x + .06, .74, z + .75], o, 2.5, COB) + drawBox(cam, [x + 1.44, 0, z], [x + 1.5, .74, z + .75], o, 2.5, COB);
+  s += drawBox(cam, [x + .06, .3, z + .7], [x + 1.44, 1.05, z + .75], o, 2.5, COB);
+  s += drawBox(cam, [x, .7, z], [x + 1.5, .75, z + .75], o, 2.5, COB);
+  s += drawBox(cam, [x + .69, .75, z + .4], [x + .81, .9, z + .44], o, 2, COB) + drawBox(cam, [x + .42, .88, z + .38], [x + 1.08, 1.27, z + .42], o, 2.5, COB);
+  const a = cam([x + .45, 1.24, z + .38]), b = cam([x + .62, 1.24, z + .38]), c = cam([x + .52, .92, z + .38]), d = cam([x + .45, .92, z + .38]);
+  s += P(DZ([a, b, c, d]), COB);
+  return s + S(D([cam([x, .75, z]), cam([x + 1.5, .75, z])]), COBL, 3.4) + S(D([cam([x + .42, 1.27, z + .38]), cam([x + 1.08, 1.27, z + .38])]), COBL, 2.6);
+};
+
+let art = '';
+/* 1. the dark */
+art += P(`M-40 -40H${W + 40}V${H + 40}H-40Z`, COB);
+art += ceiling(INK, 5);
+art += panel(-1.5, 2.5, '#2b5ad0') + panel(-3, 4.75, '#2b5ad0');
+let tiles = '';
+for (let x = -14; x <= 14; x += 1) tiles += S(D([cam([x * .6, 0, 1.4]), cam([x * .6, 0, 16])]), INK, 3);
+for (let z = 1.4; z < 16; z *= 1.17) tiles += S(D([cam([-9, 0, z]), cam([9, 0, z])]), INK, Math.max(1.2, 5 / z));
+art += tiles;
+for (let z = 12; z > 3.4; z -= 2.1) art += desk(-4.9, z) + desk(2, z) + desk(3.7, z);
+/* night pools in from the edges, and keeps clear of the tester */
+const clear = (x, y) => clamp(Math.hypot((x - 330) / 1.05, y - 1830) / 300 - .55);
+art += P(dots([0, 1500, W, H], (x, y) => clamp((y - 1800) / 330 + Math.max(0, x - 700) / 1500, 0, .95) * clear(x, y), { p: 17 }), INK);
+art += P(dots([0, 500, W, 1500], (x, y) => clamp(1.12 - (x + 60) / 500 - Math.max(0, y - 1000) / 900, 0, .95), { p: 17 }), INK);
+art += P(dots([0, 0, W, 560], (x, y) => clamp(.75 - y / 700 + (700 - x) / 2400, 0, .8), { p: 17 }), INK);
+
+/* 2. what lives in it */
+art += leg([[900, 900], [1030, 640], [1250, 1160], [1318, 1716]], [66, 56, 40, 9], { seed: 21, light: -1, rim: COB });
+art += leg([[900, 980], [1220, 880], [1420, 1330], [1450, 1900]], [66, 56, 40, 9], { seed: 22, light: -1, rim: COB });
+art += leg([[880, 1040], [1010, 1120], [1080, 1470], [1000, 1868]], [66, 56, 40, 9], { seed: 23, light: -1, rim: COB });
+art += leg([[560, 830], [330, 620], [120, 930], [-40, 1300]], [60, 52, 36, 10], { seed: 24, rim: COB });
+art += leg([[540, 930], [220, 740], [84, 1230], [52, 1760]], [72, 60, 42, 9], { seed: 25, rim: COB });
+art += leg([[560, 1030], [286, 1000], [186, 1296], [266, 1492]], [72, 60, 42, 9], { seed: 26, rim: COB });
+const skull = at(...ray(-72, 712), bugHead({ half: true }), 1.06, 18);
+art += skull;
+
+/* 3. what the torch sees */
+let lit = P(`M0 0H${W}V${H}H0Z`, YEL);
+lit += P(dots([T[0], T[1] - 1100, W, T[1]], (x, y) => clamp(1.1 - Math.hypot(x - T[0], y - T[1]) / 560), { p: 15 }), PAPER);
+lit += ceiling(INK, 4.4);
+lit += panel(1.5, 1.75, PAPER) + panel(0, 4, PAPER) + panel(2.25, 4, PAPER) + panel(4.5, 4, PAPER);
+lit += ceilingFan(cam, [1.06, 3.2, 2.42], { turn: PI / 2 + .12, ceil: CEIL, R: .74 });
+art += clip(beam, lit);
+
+/* 4. the tester */
+art += P(blob([[FIG[0] - 70, FIG[1] - 6], [FIG[0] - 220, FIG[1] + 40], [FIG[0] - 330, H + 60], [FIG[0] - 20, H + 60], [FIG[0] + 110, FIG[1] + 4]]), INK);
+art += at(FIG[0], FIG[1], testerBack(), FS);
+
+/* 5. masthead */
+const mid = letters('MIDNIGHT', homography([60, 128], [1338, 72], [1338, 384], [62, 304]));
+const reg = letters('REGRESSION', homography([62, 336], [1336, 412], [1334, 548], [66, 578]));
+let head = `<path d="${sweep(mid, [14, 18])}${sweep(reg, [12, 16])}" fill="${INK}" stroke="${INK}" stroke-width="34" stroke-linejoin="round"/>`;
+head += sfx(reg, { fill: PAPER, ext: [12, 16], stroke: 8 });
+head += sfx(mid, { fill: YEL, ext: [14, 18], stroke: 9, shine: 11, tone: dots([40, 60, 1360, 400], (x, y) => clamp((y - 175) / 250), { p: 14 }) });
+
+/* the skull breaks over the masthead, outside the beam only */
+const shy = (r) => { const p = ray(-72, r); return [p[0] - 16, p[1]]; }; /* stop short, so the edge of the beam is drawn only once */
+head += G(clip(DZ([shy(700), shy(1190), [420, 420], [420, 900]]), skull), 'filter="url(#rough)"');
+
+/* 6. words */
+let words = P(`M0 0H${W}V44H0Z`, INK);
+words += textLines(['LATE BUILD COMICS'], 34, 23, 27, { fill: PAPER, anchor: 'start', weight: 800 }) + textLines(['No. 1'], 700, 23, 27, { fill: YEL, weight: 800 }) + textLines(['Rs. 60'], W - 34, 23, 27, { fill: PAPER, anchor: 'end', weight: 800 });
+words += balloon(['HUH. JUST', '*THE FAN.*'], 760, 1786, 0, 0, [424, 1716], { size: 52, from: 194, bend: -.1, tw: 30 });
+words += caption(['STEPS TO REPRODUCE:', '1. LOOK AWAY.'], 1352, 1922, 0, 0, { size: 45, tilt: -2, anchor: 'end', fill: RED, textFill: PAPER, weight: 800, pad: 24 });
+
+/* 7. a cover that has been read: rolled spine, staples, cracked ink */
+const R = rnd(77);
+let wear = '';
+const crack = (y, n) => { for (let i = 0; i < n; i += 1) { const yy = y + (R() - .5) * 120, L = 14 + R() * R() * 74; wear += flick([[-4, yy], [L * .5, yy + (R() - .5) * 9], [L, yy + (R() - .5) * 16]], 2 + R() * 3.4); } };
+crack(470, 9); crack(1610, 11); crack(1080, 4); crack(1900, 4);
+for (let i = 0; i < 60; i += 1) { const y = R() * H; wear += DZ(ell(1 + R() * 4, y, 1 + R() * 5, 1.5 + R() * 9, 0, 8)); }
+wear += DZ([[-2, -2], [30, -2], [15, 7], [6, 17], [-2, 34]]) + DZ([[W + 2, -2], [W - 24, -2], [W - 9, 6], [W + 2, 28]]) + DZ([[W + 2, H + 2], [W - 44, H + 2], [W - 21, H - 9], [W - 7, H - 24], [W + 2, H - 50]]) + DZ([[-2, H + 2], [20, H + 2], [8, H - 8], [-2, H - 22]]);
+const staple = (y) => `<rect x="-6" y="${y}" width="13" height="74" rx="5" fill="#8f8c86" stroke="${INK}" stroke-width="2.5"/><rect x="1" y="${y + 6}" width="2.6" height="60" fill="#e9e6de"/>`;
+const object = G(P(wear, '#efe4cb'), 'filter="url(#rough)"') + staple(433) + staple(1573) +
+  `<linearGradient id="spine"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><rect width="46" height="${H}" fill="url(#spine)"/>`;
+
+publish(G(art, 'filter="url(#rough)"') + head + words + pressWork(W, H, { fibre: .3 }) + object, W, H);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Solstice Estate, page 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&family=Space+Mono&display=block" rel="stylesheet">
+<link rel="stylesheet" href="zine.css">
+<style>
+  .mast { position: absolute; margin: 0; left: 0; right: 0; top: 0; height: 0; text-align: center; white-space: nowrap; color: #1d3227; font-size: 316px; line-height: 1; letter-spacing: -6px; }
+  .mast span { display: inline-block; transform: translateY(-100%); position: relative; top: 74px; }
+  .slot { width: 104px; }
+  .sun { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--amber); }
+  .strap { --drop: 8px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<main>
+  <canvas id="ground"></canvas>
+  <h1 class="mast" aria-label="Solstice"><span id="a">Solst</span><span class="slot" id="slot"></span><span id="b">ce</span></h1>
+  <canvas id="front" role="img" aria-label="Tea bushes on a ridge in the mist. The tallest of three bare trees stands in for the letter i, with an amber sun as its dot."></canvas>
+  <div class="strap pale" data-alt="250" data-size="31" data-align="center" data-width="1240" data-bleed>Solstice Estate, Darjeeling. The first flush<br>of 2026, read from the top down.</div>
+  <div id="labels"></div>
+</main>
+<script src="air.js"></script>
+<script>
+(async () => {
+  const { W, H, yAt, weightAt, INK, GREEN, noise, cloud, coarse, step, photo, fill, mix, line, paper, setType } = AIR;
+  const PAGE = 0;
+  await document.fonts.load('340 316px Newsreader', 'Solstce');
+  const base = yAt(2050);
+  const mast = document.querySelector(".mast");
+  mast.style.top = `${base}px`;
+  mast.style.fontWeight = weightAt(base);
+  await setType(document.querySelector("main"));
+
+  // the tallest tree on the ridge is the letter i: slide the photo until it stands in the gap
+  const slot = document.getElementById("slot").getBoundingClientRect();
+  const treeX = slot.left + slot.width / 2;
+  const SC = 1.618;
+  const RY = 86; // top edge of the photo on the page
+  const ridge = await photo("ridge", { vx: 655 - treeX / SC, vy: -RY / SC, scale: SC });
+  const bush = await photo("tree", { vx: 420, vy: 822 - 1754 / 1.86, scale: 1.86 });
+  const sun = document.createElement("div");
+  sun.className = "sun";
+  sun.style.left = `${treeX - 29}px`;
+  sun.style.top = `${RY + 103 * SC - 78}px`;
+  document.querySelector("main").insertBefore(sun, document.getElementById("front"));
+
+  const c0 = coarse((x, y) => cloud(PAGE * W + x, y));
+  const c1 = coarse((x, y) => cloud(PAGE * W + x, y * 1.3, 4.2));
+  const lum = (d, o) => (d[o] * 0.32 + d[o + 1] * 0.56 + d[o + 2] * 0.12) / 255;
+
+  // blind emboss: an S and the contour lines around it, pressed without ink
+  const E = { x: 620, y: yAt(950), r: 120 };
+  const N = 300;
+  const em = document.createElement("canvas");
+  em.width = em.height = N;
+  const eg = em.getContext("2d", { willReadFrequently: true });
+  await document.fonts.load("500 120px Newsreader", "S");
+  eg.fillStyle = "#fff";
+  eg.font = '500 128px Newsreader';
+  eg.textAlign = "center";
+  eg.fillText("S", N / 2, N / 2 + 42);
+  const ep = eg.getImageData(0, 0, N, N).data;
+  const inside = [];
+  for (let j = 0; j < N; j += 1) for (let i = 0; i < N; i += 1) if (ep[(j * N + i) * 4 + 3] > 128) inside.push([i, j]);
+  const reliefRaw = new Float32Array(N * N);
+  for (let j = 0; j < N; j += 1)
+    for (let i = 0; i < N; i += 1) {
+      let best = 1e9;
+      for (let k = 0; k < inside.length; k += 3) {
+        const dx = inside[k][0] - i;
+        const dy = inside[k][1] - j;
+        const q = dx * dx + dy * dy;
+        if (q < best) best = q;
+      }
+      const d = Math.sqrt(best);
+      let v = d < 1.6 ? 1 : 0;
+      for (const [at, wide] of [[17, 1.7], [34, 1.7], [53, 1.7], [75, 1.7]]) v = Math.max(v, 1 - step(wide, wide + 1.4, Math.abs(d - at)));
+      reliefRaw[j * N + i] = v;
+    }
+  const relief = (x, y) => {
+    const i = x - E.x + N / 2;
+    const j = y - E.y + N / 2;
+    if (i < 2 || j < 2 || i > N - 3 || j > N - 3) return 0;
+    const a = i | 0;
+    const b = j | 0;
+    const fx = i - a;
+    const fy = j - b;
+    const k = b * N + a;
+    return (reliefRaw[k] * (1 - fx) + reliefRaw[k + 1] * fx) * (1 - fy) + (reliefRaw[k + N] * (1 - fx) + reliefRaw[k + N + 1] * fx) * fy;
+  };
+
+  const wire = (vx) => 291 - (vx - 695) * 0.025;
+  /** luminance of the ridge photo, with the power line taken out */
+  const ridgeLum = (x, y, o) => {
+    const vx = 655 - treeX / SC + x / SC;
+    const vy = (y - RY) / SC;
+    if (vx > 688 && Math.abs(vy - wire(vx)) < 3.2) {
+      const up = o - Math.round(9 * AIR.S) * AIR.w * 4;
+      return lum(ridge, up);
+    }
+    return lum(ridge, o);
+  };
+  const crest = (x) => RY + SC * (437 - 0.2 * (655 - treeX / SC + x / SC - 330)); // rough line of the ridge
+
+  fill("ground", (x, y, o, out) => {
+    const c = c0(x, y);
+    // sky, a little darker towards the top corners
+    const v = 0.9 + 0.09 * (c - 0.5) - 0.12 * step(520, 0, y);
+    let k = Math.min(255, v * 255) | 0;
+    out[0] = GREEN[k * 3];
+    out[1] = GREEN[k * 3 + 1];
+    out[2] = GREEN[k * 3 + 2];
+    if (y > RY + 4) {
+      const l = ridgeLum(x, y, o);
+      const vv = Math.pow(l, 1.12) * 1.16;
+      k = Math.min(255, Math.max(0, vv * 255)) | 0;
+      mix(out, [GREEN[k * 3], GREEN[k * 3 + 1], GREEN[k * 3 + 2]], step(RY + 4, RY + 230, y) * (1 - step(960, 1080, y)));
+    }
+    // valley mist, then the nearer slope
+    const m = step(660, 960, y + (c - 0.5) * 330);
+    mix(out, INK.mist, Math.min(1, m * 1.02));
+    const near = step(1250, 1560, y + (c1(x, y) - 0.5) * 300 + (x - 620) * 0.09);
+    if (near > 0) {
+      const l = lum(bush, o);
+      k = Math.min(255, Math.pow(l, 1.35) * 0.86 * 255) | 0;
+      mix(out, [GREEN[k * 3] * 0.94, GREEN[k * 3 + 1], GREEN[k * 3 + 2] * 0.96], near);
+    }
+    const dx = relief(x + 0.9, y + 0.9) - relief(x - 0.9, y - 0.9);
+    if (dx) {
+      out[0] -= dx * 30;
+      out[1] -= dx * 28;
+      out[2] -= dx * 27;
+    }
+    line(y, out);
+    paper(x, y, out);
+  });
+
+  // in front of the letters: mist first, then the bare trees
+  fill("front", (x, y, o, out) => {
+    out[0] = out[1] = out[2] = 0;
+    out[3] = 0;
+    if (y > 760) return;
+    const c = c0(x, y);
+    const am = Math.min(0.93, step(210, 420, y + (c - 0.5) * 210) * (0.62 + 0.5 * c)) * (1 - step(560, 760, y));
+    out[0] = INK.mist[0];
+    out[1] = INK.mist[1];
+    out[2] = INK.mist[2];
+    const l = y > RY + 4 ? ridgeLum(x, y, o) : 1;
+    const at = step(0.62, 0.34, l) * step(RY + 40, RY + 90, y) * (1 - step(crest(x) - 10, crest(x) + 40, y));
+    out[3] = 1 - (1 - am) * (1 - at);
+    if (at > 0) mix(out, [24, 40, 31], at / out[3]);
+  }, true);
+
+  document.getElementById("labels").innerHTML = [2500, 2000, 1500, 1000, 500].map((m) => `<span class="scale${m < 700 ? " pale" : ""}" style="top:${yAt(m)}px">${m.toLocaleString("en")}${m === 2500 ? " m" : ""}</span>`).join("");
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

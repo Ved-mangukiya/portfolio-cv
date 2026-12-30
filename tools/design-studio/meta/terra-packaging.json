@@ -1,0 +1,104 @@
+{
+  "id": "terra-packaging",
+  "archiveTier": "flagship",
+  "featuredSlot": 7,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "packaging",
+  "style": "fmcg",
+  "driveId": "1BbO07RM7pEy448NHIGWlkUKNmgRQROEx",
+  "badge": {
+    "en": "Front + Back",
+    "gu": "ફ્રન્ટ + બેક"
+  },
+  "method": {
+    "en": "Packaging · Brand System",
+    "gu": "પેકેજિંગ · બ્રાન્ડ સિસ્ટમ"
+  },
+  "title": {
+    "en": "Terra & Roast — Brand Identity & Packaging",
+    "gu": "Terra & Roast — બ્રાન્ડ આઇડેન્ટિટી અને પેકેજિંગ"
+  },
+  "category": {
+    "en": "Brand identity & packaging",
+    "gu": "બ્રાન્ડ આઇડેન્ટિટી અને પેકેજિંગ"
+  },
+  "summary": {
+    "en": "Tactile roastery identity system showing BOTH Front & Back kraft pouches (die-cut macro coffee bean window on front, brew guide & barcode on back), T&R monogram seal, stationery, and HEX tokens.",
+    "gu": "ક્રાફ્ટ કોફી પાઉચ, બંને બાજુથી: આગળ દાણા દેખાય એવી બારી, પાછળ કોફી બનાવવાની રીત અને બારકોડ. સાથે મોનોગ્રામ સીલ, સ્ટેશનરી અને કલર સિસ્ટમ."
+  },
+  "marginNote": {
+    "en": "Let the beans sell the bag.",
+    "gu": "કોફીના દાણા જ બેગ વેચે છે."
+  },
+  "image": "portfolio/posts/terra-packaging.webp",
+  "thumb": "portfolio/posts/terra-packaging-600.webp",
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Develop a complete brand identity and front/back 250g retail pouch packaging system for a specialty single-estate Indian coffee roaster.",
+    "objective": "Convey craft materiality, brewing guidance, and roast transparency on shelf without glossy plastic lamination.",
+    "audience": "Specialty coffee drinkers and boutique cafe buyers.",
+    "concept": "Honest Materiality: pair raw textured kraft board with a front die-cut oval window showing dark roasted beans inside, paired with a structured back-of-pack brew ratio guide, barcode, QR, serif monogram, and dark espresso stationery.",
+    "typography": "Cormorant Garamond (700 / 600 italic brand wordmark) · Space Grotesk (500/700 headers) · IBM Plex Mono (500 estate & brew metadata)",
+    "palette": [
+      {
+        "hex": "#C8A986",
+        "role": "Primary · Raw Kraft"
+      },
+      {
+        "hex": "#231712",
+        "role": "Secondary · Roast Espresso"
+      },
+      {
+        "hex": "#F7F2EA",
+        "role": "Surface · Parchment Cream"
+      },
+      {
+        "hex": "#C84B31",
+        "role": "Accent · Terracotta Stamp"
+      },
+      {
+        "hex": "#1A1918",
+        "role": "Text · Charcoal"
+      }
+    ],
+    "composition": "5 : 3 split presentation board (62.5% / 37.5%) pairing front + back physical pouches on left with identity seal, stationery card, and HEX tokens on right.",
+    "techniques": "Procedural kraft paper grain, crimped heat-seal texture, recessed inset-shadow die-cut photo window.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Coffee Macro Photography · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 16.9, "y": 59.3, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [16.9, 59.3],
+    "columns": 8,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "A-series landscape board · 1.416 : 1, split 5 : 3",
+    "bleedMm": 3,
+    "trimMm": [420, 297],
+    "guides": [
+      { "type": "line", "from": [62.48, 100], "to": [62.48, 0], "label": "panel edge at 62.5%" },
+      { "type": "rect", "x": 3.77, "y": 15.51, "w": 26.19, "h": 68.98, "label": "front pouch" },
+      { "type": "rect", "x": 32.51, "y": 15.51, "w": 26.19, "h": 68.97, "label": "back pouch" },
+      { "type": "poly", "points": [[5.65, 38.21], [5.65, 20.66], [28.05, 20.66], [28.05, 38.21]], "label": "label ends at 38%" },
+      { "type": "poly", "points": [[12.75, 69.38], [10.91, 69.04], [9.19, 68.03], [7.71, 66.42], [6.58, 64.33], [5.87, 61.9], [5.63, 59.29], [5.87, 56.68], [6.58, 54.25], [7.71, 52.16], [9.19, 50.55], [10.91, 49.54], [12.75, 49.2], [21, 49.2], [22.84, 49.54], [24.56, 50.55], [26.04, 52.16], [27.17, 54.25], [27.88, 56.68], [28.13, 59.29], [27.88, 61.9], [27.17, 64.33], [26.04, 66.42], [24.56, 68.03], [22.84, 69.04], [21, 69.38]], "label": "bean window" },
+      { "type": "circle", "x": 69.11, "y": 25.46, "r": 3.62 },
+      { "type": "poly", "points": [[65.48, 65.12], [65.48, 56.26], [96.99, 56.26], [96.99, 65.12]], "label": "stationery card" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 16.9, "y": 59.3, "label": "Bean window" },
+      { "step": 2, "x": 15.6, "y": 27.5, "label": "Front label" },
+      { "step": 3, "x": 45.6, "y": 31, "label": "Brew guide" },
+      { "step": 4, "x": 74.7, "y": 11.8, "label": "Headline" },
+      { "step": 5, "x": 81, "y": 60.7, "label": "Stationery card" }
+    ],
+    "rationale": {
+      "en": "The board splits 5 : 3 between the packs and the identity panel. That puts the panel edge at 62.5%, just outside the golden line at 61.8%. The front label ends on the upper golden line, and the lower one runs through both the bean window and the stationery card, so left and right share a level.",
+      "gu": "બોર્ડ 5 : 3માં વહેંચાયેલું છે: ડાબે બે પાઉચ, જમણે આઇડેન્ટિટી. પેનલની ધાર 62.5% પર છે, ગોલ્ડન લાઇન (61.8%)થી સહેજ બહાર. આગળનું લેબલ ઉપરની ગોલ્ડન લાઇન પર બરાબર પૂરું થાય છે, અને નીચેની લાઇન કોફીના દાણાવાળી વિન્ડો અને સ્ટેશનરી કાર્ડ બંનેમાંથી પસાર થાય છે."
+    }
+  }
+}

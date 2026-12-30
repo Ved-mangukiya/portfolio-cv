@@ -1,0 +1,16 @@
+[
+  {
+    "name": "farm",
+    "provider": "Wikimedia Commons",
+    "title": "Mead, Nebraska solar farm aerial 2026 (cropped).jpg",
+    "author": "AllTheUsernamesAreInUse",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mead,_Nebraska_solar_farm_aerial_2026_(cropped).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Mead%2C_Nebraska_solar_farm_aerial_2026_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "3335x3585",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/helios-solar-report/farm.jpg",
+    "sha256": "b0a045520d2bc2596661b077aba8c493285cc41d808fe5c24311316047f8bc1b"
+  }
+]

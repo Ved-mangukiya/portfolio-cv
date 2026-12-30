@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1980">
+<title>STILL</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Big+Shoulders+Stencil+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #2a2e33; }
+  .sheet { position: relative; width: 1400px; height: 1980px; overflow: hidden; font-family: "Instrument Sans", sans-serif; color: #e4e9ec; }
+  #still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Painted and etched weights: they sit on faces that are parallel to the sheet, so no perspective is needed. */
+  .mark { position: absolute; font-family: "Big Shoulders Stencil Display", sans-serif; font-weight: 700; letter-spacing: .02em; line-height: 1; white-space: nowrap; }
+  .mark.paint { color: #c9d0d4; filter: url(#worn); opacity: .82; }
+  .mark.etch { color: #eef6f6; opacity: .62; }
+
+  .say { position: absolute; left: 73px; bottom: 72px; width: 620px; }
+  h1 { margin: 0 0 34px; font-weight: 600; font-size: 57px; line-height: .98; letter-spacing: -.032em; font-stretch: 92%; }
+  .cols { display: grid; grid-template-columns: 262px 300px; column-gap: 30px; font-size: 18.5px; line-height: 1.36; font-weight: 500; letter-spacing: -.002em; color: #cfd6da; }
+  .cols p { margin: 0; }
+  .cols p + p { margin-top: 12px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="worn" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".11 .16" numOctaves="4" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.35" result="holes"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="g" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feComposite in="rough" in2="holes" operator="in"/>
+  </filter>
+</svg>
+<div class="sheet">
+  <canvas id="still"></canvas>
+
+  <div class="mark paint" style="left:203px;top:367px;font-size:50px">18.4 T</div>
+  <div class="mark etch" style="left:676px;top:1186px;font-size:25px">4.3 T</div>
+  <div class="mark paint" style="left:1159px;top:1343px;font-size:33px;color:#aab2b7">4.7 T</div>
+
+  <div class="say">
+    <h1>Eighteen tonnes,<br>standing on glass.</h1>
+    <div class="cols">
+      <div>
+        <p>Sculpture in concrete, glass and steel</p>
+        <p>16 January – 28 March 2027<br>Wednesday to Sunday, 11–7</p>
+        <p>The Dye House, Gate 4<br>Free entry</p>
+      </div>
+      <div>
+        <p>Size for size, the clear block weighs almost twice as much as the concrete. The lead that makes it heavy is also what pulls the light apart.</p>
+        <p>Nothing here is bolted or glued. If the ball on top moves, please leave quietly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>window.__ready = false;</script>
+<script type="module">
+  import { renderStill, SCENE } from "./scene.js";
+  import { LETTERS, LIGHT, SUN_AREAS, QUALITY } from "./settings.js";
+  // A 2x page is the final print; a 1x page is a draft and gets a small, quick render.
+  const quality = QUALITY[window.devicePixelRatio > 1.5 ? "final" : "draft"];
+  // The software renderer drops its context as soon as the page goes idle, so the whole still is
+  // made in one unbroken task, once the page has loaded.
+  addEventListener("load", () => setTimeout(() => {
+    const { stages, log } = renderStill({
+      canvas: document.getElementById("still"),
+      scene: { ...SCENE, aspect: [1400, 1980] },
+      letters: LETTERS,
+      light: LIGHT,
+      ...quality,
+      extra: { sunAreas: SUN_AREAS, spectralTaps: 12 },
+    });
+    stages.soft();
+    stages.sun();
+    stages.glass();
+    stages.print();
+    window.__ready = true;
+    if (log.errors.length) throw new Error(`shader: ${log.errors[0]}`);
+    if (log.print > 60) throw new Error(`the render took ${Math.round(log.print)}s`);
+  }, 0));
+</script>
+</body>
+</html>

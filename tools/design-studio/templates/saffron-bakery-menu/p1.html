@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Saffron &amp; Crumb: menu, outside</title>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@700;900&family=Vollkorn:wght@500;600;700&family=Kumar+One&display=swap" rel="stylesheet">
+<script>window.__ready = false;</script>
+<script src="paper.js"></script>
+<script src="scene.js"></script>
+<style>
+:root{--burnt:#2a0f04}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1066px;overflow:hidden;background:#1a0f0a}
+body{position:relative}
+#cloth canvas,#under,#over{position:absolute;left:0;top:0;width:1600px;height:1066px}
+.scene{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 50%}
+.panel{position:absolute;top:63px;width:470px;height:940px;overflow:hidden;box-shadow:1px 1.500px 0 #3a1a08,2px 3px 0 #1a0a03}
+.panel>canvas{position:absolute;left:0;top:0;width:470px;height:940px}
+.p0{left:95px;transform-origin:100% 50%;transform:rotateY(-13deg)}
+.p1{left:565px}
+.p2{left:1035px;transform-origin:0 50%;transform:rotateY(13deg)}
+.sheen{position:absolute;inset:0}
+/* seen from outside the wings fall away from the middle: now the left one faces the light */
+.p0>canvas{filter:brightness(1.07)}
+.p2>canvas{filter:brightness(.8)}
+.p0 .sheen{background:linear-gradient(90deg,rgba(255,232,186,.0),rgba(255,232,186,.05) 70%,rgba(255,240,206,.26))}
+.p1 .sheen{background:linear-gradient(90deg,rgba(120,40,0,.14),transparent 13%,transparent 86%,rgba(255,240,206,.2))}
+.p2 .sheen{background:linear-gradient(90deg,rgba(90,26,0,.42),rgba(90,26,0,.10) 20%,transparent)}
+.t{position:absolute;color:var(--burnt);font-family:Grenze,serif;font-weight:900;line-height:.8;letter-spacing:-.012em;white-space:nowrap}
+.d{position:absolute;color:var(--burnt);font-family:Vollkorn,serif;font-weight:600;font-size:21px;line-height:1.3}
+.gu{position:absolute;color:var(--burnt);font-family:"Kumar One",serif;line-height:1.3}
+</style>
+</head>
+<body>
+<div id="cloth"></div>
+<svg id="under" viewBox="0 0 1600 1066"></svg>
+<div class="scene">
+  <div class="panel p0"><div class="sheen"></div>
+    <div class="t" style="left:44px;top:640px;font-size:66px">Why<br>we cut</div>
+    <div class="d" style="left:46px;top:764px;width:376px">In its first ten minutes in the oven a loaf grows faster than its crust, so it has to open somewhere. The cut decides where. Blade at 30 degrees, one move, no second try.</div>
+  </div>
+  <div class="panel p1"><div class="sheen"></div>
+    <div class="d" style="left:222px;top:785px">Out of the oven<br>at 6:30 and 4:00.<br>Nanpura, Surat</div>
+  </div>
+  <div class="panel p2"><div class="sheen"></div>
+    <div class="t" data-overlap style="left:38px;top:60px;font-size:119px">Saffron<br>&amp; Crumb</div>
+    <div class="d" style="left:45px;top:276px">Bread you can tell apart in the dark.</div>
+  </div>
+</div>
+<svg id="over" viewBox="0 0 1600 1066"></svg>
+
+<script>
+const SW = 1410, SH = 940;
+/* the long cut from the inside, seen from behind: mirrored, and three times as wide */
+const gash = slit([74, 236], [470, 228], [860, 640], [1356, 648], 318, { ear: 0.56, power: 0.94, n: 120 });
+
+/** The oven stamp: a ring of type round three cuts, burnt into the card. */
+function stamp(x, y, r) {
+  const ring = (id, rr, s) => `<path id="${id}" d="${s > 0 ? `M${-rr} 0A${rr} ${rr} 0 0 1 ${rr} 0` : `M${-rr} 0A${rr} ${rr} 0 0 0 ${rr} 0`}" fill="none"/>`;
+  const marks = [[-0.245, 0.27], [0, 0.375], [0.245, 0.27]].map(([k, h]) => { const s = slash([r * (k - h * 0.46), r * h], [r * (k + h * 0.46), -r * h], r * 0.105, { ear: 0.5 }); return `M${s.pts.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L")}Z`; }).join("");
+  return `<g transform="translate(${x} ${y}) rotate(-7)" fill="#2a0f04"><defs>${ring("sa", r * 0.735, 1)}${ring("sb", r * 0.87, -1)}</defs>
+    <circle r="${r}" fill="none" stroke="#2a0f04" stroke-width="${r * 0.05}"/><circle r="${r * 0.57}" fill="none" stroke="#2a0f04" stroke-width="${r * 0.028}"/><path d="${marks}"/>
+    <g font-family="Grenze" font-weight="900" font-size="${r * 0.265}" text-anchor="middle" letter-spacing="${r * 0.012}"><text data-overlap><textPath href="#sa" startOffset="50%">Saffron &amp; Crumb</textPath></text><text data-overlap><textPath href="#sb" startOffset="50%">Surat</textPath></text></g></g>`;
+}
+(async () => {
+  await document.fonts.ready;
+  const img = new Image();
+  img.src = "../../photos/saffron-bakery-menu/crust.jpg";
+  await img.decode();
+  /* what is behind the cut: the crust itself, printed dark and hot */
+  const [under, ug] = layer(SW, SH, SS);
+  ug.imageSmoothingQuality = "high";
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  ug.drawImage(img, iw * 0.21, ih * 0.09, iw * 0.78, iw * 0.78 * (SH / SW), 0, 0, under.width, under.height);
+  mapTones(under, [[0, [14, 5, 2]], [0.22, [70, 25, 8]], [0.46, [184, 80, 14]], [0.68, [244, 154, 42]], [0.86, [252, 212, 138]], [1, [255, 242, 214]]], { black: 0.02, white: 0.86, gamma: 1.02 });
+  const sheet = scoredSheet({
+    w: SW, h: SH, cuts: [gash], under, folds: [470, 940], toast: [104, 38, 6], lift: 1.5, bump: 0.17, core: "#ffdf9f", shadow: "16,4,0", hi: 1.05, sheen: [255, 236, 200], crack: [255, 226, 172], heatBy: 0.9,
+    tone: (x, y, n) => { const q = n(x / 120, y / 120) * 0.5 + n(x / 2.4 + 60, y / 9) * 0.5; return [238 + q * 14, 138 + q * 16, 14 + q * 14]; },
+  });
+  document.querySelectorAll(".panel").forEach((p, i) => {
+    const k = document.createElement("canvas");
+    k.width = 470 * SS; k.height = 940 * SS;
+    k.getContext("2d").drawImage(sheet, -i * 470 * SS, 0);
+    p.prepend(k);
+  });
+  document.getElementById("cloth").append(table({ w: 1600, h: 1066, base: [44, 27, 19], weave: 0.5, seed: 8, dust: [[34, 34, 330, 1.2], [1584, 1040, 400, 1.25], [800, 1070, 240, 0.5]] }));
+  document.getElementById("under").innerHTML = DEFS + `<g fill="#050100"><path d="M110 74L565 66L1035 66L1512 76L1530 1010L1062 1052L592 1052L120 1006Z" opacity=".85" filter="url(#soft22)"/><path d="M106 990L565 1004L1035 1004L1508 990L1512 1000L1040 1020L572 1020L108 1000Z" opacity=".9" filter="url(#soft5)"/></g>`;
+  document.getElementById("over").innerHTML = stamp(676, 63 + 826, 82) + threads([[1552, 129, 84, 324, 0.1, 1.6], [1504, 27, 105, 61, -0.06, 1.18], [1566, 79, 119, 145, 0.09, 1.04], [1571, 175, 114, 245, 0.17, 1.07], [1491, 110, 119, 321, 0.12, 0.99], [1526, 102, 96, 31, 0.1, 1.11], [1625, 137, 115, 155, 0.06, 0.93], [1595, 208, 124, 240, -0.13, 1.56], [1494, 293, 90, 5, -0.1, 1.13]]);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

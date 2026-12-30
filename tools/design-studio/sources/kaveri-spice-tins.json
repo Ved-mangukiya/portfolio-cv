@@ -1,0 +1,44 @@
+[
+  {
+    "name": "chilli",
+    "provider": "Wikimedia Commons",
+    "title": "Drying Guntur Chilli.jpg",
+    "author": "Dr. Chinchu C.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Drying_Guntur_Chilli.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Drying_Guntur_Chilli.jpg/3840px-Drying_Guntur_Chilli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2880",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/kaveri-spice-tins/chilli.jpg",
+    "sha256": "feca2cf5b3381795097a0e72d55e2792c17d307c1bb7c1ff487ffae172f9e725"
+  },
+  {
+    "name": "cardamom",
+    "provider": "Wikimedia Commons",
+    "title": "Cardamom small.JPG",
+    "author": "Miansari66",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cardamom_small.JPG",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Cardamom_small.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "2816x2112",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/kaveri-spice-tins/cardamom.jpg",
+    "sha256": "8628fbd4a0aea199f804c905e359c78f370c42ff924f9645afad1e81d7880d6e"
+  },
+  {
+    "name": "haldi",
+    "provider": "Wikimedia Commons",
+    "title": "Turmeric Root and Turmeric Powder.jpg",
+    "author": "formulatehealth",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Turmeric_Root_and_Turmeric_Powder.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Turmeric_Root_and_Turmeric_Powder.jpg/3840px-Turmeric_Root_and_Turmeric_Powder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/kaveri-spice-tins/haldi.jpg",
+    "sha256": "0dd8dd078163b9dbd1b9afb318ad766dcbd0844f19a79fcdab22fa1c6f8a6414"
+  }
+]

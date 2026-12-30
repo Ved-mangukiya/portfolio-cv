@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Monsoon 21°N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #131313; } body { width: 1600px; height: 1000px; overflow: hidden; } canvas { display: block; width: 1600px; height: 1000px; }</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="rain.js"></script>
+<script>
+/* 25A. Sohra. The words fall until they meet the shield. Then the credits, one line of rain for each picture. */
+page(async (g) => {
+  const pic = await load("sohra"), box = [0.1736, 0.2005, 0.8264, 0.775];
+  g.drawImage(silver(pic, box, 1600, 1000, { black: 0.05, white: 0.95, gamma: 1.3, light: 0.98, grain: 0.055,
+    // the sky is held down behind the words, the painted sign is dodged so it can be read
+    burn: (x, y) => mix(mix(0.12, 0.92, ramp(0.14, 0.5, y)) * mix(1, 0.8, ramp(0.72, 1, y)) * mix(mix(0.8, 0.68, ramp(0.44, 0.6, x)), 1, ramp(0.47, 0.55, y)), 1.05,
+      ramp(0.771, 0.779, x) * (1 - ramp(0.888, 0.896, x)) * ramp(0.219, 0.228, y) * (1 - ramp(0.348, 0.357, y))) }), 0, 0, 1600, 1000);
+  // the outline of the shield, traced off the photograph
+  const rim = [[352, 460], [360, 443], [380, 403], [400, 374], [420, 352], [440, 332], [460, 310], [480, 289], [505, 271], [530, 284], [550, 295], [570, 309], [590, 324], [610, 342], [630, 362], [650, 388], [660, 405], [677, 460]];
+  const roof = (x) => { for (let i = 1; i < rim.length; i += 1) if (x <= rim[i][0]) return mix(rim[i - 1][1], rim[i][1], (x - rim[i - 1][0]) / (rim[i][0] - rim[i - 1][0])); return 460; };
+  [["Sohra is four degrees further", 650], ["north than Surat and gets", 598], ["its rain first.", 546], ["One June day in 1995", 490], ["brought more rain here than", 438], ["Surat gets in a normal year.", 386]].forEach(([s, x]) => {
+    const y = Math.min(roof(x - 9), roof(x), roof(x + 9)) - 13; fall(g, s, { x, y, size: 20.5, weight: 600, end: true, speed: 0.05 });
+    for (let k = 0, q = rng(x); k < 7; k += 1) { const a = -0.35 - 2.4 * q(), d = 7 + 13 * q(); g.fillStyle = `rgba(236,233,226,${0.35 + 0.5 * q()})`; g.beginPath(); g.arc(x + Math.cos(a) * d * 1.3, y + 9 + Math.sin(a) * d * 0.75, 0.7 + 1.1 * q(), 0, 7); g.fill(); }
+  });
+  [["Where the rain fell", 1150, 40, 26, 800, "Archivo"],
+   ["Cover. Marine Drive, Mumbai, 28 July 2015. Rajarshi Mitra, CC BY 2.0", 1104, 60], ["9A. Kerala backwaters, 8 August 2014. Pavan Lulla, CC BY 3.0", 1068, 90], ["16A. Yangon, 12 August 2016. Jakub Hałun, CC BY 4.0", 1032, 50], ["18A. Outside Mumbai CST, 10 September 2014. Rajarshi Mitra, CC BY 2.0", 996, 76], ["25A. Sohra, Meghalaya, 6 July 2017. Wann Majaw, CC0", 960, 44], ["Every picture was cropped and printed in black and white.", 924, 64],
+  ].forEach(([s, x, y, size = 15, weight = 500, family = "IBM Plex Mono"]) => fall(g, s, { x, y, size, weight, family, speed: 0.03 }));
+  filmEdge(g, [25]); ring(g, 1557, northing(21.5), 30, 24, 7, { seed: 31 });
+  folio(g, "25A", 25.3, "Sohra, Meghalaya, 6 July 2017", 1514);
+  ring(g, 1331, 275.5, 116, 26, 5, { seed: 14, from: -2.7, turn: 7.1, tilt: -0.02 }); hand(g, "?", 1452, 224, 62, 8, 4);
+  fold(g);
+});
+</script>
+</body>
+</html>

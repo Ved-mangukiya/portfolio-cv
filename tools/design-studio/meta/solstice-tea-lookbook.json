@@ -1,0 +1,93 @@
+{
+  "id": "solstice-tea-lookbook",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "editorial",
+  "style": "editorial-fashion",
+  "year": 2026,
+  "badge": {
+    "en": "4-Page Folded Zine",
+    "gu": "4 પાનાંનું ફોલ્ડ ઝીન"
+  },
+  "title": {
+    "en": "Solstice Estate — Darjeeling Loose-Leaf Editorial Zine",
+    "gu": "Solstice Estate — દાર્જિલિંગની લૂઝ-લીફ ચાનું ઝીન"
+  },
+  "category": {
+    "en": "Editorial · tea",
+    "gu": "એડિટોરિયલ · ચા"
+  },
+  "summary": {
+    "en": "A four-page zine for an invented tea estate, laid out as one tall slice of air. Every page runs from sea level to 2,600 metres, the altitude lines are the baseline grid, the type gets lighter as it climbs, and the amber sun on the cover ends up as the tea in the cup on the back.",
+    "gu": "એક કાલ્પનિક ચાના બગીચાનું ચાર પાનાંનું ઝીન, જેમાં દરેક પાનું દરિયાની સપાટીથી 2,600 મીટર ઊંચે સુધીની હવા છે. ઊંચાઈની લાઇનો જ બેઝલાઇન ગ્રિડ છે, જેમ ઉપર જાઓ તેમ અક્ષર પાતળા થતા જાય છે, અને કવર પરનો કેસરી સૂરજ છેલ્લા પાને કપમાંની ચા બની જાય છે."
+  },
+  "marginNote": {
+    "en": "Read it from the top down.",
+    "gu": "ઉપરથી નીચે ઊતરતાં વાંચો"
+  },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "The folded zine", "image": "portfolio/posts/solstice-tea-lookbook.webp" },
+    { "label": "Cover", "image": "portfolio/posts/solstice-tea-lookbook-p1.webp" },
+    { "label": "1,900 metres", "image": "portfolio/posts/solstice-tea-lookbook-p2.webp" },
+    { "label": "Three minutes", "image": "portfolio/posts/solstice-tea-lookbook-p3.webp" },
+    { "label": "Back page", "image": "portfolio/posts/solstice-tea-lookbook-p4.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A four-page zine that goes out with the first flush of 2026 from Solstice, an invented tea estate in Darjeeling. One long sheet, three folds, no staples.",
+    "objective": "Make altitude something you can see on the page, not a number in the copy.",
+    "audience": "People who buy loose leaf and read the packet, and the shops that sell to them.",
+    "concept": "Mist is the layout. All four pages share one metre scale, sea level at the foot and 2,600 metres at the top, and type goes faint wherever the mist is thick. One amber disc comes down through the pages: the dot of the i on the cover, a picker's umbrella on the slope, the flavour chart, and at the end the tea in the cup.",
+    "typography": "Newsreader, with its weight tied to height: 210 at the top of a page, 750 at the foot. Every line of running text stands on an altitude line. Space Mono marks the metres. The i in the masthead is a real tree, the tallest one on the ridge in the cover photo.",
+    "composition": "The sheet stands folded like a screen, so its top edge makes a ridge line of its own. The first fold is on 38.2% of the picture and the middle one on 61.8%. Pages one and three face you, two and four turn away from the light.",
+    "techniques": "Five photos printed in one wet green. The mist is computed from layered noise and runs on from page to page across the folds. The S on the cover is blind embossed with contour lines round it. The flavour chart is drawn as a hill seen from above, one contour for every half minute in the pot. The main picture comes from a small camera model with cast shadows, two dozen thin sheets of mist and a reflection in wet slate.",
+    "tools": "HTML, CSS, SVG and canvas, rendered in Chrome · five photos taken in the Darjeeling hills, from Wikimedia Commons (CC0, CC BY 2.0, CC BY 4.0)",
+    "palette": [
+      { "hex": "#213026", "role": "Wet green" },
+      { "hex": "#0F1E17", "role": "Deep green, the foot of the page" },
+      { "hex": "#EAEDE5", "role": "Mist" },
+      { "hex": "#B7C0AE", "role": "Sage, far air" },
+      { "hex": "#C9822B", "role": "The one amber" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 25.9, "y": 17.3, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [25.9, 17.3],
+    "columns": 4,
+    "gutterPct": 0,
+    "marginPct": 3.4,
+    "baselines": 0,
+    "ratioLabel": "One sheet, 840 × 297 mm, folded to A4 · picture 3 : 2",
+    "bleedMm": 3,
+    "guides": [
+      {
+        "type": "poly",
+        "points": [[3.52, 8.48], [38.18, 8.14], [61.7, 23.98], [83.98, 24.7], [96.96, 29.61], [96.96, 68.58], [83.98, 71.82], [61.7, 72.29], [38.18, 82.73], [3.52, 82.51]],
+        "tone": "faint"
+      },
+      { "type": "line", "from": [38.18, 82.73], "to": [38.18, 8.14], "tone": "signal" },
+      { "type": "line", "from": [61.7, 72.29], "to": [61.7, 23.98], "tone": "signal" },
+      { "type": "line", "from": [83.98, 71.82], "to": [83.98, 24.7], "tone": "signal" },
+      { "type": "line", "from": [3.52, 39.8], "to": [38.18, 39.7], "tone": "brass" },
+      { "type": "line", "from": [38.18, 39.7], "to": [61.7, 44.42], "tone": "brass" },
+      { "type": "line", "from": [61.7, 44.42], "to": [83.98, 44.63], "tone": "brass" },
+      { "type": "line", "from": [83.98, 44.63], "to": [96.96, 46.1], "tone": "brass" },
+      { "type": "circle", "x": 25.94, "y": 17.28, "r": 0.85 }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 25.9, "y": 17.3, "label": "Amber dot" },
+      { "step": 2, "x": 55.8, "y": 31.4, "label": "1,900 m" },
+      { "step": 3, "x": 73.3, "y": 48.2, "label": "Flavour chart" },
+      { "step": 4, "x": 94.1, "y": 62.8, "label": "The cup" }
+    ],
+    "rationale": {
+      "en": "The folds do the dividing. The first one stands on the left golden section and the middle one on the right, so the cover has the left part to itself and page two is squeezed between the two lines. The altitude lines run round all four pages: follow the 1,500 metre line from one edge to the other. The eye starts at the amber dot on the cover and ends at the amber cup on the last page, lower down and further back.",
+      "gu": "ભાગ પાડવાનું કામ ફોલ્ડ કરે છે. પહેલો ફોલ્ડ ડાબી ગોલ્ડન લાઇન પર ઊભો છે અને વચલો જમણી લાઇન પર, એટલે ડાબો ભાગ આખો કવરનો છે અને બીજું પાનું બે લાઇન વચ્ચે ત્રાંસું ઊભું છે. ઊંચાઈની લાઇનો ચારેય પાનાં પર ફરી વળે છે, 1,500 મીટરની લાઇન એક છેડેથી બીજા છેડા સુધી પકડીને જોજો. નજર કવર પરના કેસરી ટપકાથી શરૂ થાય છે અને છેલ્લા પાનાના કેસરી કપ પર પહોંચે છે, થોડે નીચે અને થોડે દૂર."
+    }
+  }
+}

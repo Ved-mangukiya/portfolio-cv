@@ -1,0 +1,11 @@
+:root { --sun: #ffc60a; --forest: #0f3b2a; --paper: #f2f4f2; --leaf: #3d6e57; }
+html, body { margin: 0; }
+.page { position: relative; width: 1240px; height: 1754px; overflow: hidden; font-family: "Space Grotesk", sans-serif; color: var(--forest); background: var(--paper); }
+.page svg { position: absolute; inset: 0; width: 1240px; height: 1754px; overflow: visible; }
+.t { position: absolute; margin: 0; text-wrap: pretty; }
+h1 { position: absolute; margin: 0; font-weight: 600; font-size: 72px; line-height: 75px; letter-spacing: -.04em; }
+/* the sheet itself: tooth, and the shade where it is bound */
+.sheet { position: absolute; inset: 0; pointer-events: none; }
+.sheet.tooth { mix-blend-mode: soft-light; opacity: .34; background-size: 600px; }
+.sheet.left { background: linear-gradient(90deg, rgba(6,24,16,.34), rgba(6,24,16,.12) 1.6%, rgba(6,24,16,.04) 5%, transparent 10%); mix-blend-mode: multiply; }
+.sheet.right { background: linear-gradient(270deg, rgba(6,24,16,.4), rgba(6,24,16,.14) 1.6%, rgba(6,24,16,.05) 5%, transparent 10%); mix-blend-mode: multiply; }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Atelier Mora, the joint</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="sheet.css">
+<style>
+html, body { width: 1240px; height: 1754px; }
+body { background: #ede9e1; color: #2a180d; }
+h1 { position: absolute; left: 60px; top: 58px; font-size: 92px; line-height: .95; font-weight: 700; font-stretch: 92%; letter-spacing: -.035em; }
+.col { position: absolute; bottom: 62px; width: 262px; font-size: 21.5px; line-height: 1.36; }
+.l { left: 60px; } .r { right: 60px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<svg class="art" id="art" width="1240" height="1754" viewBox="0 0 1240 1754"></svg>
+<h1>Two tenons,<br>one hole, one pin.</h1>
+<p class="col l news">The side rail goes in first. Its tenon is 56 mm tall and has a window cut through it. The front rail’s tenon is 32 mm tall, exactly the height of that window, so it slides through and stops flush with the outside of the leg. After that, neither rail can turn.</p>
+<p class="col r news">The pin goes in last. It drops 112 mm from the top of the leg, through one tenon, then the other, then the first again, and stops in solid wood. We drill all three pieces together, so each pin fits only its own corner. The number under the rail says which.</p>
+<script src="joinery.js"></script><script src="corner.js"></script><script src="sheets.js"></script><script src="stock.js"></script>
+<script>
+document.getElementById("art").innerHTML = glassCorner({ k: 5, ox: 620, oy: 655, ink: { ...INKS.print, edge: "#2A180D", glass: "#8C5C38" }, reach: 175, legLen: 215 }).svg;
+document.body.append(stock(1240, 1754, { folds: [{ x: 1220 }], seed: 17, mottle: 0.7, crack: 0 }));
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

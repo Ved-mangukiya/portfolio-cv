@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1980">
+<title>Cinder Ramen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400..700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #14110f; overflow: hidden; }
+  main { position: relative; width: 1400px; height: 1980px; overflow: hidden; font-family: "Noto Sans", sans-serif; }
+  canvas, svg.ink { position: absolute; inset: 0; width: 1400px; height: 1980px; display: block; }
+  .ink text { font-family: "Noto Sans", sans-serif; }
+  p { position: absolute; margin: 0; font-size: 23px; line-height: 30px; font-weight: 500; color: #ead9c6; }
+  p b { font-weight: 700; color: #ff7a4d; }
+  .menu { left: 62px; top: 1796px; width: 330px; }
+  .where { right: 174px; top: 1796px; width: 300px; text-align: right; color: #e9794f; }
+  .seal { position: absolute; right: 62px; top: 1822px; width: 90px; height: 90px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<main>
+  <canvas id="plate" role="img" aria-label="A black bowl of noodles, egg and charred pumpkin lit from the left. Its steam rises into the word CINDER."></canvas>
+  <svg class="ink" viewBox="0 0 1400 1980">
+    <defs>
+      <path id="rim" d="M 40 1557.4 A 716 451.5 0 0 0 1360 1557.4"/>
+      <linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1250" y2="0">
+        <stop offset="0" stop-color="#f1e2cd"/><stop offset=".45" stop-color="#e6b08a"/><stop offset="1" stop-color="#d9552f"/>
+      </linearGradient>
+    </defs>
+    <text data-overlap font-size="25" font-weight="600" fill="url(#lit)" text-anchor="middle" letter-spacing=".5"><textPath href="#rim" startOffset="50%">For the loom shift, the night bus and exam week. Sit anywhere, slurp loudly.</textPath></text>
+  </svg>
+  <p class="menu">Ramen in smoked broth,<br>charred pumpkin, oyster<br>mushroom and one egg.<br><b>₹360</b></p>
+  <p class="where">9 pm to 4 am,<br>shut on Mondays.<br>Behind the dyeing<br>mills, Pandesara, Surat</p>
+  <svg class="seal" viewBox="0 0 90 90" role="img" aria-label="Cinder's mark: a half-circle bowl under five bars of steam">
+    <defs>
+      <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+      </filter>
+    </defs>
+    <g filter="url(#stamp)">
+      <path fill="#d8412a" fill-rule="evenodd" d="M2 2H88V88H2Z M13 47H77A32 32 0 0 1 13 47Z M13 30H20V42H13Z M27.250 14H34.250V42H27.250Z M41.500 22H48.500V42H41.500Z M55.750 10H62.750V42H55.750Z M70 26H77V42H70Z"/>
+    </g>
+  </svg>
+</main>
+<script src="steam.js"></script>
+</body>
+</html>

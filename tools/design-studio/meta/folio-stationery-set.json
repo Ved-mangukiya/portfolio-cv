@@ -1,0 +1,63 @@
+{
+  "id": "folio-stationery-set",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "branding",
+  "style": "corporate",
+  "year": 2026,
+  "badge": { "en": "Stationery set", "gu": "સ્ટેશનરી સેટ" },
+  "title": { "en": "K. Desai Architects — Complete Stationery System", "gu": "K. Desai Architects — આખો સ્ટેશનરી સેટ" },
+  "category": { "en": "Branding · stationery", "gu": "બ્રાન્ડિંગ · સ્ટેશનરી" },
+  "summary": {
+    "en": "Stationery for an invented architect's office in Rander, Surat. Every sheet carries one part of the same house at 1:20, so the whole set laid out is a floor plan, and a missing card is a missing front door.",
+    "gu": "રાંદેરની એક કાલ્પનિક આર્કિટેક્ટ ઓફિસની સ્ટેશનરી. દરેક કાગળ પર એક જ ઘરનો થોડો થોડો ભાગ 1:20 ના માપે છાપ્યો છે, એટલે બધું ભેગું ગોઠવો તો આખા ઘરનો પ્લાન બને, અને એક કાર્ડ ઓછું હોય તો ઘરનો આગલો દરવાજો જ ન હોય."
+  },
+  "marginNote": { "en": "Lose the card, lose the door.", "gu": "કાર્ડ ગયું તો દરવાજો ગયો." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Letterhead, compliment slip, folder, C5 envelope and business cards for a small practice that designs houses.",
+    "objective": "Show what the office does without a picture of a building, and make the pieces want to stay together.",
+    "audience": "House owners, masons and contractors, and the clerk at the municipal office who files the papers.",
+    "concept": "The stationery is the house. At 1:20 an A4 sheet is exactly a room of 4.20 by 5.94 metres, so the letterhead became the hall, the slip the front room with its veranda, the folder the courtyard, and the envelope the kitchen, with the roof on its back. The walls run on from sheet to sheet. One business card is the front door. It has been pulled out, and the house has a hole in it.",
+    "typography": "Newsreader for the name, Inter for everything that has to be read, Rasa for the room names, which are in Gujarati. IBM Plex Mono appears only on the steel ruler.",
+    "composition": "Three stacks lie side by side, 3 mm apart, so every line can jump the gap and keep its place. White, pale and solid blue stock take turns, which swaps ink and paper from room to room. The ruler lies in line with the front wall. The only thing off the grid is the card with the door.",
+    "techniques": "The plan is drawn once, in millimetres, and every sheet cuts its own part out of it, so no line can miss its partner. The courtyard is cut right through the folder, the monogram on the folder is pressed with no ink, and the light through the barred window falls the same way as the shadows of the paper.",
+    "tools": "HTML, CSS and SVG, rendered in Chrome · no photographs",
+    "palette": [
+      { "hex": "#2662AE", "role": "Folder, card and walls" },
+      { "hex": "#F4F4F2", "role": "White stock" },
+      { "hex": "#C9DAEE", "role": "Pale blue stock" },
+      { "hex": "#C6CCC8", "role": "Stone table" },
+      { "hex": "#9BA5AA", "role": "Steel and shade" }
+    ]
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 39.2, "y": 78.6, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [39.2, 78.6],
+    "columns": 3,
+    "gutterPct": 0.4,
+    "marginPct": 2.9,
+    "baselines": 0,
+    "ratioLabel": "711 × 474 mm of table · 1.5 : 1",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "poly", "points": [[4.58, 8.23], [95.14, 8.23], [95.14, 38.62], [62.8, 38.62], [62.8, 69.65], [56.89, 69.65], [56.89, 79.67], [4.58, 79.67]], "label": "one outer wall, six sheets" },
+      { "type": "rect", "x": 41, "y": 22.58, "w": 14.06, "h": 21.11, "label": "courtyard" },
+      { "type": "rect", "x": 32.84, "y": 72.82, "w": 12.66, "h": 11.61, "label": "" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 48, "y": 33, "label": "Courtyard, cut through" },
+      { "step": 2, "x": 17.5, "y": 34, "label": "The hall" },
+      { "step": 3, "x": 81, "y": 23, "label": "The kitchen" },
+      { "step": 4, "x": 81, "y": 57, "label": "Its roof" },
+      { "step": 5, "x": 39.2, "y": 78.6, "label": "The hole" },
+      { "step": 6, "x": 40.5, "y": 90.5, "label": "The front door" }
+    ],
+    "rationale": {
+      "en": "Three stacks of paper divide the table close to thirds, and the lines fall on real parts of the house. The upper one runs through the middle of the courtyard and the double doors of the hall. The lower one runs along the wall between the hall and the front room. One outer wall ties six sheets together, so a missing sheet shows at once.",
+      "gu": "કાગળની ત્રણ થપ્પી ટેબલને લગભગ ત્રણ સરખા ભાગમાં વહેંચે છે, અને એ લાઇનો ઘરના સાચા ભાગ પર પડે છે. ઉપરની લાઇન ચોકની વચ્ચેથી અને પરસાળનાં બે બારણાંમાંથી જાય છે. નીચેની લાઇન પરસાળ અને બેઠક વચ્ચેની દીવાલ પર છે. ઘરની બહારની દીવાલ એક જ લાઇનમાં છ કાગળ પરથી જાય છે, એટલે એક પણ કાગળ ઓછો હોય તો તરત દેખાય."
+    }
+  }
+}

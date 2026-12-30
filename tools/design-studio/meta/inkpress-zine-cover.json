@@ -1,0 +1,72 @@
+{
+  "id": "inkpress-zine-cover",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "editorial",
+  "style": "risograph",
+  "year": 2026,
+  "badge": { "en": "2 Inks, 2 Ways Up", "gu": "2 શાહી, 2 દિશા" },
+  "title": {
+    "en": "Offset 08 — Independent Risograph Design Zine",
+    "gu": "Offset 08 — ઇન્ડિપેન્ડન્ટ રિસોગ્રાફ ડિઝાઇન ઝીન"
+  },
+  "category": { "en": "Editorial · zine", "gu": "એડિટોરિયલ · ઝીન" },
+  "summary": {
+    "en": "The cover of a two-ink zine about ordinary things. Issue 8 is stairs, so one stairwell is printed twice, teal the right way up and vermilion turned half round. The two spirals cross into a giant 8, and the cover works whichever way you pick it up.",
+    "gu": "રોજિંદી વસ્તુઓ વિશેના બે શાહીવાળા ઝીનનું કવર. આઠમા અંકનો વિષય છે દાદર, એટલે એક જ દાદરનો ફોટો બે વાર છાપ્યો છે: એક વાર સીધો ટીલ રંગમાં, એક વાર અડધો ફેરવીને સિંદૂરી રંગમાં. બંને ગોળ દાદર મળીને મોટો 8 બનાવે છે, અને ઝીન ગમે તે બાજુથી પકડો, કવર સીધું જ લાગે."
+  },
+  "marginNote": { "en": "There is no wrong way up.", "gu": "ઊંધું પકડો તોય સીધું." },
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Cover, teal side up", "image": "portfolio/posts/inkpress-zine-cover.webp" },
+    { "label": "The same cover, turned over", "image": "portfolio/posts/inkpress-zine-cover-p1.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A cover for issue 8 of Offset, an invented zine that gives each issue to one ordinary thing. 36 pages, two inks, warm white stock, an edition of 250.",
+    "objective": "Let the issue number be the picture, and let the two-ink press draw it, instead of printing a finished image in two colours.",
+    "audience": "People who buy zines at fairs, keep them, and turn them over to see how they were printed.",
+    "concept": "Stairs go up and down, so the zine does too. Eighteen pages read one way, then you turn it over and read eighteen more from the other end. The cover is the same half turn: one stairwell on two plates, and where the drums cross they make a third, nearly black colour that ties the 8 together.",
+    "typography": "Bricolage Grotesque at 800, about 400 px high, for OFFSET, set up one edge in teal and down the other in vermilion. IBM Plex Mono for the contents, because its even strokes survive uneven ink.",
+    "composition": "Everything has a twin on the far side of the centre point. The two words stand like posts and hold the 8 between them, and each free corner carries the contents for the reader who is holding the zine that way up.",
+    "techniques": "Each tread of the photograph is burned in by hand, then the tone becomes a real dot screen: teal at 15 degrees, vermilion at 75, 8 px apart. The plates are multiplied, the second lands 1.5 px late, about 0.2 mm on paper, and each drum runs dry in streaks at its far end. The box for the edition number is printed in teal and the 008 is stamped into it in the other ink.",
+    "tools": "HTML and canvas, with a small halftone press written for this cover, rendered in Chrome · photo by Fabian Fauth, Wikimedia Commons, CC0",
+    "palette": [
+      { "hex": "#F4F0E6", "role": "Warm white stock" },
+      { "hex": "#0A6268", "role": "Deep teal ink" },
+      { "hex": "#FF4828", "role": "Fluorescent vermilion ink" },
+      { "hex": "#0A1C10", "role": "Where the two cross" }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "spiralOrigin": { "x": 50, "y": 50, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [50, 50],
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 2.1,
+    "baselines": 16,
+    "ratioLabel": "210 × 277.5 mm · half-turn symmetry",
+    "bleedMm": 0,
+    "trimMm": [210, 277.5],
+    "guides": [
+      { "type": "circle", "x": 60.4, "y": 22.8, "r": 27.1, "label": "teal well" },
+      { "type": "circle", "x": 39.6, "y": 77.2, "r": 27.1, "label": "vermilion well" },
+      { "type": "line", "from": [73.8, 3.5], "to": [26.2, 96.5], "label": "stair axis" },
+      { "type": "rect", "x": 4.4, "y": 26.7, "w": 19.6, "h": 70.4, "label": "reads up" },
+      { "type": "rect", "x": 76, "y": 2.9, "w": 19.6, "h": 70.4, "label": "reads down" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 50, "y": 50, "label": "Where the inks cross" },
+      { "step": 2, "x": 60, "y": 23, "label": "Teal stair, going up" },
+      { "step": 3, "x": 40, "y": 77, "label": "Red stair, coming down" },
+      { "step": 4, "x": 14, "y": 62, "label": "Offset, read upwards" },
+      { "step": 5, "x": 13, "y": 10, "label": "What is inside" },
+      { "step": 6, "x": 13, "y": 24, "label": "Edition stamp" }
+    ],
+    "rationale": {
+      "en": "The cover turns on one fixed point, the middle of the sheet, where the two stairs cross. Take any part, the well, the word, the contents, and its twin sits on the opposite spoke at the same distance.",
+      "gu": "આખું કવર એક જ સ્થિર બિંદુની આસપાસ ફરે છે: પાનાનું કેન્દ્ર, જ્યાં બંને દાદર એકબીજાને ક્રોસ કરે છે. દાદરનો ગોળ, શબ્દ કે લખાણ, કોઈ પણ ભાગ લો, એનો જોડિયો સામેની બાજુએ એટલા જ અંતરે બેઠો છે."
+    }
+  }
+}

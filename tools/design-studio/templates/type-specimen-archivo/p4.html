@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Pairs and figures</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&display=block">
+<link rel="stylesheet" href="sheet.css">
+<style>
+  body{background:#111;color:#F5F3EE}
+  .pairs{left:62px;top:553px;width:500px}
+  .sums{left:62px;top:1571px;width:860px}
+</style>
+</head>
+<body>
+<svg class="art" id="art" viewBox="0 0 1240 1754"></svg>
+<div class="ink"></div>
+<div class="note pairs">
+  <h2>Red is the gap</h2>
+  <p>It shows where the second letter stands if the font does not help. Kerning pulls LY together by <span id="ly"></span> thousandths of the type size, and leaves seven letter pairs in eight alone.</p>
+</div>
+<div class="note sums">
+  <h2>Every way adds up to 175</h2>
+  <p>Seven rows, seven columns and two diagonals: sixteen sums, one answer. The columns stay straight because every tabular figure in this weight is <span id="fig"></span> wide, the 1 as well as the 8.</p>
+</div>
+<script src="sheet.js"></script>
+<script>
+  begin(() => {
+    const svg = document.getElementById("art"), minus = (n) => String(n).replace("-", "−");
+    // a pair: the second letter unkerned in red, then kerned in white on top
+    function pair(text, x, base, size, wght = 900, wdth = 125) {
+      const [a, b] = [...text], one = width(a, wght, wdth, { kern: false }), kern = Math.round(width(text, wght, wdth) - width(text, wght, wdth, { kern: false })), u = size / 1000, s = face(wght, wdth);
+      el("text", { x: x + one * u, y: base, "font-size": size, style: s, fill: RED, "data-overlap": "" }, svg, b);
+      el("text", { x, y: base, "font-size": size, style: s, fill: PAPER, "data-overlap": "" }, svg, a);
+      el("text", { x: x + (one + kern) * u, y: base, "font-size": size, style: s, fill: PAPER, "data-overlap": "" }, svg, b);
+      return { kern, right: x + width(text, wght, wdth, { kern: false }) * u };
+    }
+    const wide = width("LY", 900, 125, { kern: false }), big = (1177 * 1000) / wide, ly = pair("LY", 62 - 0.0735 * big, 62 + 0.688 * big, big);
+    document.getElementById("ly").textContent = -ly.kern;
+    const mono = el("g", { class: "mono", "font-size": 19, fill: RED }, svg);
+    const small = ["LT", "Yo", "V.", "AT", "7.", "To", "P.", "AV"], S = 70;
+    small.forEach((t, i) => { const x = 640 + (i % 4) * 134, y = 606 + Math.floor(i / 4) * 116, p = pair(t, x - 3, y, S); el("text", { x, y: y + 30 }, mono, minus(p.kern)); });
+    // the square: one to forty-nine, laid by the staircase method
+    const n = 7, sq = Array.from({ length: n }, () => Array(n).fill(0));
+    for (let k = 1, r = 0, c = 3; k <= n * n; k += 1) { sq[r][c] = k; const r2 = (r + n - 1) % n, c2 = (c + 1) % n; if (sq[r2][c2]) r = (r + 1) % n; else { r = r2; c = c2; } }
+    const add = (a) => a.reduce((p, q) => p + q, 0), sums = [...sq.map(add), ...sq[0].map((_, c) => add(sq.map((r) => r[c]))), add(sq.map((r, i) => r[i])), add(sq.map((r, i) => r[n - 1 - i]))];
+    if (sums.some((v) => v !== 175)) throw new Error("the square does not add up");
+    const W = 700, F = 116, top = 868, pitch = 104, cell = 162.7;
+    const fig = [..."0123456789"].map((d) => Math.round(width(d, W, 100, { features: '"tnum"' })));
+    if (new Set(fig).size !== 1) throw new Error("figures differ: " + fig);
+    document.getElementById("fig").textContent = fig[0];
+    sq.forEach((row, r) => row.forEach((v, c) => el("text", { x: 62 + cell * c + 140, y: top + pitch * r, "text-anchor": "end", "font-size": F, style: face(W, 100) + ';font-feature-settings:"tnum"', fill: PAPER }, svg, v)));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1850">
+<title>Facet, front cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Hind+Vadodara:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1400px; height: 1850px; overflow: hidden; background: #0b0c0e; }
+  .layer { position: absolute; left: 0; top: 0; width: 1400px; height: 1850px; }
+  /* black paper over board: light rakes in from the upper left */
+  #cover { background:
+      radial-gradient(1500px 1100px at 6% -4%, rgba(120,130,142,.20), rgba(120,130,142,0) 70%),
+      linear-gradient(160deg, #141619 0%, #0d0e10 42%, #08090a 100%); }
+  #hinge { left: 40px; width: 30px; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.75) 26%, rgba(0,0,0,.85) 46%, rgba(150,160,172,.16) 78%, rgba(150,160,172,0)); }
+  #edge { box-shadow: inset 2px 2px 0 rgba(190,200,212,.20), inset -3px -3px 0 rgba(0,0,0,.85), inset 9px 9px 16px rgba(170,180,192,.05); }
+  #grain { mix-blend-mode: soft-light; opacity: .32; background-size: 210px; }
+  .stone { position: absolute; left: 40.8px; top: 483.8px; width: 1318.4px; height: 1318.4px; }
+  #body { mix-blend-mode: screen; opacity: .115; clip-path: circle(48.5% at 50% 50%); filter: contrast(1.35); }
+  #fire { mix-blend-mode: screen; }
+  /* the one white line: 10.2 px is the width the table mirrors it at */
+  #line { left: 860px; width: 10.2px; height: 524px; background: #fff; }
+  #glow { left: 765px; width: 200px; height: 560px; background: linear-gradient(90deg, rgba(225,235,255,0), rgba(225,235,255,.10) 42%, rgba(235,242,255,.24) 50%, rgba(225,235,255,.10) 58%, rgba(225,235,255,0)); -webkit-mask-image: linear-gradient(#000 82%, transparent); }
+  .t { position: absolute; color: #d5d9de; font-family: "Instrument Sans"; font-size: 18.5px; line-height: 1.42; font-weight: 450; }
+  .gu { font-family: "Hind Vadodara"; font-size: 25px; line-height: 1.4; font-weight: 400; color: #eef1f4; }
+</style>
+</head>
+<body>
+<div class="layer" id="cover"></div>
+<div class="layer" id="hinge"></div>
+<canvas class="layer" id="title" width="2800" height="3700"></canvas>
+<svg class="layer" id="plan" viewBox="0 0 1400 1850" xmlns="http://www.w3.org/2000/svg"></svg>
+<img class="stone" id="body" src="body.jpg" alt="">
+<svg class="layer" id="lines" viewBox="0 0 1400 1850" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="layer" id="glow"></div>
+<div class="layer" id="line"></div>
+<img class="stone" id="fire" src="fire.png" alt="">
+<div class="t" style="left:96px;top:1716px;width:330px"><div class="gu">પથ્થરને પાસા, પ્રકાશને રંગ.</div>Light and precision in the diamond workshops of Surat</div>
+<div class="t" style="right:62px;top:1746px;width:220px;text-align:right">57 facets,<br>one line of light</div>
+<div class="layer" id="grain"></div>
+<div class="layer" id="edge"></div>
+<script>
+const f = (n) => Math.round(n * 100) / 100, rad = Math.PI / 180;
+/* light over the cover, image space (y down): from the upper left, low */
+const L = [-0.56, -0.62, 0.55];
+const tone = (nx, ny, nz, gloss = 1) => {
+  const d = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
+  const h = [L[0], L[1], L[2] + 1], hl = Math.hypot(...h), s = Math.pow(Math.max(0, (nx * h[0] + ny * h[1] + nz * h[2]) / hl), 26) * gloss;
+  const v = 5 + d * 30 + s * 46;
+  return [v * 0.96, v, v * 1.07 + 1];
+};
+const css = (c) => `rgb(${c.map((v) => Math.round(v)).join(" ")})`;
+
+/* ---------- crown of a round brilliant, plan view ----------
+   table 53 %, crown 34.5 degrees, star length 50 %. One bezel points 22.5 degrees off the horizontal. */
+const CX = 700, CY = 1143, R = 640, T = 0.53, crown = 34.5, e = T * Math.cos(Math.PI / 8), star = e + 0.5 * (1 - e);
+const P = (r, deg) => [CX + r * R * Math.cos(deg * rad), CY - r * R * Math.sin(deg * rad)];
+const poly = (pts) => pts.map((p) => p.map(f).join(",")).join(" ");
+const rise = (r) => (1 - r) * Math.tan(crown * rad); // height of a bezel above the girdle
+const zs = rise(star * Math.cos(Math.PI / 8)), zt = rise(T);
+const starTilt = Math.atan((zt - zs) / (star - e)), halfTilt = Math.atan(zs / (Math.cos(11.25 * rad) - star * Math.cos(11.25 * rad)));
+const deepen = (c) => c.map((v) => Math.max(3, v * 0.92 - 7));
+const face = (tilt, deg) => deepen(tone(Math.sin(tilt) * Math.cos(deg * rad), -Math.sin(tilt) * Math.sin(deg * rad), Math.cos(tilt)));
+let plan = "", lines = "";
+const table = [];
+for (let k = 0; k < 8; k++) {
+  const a = 22.5 + 45 * k, t0 = P(T, a), t1 = P(T, a + 45), s = P(star, a + 22.5), sp = P(star, a - 22.5), g0 = P(1, a), gm = P(1, a + 22.5), g1 = P(1, a + 45);
+  table.push(t0);
+  const arc = (p, q) => `A ${R} ${R} 0 0 0 ${f(q[0])} ${f(q[1])}`;
+  plan += `<polygon points="${poly([t0, s, g0, sp])}" fill="${css(face(crown * rad, a))}"/>`;
+  plan += `<polygon points="${poly([t0, t1, s])}" fill="${css(face(starTilt, a + 22.5))}"/>`;
+  plan += `<path d="M ${f(s[0])} ${f(s[1])} L ${f(g0[0])} ${f(g0[1])} ${arc(g0, gm)} Z" fill="${css(face(halfTilt, a + 11.25))}"/>`;
+  plan += `<path d="M ${f(s[0])} ${f(s[1])} L ${f(gm[0])} ${f(gm[1])} ${arc(gm, g1)} Z" fill="${css(face(halfTilt, a + 33.75))}"/>`;
+  lines += `<path d="M ${poly([t0]).replace(",", " ")} L ${f(t1[0])} ${f(t1[1])} M ${f(t0[0])} ${f(t0[1])} L ${f(s[0])} ${f(s[1])} L ${f(g1[0])} ${f(g1[1])} M ${f(t1[0])} ${f(t1[1])} L ${f(s[0])} ${f(s[1])} L ${f(g0[0])} ${f(g0[1])} M ${f(s[0])} ${f(s[1])} L ${f(gm[0])} ${f(gm[1])}"/>`;
+}
+plan += `<polygon points="${poly(table)}" fill="${css(deepen(tone(0, 0, 1, 0.5)))}"/>`;
+document.getElementById("plan").innerHTML = `<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+  <circle cx="${CX + 10}" cy="${CY + 13}" r="${R}" fill="#000" filter="url(#sh)" opacity=".8"/>${plan}`;
+document.getElementById("lines").innerHTML = `<g fill="none" stroke="#c9d1da" stroke-width="1" opacity=".42">${lines}</g>
+  <circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#dfe5ec" stroke-width="1.6" opacity=".62"/>`;
+
+/* ---------- the title, cut like the stone: every stroke is a ridge with flat planes ---------- */
+const H = 250, W = 58;
+const GLYPH = {
+  F: [205, [[[0, 0], [205, 0], [205, 58], [58, 58], [58, 104], [172, 104], [172, 160], [58, 160], [58, 250], [0, 250]]]],
+  A: [262, [[[99, 0], [163, 0], [262, 250], [198, 250], [177, 197], [85, 197], [64, 250], [0, 250]], [[131, 80.8], [155.6, 143], [106.4, 143]]]],
+  C: [226, [[[74, 0], [152, 0], [226, 74], [226, 90], [168, 90], [142, 58], [92, 58], [58, 92], [58, 158], [92, 192], [142, 192], [168, 160], [226, 160], [226, 176], [152, 250], [74, 250], [0, 176], [0, 74]]]],
+  E: [200, [[[0, 0], [200, 0], [200, 56], [58, 56], [58, 97], [176, 97], [176, 153], [58, 153], [58, 194], [200, 194], [200, 250], [0, 250]]]],
+  T: [210, [[[0, 0], [210, 0], [210, 58], [134, 58], [134, 250], [76, 250], [76, 58], [0, 58]]]],
+};
+const SET = [["F", 96], ["A", 322], ["C", 604], ["E", 896], ["T", 1124]], TOP = 128, K = 2; // K: canvas px per board px
+const ctx = document.getElementById("title").getContext("2d");
+const slope = 40 * rad, sn = Math.sin(slope), cn = Math.cos(slope);
+for (const [ch, X] of SET) {
+  const [w, rings] = GLYPH[ch], edges = [];
+  rings.forEach((r) => { const base = edges.length; r.forEach((p, i) => { const q = r[(i + 1) % r.length]; edges.push({ a: p, b: q, prev: base + ((i - 1 + r.length) % r.length), next: base + ((i + 1) % r.length) }); }); });
+  const inside = (x, y) => { let c = false; for (const { a, b } of edges) if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; return c; };
+  for (const g of edges) { const dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], l = Math.hypot(dx, dy); g.d = [dx / l, dy / l]; g.l = l; g.n = [dy / l, -dx / l]; const mx = (g.a[0] + g.b[0]) / 2, my = (g.a[1] + g.b[1]) / 2; if (inside(mx + g.n[0] * 0.5, my + g.n[1] * 0.5)) g.n = [-g.n[0], -g.n[1]]; g.c = tone(g.n[0] * sn, g.n[1] * sn, cn, 0.9).map((v) => v * 1.22 - 2); }
+  const iw = w * K, ih = H * K, img = ctx.createImageData(iw, ih);
+  for (let j = 0; j < ih; j++) for (let i = 0; i < iw; i++) {
+    const x = (i + 0.5) / K, y = (j + 0.5) / K; if (!inside(x, y)) continue;
+    let best = 1e9, pick = null;
+    for (const g of edges) {
+      const px = x - g.a[0], py = y - g.a[1], t = px * g.d[0] + py * g.d[1];
+      let dist, end = 0; if (t < 0) { dist = Math.hypot(px, py); end = -1; } else if (t > g.l) { dist = Math.hypot(x - g.b[0], y - g.b[1]); end = 1; } else dist = Math.abs(px * g.n[0] + py * g.n[1]);
+      if (dist < best - 1e-6) { best = dist; if (end) { const o = edges[end < 0 ? g.prev : g.next], d1 = -(px * g.n[0] + py * g.n[1]), d2 = -((x - o.a[0]) * o.n[0] + (y - o.a[1]) * o.n[1]); pick = d1 > d2 ? g : o; } else pick = g; }
+    }
+    const dx = 865 - (X + x), h = 22, r = Math.hypot(dx, h), lit = (Math.max(0, (pick.n[0] * sn * dx + cn * h * 0.35) / r) / r) * 4300;
+    const o = (j * iw + i) * 4; img.data[o] = pick.c[0] + lit * 0.95; img.data[o + 1] = pick.c[1] + lit; img.data[o + 2] = pick.c[2] + lit * 1.06; img.data[o + 3] = 255;
+  }
+  const tmp = document.createElement("canvas"); tmp.width = iw; tmp.height = ih; tmp.getContext("2d").putImageData(img, 0, 0);
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,.95)"; ctx.shadowBlur = 22; ctx.shadowOffsetX = 9; ctx.shadowOffsetY = 12; ctx.drawImage(tmp, X * K, TOP * K); ctx.restore();
+  ctx.save(); ctx.shadowColor = "rgba(150,160,172,.35)"; ctx.shadowBlur = 3; ctx.shadowOffsetX = -2; ctx.shadowOffsetY = -2; ctx.drawImage(tmp, X * K, TOP * K); ctx.restore();
+}
+
+/* paper grain */
+let seed = 571919; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const tile = document.createElement("canvas"); tile.width = tile.height = 420;
+const tc = tile.getContext("2d"), px = tc.createImageData(420, 420);
+for (let i = 0; i < px.data.length; i += 4) { const v = 128 + (rnd() + rnd() + rnd() - 1.5) * 105; px.data[i] = px.data[i + 1] = px.data[i + 2] = v; px.data[i + 3] = 255; }
+tc.putImageData(px, 0, 0); document.getElementById("grain").style.backgroundImage = `url(${tile.toDataURL()})`;
+</script>
+</body>
+</html>

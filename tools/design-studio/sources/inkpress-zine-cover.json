@@ -1,0 +1,16 @@
+[
+  {
+    "name": "stairwell",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Down the stairs (Unsplash).jpg",
+    "author": "Fabian Fauth fabster74",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Down_the_stairs_(Unsplash).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Down_the_stairs_%28Unsplash%29.jpg/3840px-Down_the_stairs_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2912",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/inkpress-zine-cover/stairwell.jpg",
+    "sha256": "208e93f019853754fd08fdee4ea4f7a21d21b497edf97f7f3a27a371b422d587"
+  }
+]

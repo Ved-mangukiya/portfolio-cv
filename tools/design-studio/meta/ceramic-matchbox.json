@@ -1,0 +1,69 @@
+{
+  "id": "ceramic-matchbox",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "packaging",
+  "style": "fmcg",
+  "year": 2026,
+  "badge": { "en": "Set of 3 Boxes", "gu": "3 બોક્સનો સેટ" },
+  "title": {
+    "en": "Hearth — Matchbox Series of Three",
+    "gu": "Hearth — ત્રણ માચીસ બોક્સનો સેટ"
+  },
+  "category": { "en": "Packaging · matches", "gu": "પેકેજિંગ · દીવાસળી" },
+  "summary": {
+    "en": "Three matchboxes whose labels do not stop at the edge of the box. Every cream stripe printed on the sleeve lines up with a real match in the drawer, so sliding the box open finishes the picture.",
+    "gu": "ત્રણ માચીસ બોક્સ, જેમાં લેબલનું ચિત્ર બોક્સની ધારે પૂરું થતું નથી. ઉપર છાપેલી દરેક ક્રીમ પટ્ટી અંદરની સાચી દીવાસળી સાથે એક જ લાઇનમાં આવે છે, એટલે ખાનું ખોલો ત્યારે ચિત્ર પૂરું થાય."
+  },
+  "marginNote": { "en": "One match is missing. Find it.", "gu": "એક દીવાસળી ઓછી છે. શોધો." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Three pocket boxes of safety matches for Hearth, an invented brand: a sun, an arch and a water pot, one emblem each.",
+    "objective": "Make a very cheap thing worth keeping on the shelf after the matches are gone.",
+    "audience": "Homes with a gas stove and a small temple shelf, and anyone who still saves matchbox labels.",
+    "concept": "Old Indian matchbox labels are all face. This one uses the contents too. The sun's rays, the walls of the arch and the cloth behind the pot are the same eleven stripes, 3 mm apart, and each stripe runs off the label into a real match. The heads carry the colour of another box: mustard tips in the red box, red in the green, green in the mustard. One ray of the sun leads to an empty place, and that match is the one smoking on the table.",
+    "typography": "HEARTH is Bowlby One, fat enough to fill its panel the way painted shop letters do. Space Grotesk sets the safety line and the instructions above the striker. દીવાસળી, matchstick, is set in Baloo Bhai 2 on the end of the drawer, where your thumb pushes.",
+    "composition": "True isometric, with one scale on all three axes: a lattice cell is 19 mm, so each box is 2 cells wide and 3 long. The middle box opens the other way and sits half a cell off the lattice, which stops three equal boxes from reading as a row. The struck match lies apart on the left, with nothing round it but table.",
+    "techniques": "The labels are drawn flat, in millimetres, with a slight misregister between inks, then projected on to the boxes. The shadow on the table is 166 hard shadows averaged, 56 from a window behind the boxes and 110 from the rest of the sky, so it is sharp at the card and soft further out. The striker is a honeycomb of raised dots with strike marks scraped through it.",
+    "tools": "HTML and JavaScript canvas, rendered in Chrome · no photos, everything is drawn in code",
+    "palette": [
+      { "hex": "#DC3A1C", "role": "Vermilion: sun box, arch match heads" },
+      { "hex": "#0F4A37", "role": "Bottle green: arch box, pot match heads" },
+      { "hex": "#E3A01A", "role": "Mustard: pot box, sun match heads" },
+      { "hex": "#F3E4C0", "role": "Cream stripes that turn into matches" },
+      { "hex": "#143374", "role": "Painted blue table" },
+      { "hex": "#1D1613", "role": "Small print and the sun's eyes" }
+    ]
+  },
+  "framework": {
+    "primary": "isometric",
+    "spiralOrigin": { "x": 27.4, "y": 38.1, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [27.4, 38.1],
+    "columns": 14,
+    "gutterPct": 0,
+    "marginPct": 6,
+    "baselines": 16,
+    "ratioLabel": "Box 57 × 38 × 15 mm · board 3 : 2",
+    "bleedMm": 3,
+    "trimMm": [230, 153],
+    "guides": [
+      { "type": "poly", "points": [[35.71, 18.57], [50, 30.95], [28.57, 49.52], [14.29, 37.14]], "label": "sun, 2 × 3 cells" },
+      { "type": "poly", "points": [[53.57, 34.04], [67.86, 46.42], [46.43, 64.99], [32.14, 52.61]], "label": "arch, half a cell across" },
+      { "type": "poly", "points": [[71.43, 49.52], [85.71, 61.9], [64.29, 80.47], [50, 68.09]], "label": "pot, 2 × 3 cells" },
+      { "type": "line", "from": [35.69, 34.88], "to": [58.57, 15.05], "label": "the ray with no match", "tone": "signal" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 27.4, "y": 38.1, "label": "The sun, half awake" },
+      { "step": 2, "x": 42.9, "y": 24.8, "label": "Rays turn into matches" },
+      { "step": 3, "x": 56.6, "y": 16.7, "label": "One is missing" },
+      { "step": 4, "x": 12.6, "y": 65.4, "label": "Here it is" },
+      { "step": 5, "x": 33, "y": 64.4, "label": "Arch box, opening towards you" },
+      { "step": 6, "x": 68.3, "y": 64.4, "label": "Pot box" }
+    ],
+    "rationale": {
+      "en": "Here the grid is the table. One cell is 19 mm, so each box covers 2 cells by 3 and every edge runs at 30 degrees. The sun and pot boxes sit on the lines and the arch box sits half a cell across, so three equal boxes do not read as a row. The stripes follow the same 30-degree lines, which is why they can leave the label and carry on as wood.",
+      "gu": "અહીં ગ્રિડ એટલે ટેબલ. એક ચોકઠું 19 mm નું છે, એટલે દરેક બોક્સ 2 ચોકઠાં પહોળું અને 3 ચોકઠાં લાંબું છે, અને દરેક ધાર 30 ડિગ્રીએ ચાલે છે. સૂરજ અને માટલાવાળાં બોક્સ લાઇન પર જ મૂક્યાં છે, કમાનવાળું અડધું ચોકઠું ખસેડ્યું છે, જેથી ત્રણ સરખાં બોક્સ સીધી હારમાં ન લાગે. પટ્ટીઓ પણ એ જ 30 ડિગ્રીની લાઇન પર ચાલે છે, એટલે લેબલની બહાર નીકળીને સાચી દીવાસળી બની જાય છે."
+    }
+  }
+}

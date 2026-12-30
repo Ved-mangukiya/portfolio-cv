@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Atelier Mora, timbers and orders</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="sheet.css">
+<style>
+html, body { width: 1240px; height: 1754px; }
+body { background: #ede9e1; color: #2a180d; }
+h1 { position: absolute; left: 60px; top: 58px; font-size: 92px; line-height: .95; font-weight: 700; font-stretch: 92%; letter-spacing: -.035em; }
+.wood { position: absolute; top: 1228px; width: 322px; }
+.wood h2 { font-size: 38px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.wood .price { margin-top: 12px; font-size: 24px; line-height: 1; font-weight: 500; }
+.wood .news { margin-top: 14px; font-size: 21px; line-height: 1.34; }
+.info { position: absolute; left: 60px; right: 60px; top: 1514px; padding-top: 24px; border-top: 3px solid #2a180d; display: grid; grid-template-columns: 322px 322px 322px; column-gap: 76px; font-size: 21px; line-height: 1.34; }
+.info h3 { margin-bottom: 6px; font: 700 21px/1.2 "Archivo"; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<svg class="art" id="art" width="1240" height="1754" viewBox="0 0 1240 1754"></svg>
+<h1>Same corner,<br>three timbers.</h1>
+<section class="wood" style="left:60px"><h2>Teak</h2><p class="price">₹42,000 · 12.2 kg</p><p class="news">Oiled twice. Leave the chair outside and it turns silver.</p></section>
+<section class="wood" style="left:458px"><h2>Smoked oak</h2><p class="price">₹46,000 · 13.1 kg</p><p class="news">Two days in a tent with ammonia. The brown goes into the wood, so a scratch stays brown.</p></section>
+<section class="wood" style="left:856px"><h2>Raw ash</h2><p class="price">₹34,000 · 12.8 kg</p><p class="news">No oil and no wax. It yellows in the sun and remembers every cup.</p></section>
+<div class="info news">
+  <div><h3>To order</h3>We cut each chair after you ask for it. Eight weeks, then it travels flat in a box 48&nbsp;×&nbsp;48&nbsp;×&nbsp;12&nbsp;cm.</div>
+  <div><h3>To touch first</h3>These blocks are offcuts of the leg, 60&nbsp;×&nbsp;60&nbsp;×&nbsp;200&nbsp;mm. We post one for ₹350 and take it off your order.</div>
+  <div><h3>To visit</h3>Atelier Mora, Udhna Main Road, Surat 394210. Tuesday to Saturday, 10 to 6.</div>
+</div>
+<script src="joinery.js"></script><script src="corner.js"></script><script src="sheets.js"></script><script src="stock.js"></script>
+<script>
+document.getElementById("art").innerHTML = ["teak", "oak", "ash"].map((n, i) => legOf(n, { k: 3.18, ox: 225 + i * 398, oy: 300, len: 200, edge: "#2A180D" }).svg).join("");
+document.body.append(stock(1240, 1754, { folds: [{ x: 1220 }], seed: 29, mottle: 0.7, crack: 0 }));
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

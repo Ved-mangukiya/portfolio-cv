@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1800">
+<title>Strata Run 02</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Martian+Mono:wdth,wght@75..112.5,400..800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #1c2bd8; }
+  .sheet { position: relative; width: 1400px; height: 1800px; overflow: hidden; background: #1c2bd8; color: #eef2ff; font-family: "Anybody", sans-serif; }
+  canvas, .lines { position: absolute; inset: 0; width: 1400px; height: 1800px; }
+  .t { position: absolute; margin: 0; }
+
+  .brand { left: 44px; top: 40px; font-weight: 800; font-stretch: 105%; font-size: 44px; line-height: .96; letter-spacing: -.02em; }
+  .brand svg { display: block; width: 74px; height: 66px; margin: 0 0 14px -2px; overflow: visible; }
+
+  .how { right: 44px; top: 446px; text-align: right; font-weight: 660; font-stretch: 86%; font-size: 31px; line-height: 1.2; letter-spacing: -.005em; }
+  .big { font-weight: 900; font-stretch: 80%; font-size: 116px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .big span { font-size: 46px; font-weight: 800; letter-spacing: -.01em; margin-left: 5px; }
+  .eight { right: 70px; top: 698px; }
+
+  /* notes in the counters of the letters, each one under the part it is about */
+  .note { font-family: "Martian Mono", monospace; font-stretch: 75%; font-weight: 500; font-size: 14.5px; line-height: 1.38; letter-spacing: -.02em; }
+  .note b { display: block; font-family: "Anybody", sans-serif; font-weight: 900; font-stretch: 78%; font-size: 66px; line-height: .9; letter-spacing: -.03em; margin: 0 0 10px -2px; }
+
+  .eights { left: 1186px; top: 1558px; line-height: .9; }
+  .eights .when { position: absolute; left: 5px; top: 102px; margin: 0; font-weight: 750; font-stretch: 84%; font-size: 28px; line-height: 30px; letter-spacing: -.01em; }
+  .row { left: 475px; width: 96px; display: flex; justify-content: space-between; }
+  .count { font-family: "Martian Mono", monospace; font-stretch: 75%; font-weight: 700; font-size: 13px; color: #4c0714; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <canvas id="art" width="2800" height="3600"></canvas>
+  <svg class="lines" viewBox="0 0 1400 1800" fill="none" stroke="#eef2ff" stroke-width="2.4">
+    <!-- the eight missing layers -->
+    <path d="M1082 680H1400" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <path d="M1356 680V1000M1346 680h20M1346 1000h20"/>
+    <g id="leads"></g>
+  </svg>
+
+  <div class="t brand">
+    <svg viewBox="-49 -47 98 88"><path id="mark" fill="none" stroke="#ff5a20" stroke-width="7"/></svg>
+    Strata<br>Run 02
+  </div>
+
+  <p class="t how">One layer is one millimetre.<br>28 under the heel,<br>20 under the forefoot.<br>The missing eight are<br>what runners call the drop.</p>
+  <p class="t big eight">8<span>mm</span></p>
+
+  <p class="t note" style="left:116px;top:858px"><b>28</b>layers<br>under the<br>heel</p>
+  <p class="t note" style="left:475px;top:1000px">Gel where<br>the arch<br>twists</p>
+  <p class="t note" style="left:830px;top:1206px"><b>20</b>layers<br>under the<br>forefoot</p>
+  <p class="t note" style="left:1184px;top:1186px">The toe<br>curls up,<br>so you roll<br>off it</p>
+
+  <p class="t note" style="left:1192px;top:1534px">The shoe drops</p>
+  <p class="t big eights">8/8<span class="when">8 am, Sunday</span></p>
+  <p class="t note" style="left:1192px;top:1702px">8 August 2027<br>Strata, Vesu, Surat<br>₹8,800</p>
+
+  <p class="t note" style="left:475px;top:1348px">One shoe,<br>in grams</p>
+  <div id="grams"></div>
+
+  <div id="counts"></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+  import { paint, markPath, MM, BASE } from "./drop.js";
+  document.getElementById("mark").setAttribute("d", markPath(15, 3));
+  // leaders: straight up from a counter to the part above it
+  document.getElementById("leads").innerHTML = [[158, 604, 842], [506, 738, 984], [865, 945, 1190], [1205, 956, 1170]]
+    .map(([x, y0, y1]) => `<path d="M${x} ${y0 + 8}V${y1}"/><circle cx="${x}" cy="${y0}" r="8" fill="#1c2bd8"/>`).join("");
+  // weights, one row to a layer
+  document.getElementById("grams").innerHTML = [[6, 238], [7, 249], [8, 260], [9, 272], [10, 284]]
+    .map(([uk, g], i) => `<p class="t note row" style="top:${BASE - (9 - i) * MM + 10}px"><span>UK ${uk}</span><span>${g}</span></p>`).join("");
+  // layer numbers, printed on the stems of the first and last letters
+  document.getElementById("counts").innerHTML = [[10, 28], [1071, 20]]
+    .flatMap(([x, n]) => Array.from({ length: n }, (_, i) => `<span class="t count" style="left:${x}px;top:${BASE - (i + 1) * MM + 12}px">${i + 1}</span>`)).join("");
+  await paint(document.getElementById("art"));
+  window.__ready = true;
+</script>
+</body>
+</html>

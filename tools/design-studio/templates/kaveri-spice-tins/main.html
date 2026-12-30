@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Kaveri Heritage Spices, tin trio</title>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Anek+Gujarati:wdth,wght@75..125,100..800&display=block" rel="stylesheet">
+<style>
+html, body { margin: 0; width: 1600px; height: 1066px; overflow: hidden; background: #f6ae0c; }
+canvas { position: absolute; inset: 0; width: 1600px; height: 1066px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<script src="labels.js"></script>
+<script src="tracer.js"></script>
+<script src="scene.js"></script>
+<script src="spice.js"></script>
+<script>
+// `enough` is the fewest passes that still look clean after the denoiser; below it the page says so.
+const DRAFT = { size: [800, 533], spp: 5, enough: 2 };
+const FULL = { size: [1600, 1066], spp: 9, enough: 4 };
+const Q = FULL;
+(async () => {
+  const photo = (n) => loadImage(`../../photos/kaveri-spice-tins/${n}.jpg`);
+  const [chilli, cardamom, haldi] = await Promise.all([photo("chilli"), photo("cardamom"), photo("haldi"), labelFonts()]);
+  const stage = layout({ ang: 22, lift: 32, red: [-3.93, 7.72], green: [10.6, 3.07], gf: -14, blue: [-13.7, -6.2], bf: 17 });
+  const shot = await traceScene({
+    width: Q.size[0], height: Q.size[1], names: ["chilli", "elchi", "haldi"],
+    camera: { pos: [-1.6, 18.5, 29.5], target: [0.2, 1.9, -0.4], fov: 43 },
+    tins: stage.tins, tracks: stage.tracks, sun: [-0.62, 0.86, 0.42], spp: Q.spp, exposure: 0.62, budgetMs: 33000,
+  });
+  const board = shot.picture; const x = board.getContext("2d"); const lit = asStencil(shot.sunOnFloor); const roller = asStencil(shot.rollingTin);
+
+  // Grading: chillies to scarlet, pods to leaf green, turmeric to gold.
+  const con = (v, k) => 0.42 + (v - 0.42) * k;
+  const red = (r, g, b) => [con(r * 1.2, 1.12), con(g * 0.86, 1.08) , con(b * 0.72, 1.06)];
+  const leaf = (r, g, b) => { const l = r * 0.45 + g * 0.55; return [con(l * 0.98 + (r - l) * 1.1, 1.2), con(l * 1.2 + (g - l) * 1.2, 1.16), con(l * 0.36, 1.1)]; };
+  const gold = (r, g, b) => [con(r * 1.22, 1.18), con(g * 0.98, 1.2), con(b * 0.5, 1.1)];
+
+  const sheet = [0, 900, 3840, 1980];
+  const k = 0.42;
+  const all = cutout(chilli, sheet, k, "blue", red);
+  const pick = (name) => trace(all, sheet, k, CHILLIES[name]);
+  const heap = cutout(cardamom, [250, 60, 2450, 2030], 0.42, { sat: [0.22, 0.42], dark: [0.38, 0.55] }, leaf);
+  const roots = cutout(haldi, [100, 650, 2220, 1660], 0.3, { sat: [0.3, 0.5], dark: [0.12, 0.2] }, gold);
+
+  const corner = [200, 1300, 500, 600];
+  const loose = cutout(cardamom, corner, 0.5, { sat: [0.22, 0.42], dark: [0.38, 0.55] }, leaf);
+  const pod = PODS.map((outline) => trace(loose, corner, 0.5, outline));
+
+  lay(x, roots, { x: 128, y: 628, w: 400, high: 32 }, lit, roller);
+  lay(x, pick("fat"), { x: 648, y: 952, w: 232, high: 22, turn: 8 }, lit);
+  lay(x, pick("long"), { x: 858, y: 1010, w: 150, high: 22, turn: 66 }, lit);
+  lay(x, heap, { x: 1470, y: 966, w: 700, high: 13, squash: 0.8, turn: -14 }, lit);
+  lay(x, pod[0], { x: 1088, y: 880, w: 92, high: 11, turn: 38 }, lit);
+  lay(x, pod[1], { x: 1062, y: 1008, w: 92, high: 11, turn: -64 }, lit);
+  lay(x, pod[0], { x: 1196, y: 806, w: 78, high: 10, turn: 118, flip: true }, lit);
+  lay(x, pick("trio"), { x: 232, y: 922, w: 470, high: 24, flip: true }, lit);
+  document.body.append(board);
+  if (shot.spp < Q.enough) document.body.append(Object.assign(new Image(), { src: `only-${shot.spp}-of-${Q.spp}-samples` }));
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

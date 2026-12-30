@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x2100">
+<title>Midnight Regression no. 1, page 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,-100..100,0..100;1,300..800,-100..100,0..100&family=Jersey+10&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#ecdfc2;overflow:hidden}.say{font-variation-settings:"BNCE" 8,"INFM" 30}</style>
+</head>
+<body>
+<script src="comic.js"></script>
+<script src="cast.js"></script>
+<script src="scenes.js"></script>
+<script>
+inked(() => {
+const W = 1400, H = 2100;
+/* Six panels. Every gutter leans, and the lean flips from row to row. */
+const FR = {
+  A: [[56, 56], [1344, 56], [1344, 498], [56, 578]],
+  B: [[56, 604], [1344, 524], [1344, 756], [56, 820]],
+  C: [[56, 846], [424, 828], [364, 1398], [56, 1414]],
+  D: [[452, 826], [1344, 782], [1344, 1348], [392, 1396]],
+  E: [[56, 1440], [812, 1402], [704, 2044], [56, 2044]],
+  F: [[840, 1400], [1344, 1375], [1344, 2044], [732, 2044]],
+};
+const panel = (k, art, bg = INK) => clip(DZ(FR[k]), P(DZ(FR[k]), bg) + art);
+const frame = (k, col = INK, w = 9) => P(DZ(FR[k]), 'none', `stroke="${col}" stroke-width="${w}" stroke-linejoin="miter"`);
+let art = '', over = '', words = '';
+
+/* A. 2:07 a.m. */
+{
+  const { art: s, cam } = deskScene([654, 312], [40, 40, 1360, 600], { screen: [['4,095 PASSED', INK, 1.5, 2.1, 1.35], ['1 FAILED', RED, 1.5, 15.1, 1.35, 'end']] });
+  art += panel('A', s + typingHand(cam, -1, { lift: [0, .7, 0, 0] }) + typingHand(cam, 1, { lift: [.1, 0, .9, 0] }));
+  over += taps([[905, 236, .5, 8], [968, 300, .5, 14], [240, 262, .5, -12]]);
+  words += caption(['2:07 A.M.'], 78, 78, 0, 0, { size: 34, weight: 800, pad: 20 });
+  words += caption(['4,096 TESTS.', 'ONE TESTER.'], 78, 150, 0, 0, { size: 31, seed: 3, pad: 20 });
+}
+
+/* B. The eye. The screen in it says PASS. */
+{
+  const up = [[-318, 40], [-240, -14], [-120, -58], [20, -74], [168, -56], [300, -4]];
+  const low = [[300, -4], [206, 54], [66, 84], [-90, 82], [-226, 62], [-318, 40]];
+  const open = DZ([...smooth(up), ...smooth(low)]);
+  let e = P('M-760 -220H760V220H-760Z', PAPER);
+  e += P(dots([-760, -200, 760, 200], (x, y) => clamp(.16 + Math.abs(x + 10) / 820 + (y < 0 ? -y / 420 : 0) - Math.exp(-((x / 330) ** 2 + ((y - 100) / 90) ** 2)) * .32, 0, .8), { p: 12 }), COB);
+  e += P(blob([[-800, -240, 1], [-470, -240, 1], [-408, -110], [-430, 0], [-520, 90], [-560, 240, 1], [-800, 240, 1]]) + feather([[-440, -120], [-428, -20], [-520, 88], [-556, 180]], { n: 26, len: 74, w: 11, dir: (t) => .1 + t * .5, seed: 4 }), INK);
+  e += P(blob([[800, -240, 1], [560, -240, 1], [500, -120], [540, 10], [620, 120], [640, 240, 1], [800, 240, 1]]) + feather([[520, -160], [510, -60], [580, 60], [630, 190]], { n: 26, len: 84, w: 11, dir: (t) => 3.0 - t * .3, seed: 6 }), INK);
+  e += P(brush([[-420, -122], [-210, -176], [60, -190], [330, -160], [520, -84]], [20, 70, 96, 74, 12]) + feather([[-380, -110], [-150, -140], [120, -146], [400, -120]], { n: 34, len: 34, w: 9, dir: (t) => .9 - t * .3, seed: 9 }), INK);
+  let eye = P(open, PAPER);
+  eye += P(dots([-330, -90, 310, 100], (x, y) => clamp(.62 - (y + 74) / 110 + Math.max(0, Math.abs(x) - 150) / 360), { p: 10 }), COB);
+  eye += S('M-296 40q60 -14 96 6t70 -8M-268 52q50 6 86 14M282 0q-50 14 -84 4t-52 16M262 16q-40 18 -70 20', RED, 3.4);
+  eye += P(DZ(ell(0, 0, 98)), INK) + P(DZ(ell(0, 0, 88)), YEL);
+  eye += P(dots([-90, -90, 90, 90], (x, y) => clamp(.55 - (y + 60) / 130), { p: 9 }), RED);
+  eye += P(rays(0, 0, { r0: 46, r1: 90, n: 64, w: 6.5, jit: .5, seed: 3 }), INK) + P(DZ(ell(0, 0, 42)), INK);
+  eye += P(blob([[-70, -44, 1], [-20, -52], [36, -50, 1], [40, -24], [38, 8, 1], [-16, 8], [-66, 17, 1], [-72, -12]]), PAPER) + `<text transform="translate(-14 0) rotate(-2)" text-anchor="middle" font-family="'Jersey 10'" font-size="56" fill="${INK}" data-overlap>PASS</text>` + P(DZ(ell(44, 38, 9, 7)), PAPER);
+  eye += P(brush([[-330, 30], [-240, 0], [-120, -44], [20, -60], [168, -42], [310, 6]], [4, 26, 34, 36, 30, 8]), INK);
+  e += clip(open, eye);
+  e += P(brush(up, [10, 20, 30, 32, 26, 14]) + line(low, 7) + line([[-296, 0], [-150, -92], [24, -112], [190, -90], [318, -36]], 11), INK);
+  const R = rnd(8);
+  let lash = '';
+  const U = smooth(up, false, 14);
+  for (let i = 0; i < 27; i += 1) { const t = .16 + .84 * (i / 26), p = U[Math.min(U.length - 1, floor(t * (U.length - 1)))], a = -PI / 2 - .75 + t * 1.75 + (R() - .5) * .16, L = 30 + 42 * t + R() * 14; lash += flick([p, [p[0] + cos(a) * L * .55, p[1] + sin(a) * L * .55], [p[0] + cos(a + .5) * L, p[1] + sin(a + .5) * L * .9]], 10); }
+  const V = smooth(low, false, 14);
+  for (let i = 0; i < 16; i += 1) { const p = V[floor((.04 + .66 * (i / 15)) * (V.length - 1))], a = 1.05 + i * .055; lash += flick([p, [p[0] + cos(a) * 22, p[1] + sin(a) * 20]], 5, { sharp: true }); }
+  e += P(lash, INK);
+  /* two in the morning, under the eye */
+  e += P(line([[-250, 88], [-110, 124], [70, 128], [220, 92]], 8) + line([[-190, 118], [-60, 146], [90, 146]], 5) + feather([[-240, 84], [-100, 116], [80, 120], [210, 88]], { n: 24, len: 24, w: 5, dir: 1.3, seed: 5 }), INK);
+  art += panel('B', at(700, 676, e, 1, -3.4));
+  words += caption(['I LOOK.', '*IT PASSES.*'], 78, 636, 0, 0, { size: 34, seed: 5, pad: 20 });
+  words += caption(['I LOOK AWAY.', '*IT FAILS.*'], 1322, 636, 0, 0, { size: 34, seed: 6, pad: 20, anchor: 'end' });
+}
+
+/* C. Somebody else has found the lights. */
+{
+  let s = P('M40 820H440V1430H40Z', YEL);
+  s += P(dots([40, 1080, 440, 1420], (x, y) => clamp((y - 1390 + x * .42) / 210), { p: 13 }), INK);
+  const key = (x, y, down) => P(DZ([[x, y], [x + 60, y], [x + 60, y + 74], [x, y + 74]]), INK) + P(DZ([[x + 7, y + 7], [x + 53, y + 7], [x + 53, y + (down ? 46 : 26)], [x + 7, y + (down ? 46 : 26)]]), down ? COBL : COB) + P(DZ([[x + 7, y + (down ? 51 : 31)], [x + 53, y + (down ? 51 : 31)], [x + 53, y + 67], [x + 7, y + 67]]), down ? COB : COBL);
+  let b = P(DZ([[-104, -160], [128, -160], [128, 180], [-104, 180]]), INK) + P(DZ([[-120, -178], [110, -178], [110, 162], [-120, 162]]), PAPER, `stroke="${INK}" stroke-width="9" stroke-linejoin="round"`);
+  b += S('M-106 -164H96V148H-106Z', INK, 3);
+  b += key(-88, -146, true) + key(-20, -146, false) + key(-88, -58, false) + key(-20, -58, false);
+  b += P(DZ(ell(70, -112, 11)), RED, `stroke="${INK}" stroke-width="5"`);
+  b += P(DZ(ell(-28, 92, 48, 46)), INK) + P(DZ(ell(-28, 92, 41, 39)), PAPER) + P(DZ(ell(-28, 72, 10, 11)) + DZ(ell(-46, 102, 8, 9)) + DZ(ell(-10, 102, 8, 9)), INK);
+  b += P(DZ([[52, 60], [92, 60], [92, 124], [52, 124]]), INK) + P(DZ([[58, 66], [86, 66], [86, 92], [58, 92]]), COB) + P(DZ([[58, 95], [86, 95], [86, 118], [58, 118]]), COBL);
+  s += at(206, 1130, b, 1, -4);
+  s += leg([[470, 1060], [352, 906], [206, 884], [142, 1026]], [84, 66, 42, 11], { seed: 41, light: 1, hl: COBL, hair: 1.1, bend: .07 });
+  s += P(flick([[120, 1004], [98, 988], [82, 962]], 7) + flick([[172, 1000], [196, 978], [204, 950]], 7) + flick([[112, 1030], [90, 1028], [70, 1034]], 7), INK);
+  art += panel('C', s);
+  over += sfx(letters('KLIK', envelope([84, 1292], [322, 1252], [312, 1368], [96, 1398]), { jump: (i) => ({ r: [-.06, .05, -.04, .07][i], y: [0, 6, -4, 4][i] }) }), { fill: YEL, ext: [8, 10], stroke: 7, shine: 7 });
+}
+
+/* D. The corridor. The light is empty and everything round it has legs. */
+{
+  const V = [968, 1010];
+  const cam = camera({ eye: [0, 1.5, 0], look: [0, 1.5, 10], f: 620, c: V });
+  const X0 = -1.35, X1 = 1.35, Y1 = 2.9, Z1 = 15;
+  const hall = (wall, ground, tile, ceil, ink, endc) => {
+    let s = P(quad3(cam, [[X0, 0, .5], [X0, Y1, .5], [X0, Y1, Z1], [X0, 0, Z1]]) + quad3(cam, [[X1, 0, .5], [X1, 0, Z1], [X1, Y1, Z1], [X1, Y1, .5]]), wall);
+    s += P(quad3(cam, [[X0, Y1, .5], [X1, Y1, .5], [X1, Y1, Z1], [X0, Y1, Z1]]), ceil) + P(quad3(cam, [[X0, 0, .5], [X1, 0, .5], [X1, 0, Z1], [X0, 0, Z1]]), ground);
+    const n = 5, dx = (X1 - X0) / n;
+    for (let i = 0; i < n; i += 1) for (let j = 0; j < 26; j += 1) if (tile && (i + j) % 2) s += P(quad3(cam, [[X0 + i * dx, 0, .7 + j * dx], [X0 + (i + 1) * dx, 0, .7 + j * dx], [X0 + (i + 1) * dx, 0, .7 + (j + 1) * dx], [X0 + i * dx, 0, .7 + (j + 1) * dx]]), tile);
+    for (let i = 1; i < n; i += 1) s += S(D([cam([X0 + i * dx, 0, .6]), cam([X0 + i * dx, 0, Z1])]), INK, 2.2);
+    for (let z = .7; z < Z1; z += dx) s += S(D([cam([X0, 0, z]), cam([X1, 0, z])]), INK, Math.max(.8, 3 / z));
+    for (let z = 1.2; z < Z1; z += 1.1) s += S(D([cam([X0, Y1, z]), cam([X1, Y1, z])]), INK, Math.max(1, 5 / z));
+    for (const z of [2.1, 5.2, 9]) s += P(quad3(cam, [[-.35, Y1, z], [.35, Y1, z], [.35, Y1, z + 1.3], [-.35, Y1, z + 1.3]]), ink === INK ? PAPER : INK, `stroke="${INK}" stroke-width="3"`);
+    for (const [wx, zs] of [[X0, [1.9, 4.3, 7.4, 11]], [X1, [1.75, 4.3, 7.6, 11.4]]]) for (const z of zs) {
+      s += P(quad3(cam, [[wx, 0, z], [wx, 2.15, z], [wx, 2.15, z + .95], [wx, 0, z + .95]]), INK) + P(quad3(cam, [[wx, 0, z + .07], [wx, 2.07, z + .07], [wx, 2.07, z + .88], [wx, 0, z + .88]]), ink === INK ? PAPER : COB);
+      s += P(quad3(cam, [[wx, 1.3, z + .28], [wx, 1.8, z + .28], [wx, 1.8, z + .66], [wx, 1.3, z + .66]]), INK) + P(quad3(cam, [[wx, .95, z + .14], [wx, 1.05, z + .14], [wx, 1.05, z + .24], [wx, .95, z + .24]]), INK);
+    }
+    s += S(D([cam([X0, .14, .6]), cam([X0, .14, Z1])]) + D([cam([X1, .14, .6]), cam([X1, .14, Z1])]), INK, 3);
+    for (const [x, y] of [[X0, 0], [X0, Y1], [X1, 0], [X1, Y1]]) s += S(D([cam([x, y, .5]), cam([x, y, Z1])]), INK, 5);
+    s += P(quad3(cam, [[X0, 0, Z1], [X1, 0, Z1], [X1, Y1, Z1], [X0, Y1, Z1]]), endc, `stroke="${INK}" stroke-width="4"`) + P(quad3(cam, [[-.5, 0, Z1], [.4, 0, Z1], [.4, 2.1, Z1], [-.5, 2.1, Z1]]), INK);
+    return s;
+  };
+  let s = hall(COB, COB, null, COB, COB, INK);
+  s += P(dots([380, 770, 1360, 1410], (x, y) => clamp(Math.hypot((x - V[0]) / 1.2, y - V[1]) / 420 - .74, 0, .85), { p: 14 }), INK);
+  s += P(rays(V[0], V[1], { r0: 330, r1: 960, n: 74, w: 10, jit: .5, seed: 12 }), PAPER);
+  const J = (a, r) => [V[0] + cos(a) * r * 1.1, V[1] + 14 + sin(a) * r];
+  const legs = [[-2.78, .2, 1.05], [-2.36, .16, .92], [-1.98, .1, .8], [-1.58, -.06, .74], [-1.16, -.12, .8], [-.78, -.16, .92], [-.36, -.2, 1.02], [.1, -.2, .98], [.5, -.2, .95]];
+  legs.forEach(([a, k, q], i) => { s += leg([J(a, 120), J(a - k * 1.7, 292 * q), J(a + k * .8, 430 * q), J(a + k * 2.1, 600 * q)], [62, 54, 38, 9], { seed: 60 + i, light: a > -PI / 2 && a < PI / 2 ? -1 : 1, hl: COBL, shine: 1.1 }); });
+  s += bugEye(V[0] - 128, 870, 27) + bugEye(V[0] - 66, 832, 40) + bugEye(V[0] + 22, 822, 47) + bugEye(V[0] + 104, 852, 31);
+  const DC = [V[0], 1018], DR = 186, HAND = [668, 1296], HS = .78, TILT = -52;
+  const L = [HAND[0] + cos(TILT * PI / 180) * 178 * HS, HAND[1] + sin(TILT * PI / 180) * 178 * HS];
+  const reach = Math.hypot(DC[0] - L[0], DC[1] - L[1]), mid = atan2(DC[1] - L[1], DC[0] - L[0]), open = Math.asin(DR / reach), side = reach * cos(open);
+  const n = [-sin(TILT * PI / 180), cos(TILT * PI / 180)];
+  const cone = DZ([[L[0] - n[0] * 46, L[1] - n[1] * 46], [L[0] + cos(mid - open) * side, L[1] + sin(mid - open) * side], DC, [L[0] + cos(mid + open) * side, L[1] + sin(mid + open) * side], [L[0] + n[0] * 46, L[1] + n[1] * 46]]);
+  const disc = ell(DC[0], DC[1], DR, DR);
+  let lit = hall(YEL, PAPER, YEL, YEL, INK, PAPER);
+  lit += P(dots([740, 1000, 1200, 1330], (x, y) => clamp(1.25 - Math.hypot(x - L[0], y - L[1]) / 210), { p: 12 }), PAPER);
+  s += P(DZ(disc), INK, `stroke="${INK}" stroke-width="12"`) + P(cone, INK, `stroke="${INK}" stroke-width="12" stroke-linejoin="round"`);
+  const id = `c${(uid += 1)}`;
+  s += `<clipPath id="${id}"><path d="${DZ(disc)}"/><path d="${cone}"/></clipPath><g clip-path="url(#${id})">${lit}</g>`;
+  s += at(HAND[0], HAND[1], fistTorch({ v: [-20, 29] }), HS, TILT);
+  art += panel('D', s, COB);
+  over += sfx(letters('ZOOM!', homography([414, 846], [790, 958], [790, 1096], [398, 1352])), { fill: YEL, ext: [-13, 14], stroke: 8, shine: 9, tone: dots([380, 830, 860, 1370], (x, y) => clamp((y - 1000) / 230), { p: 12 }) });
+  words += balloon(['COME BACK!', 'I NEED STEPS', '*TO REPRODUCE!*'], 1214, 1236, 0, 0, [1010, 1382], { size: 32, from: 152, tw: 24, bend: .06 });
+}
+
+/* E. Expected, actual. The chair has five feet and the shadow has nine legs: both can be counted. */
+{
+  const cam = camera({ eye: [0, 1.3, -2.6], look: [0, .6, 0], f: 640, c: [428, 1812] });
+  let s = P('M40 1390H830V2060H40Z', INK);
+  s += P(dots([40, 1390, 830, 2060], (x, y) => clamp(.8 - (Math.hypot((x - 410) / 1.16, y - 1726) - 306) / 230), { p: 14 }), COB);
+  let lit = P('M40 1390H830V2060H40Z', YEL);
+  lit += P(dots([60, 1400, 780, 2030], (x, y) => clamp(.92 - Math.hypot(x - 430, y - 1760) / 250), { p: 13 }), PAPER);
+  lit += S('M40 1910H830', INK, 7) + S('M40 1892H830', INK, 2.5);
+  const B = [432, 1640];
+  const nine = [
+    [[392, 1628], [246, 1548], [146, 1700], [94, 1884]], [[388, 1662], [284, 1592], [206, 1742], [168, 1904]], [[396, 1696], [322, 1644], [264, 1776], [240, 1908]], [[410, 1724], [360, 1700], [324, 1806], [312, 1909]],
+    [[456, 1724], [502, 1706], [526, 1806], [532, 1909]], [[470, 1698], [536, 1654], [576, 1780], [584, 1909]], [[478, 1668], [572, 1604], [628, 1752], [636, 1908]], [[478, 1636], [610, 1562], [674, 1720], [688, 1900]], [[468, 1600], [660, 1540], [724, 1680], [737, 1850]],
+  ];
+  lit += nine.map((j, i) => leg(j, [34, 29, 20, 7], { seed: 80 + i, shine: 0, hair: .6, bend: .04 })).join('');
+  lit += P(blob([[B[0] - 58, B[1] + 74], [B[0] - 72, B[1] - 14], [B[0] - 54, B[1] - 100], [B[0], B[1] - 116], [B[0] + 54, B[1] - 100], [B[0] + 72, B[1] - 14], [B[0] + 58, B[1] + 74], [B[0], B[1] + 100]]), INK);
+  lit += P(dots([40, 1400, 800, 2030], (x, y) => clamp((Math.hypot((x - 410) / 1.24, y - 1722) - 226) / 130, 0, .66), { p: 13 }), INK);
+  lit += officeChair(cam, 0, 0, { turn: .94, lit: PAPER });
+  s += clip(DZ(ell(410, 1726, 372, 306)), lit);
+  art += panel('E', s);
+  words += caption(['OFFICE CHAIR. *EXPECTED: FIVE LEGS.*'], 78, 1464, 0, 0, { size: 32, seed: 8, pad: 20 });
+  words += caption(['*ACTUAL: NINE.*'], 80, 1956, 0, 0, { size: 38, seed: 9, pad: 22, fill: RED, textFill: PAPER, weight: 800 });
+}
+
+/* F. End of the light. */
+{
+  const C = [1012, 1700];
+  let s = P('M700 1360H1360V2060H700Z', RED);
+  s += P(rays(C[0], C[1], { r0: 270, r1: 800, n: 60, w: 26, jit: .4, seed: 31 }), INK);
+  s += P(DZ(star(C[0], C[1], 15, 215, 430, 12)), INK) + P(DZ(star(C[0], C[1], 15, 196, 398, 12)), YEL);
+  s += P(DZ(star(C[0], C[1], 13, 116, 246, 5)), PAPER, `stroke="${INK}" stroke-width="7"`);
+  /* the torch lands on its lens */
+  s += at(C[0] - 6, C[1] + 20, droppedTorch(), .82, 128) + splinters(C[0], C[1]);
+  art += panel('F', s);
+  const word = letters('CRACK!', bowed([742, 1852], [1332, 1790], [1354, 1992], [718, 2062], -16, 8), { gap: 7, jump: (i) => ({ r: [-.05, .04, -.03, .06, -.05, .1][i], y: [4, -5, 5, -4, 3, -6][i] }) });
+  const face = sfx(word, { fill: YEL, ext: [14, 16], stroke: 10, shine: 11, tone: dots([660, 1770, 1380, 2080], (x, y) => clamp((y - 1880) / 150), { p: 13 }) });
+  const zig = [[680, 1956], [788, 1918], [826, 1962], [920, 1904], [966, 1952], [1062, 1886], [1098, 1932], [1192, 1874], [1236, 1914], [1400, 1846]];
+  over += G(clip(DZ([[600, 1700], [1400, 1700], ...[...zig].reverse()]), face), 'transform="translate(-5 -7)"') + G(clip(DZ([[600, 2100], [1400, 2100], ...[...zig].reverse()]), face), 'transform="translate(5 6)"') + G(P(brush(zig, [6, 17, 13, 18, 12, 17, 12, 16, 12, 5], { sharp: true, rough: 5 }), INK), 'filter="url(#rough)"');
+}
+
+art += Object.keys(FR).map((k) => frame(k)).join('');
+/* The lights go out at panel three, and from there down the paper itself is black. */
+const page = P(`M0 0H${W}V${H}H0Z`, PAPER) + G(P(DZ([[-10, 836], [W + 10, 766], [W + 10, H + 10], [-10, H + 10]]), INK), 'filter="url(#rough)"');
+words += textLines(['1'], 700, 2074, 27, { fill: PAPER, weight: 800 });
+publish(page + G(art, 'filter="url(#rough)"') + over + words + pressWork(W, H, { fibre: .3 }), W, H);
+});
+</script>
+</body>
+</html>

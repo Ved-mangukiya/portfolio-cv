@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1080x1350">
+<title>Every swipe doubles your money, slide 2 of 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&family=Inter:wght@400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #f8c9ad; }
+  .slide, .slide svg, canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  canvas { mix-blend-mode: multiply; }
+</style>
+<script src="slides.js"></script>
+</head>
+<body>
+<div class="slide" id="slide"></div><canvas id="grain"></canvas>
+<script>
+  document.getElementById("slide").innerHTML = LEDGER.slide(2 - 1);
+  LEDGER.newsprint(document.getElementById("grain"), 1080, 1350);
+</script>
+</body>
+</html>

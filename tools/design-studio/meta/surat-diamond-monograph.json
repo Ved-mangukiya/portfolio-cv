@@ -1,0 +1,76 @@
+{
+  "id": "surat-diamond-monograph",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "editorial",
+  "style": "editorial-fashion",
+  "year": 2026,
+  "badge": { "en": "Book cover", "gu": "બુક કવર" },
+  "title": {
+    "en": "Facet — Surat Precision Craft Pictorial Monograph",
+    "gu": "Facet — સુરતના હીરાકામ પર ચિત્ર-પુસ્તક"
+  },
+  "category": { "en": "Editorial · book cover and spread", "gu": "એડિટોરિયલ · બુક કવર અને સ્પ્રેડ" },
+  "summary": {
+    "en": "The cover of a picture book about diamond cutting in Surat. One white line falls on the exact plan of a round brilliant, and every colour on the cover sits where that line really comes out of the stone.",
+    "gu": "સુરતના હીરાકામ પરના ચિત્ર-પુસ્તકનું કવર. રાઉન્ડ બ્રિલિયન્ટના સાચા નકશા પર એક સફેદ લીટી પડે છે, અને કવર પરનો દરેક રંગ ત્યાં જ છે જ્યાંથી એ પ્રકાશ ખરેખર બહાર નીકળે."
+  },
+  "marginNote": { "en": "Nobody painted this rainbow", "gu": "એકેય રંગ હાથે નથી પૂર્યો" },
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Cover", "image": "portfolio/posts/surat-diamond-monograph.webp" },
+    { "label": "Pages 56 and 57", "image": "portfolio/posts/surat-diamond-monograph-p1.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A cover and one spread for a large picture book about the diamond workshops of Surat, for readers who have never held a loupe.",
+    "objective": "Show what cutting is for. A polisher's whole job is deciding where light goes, so the cover had to be that decision and not a photograph of a jewel.",
+    "audience": "Design and museum bookshops, and the families in Surat whose trade this is.",
+    "concept": "White goes in, colour comes out. The 33 facets of the crown are drawn from their real angles, and one thin strip of white light is followed through all 57 facets, colour by colour, until it leaves the stone again. The spread inside shows the same thing from the side.",
+    "typography": "FACET is cut the way the stone is: each stroke is a ridge with flat planes and mitred corners, embossed without ink, and lit by the white line where it passes between C and E. Instrument Sans and Hind Vadodara set everything else, small.",
+    "composition": "The centre of the stone is 61.8 percent of the way down the cover and the white line 61.8 percent of the way across. Sixteen spokes, 22.5 degrees apart, run through every corner where facets of the crown meet. The stone leaves only 60 px of black on each side of a 1400 px cover.",
+    "techniques": "A small ray tracer written for this piece. The stone is built to Tolkowsky's proportions of 1919, and diamond bends each wavelength by the amount F. Peter measured in 1923. Every spectrum is worked out exactly instead of being sampled, so there is no speckle in it. The stone's grey relief is lit from the same side as the title.",
+    "tools": "HTML, CSS, SVG and canvas, rendered in Chrome · ray tracing in C. No photographs.",
+    "palette": [
+      { "hex": "#0B0C0E", "role": "Black paper over board" },
+      { "hex": "#2A2D31", "role": "Facet catching light" },
+      { "hex": "#C9D1DA", "role": "Cut lines and text" },
+      { "hex": "#FFFFFF", "role": "The one white line" },
+      { "hex": "#FF0038", "role": "Red end of the spectrum" },
+      { "hex": "#6400FF", "role": "Violet end" }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "rings": 1,
+    "spokes": 16,
+    "spiralOrigin": { "x": 61.8, "y": 61.8, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [50, 61.8],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 6.9,
+    "baselines": 18,
+    "ratioLabel": "Large-format cover · 1 : 1.32",
+    "bleedMm": 3,
+    "trimMm": [245, 324],
+    "guides": [
+      { "type": "circle", "x": 50, "y": 61.78, "r": 45.71, "label": "girdle" },
+      { "type": "circle", "x": 50, "y": 61.78, "r": 34.05, "label": "star tips" },
+      { "type": "poly", "points": [[72.38, 54.77], [59.27, 44.84], [40.73, 44.84], [27.62, 54.77], [27.62, 68.8], [40.73, 78.72], [59.27, 78.72], [72.38, 68.8]], "label": "table, 53%" },
+      { "type": "line", "from": [61.8, 0], "to": [61.8, 28.3], "label": "white line, 61.8%", "tone": "signal" },
+      { "type": "rect", "x": 6.86, "y": 6.92, "w": 88.43, "h": 13.51, "label": "embossed title" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 61.8, "y": 5, "label": "White line" },
+      { "step": 2, "x": 61.8, "y": 28.3, "label": "Meets the girdle" },
+      { "step": 3, "x": 81.5, "y": 52.1, "label": "Leaves as colour" },
+      { "step": 4, "x": 53.5, "y": 71.6, "label": "And again" },
+      { "step": 5, "x": 26, "y": 14, "label": "Title" },
+      { "step": 6, "x": 17, "y": 94.6, "label": "Surat" }
+    ],
+    "rationale": {
+      "en": "A round stone has one honest grid, its own symmetry. The outer ring is the girdle, the inner one touches the star tips, the octagon is the table, and sixteen spokes pass through every corner where facets meet. The white line is the only thing set off the centre.",
+      "gu": "ગોળ પથ્થરની સાચી ગ્રિડ એક જ, એની પોતાની ગોઠવણી. બહારનું વર્તુળ પથ્થરની ધાર છે, અંદરનું સ્ટાર પાસાની અણીને અડે છે અને આઠ ખૂણાવાળો આકાર ટેબલ છે. સોળ આરા દરેક એવા ખૂણામાંથી પસાર થાય છે જ્યાં પાસા મળે. વચ્ચેથી ખસેલી ચીજ એક જ છે: સફેદ લીટી."
+    }
+  }
+}

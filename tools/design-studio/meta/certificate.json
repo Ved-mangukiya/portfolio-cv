@@ -1,0 +1,66 @@
+{
+  "id": "certificate",
+  "archiveTier": "flagship",
+  "featuredSlot": 11,
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "editorial-fashion",
+  "driveId": "1i-zVdmj4tChGxf52TMfsRAmOLIYZfLKb",
+  "badge": {
+    "en": "A4 Landscape",
+    "gu": "A4 લેન્ડસ્કેપ"
+  },
+  "title": {
+    "en": "Certificate of completion",
+    "gu": "કોર્સ કમ્પ્લીશન સર્ટિફિકેટ"
+  },
+  "category": {
+    "en": "Brand print design",
+    "gu": "બ્રાન્ડ પ્રિન્ટ ડિઝાઇન"
+  },
+  "summary": {
+    "en": "Print-ready luxury certificate with gold-and-blush floral framing, refined type and dual signature blocks.",
+    "gu": "છાપવા માટે તૈયાર સર્ટિફિકેટ: ગોલ્ડ અને ગુલાબી ફૂલોની ફ્રેમ, સાફ અક્ષર, અને સહીની બે જગ્યા."
+  },
+  "marginNote": {
+    "en": "The name gets the middle.",
+    "gu": "વચ્ચેની જગ્યા નામ માટે."
+  },
+  "image": "portfolio/posts/certificate-design.webp",
+  "thumb": "portfolio/posts/certificate-design-600.webp",
+  "ratio": "landscape",
+  "fit": "contain",
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 50, "y": 45.3, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [50, 45.3],
+    "columns": 4,
+    "gutterPct": 1.6,
+    "marginPct": 8.6,
+    "baselines": 0,
+    "ratioLabel": "A4 landscape · 297 × 210 mm (1.414 : 1)",
+    "bleedMm": 3,
+    "trimMm": [297, 210],
+    "guides": [
+      { "type": "line", "from": [50, 4.9], "to": [50, 97.5], "label": "centre axis", "dash": true },
+      { "type": "circle", "x": -10.88, "y": -9.61, "r": 38.79 },
+      { "type": "line", "from": [27.3, 51], "to": [73.3, 51] },
+      { "type": "line", "from": [8, 86.1], "to": [27.6, 86.1] },
+      { "type": "line", "from": [71.8, 86.75], "to": [90.9, 86.75] }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 50.5, "y": 10.5, "label": "Logo" },
+      { "step": 2, "x": 50, "y": 26.8, "label": "Certificate" },
+      { "step": 3, "x": 50, "y": 45.3, "label": "Recipient's name" },
+      { "step": 4, "x": 50.4, "y": 57.6, "label": "Course" },
+      { "step": 5, "x": 17.9, "y": 89, "label": "Signatures" }
+    ],
+    "rationale": {
+      "en": "A centred layout on one axis. The two golden horizontals mark off the part that matters: “This is to certify” starts at 38% and the small print starts at 62%, with the name and the course in between. The two signature lines keep to the outer columns, so the text has the middle. The tips of the nail swatches sit on one arc, with its centre outside the top-left corner.",
+      "gu": "આખું લેઆઉટ વચ્ચેની એક ધરી પર છે. બે ગોલ્ડન આડી લાઇન સૌથી મહત્ત્વનો ભાગ અલગ પાડે છે: “This is to certify” 38% પર શરૂ થાય છે, નાનું લખાણ 62% પર, અને વચ્ચે નામ અને કોર્સ છે. સહીની બે લાઇન બહારની કોલમમાં રાખી છે, એટલે વચ્ચેની જગ્યા લખાણને મળે છે. નખના સેમ્પલના છેડા એક જ ગોળાઈ પર આવે છે, જેનું સેન્ટર પેજના ઉપર-ડાબા ખૂણાની બહાર છે."
+    }
+  }
+}

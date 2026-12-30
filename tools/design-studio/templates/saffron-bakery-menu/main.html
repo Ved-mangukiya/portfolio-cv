@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Saffron &amp; Crumb: menu, inside</title>
+<link href="https://fonts.googleapis.com/css2?family=Grenze:wght@700;900&family=Vollkorn:wght@500;600;700&family=Kumar+One&display=swap" rel="stylesheet">
+<script>window.__ready = false;</script>
+<script src="paper.js"></script>
+<script src="scene.js"></script>
+<style>
+:root{--flour:#f7ead3;--saffron:#ff9f1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1066px;overflow:hidden;background:#e8840f}
+body{position:relative}
+#cloth canvas,#under,#over{position:absolute;left:0;top:0;width:1600px;height:1066px}
+.scene{position:absolute;inset:0;perspective:2400px;perspective-origin:50% 50%}
+.panel{position:absolute;top:63px;width:470px;height:940px;overflow:hidden;box-shadow:1px 1.500px 0 #f0951f,1.500px 2.500px 0 #8a3c06}
+.panel>canvas{position:absolute;left:0;top:0;width:470px;height:940px}
+.p0{left:95px;transform-origin:100% 50%;transform:rotateY(14deg)}
+.p1{left:565px}
+.p2{left:1035px;transform-origin:0 50%;transform:rotateY(-14deg)}
+.sheen{position:absolute;inset:0}
+/* light from the upper left: the left wing turns away from it, the right wing faces it */
+.p0>canvas{filter:brightness(.84)}
+.p2>canvas{filter:brightness(1.24)}
+.p0 .sheen{background:linear-gradient(90deg,rgba(12,3,0,0),rgba(12,3,0,.18) 72%,rgba(12,3,0,.55))}
+.p1 .sheen{background:linear-gradient(90deg,rgba(255,196,120,.13),rgba(255,196,120,0) 11%,transparent 80%,rgba(12,3,0,.38))}
+.p2 .sheen{background:linear-gradient(90deg,rgba(255,190,110,.15),rgba(255,190,110,.05) 14%,rgba(255,190,110,.02) 50%,rgba(255,190,110,.07))}
+.t{position:absolute;color:var(--flour);font-family:Grenze,serif;font-weight:900;white-space:nowrap;line-height:.84;letter-spacing:-.005em}
+.d{position:absolute;color:#e8cfa8;font-family:Vollkorn,serif;font-weight:500;white-space:nowrap;line-height:1.24;font-size:18px}
+.d b{font-weight:700;color:var(--flour)}
+.gu{position:absolute;color:var(--saffron);font-family:"Kumar One",serif;white-space:nowrap;line-height:1.2}
+.r{position:absolute;color:#ffa42a;font-family:Grenze,serif;font-weight:900;white-space:nowrap;line-height:.8;text-align:right}
+</style>
+</head>
+<body>
+<div id="cloth"></div>
+<svg id="under" viewBox="0 0 1600 1066"></svg>
+<div class="scene">
+  <div class="panel p0"><div class="sheen"></div><div id="left"></div></div>
+  <div class="panel p1"><div class="sheen"></div><div id="mid"></div></div>
+  <div class="panel p2"><div class="sheen"></div><div id="right"></div></div>
+</div>
+<svg id="over" viewBox="0 0 1600 1066"></svg>
+
+<script>
+/* The sheet is 315 x 210 mm. Every row is as tall as its loaf is heavy: 1 mm for 25 g. */
+const SW = 1410, SH = 940, MM = SH / 210, TOP = 86;
+const LOAVES = [
+  { g: 1500, name: "Country|Miche", price: 480, size: 92, rs: 118 },
+  { g: 750, name: "Wheat &amp; Gol", price: 260, size: 58, rs: 80 },
+  { g: 600, name: "Saffron Milk", price: 390, size: 50, rs: 66 },
+  { g: 500, name: "Jowar &amp; Til", price: 220, size: 42, rs: 54 },
+  { g: 400, name: "Nagli", price: 190, size: 36, rs: 44 },
+  { g: 250, name: "Baguette", price: 110, size: 28, rs: 31 },
+  { g: 240, name: "Pav, six", price: 60, size: 26, rs: 29 },
+  { g: 150, name: "Nankhatai", price: 120, size: 20, rs: 22 },
+];
+let y = TOP;
+LOAVES.forEach((l) => { l.h = (l.g / 25) * MM; l.y = y; l.c = y + l.h / 2; y += l.h; });
+
+/* ---- the scoring, one pattern per loaf ---- */
+const cuts = [], holes = [];
+const [A, B, C, E, N, F, V, K] = LOAVES;
+/* miche: one cut, end to end */
+cuts.push(slit([322, A.y + 240], [560, A.y + 270], [860, A.y + 62], [1262, A.y + 62], 150, { ear: 0.56, power: 0.94, n: 90 }));
+/* wheat and jaggery: eight across */
+for (let i = 0; i < 8; i += 1) { const x = 366 + i * 100; cuts.push(slash([x, B.c + 56], [x + 78, B.c - 56], 32, { sag: 8, ear: 0.56 })); }
+/* saffron milk: an ear of wheat */
+cuts.push(slit([344, C.c + 2], [560, C.c - 5], [860, C.c + 5], [1168, C.c], 9.5, { ear: 0.5, power: 0.5 }));
+for (let i = 0; i < 16; i += 1) { const t = i / 15, x = 372 + i * 47.5, k = 0.66 + 0.34 * Math.sin(Math.PI * Math.min(1, t * 1.12 + 0.05)); [-1, 1].forEach((q) => cuts.push(slash([x, C.c + q * 10], [x + 50 * k, C.c + q * (10 + 36 * k)], 17 * k, { sag: q * 8, ear: 0.5 }))); }
+/* jowar and til: diamonds, never quite joined, or the sheet would fall apart */
+for (let i = 0; i < 20; i += 1) { const w = 44, x0 = 330 + i * w, a = i % 2 ? 1 : -1; [[a, 0], [0, -a]].forEach(([p, q]) => { const P0 = [x0, E.c + p * 36], P1 = [x0 + w, E.c + q * 36]; cuts.push(slash([lerp(P0[0], P1[0], 0.12), lerp(P0[1], P1[1], 0.12)], [lerp(P0[0], P1[0], 0.88), lerp(P0[1], P1[1], 0.88)], 12, { ear: 0.5 })); }); }
+/* nagli: three long ones */
+[[-20, 372, 1148], [1, 336, 1204], [22, 390, 1170]].forEach(([dy, x0, x1]) => cuts.push(slit([x0, N.c + dy + 2], [lerp(x0, x1, 0.33), N.c + dy - 3], [lerp(x0, x1, 0.67), N.c + dy + 3], [x1, N.c + dy - 2], 13, { ear: 0.55, power: 0.62 })));
+/* baguette: quick, shallow, overlapping */
+for (let i = 0; i < 18; i += 1) { const x = 256 + i * 54.5; cuts.push(slash([x, F.c + 14], [x + 84, F.c - 14], 12.5, { sag: 4, ear: 0.55 })); }
+/* pav: no cut, a tear line between each of the six */
+for (let i = 1; i < 6; i += 1) for (let k = 0; k < 6; k += 1) holes.push([212 + i * 160, V.y + 5 + k * 6.7, 2.5]);
+/* nankhatai: a cross on each, a dozen */
+for (let i = 0; i < 12; i += 1) { const x = 330 + i * 80; cuts.push(slash([x - 10, K.c], [x + 10, K.c], 6, { ear: 0.5 }), slash([x, K.c - 10], [x, K.c + 10], 6, { ear: 0.5 })); }
+
+/* ---- words ---- */
+const T = (x, yy, size, str, cls = "t", style = "") => `<div data-overlap class="${cls}" style="left:${x}px;top:${yy}px;font-size:${size}px;${style}">${str}</div>`;
+const about = ["<b>1.5 kg.</b> Wheat, water, salt,<br>thirty hours. One cut.", "<b>750 g.</b> Whole wheat and jaggery.", "<b>600 g.</b> Saffron left in milk overnight.", "<b>500 g.</b> Half jowar, white sesame.", "<b>400 g.</b> Finger millet.", "<b>250 g</b>", "<b>240 g.</b> Never cut, just tear.", "<b>150 g</b>, a dozen"];
+let L = T(41, 40, 33, "Saffron &amp; Crumb", "t", "color:var(--saffron)"), Rt = "";
+LOAVES.forEach((l, i) => {
+  if (i === 0) L += T(39, l.y + 28, l.size, l.name.replace("|", "<br>")) + T(42, l.y + 193, 19, about[0], "d");
+  else if (i < 4) L += T(40, l.c - l.size * 0.3 - 21, l.size, l.name) + T(42, l.c + l.size * 0.3 + 1, 17.5, about[i], "d");
+  else L += `<div data-overlap class="t" style="left:40px;top:${l.c - l.size * 0.46}px;font-size:${l.size}px">${l.name}<span class="d" style="position:static;margin-left:9px;font-size:${i === 7 ? 15.5 : 17}px;letter-spacing:0">${about[i]}</span></div>`;
+  Rt += `<div data-overlap class="r" style="right:40px;top:${l.c - l.rs * 0.42 + (i ? 0 : 76)}px;font-size:${l.rs}px">₹${l.price}</div>`;
+});
+L += T(42, 893, 17.5, "Slicing is free. Say thick or thin.", "d");
+Rt += T(0, 893, 17.5, "Rows are drawn to weight: 1 mm for 25 g.", "d", "left:auto;right:42px");
+document.getElementById("left").innerHTML = L;
+document.getElementById("mid").innerHTML = T(0, 33, 34, "કાપા પરથી પાઉં ઓળખો", "gu", "width:470px;text-align:center") + T(0, 893, 17.5, "Half a miche ₹250. Baked at 6:30 and 4:00.", "d", "width:470px;text-align:center");
+document.getElementById("right").innerHTML = Rt;
+
+(async () => {
+  await document.fonts.ready;
+  const img = new Image();
+  img.src = "../../photos/saffron-bakery-menu/crust.jpg";
+  await img.decode();
+  /* the lower sheet: the inside of a loaf, printed in saffron */
+  const [under, ug] = layer(SW, SH, SS);
+  ug.imageSmoothingQuality = "high";
+  ug.drawImage(img, img.naturalWidth * 0.3, img.naturalHeight * 0.1, img.naturalWidth * 0.6, img.naturalHeight * 0.5333, 0, 0, under.width, under.height);
+  mapTones(under, [[0, [150, 44, 2]], [0.25, [222, 96, 6]], [0.5, [255, 150, 20]], [0.78, [255, 196, 88]], [1, [255, 234, 180]]], { black: 0.03, white: 0.8, gamma: 0.82 });
+
+  const flourR = random(21), rings = noiseField(31);
+  const sheet = scoredSheet({
+    w: SW, h: SH, cuts, holes, under, folds: [470, 940], bump: 0.72, lift: 1.15, heatBy: 0.82,
+    /* burnt crust, with the rings a proving basket leaves in flour */
+    tone: (x, yy, n) => {
+      const q = n(x / 70, yy / 70) * 0.6 + n(x / 23 + 50, yy / 23) * 0.4;
+      let r = 34 + q * 26, g = 17 + q * 13, b = 9 + q * 6;
+      const dx = x - 705, dy = yy - 470, rad = Math.hypot(dx, dy);
+      const ring = Math.max(0, Math.cos((rad / 36) * TAU)) ** 1.2;
+      const keep = (1 - sstep(260, 560, Math.abs(dx))) * (1 - 0.86 * sstep(330, 520, yy)) * (1 - 0.9 * Math.exp(-(((yy - 56) / 30) ** 2)) * (1 - sstep(190, 250, Math.abs(dx))));
+      const f = ring * keep * (0.05 + 0.3 * rings(x / 31, yy / 31) + 0.16 * rings(x / 5 + 30, yy / 5)) * 0.62;
+      if (flourR() < f) { const a = 0.35 + flourR() * 0.5; r = lerp(r, 236, a); g = lerp(g, 214, a); b = lerp(b, 178, a); }
+      return [r, g, b];
+    },
+  });
+  document.querySelectorAll(".panel").forEach((p, i) => {
+    const k = document.createElement("canvas");
+    k.width = 470 * SS; k.height = 940 * SS;
+    k.getContext("2d").drawImage(sheet, -i * 470 * SS, 0);
+    p.prepend(k);
+  });
+
+  const cloth = table({ w: 1600, h: 1066, base: [236, 134, 16], dust: [[4, 1056, 292, 1.12], [1560, 80, 250, 0.35], [1500, 1060, 260, 0.5]] });
+  document.getElementById("cloth").append(cloth);
+  /* the wings stand off the table, so their shadows slide away from the light */
+  document.getElementById("under").innerHTML = DEFS + `<g fill="#4a1500"><path d="M92 52L565 70L565 1010L160 1090L92 1000Z" opacity=".55" filter="url(#soft22)"/><path d="M1035 70L1590 100L1590 1100L1035 1006Z" opacity=".62" filter="url(#soft22)"/><path d="M130 1000L565 1002L1035 1002L1520 1050L1520 1030L1035 996L565 996Z" opacity=".9" filter="url(#soft5)"/><path d="M568 66H1038V1008H568Z" opacity=".8" filter="url(#soft5)"/></g>`;
+  const bl = lame(MM, { stick: 130 });
+  const tip = [1362, 208], th = -43;
+  document.getElementById("over").innerHTML = `<g transform="translate(${tip[0]} ${tip[1]}) rotate(${th}) translate(${18.6 * MM} ${-11 * MM})"><g transform="rotate(${-th}) translate(9 15) rotate(${th})" filter="url(#soft5)" opacity=".7" fill="#120400"><path d="${bl.outline}"/><rect x="0" y="-8" width="${130 * MM}" height="18"/></g>${bl.art}</g>`;
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

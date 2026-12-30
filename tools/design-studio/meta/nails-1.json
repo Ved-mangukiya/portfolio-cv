@@ -1,0 +1,63 @@
+{
+  "id": "nails-1",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "paper-cut",
+  "driveId": "1leMjCfXSNN6H3wYnCBpxbrCIpxlmrKp4",
+  "badge": {
+    "en": "Opening Slide",
+    "gu": "પહેલી સ્લાઇડ"
+  },
+  "title": {
+    "en": "Course comparison — Basic vs Full",
+    "gu": "કોર્સ સરખામણી — બેઝિક vs ફુલ"
+  },
+  "category": {
+    "en": "Instagram post design",
+    "gu": "Instagram પોસ્ટ ડિઝાઇન"
+  },
+  "summary": {
+    "en": "Opening slide for the course carousel: a cut-out pink question mark over an open course book, one question on each page, and a “Swipe To Find Out!” prompt.",
+    "gu": "કોર્સ કેરોસેલની પહેલી સ્લાઇડ — ખુલ્લી બુક પર કટ-આઉટ પિંક પ્રશ્નચિહ્ન, બંને પેજ પર એક-એક સવાલ અને “Swipe To Find Out!” CTA."
+  },
+  "marginNote": {
+    "en": "One big mark, two small questions.",
+    "gu": "એક મોટું પ્રશ્નચિહ્ન, બે નાના સવાલ"
+  },
+  "image": "portfolio/posts/nails-post-1.webp",
+  "thumb": "portfolio/posts/nails-post-1-600.webp",
+  "ratio": "square",
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 49.8, "y": 40.3, "rotation": 270, "flipX": false, "flipY": false },
+    "focalPoint": [49.8, 40.3],
+    "columns": 3,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "1 : 1 Instagram post · 1200 × 1200 px",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "circle", "x": 49.8, "y": 40.3, "r": 17.1, "label": "bowl" },
+      { "type": "circle", "x": 48.94, "y": 77.51, "r": 5.59, "label": "dot" },
+      { "type": "rect", "x": 16.3, "y": 45.3, "w": 25.9, "h": 20, "tone": "faint" },
+      { "type": "rect", "x": 60.5, "y": 51.3, "w": 27.4, "h": 9.3, "tone": "faint" },
+      { "type": "line", "from": [51.7, 87.8], "to": [51.7, 20.5], "label": "book spine", "tone": "faint", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 49.8, "y": 40.3, "label": "Question mark" },
+      { "step": 2, "x": 29.2, "y": 55.3, "label": "Basic & Full…?" },
+      { "step": 3, "x": 74.2, "y": 55.9, "label": "Which is for you?" },
+      { "step": 4, "x": 39.8, "y": 94.8, "label": "Swipe To Find Out!" },
+      { "step": 5, "x": 70, "y": 94.9, "label": "Torn arrow" }
+    ],
+    "rationale": {
+      "en": "The question mark fills the middle third, from 33% to 67% of the width, and leaves one question on each side. It is built from two circles: the bowl, and a dot one third its size. The open book behind it has its spine almost on the centre line, so each question gets its own page.",
+      "gu": "પ્રશ્નચિહ્ન વચ્ચેના ત્રીજા ભાગમાં છે, પહોળાઈના 33%થી 67% સુધી, અને બંને બાજુ એક-એક સવાલ રહે છે. તે બે વર્તુળથી બનેલું છે: મોટો વળાંક, અને તેના ત્રીજા ભાગ જેટલું ટપકું. પાછળની બુકની સ્પાઇન લગભગ વચ્ચે છે, એટલે દરેક સવાલને પોતાનું પેજ મળે છે."
+    }
+  }
+}

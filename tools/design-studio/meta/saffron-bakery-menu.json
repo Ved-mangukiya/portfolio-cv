@@ -1,0 +1,244 @@
+{
+  "id": "saffron-bakery-menu",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "editorial",
+  "style": "fmcg",
+  "year": 2026,
+  "badge": {
+    "en": "Trifold Menu",
+    "gu": "ટ્રાઇફોલ્ડ મેનૂ"
+  },
+  "title": {
+    "en": "Saffron & Crumb — Folded Artisan Bakery Menu",
+    "gu": "Saffron & Crumb — ત્રણ ભાગમાં વળતું બેકરી મેનૂ"
+  },
+  "category": {
+    "en": "Editorial · menu",
+    "gu": "એડિટોરિયલ · મેનૂ"
+  },
+  "summary": {
+    "en": "A folding bakery menu where every loaf is known by the knife cuts on its crust. The cuts are sliced through the dark top sheet, a saffron sheet glows behind them, and each row is as tall as its loaf is heavy.",
+    "gu": "બેકરીનું વળી શકે એવું મેનૂ, જેમાં દરેક પાઉં એના પોપડા પરના છરીના કાપાથી ઓળખાય છે. ઉપરના ઘેરા કાગળમાં સાચા કાપા છે, એની પાછળથી કેસરી કાગળ ચમકે છે, અને જેટલું વજનદાર પાઉં એટલી ઊંચી એની લાઇન."
+  },
+  "marginNote": {
+    "en": "Leader dots, but with a blade.",
+    "gu": "ટપકાંની જગ્યાએ છરીના કાપા."
+  },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Inside",
+      "image": "portfolio/posts/saffron-bakery-menu.webp"
+    },
+    {
+      "label": "Outside",
+      "image": "portfolio/posts/saffron-bakery-menu-p1.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "A trifold menu for Saffron & Crumb, an invented bakery in Surat: eight breads with their weights and prices inside, and a cover that makes people stop walking.",
+    "objective": "Let people order by pointing. A name like miche or nagli may be new to a customer, but the pattern on the crust is right there on the shelf.",
+    "audience": "Surat families buying bread for breakfast, and the one person in each family who wants to know what a miche is.",
+    "concept": "Some bakers score each dough differently, partly so they can tell the loaves apart later. The menu uses those cuts as its only graphic. They go through the dark sheet and show a saffron sheet glued behind it, and they do the job of leader dots, taking the eye from the name to the price across both folds. Row height follows weight, 1 mm for 25 g, so the 1.5 kg miche gets 60 mm and a dozen nankhatai get 6. The pav row has no cut at all, only tear lines, because pav is torn.",
+    "typography": "Grenze Black, half blackletter with corners that look sliced, for names and prices. Vollkorn, which is German for wholemeal, for the small text. Kumar One for the Gujarati line across the top: know the bread by its cuts.",
+    "composition": "Three panels of 105 mm. Names live on the left one, prices on the right one, and only the cuts may cross the folds. The outside turns the scheme round: a saffron sheet with one long cut, the miche cut seen from behind, and dark crust showing through it.",
+    "techniques": "Every cut is a drawn leaf shape. The page works out how far the paper lifts round it, lights that surface from the upper left, drops a real shadow into the wide cuts and keeps the narrow ones bright. The sheet behind is one photo of a loaf, toned saffron for the inside and left burnt brown for the outside. The wings are tilted in 3D, so each cut bends at the fold and each panel takes the light differently.",
+    "tools": "HTML, CSS 3D, SVG and canvas, rendered in Chrome · photo from Wikimedia Commons (CC0)",
+    "palette": [
+      {
+        "hex": "#1F100A",
+        "role": "Burnt crust"
+      },
+      {
+        "hex": "#7A3A12",
+        "role": "Toasted edge"
+      },
+      {
+        "hex": "#F0920F",
+        "role": "Saffron sheet"
+      },
+      {
+        "hex": "#FFA42A",
+        "role": "Prices"
+      },
+      {
+        "hex": "#F7EAD3",
+        "role": "Flour"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": {
+      "x": 51.6,
+      "y": 29.2,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": true
+    },
+    "focalPoint": [
+      51.6,
+      29.2
+    ],
+    "columns": 3,
+    "gutterPct": 0.5,
+    "marginPct": 5,
+    "baselines": 21,
+    "ratioLabel": "Open 315 × 210 mm · three panels of 105 mm",
+    "bleedMm": 3,
+    "trimMm": [
+      315,
+      210
+    ],
+    "foldLinesPct": [
+      35.3,
+      64.7
+    ],
+    "guides": [
+      {
+        "type": "poly",
+        "points": [
+          [
+            35.3,
+            5.9
+          ],
+          [
+            4.7,
+            3.7
+          ],
+          [
+            4.7,
+            96.3
+          ],
+          [
+            35.3,
+            94.1
+          ]
+        ],
+        "label": "names"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            64.7,
+            5.9
+          ],
+          [
+            95.3,
+            3.7
+          ],
+          [
+            95.3,
+            96.3
+          ],
+          [
+            64.7,
+            94.1
+          ]
+        ],
+        "label": "prices"
+      },
+      {
+        "type": "line",
+        "from": [
+          35.3,
+          14.0
+        ],
+        "to": [
+          64.7,
+          14.0
+        ],
+        "label": "60 mm: 1.5 kg"
+      },
+      {
+        "type": "line",
+        "from": [
+          35.3,
+          39.2
+        ],
+        "to": [
+          64.7,
+          39.2
+        ],
+        "label": "30 mm: 750 g"
+      },
+      {
+        "type": "line",
+        "from": [
+          35.3,
+          51.8
+        ],
+        "to": [
+          64.7,
+          51.8
+        ],
+        "label": "24 mm: 600 g"
+      },
+      {
+        "type": "line",
+        "from": [
+          35.3,
+          85.2
+        ],
+        "to": [
+          64.7,
+          85.2
+        ],
+        "label": "6 mm: 150 g"
+      },
+      {
+        "type": "line",
+        "from": [
+          35.3,
+          87.7
+        ],
+        "to": [
+          64.7,
+          87.7
+        ]
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 51.6,
+        "y": 29.2,
+        "label": "One cut, end to end"
+      },
+      {
+        "step": 2,
+        "x": 87,
+        "y": 11,
+        "label": "The blade that made it"
+      },
+      {
+        "step": 3,
+        "x": 84.5,
+        "y": 34,
+        "label": "Price"
+      },
+      {
+        "step": 4,
+        "x": 17,
+        "y": 23,
+        "label": "Name"
+      },
+      {
+        "step": 5,
+        "x": 50,
+        "y": 62,
+        "label": "Smaller loaves, smaller cuts"
+      }
+    ],
+    "rationale": {
+      "en": "The two folds decide everything. Names stay on the left wing, prices on the right, and the cuts are the only thing allowed across, so the fold is where you see each pattern bend. The rows get shorter as the loaves get lighter, from 60 mm down to 6.",
+      "gu": "આખી ગોઠવણ બે ગડી પર ટકેલી છે. નામ ડાબી પાંખ પર, ભાવ જમણી પાંખ પર, અને ગડી પાર કરવાની છૂટ ખાલી કાપાને છે, એટલે દરેક ભાત ગડી પાસે વળતી દેખાય છે. પાઉં હલકું થતું જાય એમ લાઇન નાની થતી જાય, 60 mm થી છેક 6 mm સુધી."
+    }
+  }
+}

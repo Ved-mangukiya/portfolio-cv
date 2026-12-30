@@ -1,0 +1,71 @@
+{
+  "id": "coastal-surf-board",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "branding",
+  "style": "pop-sport",
+  "year": 2026,
+  "badge": { "en": "Surf shaper brand", "gu": "સર્ફ શેપર બ્રાન્ડ" },
+  "title": { "en": "Tide 23 — Coastal Surfboard Shaper Brand & Decal", "gu": "Tide 23 — સર્ફબોર્ડ શેપરની બ્રાન્ડ અને ડેકલ" },
+  "category": { "en": "Branding · surf", "gu": "બ્રાન્ડિંગ · સર્ફ" },
+  "summary": {
+    "en": "Five boards lean on a shed wall and their noses draw one tide, from low water to high. A single wave photo runs through all five, cut by the outlines, and the curve painted above them is the logo.",
+    "gu": "દીવાલને ટેકે પાંચ સર્ફબોર્ડ ઊભાં છે, અને એમની અણીઓ મળીને ઓટથી ભરતી સુધીનો એક વળાંક દોરે છે. એક જ મોજાનો ફોટો પાંચેય બોર્ડમાં સળંગ ચાલે છે, અને ઉપર દીવાલ પર રંગેલો વળાંક એ જ લોગો છે."
+  },
+  "marginNote": { "en": "the noses draw the tide", "gu": "અણીઓ જ ભરતી દોરે છે" },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "A name, a mark and a decal for a small shaper who makes only five boards.",
+    "objective": "Explain the whole range without a catalogue: which board, at which hour of the tide.",
+    "audience": "Surfers who look up the tide before they look up the wind, and argue about board length.",
+    "concept": "The name is the arithmetic. The middle board is 7′5″, and the range runs 23 inches shorter at low water and 23 inches longer at high. The other two lengths come out of the same cosine, to the nearest inch: 6′1″ and 8′9″. Stand the five at equal steps of 93 minutes and their noses land on a tide curve. That curve is painted on the wall as the logo, and the same line sits in the small oval decal on every board.",
+    "typography": "Anybody Black, set narrow, for the headline and the lengths. T, I, D and E are built from plain blocks so each one fits its own outline; the 2 and the 3 are the typeface. DM Sans carries everything you read up close.",
+    "composition": "Six equal steps of 270 px. The tide staff stands on the first and a board on each of the other five, and all the letters share one cap line and one baseline. The boards are drawn to one scale, so the staff on the left really measures them in feet and inches.",
+    "techniques": "One photograph of a breaking wave is bent until its crest runs parallel to the line of the noses, toned to teal and cut by the five outlines. Rails, dome, gloss and shadows are worked out pixel by pixel from each outline, with one light from the upper left. The wax on the two decks is a field of small beads that kills the gloss where it sits and is thinner where the feet go.",
+    "tools": "HTML, CSS and Canvas 2D (JavaScript), rendered in Chrome · photo by Tim Marshall from Wikimedia Commons (CC0)",
+    "palette": [
+      { "hex": "#D46E4A", "role": "Sun-bleached coral wall" },
+      { "hex": "#266A6E", "role": "Deep water" },
+      { "hex": "#8AC0B7", "role": "Seafoam" },
+      { "hex": "#17303C", "role": "Teal ink" },
+      { "hex": "#F3F1E9", "role": "Bone paint and rails" },
+      { "hex": "#DDD2C0", "role": "Concrete floor" }
+    ]
+  },
+  "framework": {
+    "primary": "modular-6",
+    "spiralOrigin": { "x": 54.4, "y": 69, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [54.4, 69],
+    "columns": 6,
+    "gutterPct": 8.75,
+    "marginPct": 3.75,
+    "baselines": 0,
+    "ratioLabel": "Brand poster · 3 : 2",
+    "bleedMm": 3,
+    "trimMm": [594, 396],
+    "guides": [
+      { "type": "poly", "points": [[0,37.2],[5,40.4],[10,42.8],[15,44.3],[20,44.9],[25,44.6],[30,43.2],[35,41],[40,38.1],[45,34.5],[50,30.6],[55,26.4],[60,22.2],[65,18.4],[70,14.9],[75,12.2],[80,10.2],[85,9.1],[90,9],[95,9.8],[100,11.6],[95,9.8],[90,9],[85,9.1],[80,10.2],[75,12.2],[70,14.9],[65,18.4],[60,22.2],[55,26.4],[50,30.6],[45,34.5],[40,38.1],[35,41],[30,43.2],[25,44.6],[20,44.9],[15,44.3],[10,42.8],[5,40.4]], "label": "the tide, and the logo" },
+      { "type": "line", "from": [20.63, 44.9], "to": [20.63, 96.6], "label": "66 in" },
+      { "type": "line", "from": [37.5, 39.4], "to": [37.5, 96.6], "label": "73 in" },
+      { "type": "line", "from": [54.38, 26.9], "to": [54.38, 96.6], "label": "89 in" },
+      { "type": "line", "from": [71.25, 14.4], "to": [71.25, 96.6], "label": "105 in" },
+      { "type": "line", "from": [88.13, 8.9], "to": [88.13, 96.6], "label": "112 in" },
+      { "type": "line", "from": [3.75, 56.7], "to": [96.25, 56.7], "label": "cap line" },
+      { "type": "line", "from": [3.75, 81.2], "to": [96.25, 81.2], "label": "baseline" },
+      { "type": "rect", "x": 3.75, "y": 1.8, "w": 3.6, "h": 94.8, "label": "staff" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 54.4, "y": 69, "label": "TIDE, one letter a board" },
+      { "step": 2, "x": 88.1, "y": 69, "label": "23" },
+      { "step": 3, "x": 88.1, "y": 9, "label": "High water" },
+      { "step": 4, "x": 20.6, "y": 45, "label": "Down the curve to low water" },
+      { "step": 5, "x": 30, "y": 15, "label": "7′5″, give or take 23 inches" },
+      { "step": 6, "x": 5.5, "y": 50, "label": "The staff proves it" }
+    ],
+    "rationale": {
+      "en": "A tide moves in even steps of time, so the boards stand at even steps across the wall: six columns, each beginning on the staff or on the centre line of a board. Only the heights change, and they change by the cosine. Because nothing else moves, the line through the noses is read at once as a curve.",
+      "gu": "ભરતી સમયનાં સરખાં પગલાંમાં ચડે છે, એટલે બોર્ડ પણ દીવાલ પર સરખા અંતરે ઊભાં છે: છ કોલમ, દરેક માપપટ્ટીથી કે બોર્ડની વચલી લાઇનથી શરૂ થાય. બદલાય છે ફક્ત ઊંચાઈ, અને એ કોસાઇનના હિસાબે. બીજું કંઈ હલતું નથી, એટલે અણીઓમાંથી જતી લાઇન તરત જ વળાંક તરીકે વંચાય છે."
+    }
+  }
+}

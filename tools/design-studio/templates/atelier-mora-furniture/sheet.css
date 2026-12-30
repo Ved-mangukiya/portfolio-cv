@@ -1,0 +1,8 @@
+/* Shared by all five sheets: a three-ink catalogue on uncoated chalk stock. */
+html, body { margin: 0; overflow: hidden; }
+body { position: relative; font-family: "Archivo"; color: #ede9e1; background: #402b1d; -webkit-font-smoothing: antialiased; }
+svg.art { position: absolute; left: 0; top: 0; display: block; }
+canvas.stock { position: absolute; left: 0; top: 0; pointer-events: none; }
+h1, h2, h3, p, dl, dd, dt { margin: 0; }
+.news { font-family: "Newsreader"; font-weight: 400; }
+.mono { font-family: "Space Mono"; }

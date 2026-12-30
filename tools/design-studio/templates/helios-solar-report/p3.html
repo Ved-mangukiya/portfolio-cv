@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Helios Grid, sustainability report 2026: where the power came from</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+  h1 { left: 72px; top: 536px; font-size: 70px; line-height: 72px; }
+  .units { left: 72px; top: 694px; font-size: 20px; line-height: 27px; letter-spacing: -.012em; }
+  svg text { font-family: "Space Grotesk", sans-serif; letter-spacing: -.012em; }
+  .key { position: absolute; left: 72px; top: 1500px; width: 1096px; display: grid; grid-template-columns: 1fr 1fr .82fr 1.12fr .62fr; column-gap: 22px; }
+  .key div { font-size: 17px; line-height: 21px; letter-spacing: -.012em; }
+  .key i { display: block; width: 100%; height: 10px; margin-bottom: 11px; }
+  .key b { display: block; font-size: 33px; line-height: 38px; font-weight: 600; letter-spacing: -.04em; }
+  .foot { top: 1646px; font-size: 16px; line-height: 22px; letter-spacing: -.008em; color: #35564a; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg id="art" viewBox="0 0 1240 1754" xmlns="http://www.w3.org/2000/svg"></svg>
+  <h1>When the clouds came,<br>the wind came with them.</h1>
+  <p class="t units">Power delivered each month, in GWh, by where it came from</p>
+  <div class="key">
+    <div><i style="background:#e3ac00"></i>Sun, used at once<b>66.6</b>42.8%</div>
+    <div><i id="hatch"></i>Sun, kept in batteries<b>13.4</b>8.6%</div>
+    <div><i style="background:#007a4d"></i>Wind<b>56.6</b>36.4%</div>
+    <div><i style="background:#aab5ad"></i>Bought from the state grid<b>19.0</b>12.2%</div>
+    <div><i style="background:none;border-top:2px solid #0f3b2a;height:8px"></i>GWh in all<b>155.6</b>100%</div>
+  </div>
+  <p class="t foot" style="left:72px;width:530px">Of the 141.4 GWh that left our panels, turbines and batteries, 136.6 reached a meter: 96.6% arrived. The other 4.8 GWh went into warm cables and transformers.</p>
+  <p class="t foot" style="left:640px;width:528px">Helios Grid is invented and its figures are illustrative. The daylight is calculated for every day of 2026 at 21.17° north, sunrise to sunset.</p>
+  <div class="sheet tooth"></div>
+  <div class="sheet left"></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+import { days, months, energy, total, tooth, LONGEST, SHORTEST, LATITUDE } from "./sun.js";
+document.querySelector(".tooth").style.backgroundImage = tooth(6, 80);
+const W = 1240, INK = "#0f3b2a", SUN = "#ffc60a", PAPER = "#f2f4f2";
+const X = (day) => ((day - 0.5) / 365) * W; // both charts share the year, edge to edge
+
+// The daylight of the whole year, hanging from the top of the page. 30 px to an hour, from zero.
+const H = 30;
+const long = days.filter((d) => d.hours > 12), a = X(long[0].n - 0.5), b = X(long.at(-1).n + 0.5);
+const day = (n) => days[n - 1];
+const sky = `<rect width="${W}" height="500" fill="${INK}"/>
+  <path d="${days.map((d) => `M${X(d.n).toFixed(2)},0V${(d.hours * H).toFixed(2)}`).join("")}" stroke="${SUN}" stroke-width="2.75"/>
+  <path d="M${a},360H${b}" stroke="${INK}" stroke-width="2.6"/><path d="M0,360H${a}M${b},360H${W}" stroke="${SUN}" stroke-width="1.5"/>
+  ${[LONGEST, SHORTEST].map((n) => `<circle cx="${X(n)}" cy="${day(n).hours * H + 9}" r="4.4" fill="${SUN}"/>`).join("")}
+  <g fill="#e9f0e6" font-size="19" font-weight="500"><text x="72" y="386">12 hours</text><text x="72" y="452">Daylight in Surat, day by day</text>
+  <text x="${X(LONGEST)}" y="452" text-anchor="middle">21 June, 13 h 25 min</text><text x="1168" y="452" text-anchor="end">22 December, 10 h 50 min</text></g>`;
+
+// The power, stacked: sun, stored sun, wind, bought. Values sit on the middle of their month.
+const BASE = 1424, U = 40.5, y = (v) => BASE - v * U;
+const xs = months.map((m) => X(m.middle));
+function smooth(vs) { // monotone cubic: it passes through every value and never overshoots one
+  const n = xs.length, d = [], t = [];
+  for (let i = 0; i < n - 1; i++) d.push((vs[i + 1] - vs[i]) / (xs[i + 1] - xs[i]));
+  t[0] = 0; t[n - 1] = 0;
+  for (let i = 1; i < n - 1; i++) t[i] = d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]);
+  return (x) => {
+    if (x <= xs[0]) return vs[0];
+    if (x >= xs[n - 1]) return vs[n - 1];
+    let i = 0; while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i], s = (x - xs[i]) / h, s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * vs[i] + (s3 - 2 * s2 + s) * h * t[i] + (-2 * s3 + 3 * s2) * vs[i + 1] + (s3 - s2) * h * t[i + 1];
+  };
+}
+const levels = [energy.map(() => 0), energy.map((e) => e.sun), energy.map((e) => e.sun + e.stored), energy.map((e) => e.sun + e.stored + e.wind), energy.map((e) => e.all)].map(smooth);
+const steps = Array.from({ length: W / 2 + 1 }, (_, i) => i * 2);
+const edge = (f, list) => list.map((x) => `${x},${y(f(x)).toFixed(2)}`).join("L");
+const area = (k, fill) => `<path d="M${edge(levels[k], steps)}L${edge(levels[k - 1], [...steps].reverse())}Z" fill="${fill}"/>`;
+const seam = (k) => `<path d="M${edge(levels[k], steps)}" fill="none" stroke="${PAPER}" stroke-width="2.4"/>`;
+
+// how much one source gave in one month, measured on the chart itself
+const measure = (m, from, to, text, color, side = 1) => {
+  const x = xs[m], t = y(to) + 5, f = y(from) - 5;
+  return `<path d="M${x},${t}V${f}M${x - 7},${t}h14M${x - 7},${f}h14" stroke="${color}" stroke-width="2"/><text x="${x + 14 * side}" y="${(t + f) / 2 + 12}" font-size="36" font-weight="700" letter-spacing="-.04em" fill="${color}" text-anchor="${side > 0 ? "start" : "end"}">${text}</text>`;
+};
+const mar = energy[2], jul = energy[6];
+const lines = [5, 10, 15].map((v) => `<path d="M0,${y(v)}H${W}" stroke="${INK}" stroke-width="1" opacity=".26"/>`).join("");
+// the scale sits on small tabs at the edge of the page, clear of the colours
+const tabs = [5, 10, 15].map((v) => `<path d="M0,${y(v) - 14}h${v === 5 ? 30 : 40}v28h${v === 5 ? -30 : -40}z" fill="${PAPER}"/><text x="${v === 5 ? 9 : 8}" y="${y(v) + 6}" font-size="18" font-weight="500" fill="${INK}">${v}</text>`).join("");
+
+document.getElementById("art").innerHTML = `
+  <defs><pattern id="stored" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(${-LATITUDE})"><rect width="9" height="9" fill="#e3ac00"/><path d="M0,2.2H9" stroke="${INK}" stroke-width="2.3"/></pattern></defs>
+  ${sky}
+  ${area(1, "#e3ac00")}${area(2, "url(#stored)")}${area(3, "#007a4d")}${area(4, "#aab5ad")}
+  ${lines}
+  ${seam(1)}${seam(2)}${seam(3)}
+  ${tabs}
+  <path d="M0,${BASE}H${W}" stroke="${INK}" stroke-width="2"/>
+  ${measure(2, 0, mar.sun + mar.stored, "8.2", INK)}
+  ${measure(6, 0, jul.sun + jul.stored, "4.4", INK)}
+  ${measure(6, jul.sun + jul.stored, jul.sun + jul.stored + jul.wind, "8.4", "#fff")}
+  <g font-size="21" font-weight="600"><text x="72" y="${BASE - 50}" fill="${INK}">Sun,<tspan x="72" dy="25">used at once</tspan></text><text x="${xs[6] + 14}" y="${y(5.55)}" fill="#fff">Wind</text>
+  <text x="${xs[8] - 24}" y="${y(11.63)}" fill="${INK}" font-size="19">Bought from<tspan x="${xs[8] - 24}" dy="22">the state grid</tspan></text></g>
+  <path d="M${xs[9]},${y(6.5)}V${y(4.94)}" stroke="${INK}" stroke-width="2"/><circle cx="${xs[9]}" cy="${y(6.5)}" r="5" fill="${INK}"/><text x="${xs[9] - 52}" y="${y(4.36)}" font-size="21" font-weight="600" fill="${INK}">Sun, kept in batteries</text>
+  <g font-size="18" font-weight="500" fill="${INK}" text-anchor="middle">${months.map((m, i) => `<text x="${xs[i]}" y="${BASE + 30}">${m.name.slice(0, 3)}</text>`).join("")}</g>`;
+
+document.getElementById("hatch").style.background = `repeating-linear-gradient(${90 + 90 - LATITUDE}deg, ${INK} 0 2.3px, #e3ac00 2.3px 9px)`;
+const said = [66.6, 13.4, 56.6, 19, 155.6], real = ["sun", "stored", "wind", "bought", "all"].map(total);
+if (said.some((v, i) => v !== real[i])) throw new Error(`the table no longer matches the chart: ${real}`);
+await document.fonts.ready;
+window.__ready = true;
+</script>
+</body>
+</html>

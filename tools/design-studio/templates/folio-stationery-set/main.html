@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>K. Desai Architects, stationery</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Rasa:wght@500;600;700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #17509f; --white: #f7f7f4; --pale: #c6d9ef; }
+  html, body { margin: 0; background: #87918e; }
+  .sheet { position: relative; width: 1600px; height: 1066px; overflow: hidden; }
+  svg { display: block; width: 1600px; height: 1066px; }
+  .gu { font-family: "Rasa", serif; font-weight: 600; fill: currentColor; }
+  .mono { font-family: "IBM Plex Mono", monospace; font-weight: 500; fill: currentColor; }
+  .news { font-family: "Newsreader", serif; font-weight: 500; fill: currentColor; font-optical-sizing: auto; }
+  .inter { font-family: "Inter", sans-serif; fill: currentColor; }
+  .on-white { color: var(--blue); --paper: var(--white); }
+  .on-pale { color: #124488; --paper: var(--pale); }
+  .on-blue { color: #f4f6f8; --paper: var(--blue); }
+  .letter { font: 400 4.75px/7.1px "Inter", sans-serif; color: #17375f; letter-spacing: -.012em; }
+  .letter p { margin: 0 0 4.6px; }
+  .letter .sign { font: 400 10px/1 "Nothing You Could Do", cursive; margin: 7px 0 0 1px; color: #0c2f66; transform: rotate(-3deg); transform-origin: left; }
+</style>
+</head>
+<body>
+<div class="sheet">
+<svg id="board" viewBox="-20.55 -27 711.1 473.8" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<script type="module">
+import { SHEETS, COURT, plan, roof, court } from "./plan.js";
+
+const clip = (id, s, inset = 0) => `<clipPath id="${id}"><rect x="${s.x + inset}" y="${s.y + inset}" width="${s.w - inset * 2}" height="${s.h - inset * 2}" rx=".5"/></clipPath>`;
+const at = (s, extra = "") => `x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" ${extra}`;
+const S = SHEETS;
+
+/** K is a wall with two door leaves standing open. D is the room those leaves sweep. 46 x 40 units. */
+const mono = `<path d="M0,0H6.4V40H0Z M6.4,17.6L23,0H31.4L11.4,20L31.4,40H23L6.4,22.4Z"/><path d="M34,0H40.4V40H34Z"/><path d="M40.4,3.2A16.8,16.8 0 0 1 40.4,36.8" fill="none" stroke="currentColor" stroke-width="6.4"/>`;
+
+/** One sheet of the set: stock, edge, print, paper surface. */
+function sheet(name, tone, body, { r = 0.5, thick = 0.45, shadow = "low", under = "" } = {}) {
+  const s = S[name];
+  return `<g class="on-${tone}">
+    <g filter="url(#${shadow})">${under}<rect ${at({ ...s, x: s.x + thick, y: s.y + thick * 1.25 })} rx="${r}" fill="var(--paper)"/><rect ${at({ ...s, x: s.x + thick, y: s.y + thick * 1.25 })} rx="${r}" fill="#1a2b40" opacity=".32"/>
+    <rect ${at(s)} rx="${r}" fill="var(--paper)"/></g>
+    <g clip-path="url(#c-${name})">${body}<rect ${at(s)} fill="url(#fibre)" opacity="${tone === "blue" ? 0.34 : 0.5}" style="mix-blend-mode:multiply"/><rect ${at(s)} fill="url(#sheen)" opacity=".5" style="mix-blend-mode:soft-light"/></g>
+    <path d="M${s.x},${s.y + s.h}V${s.y}H${s.x + s.w}" fill="none" stroke="#fff" stroke-width=".42" opacity="${tone === "blue" ? 0.38 : 0.85}"/>
+  </g>`;
+}
+const use = '<use href="#plan"/>';
+
+const letter = `
+  ${use}
+  <text x="36" y="46" class="news" font-size="16.4" letter-spacing="-.36">K. Desai Architects</text>
+  <foreignObject x="36" y="64" width="133" height="200"><div xmlns="http://www.w3.org/1999/xhtml" class="letter">
+    <p>Monday 4 January 2027</p>
+    <p style="margin-top:9px">To the site team,</p>
+    <p>The wall between the hall and the courtyard is holding up the first floor. Please leave it where it is, whatever the electrician says.</p>
+    <p>The doors in it open into the hall, not into the courtyard. They are drawn that way on this sheet, just to the right of these words.</p>
+    <p>We will all be on the terrace on the 14th. Anything that has to be poured should be poured before that.</p>
+    <p class="sign">K. Desai</p>
+  </div></foreignObject>
+  <text x="36" y="277" class="inter" font-size="4.3">9 Nava Falia, Rander, Surat 395005</text>
+  <text x="206" y="277" class="gu" font-size="9" text-anchor="end">પરસાળ</text>`;
+
+const slip = `${use}
+  <text x="22" y="374.5" class="news" font-size="13.4" letter-spacing="-.24">With compliments</text>
+  <text x="22" y="383.6" class="inter" font-size="4.3">K. Desai Architects, Rander, Surat</text>
+  <text x="131" y="323" class="gu" font-size="9" text-anchor="middle">બેઠક</text>
+  <text x="206" y="396.6" class="gu" font-size="7" text-anchor="end">ઓટલો</text>`;
+
+const folder = `${use}
+  <text class="news" font-size="19.5" letter-spacing="-.42" x="237" y="45">K. Desai<tspan x="237" dy="18.6">Architects</tspan></text>
+  <text x="237" y="284" class="gu" font-size="9">ચોક</text>`;
+
+const front = `${use}
+  <rect x="489" y="66" width="112" height="62" fill="var(--paper)"/>
+  <text class="inter" font-size="6.1" x="494" y="80">The site office<tspan x="494" dy="9.4">(the room with the fan)</tspan><tspan x="494" dy="9.4">Rander Road</tspan><tspan x="494" dy="9.4">Surat</tspan></text>
+  <text x="640" y="138" class="gu" font-size="9" text-anchor="end">રસોડું</text>`;
+
+const back = roof().map((f, i) => {
+  const lit = { top: "#fff", left: "#fff", right: "#0b2c58", bottom: "#0b2c58" }[f.side], a = { top: 0.16, left: 0.34, right: 0.13, bottom: 0.05 }[f.side];
+  return `<clipPath id="roof${i}"><polygon points="${f.points}"/></clipPath><g clip-path="url(#roof${i})"><path d="${f.hatch}" fill="none" stroke="currentColor" stroke-width=".5"/><polygon points="${f.points}" fill="${lit}" opacity="${a}"/></g>`;
+}).join("");
+const b = S.back, apex = [b.x + b.w / 2, b.y + 92];
+const flaps = `
+  <path d="M${b.x},${b.y + b.h}L${apex}L${b.x + b.w},${b.y + b.h}" fill="none" stroke="#0b2c58" stroke-width=".7" opacity=".6"/>
+  <g filter="url(#flap)"><path d="M${b.x},${b.y}H${b.x + b.w}L${apex[0] + 5},${apex[1] - 3}Q${apex[0]},${apex[1] + 1.5} ${apex[0] - 5},${apex[1] - 3}Z" fill="var(--paper)"/></g>
+  <g clip-path="url(#roof0)"><path d="${roof()[0].hatch}" fill="none" stroke="currentColor" stroke-width=".5"/></g>
+  <path d="M${b.x},${b.y}L${apex[0] - 5},${apex[1] - 3}Q${apex[0]},${apex[1] + 1.5} ${apex[0] + 5},${apex[1] - 3}L${b.x + b.w},${b.y}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+
+const door = `${use}
+  <rect x="228" y="354.5" width="60" height="14.4" fill="var(--paper)" stroke="currentColor" stroke-width=".55"/>
+  <text x="258" y="364.6" class="news" font-size="8.6" text-anchor="middle" letter-spacing="-.1">K. Desai</text>`;
+const card = `${use}
+  <text class="inter" font-size="4.1" x="311" y="359.4">9 Nava Falia, Rander<tspan x="311" dy="6">Surat 395005</tspan></text>`;
+
+/** A steel scale rule. Top edge: millimetres of paper. Bottom edge: metres of house, at 1:20. */
+function ruler() {
+  const x = 408, y = 339, w = 300, h = 31, o = x + 12;
+  let mm = "", m = "", num = "";
+  for (let i = 0; i <= 275; i++) mm += `M${o + i},${y}v${i % 10 === 0 ? 5 : i % 5 === 0 ? 3.6 : 2.2}`;
+  for (let i = 0; i <= 55; i++) m += `M${o + i * 5},${y + h}v${i % 10 === 0 ? -6 : i % 5 === 0 ? -4.4 : -2.8}`;
+  for (let i = 1; i < 28; i++) num += `<text x="${o + i * 10}" y="${y + 9}" font-size="3.3" text-anchor="middle">${i * 10}</text>`;
+  for (let i = 0; i < 6; i++) num += `<text x="${o + i * 50 + (i ? 0 : 1)}" y="${y + h - 8}" font-size="6.2" text-anchor="middle">${i}</text>`;
+  return `<g data-bleed filter="url(#low)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".8" fill="url(#long)"/></g>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" filter="url(#brush)" opacity=".5" style="mix-blend-mode:soft-light"/>
+  <path d="M${x},${y + 0.3}h${w}" stroke="#fff" stroke-width=".6" opacity=".9"/>
+  <g class="mono" data-bleed style="color:#20303c"><path d="${mm}${m}" stroke="#20303c" stroke-width=".38"/>${num}
+    <text x="${o + 5.4}" y="${y + 15.6}" font-size="4">millimetres of paper above, metres of house below, 1:20</text></g>
+  <circle cx="${x + 5.6}" cy="${y + h / 2}" r="2.6" fill="#59645f"/><path d="M${x + 3.4},${y + h / 2 - 1.6}A2.6,2.6 0 0 1 ${x + 7.9},${y + h / 2 - 1}" fill="none" stroke="#1f2a30" stroke-width=".6"/>`;
+}
+
+/** What each sheet measures, and what it becomes in the house. Written on tracing paper, held down by the ruler. */
+function schedule() {
+  const rows = [
+    ["Sheet", "Paper", "House", "Room"],
+    ["Letter", "210 × 297 mm", "4.20 × 5.94 m", "the hall"],
+    ["Slip", "210 × 99 mm", "4.20 × 1.98 m", "front room, veranda"],
+    ["Folder", "225 × 315 mm", "4.50 × 6.30 m", "the courtyard"],
+    ["Envelope", "229 × 162 mm", "4.58 × 3.24 m", "kitchen, and its roof"],
+    ["Card", "90 × 55 mm", "1.80 × 1.10 m", "the front door"],
+  ];
+  const x = 424, y = 350, w = 246, h = 84;
+  return `<g transform="rotate(.9 ${x} ${y})">
+    <g filter="url(#film)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f3f1e4" opacity=".74"/></g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#fibre)" opacity=".28" style="mix-blend-mode:multiply"/>
+    <path d="M${x},${y}V${y + h}H${x + w}V${y}" fill="none" stroke="#fffdf2" stroke-width=".5" opacity=".9"/>
+    <g class="inter" style="color:#1b3d70" font-size="5.5" letter-spacing="-.04">${rows.map((r, i) => r.map((t, j) => `<text x="${x + [10, 47, 106, 166][j]}" y="${y + 31.4 + i * 9.3}" ${i ? "" : 'font-weight="600"'}>${t}</text>`).join("")).join("")}</g>
+    <path d="M${x + 10},${y + 34.6}H${x + w - 10}" stroke="#1b3d70" stroke-width=".4"/>
+  </g>`;
+}
+
+/** Morning light through the office window: two shutters, three panes across, two iron cross bars. The bars run the way the shadows fall. */
+function daylight() {
+  const panes = [];
+  for (let s = 0; s < 2; s++) for (let i = 0; i < 3; i++) {
+    let y = 0;
+    for (const h of [190, 240, 190]) { panes.push(`M${s * 297 + i * 89},${y}h84v${h}h-84z`); y += h + 9; }
+  }
+  const lie = 'transform="matrix(1 -.09 .6 .9 -190 -130)"';
+  return `<g style="mix-blend-mode:multiply" opacity=".28" filter="url(#sunblur)"><path fill-rule="evenodd" fill="#3d5470" ${lie} d="M-900,-700H1500V1500H-900Z ${panes.join(" ")}"/></g>
+  <g style="mix-blend-mode:soft-light" opacity=".2" filter="url(#sunblur)"><path fill="#fff1cf" ${lie} d="${panes.join(" ")}"/></g>`;
+}
+
+const c = COURT;
+document.getElementById("board").innerHTML = `
+<defs>
+  ${Object.entries(S).map(([k, s]) => clip(`c-${k}`, s)).join("")}
+  <clipPath id="c-court"><rect ${at({ x: c.x, y: c.y, w: c.w, h: c.h })}/></clipPath>
+  <g id="plan">${plan()}</g>
+  <g id="press"><circle cx="31" cy="31" r="29.6" fill="none" stroke="currentColor" stroke-width="1.6"/><g fill="currentColor" transform="translate(11.6 14.2) scale(.84)">${mono}</g></g>
+  <filter id="low" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx=".5" dy=".7" stdDeviation=".5" flood-color="#0f1c26" flood-opacity=".5"/><feDropShadow dx="1.9" dy="2.9" stdDeviation="2.3" flood-color="#0f1c26" flood-opacity=".42"/></filter>
+  <filter id="mid" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx=".8" dy="1.1" stdDeviation=".7" flood-color="#0f1c26" flood-opacity=".55"/><feDropShadow dx="3" dy="4.6" stdDeviation="3.6" flood-color="#0f1c26" flood-opacity=".46"/></filter>
+  <filter id="flap" x="-5%" y="-5%" width="110%" height="125%"><feDropShadow dx=".6" dy="1.3" stdDeviation="1" flood-color="#0b2140" flood-opacity=".45"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation=".45"/></filter>
+  <filter id="well" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+  <filter id="fibreF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.5 1.1" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .52  0 0 0 0 .56  .9 0 0 0 -.36"/></filter>
+  <pattern id="fibre" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#fibreF)"/></pattern>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <filter id="kota" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .009" numOctaves="6" seed="23"/><feColorMatrix type="matrix" values=".2 0 0 0 .475  .2 0 0 0 .515  .19 0 0 0 .505  0 0 0 0 1"/></filter>
+  <filter id="grit" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .12  0 0 0 0 .16  0 0 0 0 .16  1.5 0 0 0 -.72"/></filter>
+  <filter id="fleck" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09 .16" numOctaves="2" seed="31"/><feColorMatrix type="matrix" values="0 0 0 0 .93  0 0 0 0 .95  0 0 0 0 .92  9 0 0 0 -6.5"/></filter>
+  <filter id="sunblur" x="-30" y="-40" width="740" height="500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="film" x="-5%" y="-10%" width="112%" height="130%"><feDropShadow dx=".4" dy=".8" stdDeviation=".7" flood-color="#0f1c26" flood-opacity=".34"/></filter>
+  <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 2.4" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/></filter>
+  <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59626a"/><stop offset=".22" stop-color="#f7f9fa"/><stop offset=".42" stop-color="#c3cacf"/><stop offset=".78" stop-color="#6b747c"/><stop offset="1" stop-color="#3f484f"/></linearGradient>
+  <linearGradient id="plate" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#aeb5ba"/><stop offset=".3" stop-color="#e9ecee"/><stop offset=".52" stop-color="#b9c0c5"/><stop offset=".74" stop-color="#dde1e4"/><stop offset="1" stop-color="#99a1a7"/></linearGradient>
+  <linearGradient id="long" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9b0b5"/><stop offset=".18" stop-color="#dfe3e5"/><stop offset=".36" stop-color="#b4bbc0"/><stop offset=".55" stop-color="#eef0f1"/><stop offset=".78" stop-color="#b1b8bd"/><stop offset="1" stop-color="#cfd4d7"/></linearGradient>
+</defs>
+
+<rect x="-21" y="-27" width="712" height="474" filter="url(#kota)"/>
+<rect x="-21" y="-27" width="712" height="474" filter="url(#grit)" opacity=".3"/>
+<rect x="-21" y="-27" width="712" height="474" filter="url(#fleck)" opacity=".22"/>
+
+${sheet("folder", "blue", folder, { thick: 0.9, shadow: "mid" })}
+${sheet("letter", "white", letter, { thick: 0.25, under: `<rect ${at(S.letter)} fill="#e9eae6" transform="rotate(.32 106 0) translate(-.4 .9)"/>` })}
+${sheet("slip", "pale", slip, { thick: 0.35 })}
+${sheet("front", "white", front, { thick: 0.4 })}
+<g class="on-pale">${sheet("back", "pale", back + flaps, { thick: 0.5 })}</g>
+${sheet("card", "white", card, { thick: 0.5 })}
+
+<!-- the courtyard: a square cut through the folder, with the sheet inside showing -->
+<g class="on-white" clip-path="url(#c-court)">
+  <rect ${at({ x: c.x, y: c.y, w: c.w, h: c.h })} fill="var(--paper)"/>${court()}
+  <path d="M${c.x - 9},${c.y - 9}h${c.w + 18}v${c.h + 18}h${-c.w - 18}z M${c.x + 1.6},${c.y + 2.4}v${c.h + 6}h${c.w + 6}v${-c.h - 6}z" fill="#081a33" fill-rule="evenodd" opacity=".62" filter="url(#well)"/>
+</g>
+<path d="M${c.x},${c.y + c.h}H${c.x + c.w}V${c.y}" fill="none" stroke="#6f9bd6" stroke-width=".7"/>
+
+<!-- blind emboss on the folder: no ink, only the light on the raised edge -->
+<path d="M217.2,0V315M219.4,0V315" stroke="#0c3a7c" stroke-width=".5" opacity=".55"/><path d="M217.8,0V315" stroke="#6b98d3" stroke-width=".4" opacity=".5"/>
+<g transform="translate(243 205)">
+  <use href="#press" transform="translate(.75 .95)" style="color:#062a60" filter="url(#soft)" opacity=".85"/>
+  <use href="#press" transform="translate(-.6 -.7)" style="color:#8db4e6" filter="url(#soft)" opacity=".8"/>
+  <use href="#press" style="color:#1c57a9"/>
+</g>
+
+<!-- wafer seal where the four slopes meet -->
+<g transform="translate(${apex[0]} ${apex[1] - 4})" filter="url(#low)"><circle r="13.6" fill="var(--blue)"/></g>
+<g transform="translate(${apex[0] - 10.2} ${apex[1] - 11.8}) scale(.39)" style="color:#f4f6f8" fill="#f4f6f8">${mono}</g>
+
+<!-- the clip bites exactly where the wall has its window -->
+<g filter="url(#mid)"><rect x="80" y="-4.5" width="52" height="19.5" rx="1.1" fill="url(#plate)"/><rect x="80" y="-13.4" width="52" height="9.6" rx="2.2" fill="url(#roll)"/></g>
+<rect x="80" y="-13.4" width="52" height="28.4" rx="1.4" filter="url(#brush)" opacity=".42" style="mix-blend-mode:soft-light"/>
+<path d="M80.6,14.4H131.4" stroke="#fff" stroke-width=".7" opacity=".8"/><path d="M80,-3.6H132" stroke="#39424a" stroke-width=".6" opacity=".7"/>
+<circle cx="106" cy="5.4" r="3.1" fill="#f1f2ef"/><circle cx="106" cy="5.4" r="3.1" fill="none" stroke="#4b545c" stroke-width=".7"/><path d="M103.6,7.6A3.4,3.4 0 0 0 109.2,6.4" fill="none" stroke="#fff" stroke-width=".6"/>
+
+${schedule()}
+${ruler()}
+
+<!-- the front door, pulled out of the house -->
+<g transform="translate(9 55.5) rotate(-9 258 345.5)">${sheet("door", "blue", door, { thick: 0.6, shadow: "mid" })}</g>
+
+${daylight()}
+`;
+</script>
+</body>
+</html>

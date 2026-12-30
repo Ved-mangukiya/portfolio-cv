@@ -1,0 +1,73 @@
+{
+  "id": "monsoon-photo-zine",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "editorial",
+  "style": "noir",
+  "year": 2026,
+  "badge": { "en": "Zine, 4 Spreads", "gu": "ઝીન, 4 સ્પ્રેડ" },
+  "title": {
+    "en": "Monsoon 21°N — Photo Zine About Waiting for Rain",
+    "gu": "Monsoon 21°N — વરસાદની રાહ જોતા શહેરનું ફોટો ઝીન"
+  },
+  "category": { "en": "Editorial · photo zine", "gu": "એડિટોરિયલ · ફોટો ઝીન" },
+  "summary": {
+    "en": "A black and white zine about waiting for the monsoon in Surat, made only with pictures of rain that fell somewhere else. The words fall down the page at the angle of the rain in each photo, and the frame for Surat is empty.",
+    "gu": "સુરતમાં ચોમાસાની રાહ જોવા વિશેનું બ્લેક એન્ડ વ્હાઇટ ઝીન, જેમાં બધા ફોટા બીજે ક્યાંક પડેલા વરસાદના છે. દરેક ફોટામાં વરસાદ જે ખૂણે પડે છે એ જ ખૂણે અક્ષરો પણ પડે છે, અને સુરતની ફ્રેમ ખાલી છે."
+  },
+  "marginNote": { "en": "Frame 21A stays empty.", "gu": "21A ની ફ્રેમ ખાલી જ રાખી." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "The zine in the rain", "image": "portfolio/posts/monsoon-photo-zine.webp" },
+    { "label": "Cover sheet, flat", "image": "portfolio/posts/monsoon-photo-zine-p5.webp" },
+    { "label": "9A, Kerala", "image": "portfolio/posts/monsoon-photo-zine-p1.webp" },
+    { "label": "16A, Yangon and 18A, Mumbai", "image": "portfolio/posts/monsoon-photo-zine-p2.webp" },
+    { "label": "21A, Surat, no picture", "image": "portfolio/posts/monsoon-photo-zine-p3.webp" },
+    { "label": "25A, Sohra, and the credits", "image": "portfolio/posts/monsoon-photo-zine-p4.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A small photo zine for the weeks before the monsoon reaches Surat, which sits at 21 degrees north. A cover and four spreads, 16 by 20 cm closed, black and white with one grease pencil.",
+    "objective": "Make the waiting itself worth looking at, and never pretend that a picture of another city is Surat.",
+    "audience": "People who look up at the sky all through June, and anyone who stops at a zine table.",
+    "concept": "35 mm film counts its frames 1A, 2A, 3A. So does the north, in degrees. Every frame number in this zine is the latitude where the picture was taken: 9A Kerala, 16A Yangon, 18A Mumbai, 25A Sohra. 21A is Surat, and 21A is bare paper with a red box drawn on it. The big words are what everyone says while they wait, and they get shorter as the rain gets closer: ten days, any day, today. The title already holds the answer, so the pencil has ringed it: MON, SOON.",
+    "typography": "The big words are made of rain. A letter is only a place where the streaks lie closer together, and they lie at the angle measured in that photograph: 27 degrees off the vertical at Marine Drive, straight down in Yangon, 32 degrees the other way outside Mumbai CST. Captions are Archivo, set along the same angle, and the letters spread as the line picks up speed. IBM Plex Mono does the film edge and the credits. On the Surat spread the only cloud is a children's shout, આવ રે વરસાદ, come, rain, set in Anek Gujarati and printed bolder where the cloud is darker.",
+    "composition": "A strip of film runs up the right edge of every spread, one sprocket hole to a degree, with the equator at the foot of the page. The page number sits at its own latitude, so it climbs as you turn the pages, while the red ring at 21A never moves. The Surat spread comes between them and is almost empty. On the last one the lines of text stop where they hit the rain shield.",
+    "techniques": "The prints are dodged, burned and split-toned in code, with one grain for all of them. For the main picture the cover, its reflection, the drops on it and the pencil are calculated for the camera that photographed the wet road in Kuala Lumpur, and the real spray from that photo is laid back over the front. The dates in the text are the real ones for 2026: the monsoon reached Kerala on 4 June and Surat on 24 June.",
+    "tools": "HTML, JavaScript canvas and WebGL, rendered in Chrome · six photos from Wikimedia Commons (CC BY 2.0, 3.0, 4.0 and CC0); the five printed in the zine are credited on its last spread",
+    "palette": [
+      { "hex": "#131313", "role": "Ink" },
+      { "hex": "#E6E3DC", "role": "Paper, and the rain" },
+      { "hex": "#706B64", "role": "Warm grey of the prints" },
+      { "hex": "#C9372A", "role": "Grease pencil, the only colour" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 45.4, "y": 36, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [45.4, 36],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 5,
+    "baselines": 18,
+    "ratioLabel": "Zine 160 × 200 mm · spreads 8 : 5",
+    "bleedMm": 3,
+    "trimMm": [320, 200],
+    "guides": [
+      { "type": "line", "from": [0, 61.8], "to": [100, 61.8], "label": "eye level, 5 cm above the road", "tone": "signal" },
+      { "type": "poly", "points": [[29.07, 8.94], [61.8, 5.36], [61.8, 81.63], [29.07, 80.37]], "label": "cover, swung open" },
+      { "type": "line", "from": [29.07, 8.94], "to": [29.07, 80.37], "label": "fold" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 45.4, "y": 36, "label": "SOON, ringed" },
+      { "step": 2, "x": 45.9, "y": 18.8, "label": "MON, so the word is monsoon" },
+      { "step": 3, "x": 45.9, "y": 53.8, "label": "People standing under it" },
+      { "step": 4, "x": 38.6, "y": 70.5, "label": "21°N, where it has not rained" },
+      { "step": 5, "x": 76, "y": 81, "label": "The pencil" }
+    ],
+    "rationale": {
+      "en": "The free edge of the cover stands on the right golden line and the camera's eye level lies on the lower one, 5 cm above the road, so the zine rises over you and its reflection gets the strip below. The cover swings towards us, which makes the ringed SOON the largest and brightest thing on the board.",
+      "gu": "કવરની ખુલ્લી ધાર જમણી ગોલ્ડન લાઇન પર ઊભી છે અને કેમેરાની નજર નીચેની લાઇન પર છે, રસ્તાથી ફક્ત 5 cm ઊંચે. એટલે ઝીન તમારી ઉપર ઊભું હોય એવું લાગે અને નીચેની પટ્ટીમાં એનું પ્રતિબિંબ દેખાય. કવર આપણી તરફ ખૂલે છે, એટલે લાલ ગોળ કરેલું SOON આખા બોર્ડ પર સૌથી મોટું અને સૌથી ઊજળું દેખાય છે."
+    }
+  }
+}

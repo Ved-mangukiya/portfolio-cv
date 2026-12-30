@@ -1,0 +1,44 @@
+[
+  {
+    "name": "fast",
+    "provider": "Wikimedia Commons",
+    "title": "US Navy 091216-N-9187B-008 A runner approaches a water-station during a 15-kilometer run through the Grand Bara Desert in Djibouti.jpg",
+    "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Joshua Bryce Bruns",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:US_Navy_091216-N-9187B-008_A_runner_approaches_a_water-station_during_a_15-kilometer_run_through_the_Grand_Bara_Desert_in_Djibouti.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/US_Navy_091216-N-9187B-008_A_runner_approaches_a_water-station_during_a_15-kilometer_run_through_the_Grand_Bara_Desert_in_Djibouti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "1720x2408",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/pulse-run-app-ui/fast.jpg",
+    "sha256": "b8c8685a61400cc3f5e578dd52c1993104ee0470ae18814ffcb3b660f113e86c"
+  },
+  {
+    "name": "easy",
+    "provider": "Wikimedia Commons",
+    "title": "151217-F-SN926-224 (23611702240).jpg",
+    "author": "U.S. Department of Defense Current Photos Tech. Sgt. Daniel DeCook/Combined Joint Task Force - Horn",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:151217-F-SN926-224_(23611702240).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f4/151217-F-SN926-224_%2823611702240%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "2832x1885",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/pulse-run-app-ui/easy.jpg",
+    "sha256": "e54b387844fcd7497ba268a956a7c15f43fdb5d213808030d0fbc03948c9cadd"
+  },
+  {
+    "name": "done",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Michael Hardy 2017 (Unsplash).jpg",
+    "author": "Michael Hardy michaelhardy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Michael_Hardy_2017_(Unsplash).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Michael_Hardy_2017_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "2449x1633",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/pulse-run-app-ui/done.jpg",
+    "sha256": "88cf7f51526c4613f741164ffa00ebdbdcf39bef487dd49fff05ecddcfdb88b0"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "id": "type-specimen-archivo",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "typography",
+  "style": "swiss",
+  "year": 2026,
+  "badge": { "en": "Folding Type Specimen", "gu": "ફોલ્ડ થતું ટાઇપ સ્પેસિમેન" },
+  "title": { "en": "Archivo Brutal — Interactive Printed Type Specimen", "gu": "Archivo Brutal — હાથથી વળે એવું છાપેલું ટાઇપ સ્પેસિમેન" },
+  "category": { "en": "Typography · printed specimen", "gu": "ટાઇપોગ્રાફી · પ્રિન્ટ સ્પેસિમેન" },
+  "summary": {
+    "en": "A type specimen for Archivo that folds. Seven letters stand on seven panels, and every panel is one weight heavier and 10.5 wider than the one before, so the word grows from a thin Light A to a Black O too big for the frame. Fold panels behind and the strip says ARC, ARCH, HI or CHIVO.",
+    "gu": "Archivo ફોન્ટનું સ્પેસિમેન, જે વાળી શકાય. સાત પેનલ પર સાત અક્ષર છે, અને દરેક પેનલ આગલી પેનલ કરતાં એક વેઇટ જાડી અને 10.5 પહોળી છે. એટલે શબ્દ પાતળા Light A થી શરૂ થઈ ફ્રેમમાં ન સમાય એવા Black O સુધી વધે છે. અમુક પેનલ પાછળ વાળો તો એ જ પટ્ટી ARC, ARCH, HI કે CHIVO વંચાય."
+  },
+  "marginNote": { "en": "Fold two panels back: CHIVO.", "gu": "બે પેનલ પાછળ વાળો, CHIVO વંચાશે." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "The folding strip", "image": "portfolio/posts/type-specimen-archivo.webp" },
+    { "label": "Page 1: one line of type", "image": "portfolio/posts/type-specimen-archivo-p1.webp" },
+    { "label": "Page 2: weight down, width across", "image": "portfolio/posts/type-specimen-archivo-p2.webp" },
+    { "label": "Page 3: justified by the width axis", "image": "portfolio/posts/type-specimen-archivo-p3.webp" },
+    { "label": "Page 4: pairs and figures", "image": "portfolio/posts/type-specimen-archivo-p4.webp" }
+  ],
+  "caseStudy": {
+    "brief": "Make a printed specimen for Archivo, a variable sans with two axes, that shows its width axis as clearly as its weights.",
+    "objective": "Let someone see both axes at once without reading a chart, and give a typographer real numbers to check.",
+    "audience": "Designers choosing a typeface, and anyone who likes letters more than words.",
+    "concept": "Weight and width move together along one folded strip of paper. The word Archivo has seven letters, the font has seven weights from Light to Black, and the width axis splits evenly into seven steps, so each letter gets a panel of its own. The strip reads from far away and small to near and enormous. Four A4 pages go with it: a page that is exactly one line of type high, all 49 points of the weight and width grid, a wall of pangrams justified only by changing width, and a page of kerning and figures.",
+    "typography": "Archivo (variable: weight 300 to 900, width 62 to 125) for every word · IBM Plex Mono for the measurements",
+    "composition": "The strip starts on the left margin. The ridge between H and I stands on column 4 and the big ridge before the O on column 6. The O takes the other seven columns and runs off the page. Text keeps to the first five columns, on one set of baselines.",
+    "techniques": "The strip was never photographed. A small light simulation in Node places seven flat panels on a red paper sweep, follows a lamp through three bounces of light, and gives the diagonal shadows, the red glow on the paper and the dark foot of each fold. On the pages, cap height, x-height, kerning and figure widths are measured from the font in the browser and then printed. Page 3 finds the width for every line by bisection, with no tracking and no stretching. The number square on page 4 is checked to add up to 175 in all sixteen directions.",
+    "tools": "HTML, CSS, SVG and JavaScript, rendered in Chrome · light simulation and paper texture written in Node with sharp · Archivo by Omnibus-Type and IBM Plex Mono, both under the SIL Open Font License · no photographs",
+    "palette": [
+      { "hex": "#D43B27", "role": "Signal red ground and red lines" },
+      { "hex": "#111111", "role": "Ink" },
+      { "hex": "#F5F3EE", "role": "Paper" },
+      { "hex": "#70706C", "role": "Paper in shade" }
+    ]
+  },
+  "framework": {
+    "primary": "swiss-12",
+    "spiralOrigin": { "x": 80.5, "y": 39.7, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [79.6, 39.7],
+    "columns": 12,
+    "gutterPct": 1.5,
+    "marginPct": 4.25,
+    "baselines": 37,
+    "ratioLabel": "12 columns of 100 px, 24 px between them",
+    "bleedMm": 3,
+    "trimMm": [400, 275],
+    "guides": [
+      { "type": "line", "from": [43, 0], "to": [43, 100], "label": "ridge on column 6" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 79.6, "y": 39.7, "label": "The O fills seven columns" },
+      { "step": 2, "x": 43, "y": 50, "label": "The near ridge" },
+      { "step": 3, "x": 7.5, "y": 46.8, "label": "Back to the thin A" },
+      { "step": 4, "x": 17.5, "y": 6.3, "label": "What it is" },
+      { "step": 5, "x": 21, "y": 87.4, "label": "What else it says" }
+    ],
+    "rationale": {
+      "en": "Twelve columns of 100 px with 24 px between them, and a 68 px margin. The strip was folded to fit that grid: it starts on the margin, the ridge between H and I stands on column 4 and the nearest ridge on column 6. The O takes everything to the right of it and leaves the page. The text stays in the first five columns, on a grid of 37 baselines.",
+      "gu": "100 px ની 12 કોલમ, વચ્ચે 24 px જગ્યા અને 68 px માર્જિન. પટ્ટીને આ ગ્રિડ પ્રમાણે જ વાળી છે: એ માર્જિનથી શરૂ થાય છે, H અને I વચ્ચેની ધાર ચોથી કોલમ પર ઊભી છે અને સૌથી નજીકની ધાર છઠ્ઠી કોલમ પર. એની જમણી બાજુની બધી જગ્યા O લઈ લે છે અને પાનાની બહાર નીકળી જાય છે. લખાણ પહેલી પાંચ કોલમમાં, 37 બેઝલાઇનની ગ્રિડ પર બેસે છે."
+    }
+  }
+}

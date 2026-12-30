@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1060">
+<title>Facet, pages 56 and 57</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Hind+Vadodara:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1600px; height: 1060px; overflow: hidden; background: #1a1c1f; }
+  #desk { position: absolute; inset: 0; background: radial-gradient(1100px 700px at 14% 0%, #3a3e44, rgba(58,62,68,0) 72%), linear-gradient(150deg, #26292d, #131517 70%); }
+  #book { position: absolute; left: 40px; top: 28px; width: 1520px; height: 1004px; background: #0c0d0f; box-shadow: 0 2px 0 #2c2f33, 0 5px 0 #17191c, 0 7px 0 #2a2d31, 4px 26px 46px 6px rgba(0,0,0,.75), -2px 10px 20px rgba(0,0,0,.6); }
+  #sheen { position: absolute; left: 40px; top: 28px; width: 1520px; height: 1004px; background:
+      linear-gradient(90deg, rgba(150,160,172,.055), rgba(150,160,172,.03) 34%, rgba(170,180,192,.13) 45.4%, rgba(0,0,0,.0) 48.6%, rgba(0,0,0,.85) 50%, rgba(150,160,172,.02) 51.6%, rgba(150,160,172,.075) 57%, rgba(150,160,172,.02) 74%, rgba(0,0,0,.16) 100%); }
+  canvas, svg { position: absolute; left: 0; top: 0; width: 1600px; height: 1060px; }
+  #beam { mix-blend-mode: screen; }
+  .t { position: absolute; color: #cfd4da; font-family: "Instrument Sans"; font-weight: 440; }
+  h1 { margin: 0; font-size: 61px; line-height: 1.04; letter-spacing: -.022em; font-weight: 500; color: #f4f6f8; }
+  .gu { font-family: "Hind Vadodara"; font-size: 25px; color: #eef1f4; }
+  p { margin: 0 0 15px; font-size: 18.5px; line-height: 1.5; }
+  .s { font-size: 14px; line-height: 1.45; color: #9aa3ad; }
+  #grain { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .3; background-size: 210px; }
+  svg text { font-family: "Instrument Sans"; font-size: 14px; fill: #b9c1ca; }
+</style>
+</head>
+<body>
+<div id="desk"></div><div id="book"></div>
+<svg id="stone" viewBox="0 0 1600 1060" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="sheen"></div>
+<canvas id="beam" width="2400" height="1590"></canvas>
+<svg id="notes" viewBox="0 0 1600 1060" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="t" style="left:858px;top:62px;width:560px"><h1>White goes in.<br>Colour comes out.</h1></div>
+<div class="t gu" style="left:861px;top:204px">સફેદ અંદર જાય, રંગ બહાર આવે.</div>
+<div class="t" style="left:1040px;top:546px;width:456px">
+  <p>A round brilliant has fifty-seven facets, and each one is both a window and a mirror. The eight mains underneath lean at about 41 degrees. Light that drops through the table strikes one, crosses the stone, strikes another and climbs back to the top without ever getting out below.</p>
+  <p>On its way out it bends, violet more than red, and one white line becomes all of these.</p>
+  <p>More of the world’s diamonds are cut and polished in Surat than anywhere else. It happens at the <em style="font-style:normal;color:#fff">ghanti</em>, a bench with one spinning wheel that four people share, one facet at a time.</p>
+</div>
+<div class="t s" style="left:1040px;top:950px;width:400px">Drawn to Marcel Tolkowsky’s proportions of 1919. The ray was traced through them, not sketched.</div>
+<div class="t s" style="left:1476px;top:966px;color:#e8ebee">57</div>
+<div id="grain"></div>
+<script>
+window.__ready = false;
+const D = Math.PI / 180, f = (v) => Math.round(v * 100) / 100;
+const index = (nm) => { const l = (nm / 1000) ** 2; return Math.sqrt(1 + 0.3306 * l / (l - 0.175 ** 2) + 4.3356 * l / (l - 0.106 ** 2)); }; // Peter 1923
+
+/* ---------- profile of the stone, radius 1, z up ---------- */
+const T = 0.53, g = 0.05, zg = g / 2, zt = zg + (1 - T) * Math.tan(34.5 * D), zb = -g / 2, zc = zb - Math.tan(40.75 * D);
+const V = [[-T, zt], [T, zt], [1, zg], [1, zb], [0, zc], [-1, zb], [-1, zg]];
+function trace(x0, tilt, n) {
+  const s = Math.sin(tilt * D) / n; let p = [x0, zt], v = [s, -Math.sqrt(1 - s * s)], last = 0; const path = [p];
+  for (let b = 0; b < 8; b++) {
+    let best = 1e9, hit = -1, N;
+    for (let i = 0; i < 7; i++) { if (i === last) continue; const a = V[i], c = V[(i + 1) % 7], e = [c[0] - a[0], c[1] - a[1]], l = Math.hypot(...e), m = [-e[1] / l, e[0] / l], dn = v[0] * m[0] + v[1] * m[1]; if (dn <= 1e-9) continue; const t = ((a[0] - p[0]) * m[0] + (a[1] - p[1]) * m[1]) / dn; if (t > 1e-9 && t < best) { best = t; hit = i; N = m; } }
+    p = [p[0] + v[0] * best, p[1] + v[1] * best]; path.push(p);
+    const co = v[0] * N[0] + v[1] * N[1], s2 = n * n * (1 - co * co);
+    if (s2 < 1) { const c2 = Math.sqrt(1 - s2), k = c2 - n * co, rs = (n * co - c2) / (n * co + c2), rp = (n * c2 - co) / (n * c2 + co); return { path, out: [n * v[0] + k * N[0], n * v[1] + k * N[1]], T: 1 - (rs * rs + rp * rp) / 2 }; }
+    v = [v[0] - 2 * co * N[0], v[1] - 2 * co * N[1]]; last = hit;
+  }
+}
+const X0 = 0.48, TILT = -15.9;
+const violet = trace(X0, TILT, index(400)).out, turn = -Math.atan2(violet[1], violet[0]); // lay violet flat
+const R = 432, C = [436, 676];
+const dir = (v) => [v[0] * Math.cos(turn) - v[1] * Math.sin(turn), -(v[0] * Math.sin(turn) + v[1] * Math.cos(turn))];
+const at = (p) => { const q = dir(p); return [C[0] + q[0] * R, C[1] + q[1] * R]; };
+
+/* ---------- the stone in side view: every facet that faces us ---------- */
+const e = T * Math.cos(Math.PI / 8), rs = e + 0.5 * (1 - e), zs = zg + (1 - rs * Math.cos(Math.PI / 8)) * Math.tan(34.5 * D), rl = 0.2, zl = zc + rl * Math.cos(Math.PI / 8) * Math.tan(40.75 * D);
+const P3 = (r, a, z) => [r * Math.cos(a * D), r * Math.sin(a * D), z];
+const faces = [];
+for (let k = 0; k < 8; k++) {
+  const a = 45 * k, t0 = P3(T, a, zt), t1 = P3(T, a + 45, zt), s = P3(rs, a + 22.5, zs), sp = P3(rs, a - 22.5, zs), g0 = P3(1, a, zg), gm = P3(1, a + 22.5, zg), g1 = P3(1, a + 45, zg), b0 = P3(1, a, zb), bm = P3(1, a + 22.5, zb), b1 = P3(1, a + 45, zb), c = [0, 0, zc], q = P3(rl, a + 22.5, zl), qp = P3(rl, a - 22.5, zl);
+  faces.push([t0, s, g0, sp], [t0, t1, s], [s, g0, gm], [s, gm, g1], [g0, gm, bm, b0], [gm, g1, b1, bm], [q, b0, bm], [q, bm, b1], [c, qp, b0, q]);
+}
+let art = "";
+for (const F of faces) {
+  const u = [0, 1, 2].map((i) => F[1][i] - F[0][i]), w = [0, 1, 2].map((i) => F[2][i] - F[0][i]);
+  let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...n); n = n.map((v) => v / l);
+  const mid = [0, 1, 2].map((i) => F.reduce((s2, p) => s2 + p[i], 0) / F.length); if (n[0] * mid[0] + n[1] * mid[1] + n[2] * (mid[2] + 0.2) < 0) n = n.map((v) => -v);
+  if (n[1] > -1e-4) continue; // we look along +y
+  const sn = dir([n[0], n[2]]), lit = Math.max(0, sn[0] * -0.5 + sn[1] * -0.62 + -n[1] * 0.55), v = 6 + lit * 30;
+  art += `<polygon points="${F.map((p) => at([p[0], p[2]]).map(f).join(",")).join(" ")}" fill="rgb(${Math.round(v * 0.95)} ${Math.round(v)} ${Math.round(v * 1.08)})" stroke="#c4ccd5" stroke-opacity=".36" stroke-width="1" stroke-linejoin="round"/>`;
+}
+document.getElementById("stone").innerHTML = `<defs><clipPath id="pg"><rect x="40" y="28" width="1520" height="1004"/></clipPath></defs><g clip-path="url(#pg)">${art}<polygon points="${V.map((p) => at(p).map(f).join(",")).join(" ")}" fill="none" stroke="#e6ebf0" stroke-opacity=".75" stroke-width="1.6"/></g>`;
+
+/* ---------- light: 1 nm steps, one beam 4 px wide, summed the way an eye would ---------- */
+const G = (x, m, a, b) => Math.exp(-0.5 * ((x - m) * (x < m ? a : b)) ** 2);
+const cie = (w) => [0.362 * G(w, 442, 0.0624, 0.0374) + 1.056 * G(w, 599.8, 0.0264, 0.0323) - 0.065 * G(w, 501.1, 0.049, 0.0382), 0.821 * G(w, 568.8, 0.0213, 0.0247) + 0.286 * G(w, 530.9, 0.0613, 0.0322), 1.217 * G(w, 437, 0.0845, 0.0278) + 0.681 * G(w, 459, 0.0385, 0.0725)];
+const K = 1.5, W = 2400, H = 1590, acc = new Float32Array(W * H * 3), LO = 398, HI = 702, HALF = 2.2 * K;
+const white = [0, 0, 0]; for (let w = LO; w < HI; w++) { const c = cie(w + 0.5); for (let i = 0; i < 3; i++) white[i] += c[i]; }
+const rays = []; for (let w = LO; w < HI; w++) { const r = trace(X0, TILT, index(w + 0.5)); const pts = r.path.map((p) => at(p).map((v) => v * K)); const o = dir(r.out), ol = Math.hypot(...o), c = cie(w + 0.5).map((v, i) => v / white[i]); rays.push({ pts, o: [o[0] / ol, o[1] / ol], c, T: r.T }); }
+const inTravel = dir([Math.sin(TILT * D), -Math.cos(TILT * D)]);
+function segment(p, d, len, c, gain) { // one straight run of one wavelength, antialiased across its width
+  const steep = Math.abs(d[1]) > Math.abs(d[0]), A = steep ? 1 : 0, B = 1 - A, q = [p[0] + d[0] * len, p[1] + d[1] * len];
+  const lo = Math.max(0, Math.ceil(Math.min(p[A], q[A]))), hi = Math.min((A ? H : W) - 1, Math.floor(Math.max(p[A], q[A]))), half = HALF / Math.abs(d[A]);
+  for (let a = lo; a <= hi; a++) { const m = p[B] + ((a - p[A]) / d[A]) * d[B]; for (let b = Math.floor(m - half - 1); b <= Math.ceil(m + half + 1); b++) { if (b < 0 || b >= (A ? W : H)) continue; const cov = Math.min(1, Math.max(0, half + 0.5 - Math.abs(b - m))); if (!cov) continue; const i = ((A ? a * W + b : b * W + a)) * 3; acc[i] += c[0] * cov * gain; acc[i + 1] += c[1] * cov * gain; acc[i + 2] += c[2] * cov * gain; } }
+}
+for (const r of rays) {
+  segment(r.pts[0], [-inTravel[0], -inTravel[1]], 3000, r.c, 1.25);
+  for (let i = 0; i + 1 < r.pts.length; i++) { const p = r.pts[i], q = r.pts[i + 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]); segment(p, [(q[0] - p[0]) / l, (q[1] - p[1]) / l], l, r.c, 0.9); }
+  segment(r.pts.at(-1), r.o, 3000, r.c, 15 * r.T);
+}
+const ctx = document.getElementById("beam").getContext("2d"), img = ctx.createImageData(W, H), enc = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const x0 = 40 * K, x1 = 1560 * K, y0 = 28 * K, y1 = 1032 * K;
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  const i = (y * W + x) * 3, j = (y * W + x) * 4; img.data[j + 3] = 255; if (x < x0 || x >= x1 || y < y0 || y >= y1 || !(acc[i + 1] + acc[i] + acc[i + 2])) continue;
+  const X = acc[i] * 0.95047, Y = acc[i + 1], Z = acc[i + 2] * 1.08883; let r = 3.2406 * X - 1.5372 * Y - 0.4986 * Z, gg = -0.9689 * X + 1.8758 * Y + 0.0415 * Z, b = 0.0557 * X - 0.204 * Y + 1.057 * Z;
+  const L = 0.2126 * r + 0.7152 * gg + 0.0722 * b, m = Math.min(r, gg, b); if (m < 0) { const t = L / (L - m); r = L + (r - L) * t; gg = L + (gg - L) * t; b = L + (b - L) * t; }
+  const M = Math.max(r, gg, b), k = M > 0 ? (1 - Math.exp(-M * 1.6)) / M : 0; img.data[j] = 255 * enc(r * k); img.data[j + 1] = 255 * enc(gg * k); img.data[j + 2] = 255 * enc(b * k);
+}
+ctx.putImageData(img, 0, 0);
+
+/* ---------- notes that point at real things ---------- */
+const ray = (nm, x) => { const r = trace(X0, TILT, index(nm)), p = at(r.path.at(-1)), o = dir(r.out); return p[1] + ((x - p[0]) / o[0]) * o[1]; };
+let notes = "";
+const base = ray(400, 1500) + 40;
+[["G", 430.8, 1210], ["D", 589.3, 1340], ["B", 686.7, 1470]].forEach(([k, nm, x]) => { const y = ray(nm, x); notes += `<path d="M ${x} ${f(y)} V ${f(base)}" stroke="#0a0b0c" stroke-width="1.2"/><path d="M ${x} ${f(ray(400, x) + 3)} V ${f(base)}" stroke="#aab3bd" stroke-width="1"/><circle cx="${x}" cy="${f(y)}" r="3.4" fill="#0a0b0c"/><text x="${x - 2}" y="${f(base + 20)}">${nm} nm</text><text x="${x - 2}" y="${f(base + 39)}" style="fill:#8b949e">index ${index(nm).toFixed(3)}</text>`; });
+// both angles are measured from the girdle plane, at its right-hand end
+const arc = (p, a0, a1, r, txt, ta, tr) => { // angles in the stone's own upright frame
+  const pt = (a, q = r) => at([p[0] + (q / R) * Math.cos(a * D), p[1] + (q / R) * Math.sin(a * D)]), A = pt(a0), B = pt(a1);
+  notes += `<path d="M ${A.map(f)} A ${r} ${r} 0 0 ${a1 > a0 ? 0 : 1} ${B.map(f)}" fill="none" stroke="#aab3bd" stroke-width="1"/>`;
+  const L = pt(ta, tr); notes += `<text x="${f(L[0])}" y="${f(L[1])}">${txt}</text>`; };
+const gl = at([1, zg]), gr = at([1 - 0.36, zg]);
+notes += `<path d="M ${gl.map(f)} L ${gr.map(f)}" stroke="#aab3bd" stroke-width="1" stroke-dasharray="1.5 4"/>`;
+arc([1, zg], 180, 180 - 34.5, 118, "crown 34.5°", 92, 62);
+const hl = at([1, zb]), hr = at([1 - 0.36, zb]);
+notes += `<path d="M ${hl.map(f)} L ${hr.map(f)}" stroke="#aab3bd" stroke-width="1" stroke-dasharray="1.5 4"/>`;
+arc([1, zb], 180, 180 + 40.75, 118, "pavilion 40.75°", 232, 150);
+document.getElementById("notes").innerHTML = notes;
+
+let seed = 57; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const tile = document.createElement("canvas"); tile.width = tile.height = 420; const tc = tile.getContext("2d"), px = tc.createImageData(420, 420);
+for (let i = 0; i < px.data.length; i += 4) { const v = 128 + (rnd() + rnd() + rnd() - 1.5) * 100; px.data[i] = px.data[i + 1] = px.data[i + 2] = v; px.data[i + 3] = 255; }
+tc.putImageData(px, 0, 0); document.getElementById("grain").style.backgroundImage = `url(${tile.toDataURL()})`;
+window.__ready = true;
+</script>
+</body>
+</html>

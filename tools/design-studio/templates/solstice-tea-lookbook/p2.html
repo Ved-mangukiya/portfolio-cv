@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Solstice Estate, page 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&family=Space+Mono&display=block" rel="stylesheet">
+<link rel="stylesheet" href="zine.css">
+<style>
+  .alt { position: absolute; margin: 0; right: 62px; white-space: nowrap; font-size: 268px; line-height: 1; letter-spacing: -8px; color: #1d3227; transform: translateY(-100%); }
+  .alt small { font-size: 120px; letter-spacing: -2px; margin-left: 14px; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<main>
+  <canvas id="ground" role="img" aria-label="Tea pickers with umbrellas on a steep misty slope. Below the mist, a close view of rolled tea leaf."></canvas>
+  <h2 class="alt" id="alt">1,900<small>m</small></h2>
+  <canvas id="front"></canvas>
+  <div data-alt="1750" data-size="27" data-left="430,450,496,520,560,590,622,655" data-width="748">The top rows are the last to wake. All winter the bushes stand still. Then, around the middle of March and after the first rain, every stem pushes out two leaves and a bud. That is the first flush, and it lasts about six weeks.</div>
+  <div data-alt="700" data-size="27" data-left="430" data-width="700">The factory is at 700 m, because a full basket is easier to carry down than up. Five kilos of leaf go in. One kilo of tea comes out.</div>
+  <div data-alt="450" data-size="21" data-left="150" data-width="400">Rolled leaf, still green in places.</div>
+  <div id="labels"></div>
+</main>
+<script src="air.js"></script>
+<script>
+(async () => {
+  const { W, H, yAt, weightAt, INK, GREEN, noise, cloud, coarse, step, photo, fill, mix, line, paper, setType } = AIR;
+  const PAGE = 1;
+  await document.fonts.load("360 268px Newsreader", "1,900m");
+  const base = yAt(1900);
+  const alt = document.getElementById("alt");
+  alt.style.top = `${base + 64}px`;
+  alt.style.fontWeight = weightAt(base);
+  await setType(document.querySelector("main"));
+
+  const SC = 1.55;
+  const slope = await photo("slope", { vx: 178, vy: -118, scale: SC });
+  const leaf = await photo("leaf", { vx: 250, vy: 330 - 1330 / 2.5, scale: 2.5 });
+  const lum = (d, o) => (d[o] * 0.32 + d[o + 1] * 0.56 + d[o + 2] * 0.12) / 255;
+  const c0 = coarse((x, y) => cloud(PAGE * W + x, y));
+  const c1 = coarse((x, y) => cloud(PAGE * W + x, y * 1.3, 4.2));
+  /** the skyline of the slope, in page coordinates */
+  const sky = [[0, 552], [110, 556], [160, 586], [210, 612], [290, 630], [430, 650], [476, 826], [654, 790], [816, 770], [1088, 790], [1240, 960]];
+  const skyline = (x) => {
+    for (let i = 1; i < sky.length; i += 1) if (x <= sky[i][0]) return sky[i - 1][1] + ((sky[i][1] - sky[i - 1][1]) * (x - sky[i - 1][0])) / (sky[i][0] - sky[i - 1][0]);
+    return 1000;
+  };
+
+  fill("ground", (x, y, o, out) => {
+    const c = c0(x, y);
+    const v = 0.93 + 0.08 * (c - 0.5) - 0.07 * step(420, 0, y);
+    let k = Math.min(255, v * 255) | 0;
+    out[0] = GREEN[k * 3];
+    out[1] = GREEN[k * 3 + 1];
+    out[2] = GREEN[k * 3 + 2];
+    if (y > 195) {
+      const l = lum(slope, o);
+      k = Math.min(255, Math.pow(l, 1.3) * 1.12 * 255) | 0;
+      // the far hill across the valley stays in the cloud
+      const away = step(skyline(x) - 90, skyline(x) + 6, y);
+      mix(out, [GREEN[k * 3], GREEN[k * 3 + 1], GREEN[k * 3 + 2]], (0.16 + 0.84 * away) * step(195, 330, y));
+    }
+    const m = step(1000, 1300, y + (c - 0.5) * 300 - (x - 620) * 0.12);
+    // a calm patch of cloud behind the factory lines
+    const calm = 0.72 * Math.exp(-(((x - 850) / 330) ** 2) - ((y - 1278) / 62) ** 2);
+    mix(out, INK.mist, Math.min(1, m * 1.02 + (1 - m) * calm));
+    const near = step(1395, 1600, y + (c1(x, y) - 0.5) * 210);
+    if (near > 0) {
+      const l = lum(leaf, o);
+      k = Math.min(255, Math.pow(l, 1.25) * 0.76 * 255) | 0;
+      mix(out, [GREEN[k * 3], GREEN[k * 3 + 1], GREEN[k * 3 + 2]], near);
+    }
+    // one of the pickers has an amber umbrella
+    const ux = (x - 545) / 13;
+    const uy = (y - 919) / 10.5;
+    const r = Math.sqrt(ux * ux + uy * uy);
+    if (r < 1.15 && uy < 0.2) {
+      const seam = ux / Math.max(0.25, Math.sqrt(Math.max(0, 1 - uy * uy)));
+      const hem = 0.13 - 0.16 * Math.abs(Math.sin(seam * Math.PI * 2));
+      const rib = Math.abs(seam * 2 - Math.round(seam * 2));
+      const tone = (1 - 0.2 * step(0.16, 0.02, rib)) * (1 - 0.14 * ux) * (1 - 0.14 * step(-0.5, 0.1, uy));
+      mix(out, [212 * tone, 139 * tone, 48 * tone], (1 - step(0.93, 1.08, r)) * (1 - step(hem - 0.03, hem + 0.05, uy)));
+    }
+    line(y, out);
+    paper(x, y, out);
+  });
+
+  fill("front", (x, y, o, out) => {
+    out[0] = INK.mist[0];
+    out[1] = INK.mist[1];
+    out[2] = INK.mist[2];
+    out[3] = 0;
+    if (y < 300 || y > 700) return;
+    const c = c0(x, y);
+    out[3] = Math.min(0.9, step(400, 560, y + (c - 0.5) * 230) * (0.55 + 0.6 * c)) * (1 - step(520, 690, y));
+  }, true);
+
+  document.getElementById("labels").innerHTML = [2500, 2000, 1500, 1000, 500].map((m) => `<span class="scale${m === 1500 ? " pale" : ""}" style="top:${yAt(m)}px">${m.toLocaleString("en")}${m === 2500 ? " m" : ""}</span>`).join("");
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

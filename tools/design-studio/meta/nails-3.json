@@ -1,0 +1,65 @@
+{
+  "id": "nails-3",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "botanical",
+  "driveId": "15g3DAcRgMvjxp2SvneLPxftJDb-nnORP",
+  "badge": {
+    "en": "Full · 35 Days",
+    "gu": "ફુલ · 35 દિવસ"
+  },
+  "title": {
+    "en": "Full course — syllabus carousel #2",
+    "gu": "ફુલ કોર્સ — સિલેબસ કેરોસેલ #2"
+  },
+  "category": {
+    "en": "Carousel & print layout",
+    "gu": "કેરોસેલ અને પ્રિન્ટ લેઆઉટ"
+  },
+  "summary": {
+    "en": "Second carousel page covering the advanced course list, certificate details and contact block.",
+    "gu": "કેરોસેલનું બીજું પેજ: ફુલ કોર્સનું આખું લિસ્ટ, સર્ટિફિકેટની વિગત અને કોન્ટેક્ટ."
+  },
+  "marginNote": {
+    "en": "Same book, ten more nail arts.",
+    "gu": "બુક એ જ, દસ આર્ટ વધારે"
+  },
+  "image": "portfolio/posts/nails-post-3.webp",
+  "thumb": "portfolio/posts/nails-post-3-600.webp",
+  "ratio": "square",
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": { "x": 73.1, "y": 15.7, "rotation": 180, "flipX": true, "flipY": false },
+    "focalPoint": [73.1, 15.7],
+    "columns": 2,
+    "gutterPct": 3.1,
+    "marginPct": 3.8,
+    "baselines": 0,
+    "ratioLabel": "1 : 1 Instagram post · 1200 × 1200 px",
+    "bleedMm": 0,
+    "foldLinesPct": [51.1],
+    "guides": [
+      { "type": "rect", "x": 4.1, "y": 10.8, "w": 45.4, "h": 73.7 },
+      { "type": "rect", "x": 52.6, "y": 10.8, "w": 43.9, "h": 73.7 },
+      { "type": "rect", "x": 14, "y": 88, "w": 32, "h": 10.7 },
+      { "type": "rect", "x": 58.5, "y": 88, "w": 32.3, "h": 10.7 },
+      { "type": "poly", "points": [[78.4, 63.8], [78.4, 49.3], [95.9, 49.3], [95.9, 63.8]], "label": "last seven" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 49.8, "y": 5.7, "label": "Logo" },
+      { "step": 2, "x": 26.1, "y": 24.9, "label": "Full Course Details" },
+      { "step": 3, "x": 73.1, "y": 15.7, "label": "Full Art Course" },
+      { "step": 4, "x": 69, "y": 45, "label": "Nail art list" },
+      { "step": 5, "x": 29.9, "y": 93.3, "label": "Fees" },
+      { "step": 6, "x": 74.7, "y": 93.3, "label": "Contact" }
+    ],
+    "rationale": {
+      "en": "The same book and the same fold at 51%, but fuller. The right page carries 40 nail arts, so the last seven move into a pink block beside the list. Under the book, two equal plaques repeat the two pages: fees on the left, contact on the right.",
+      "gu": "એ જ બુક, 51% પર એ જ ફોલ્ડ, પણ લિસ્ટ મોટું. જમણા પેજ પર 40 નેઇલ આર્ટ છે, એટલે છેલ્લા સાત બાજુના પિંક બ્લોકમાં છે. બુકની નીચે બે સરખી પ્લેટ બે પેજની જેમ જ વહેંચાયેલી છે: ડાબે ફી, જમણે કોન્ટેક્ટ."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "maritime-museum-sign",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "branding",
+  "style": "sculptural-3d",
+  "year": 2026,
+  "badge": { "en": "Museum signs", "gu": "મ્યુઝિયમ સાઇન" },
+  "title": {
+    "en": "Port of Lothal — Museum Wayfinding & Signage System",
+    "gu": "Port of Lothal — મ્યુઝિયમની દિશા બતાવતી સાઇન"
+  },
+  "category": { "en": "Branding · wayfinding in bronze", "gu": "બ્રાન્ડિંગ · કાંસાની દિશા બતાવતી સાઇન" },
+  "summary": {
+    "en": "Wayfinding for an invented museum about the ancient port of Lothal. Each sign is the dock's own shape cut into bronze, with a floor that slopes, so the shadow inside it is always a wedge that points the way.",
+    "gu": "લોથલના પ્રાચીન બંદર વિશેના કાલ્પનિક મ્યુઝિયમ માટેની સાઇન. દરેક સાઇન એટલે કાંસામાં કોતરેલો ગોદીનો જ આકાર. અંદરનું તળિયું ઢાળવાળું છે, એટલે એમાં પડતો પડછાયો હંમેશાં અણીદાર થાય અને રસ્તો બતાવે."
+  },
+  "marginNote": { "en": "The shadow is the arrow", "gu": "પડછાયો એ જ તીર" },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Sign in the corridor", "image": "portfolio/posts/maritime-museum-sign.webp" },
+    { "label": "The same cut at three hours", "image": "portfolio/posts/maritime-museum-sign-p1.webp" },
+    { "label": "Scale drawing", "image": "portfolio/posts/maritime-museum-sign-p2.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A family of signs for an invented museum about the old dock at Lothal in Gujarat: a free-standing sign for corridors and a plate for walls, in Gujarati and English.",
+    "objective": "Point people to rooms without printing a single arrow, and let the shape of the sign say what the museum is about.",
+    "audience": "Families and school groups from Gujarat, and visitors who read only English.",
+    "concept": "S. R. Rao measured the dock at 214.87 by 37.26 metres. Divide by a hundred and you get a sign taller than a person: 2,149 by 373 mm. The wide bronze margin on the left is the wharf and the notch at the top is the inlet where ships came in. The floor of the basin climbs from 240 mm deep to 5 mm, so the shadow of its edge is wide at the foot and ends in a point beside the word. Turned on its side and made smaller, the same cut points left or right.",
+    "typography": "Instrument Sans and Anek Gujarati, both semibold, in raised white enamel that reads in sun and in shade. The Gujarati word comes first and the two are set to the same width. Space Mono is kept for measurements on the drawing.",
+    "composition": "The corridor picture runs to one vanishing point. The near sign stands with its left edge on the first third, and the camera's eye level passes through the word Dock. A second sign further along repeats the same wedge at less than a third of the size.",
+    "techniques": "The signs were modelled in millimetres and ray traced through the camera of the photograph, worked out from the joints in its concrete, so perspective, sun and shadows agree. The close-ups use the real position of the sun over Lothal at three hours on 20 October, low enough at 8 am and 5 pm to pick out every grain of the sand-cast bronze. In the photograph, the exit signs were retouched out and the colour was taken down to sea grey.",
+    "tools": "Ray tracer written in C for this piece · HTML, CSS and SVG, rendered in Chrome · corridor photo: Langen Foundation, Neuss, by Till Niermann, Wikimedia Commons, CC BY 3.0",
+    "palette": [
+      { "hex": "#6A593D", "role": "Weathered bronze" },
+      { "hex": "#81B0A5", "role": "Verdigris in the basin" },
+      { "hex": "#172F2B", "role": "The shadow" },
+      { "hex": "#E1E6DE", "role": "Enamel letters" },
+      { "hex": "#2D3131", "role": "Honed basalt foot" },
+      { "hex": "#CFC9BE", "role": "Drawing paper" }
+    ]
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 54.03, "y": 23.97, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [40.3, 21.5],
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 4,
+    "baselines": 16,
+    "ratioLabel": "Photograph, 3 : 2 · sign 1 : 100 of the dock",
+    "bleedMm": 0,
+    "trimMm": [554, 2181],
+    "guides": [
+      { "type": "poly", "points": [[32.92, 6.85], [45.88, 6.21], [45.88, 90.26], [32.92, 87.87]], "label": "sign face, 554 × 2,181 mm" },
+      { "type": "poly", "points": [[45.49, 89.57], [36.68, 87.96], [36.68, 7.26], [45.49, 6.84]], "label": "the dock, 1 : 100" },
+      { "type": "poly", "points": [[41.41, 84.65], [45.4, 7.45], [45.54, 7.06], [45.49, 89.57]], "label": "shadow", "tone": "signal" },
+      { "type": "line", "from": [16.38, 100], "to": [54.03, 23.97], "label": "foot of the wall" },
+      { "type": "line", "from": [84.32, 100], "to": [54.03, 23.97], "label": "foot of the glass" },
+      { "type": "line", "from": [0, 23.97], "to": [100, 23.97], "label": "eye level of the camera" },
+      { "type": "poly", "points": [[50.43, 42.67], [50.43, 18.96], [54.31, 18.91], [54.31, 42.87]], "label": "the next sign" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 40.3, "y": 21.5, "label": "ગોદી / Dock" },
+      { "step": 2, "x": 43.8, "y": 62, "label": "The shadow points up" },
+      { "step": 3, "x": 34.8, "y": 34, "label": "Beads, to the left" },
+      { "step": 4, "x": 52.4, "y": 31, "label": "The next sign" }
+    ],
+    "rationale": {
+      "en": "One vanishing point holds the picture together. The joints in the floor and the foot of the glass run to it, and it sits level with the word Dock because the camera is at eye height. The near sign keeps its left edge on the first third, so the corridor stays open on the right.",
+      "gu": "આખા ચિત્રની લીટીઓ એક જ વેનિશિંગ પોઇન્ટ તરફ જાય છે. કેમેરો આંખની ઊંચાઈએ છે, એટલે એ બિંદુ Dock શબ્દની બરાબર લેવલમાં આવે છે. આગળની સાઇનની ડાબી ધાર પહેલા ત્રીજા ભાગ પર ઊભી છે, એટલે જમણી બાજુ કોરિડોર ખુલ્લો રહે છે."
+    }
+  }
+}

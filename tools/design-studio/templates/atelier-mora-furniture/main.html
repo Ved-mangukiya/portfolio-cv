@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Atelier Mora, fold-out sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="sheet.css">
+<style>
+html, body { width: 1600px; height: 1066px; }
+.brand { position: absolute; left: 56px; top: 50px; font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: -.015em; }
+.say { position: absolute; left: 936px; top: 44px; width: 620px; }
+.say h1 { font-size: 72px; line-height: .98; font-weight: 700; font-stretch: 92%; letter-spacing: -.03em; }
+.say p { margin-top: 24px; width: 452px; font-size: 21.5px; line-height: 1.36; color: #ddd3c3; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<svg class="art" id="art" width="1600" height="1066" viewBox="0 0 1600 1066"></svg>
+<p class="brand">Atelier Mora</p>
+<div class="say">
+  <h1>Pull four pins<br>and the chair<br>lies flat.</h1>
+  <p class="news">Two rails cross inside the leg, and a steel pin drops through the place where they meet. No glue, no screws. The chair is this corner, four times. At the back the pins keep going, and hold up the backrest.</p>
+</div>
+<script src="joinery.js"></script>
+<script src="corner.js"></script>
+<script src="stock.js"></script>
+<script>
+document.getElementById("art").innerHTML = mainDrawing().svg;
+document.body.append(stock(1600, 1066, { folds: [{ x: 800 }, { y: 533 }], seed: 6 }));
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

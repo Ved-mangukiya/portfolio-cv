@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1100">
+<title>Not for Tea, a set of four cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 1100px; overflow: hidden; background: #d6cab4; }
+  .board { position: relative; width: 1600px; height: 1100px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1600px; height: 1100px; display: block; }
+  .fonts { position: absolute; left: -999px; top: 0; visibility: hidden; }
+  .fonts b { font: 700 20px "Cormorant Garamond"; } .fonts i { font: 500 20px "IBM Plex Mono"; } .fonts u { font: 400 20px "Homemade Apple"; } .fonts s { font: 600 20px "Cormorant Garamond"; } .fonts em { font: 600 20px "IBM Plex Mono"; }
+</style>
+<script>window.__ready = false;</script>
+</head>
+<body>
+<div class="fonts"><b>Aa</b><s>Aa</s><i>Aa</i><em>Aa</em><u>Aa</u></div>
+<div class="board"><canvas id="table"></canvas></div>
+
+<script type="x-shader" id="fs">#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform float uS;
+uniform sampler2D t0, t1, t2, t3, t4, t5, tC;
+uniform vec4 uPose[6], uCurl[6]; uniform vec2 uHalf[6];
+uniform vec4 uCup;
+out vec4 o;
+
+const vec3 LD = vec3(-.50, -.60, .625);
+
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 17.3; a *= .5; } return s; }
+float box(vec2 p, vec2 b) { vec2 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+vec2 rot(vec2 d, vec4 k) { return vec2(d.x * k.z + d.y * k.w, -d.x * k.w + d.y * k.z); }
+
+/* each sheet bends a little along one direction: xy = direction, z = where the bend starts, w = how strong */
+float lift(vec2 l, vec4 k) { float t = max(dot(l, k.xy) - k.z, 0.), u = max(-dot(l, k.xy) - k.z * 1.2, 0.); return 3. + k.w * (t * t + .4 * u * u); }
+vec2 slope(vec2 l, vec4 k) { float t = max(dot(l, k.xy) - k.z, 0.), u = max(-dot(l, k.xy) - k.z * 1.2, 0.); return k.xy * 2. * k.w * (t - .4 * u); }
+
+/* plain weave: two sets of threads, one over the other in turn, with thick and thin places */
+vec3 linen(vec2 p) {
+  vec2 q = p * .30 + 1.3 * vec2(vn(p * .02), vn(p * .02 + 9.)); vec2 i = floor(q), f = fract(q) - .5;
+  float over = mod(i.x + i.y, 2.);
+  float wx = .36 + .13 * vn(vec2(i.x * 3.7, q.y * .11)), wy = .36 + .13 * vn(vec2(q.x * .11, i.y * 3.7 + 50.));
+  float a = 1. - smoothstep(wx - .1, wx + .08, abs(f.x)), b = 1. - smoothstep(wy - .1, wy + .08, abs(f.y));
+  float ha = a * (.62 + .38 * cos(f.x * 3.14159)) * (over > .5 ? .72 + .28 * cos(f.y * 3.14159) : .60);
+  float hb = b * (.62 + .38 * cos(f.y * 3.14159)) * (over > .5 ? .60 : .72 + .28 * cos(f.x * 3.14159));
+  float h = max(ha, hb);
+  float tone = .5 * vn(vec2(i.x * 7.1, q.y * .05)) + .5 * vn(vec2(q.x * .05, i.y * 7.1 + 20.));
+  vec3 c = mix(vec3(.735, .645, .535), vec3(.945, .885, .785), h);
+  return c * (.90 + .17 * tone);
+}
+
+void lay(inout vec3 col, inout float id, float me, vec2 p, sampler2D tex, vec4 pose, vec2 h, vec4 k, float deckle) {
+  vec2 d = p - pose.xy; if (dot(d, d) > dot(h, h) * 1.25 + 9000.) return;
+  vec2 l = rot(d, pose);
+  float H = lift(clamp(l, -h, h), k);
+  float sh = 1. - smoothstep(-H * .95 - 1.5, H * .95 + 2.5, box(rot(d - vec2(.80, .96) * H * 1.25, pose), h - 2.));
+  float ao = exp(-max(box(l, h), 0.) / 7.);
+  col *= 1. - (.60 * sh) * vec3(.94, .98, 1.04); col *= 1. - .16 * ao;
+  float s = me * 17.3;
+  float e = deckle * (9. * (fbm(l * .024 + s) - .47) + 2.6 * (vn(l * .17 + s) - .5) + 1.9 * (vn(l * .62 + s) - .5));
+  float sd = box(l, h) + e;
+  float notch = me == 4. ? length(l - vec2(h.x + 4., 0.)) - 27. : 1e3;
+  float a = 1. - smoothstep(-.55, .55, sd + deckle * .9 * (h21(floor(p * uS)) - .5));
+  if (a <= 0.) return;
+  vec3 c = texture(tex, l / (2. * h) + .5).rgb;
+  // paper tooth
+  float g0 = vn(l * .55 + s) + .6 * vn(l * 1.15 + s), gx = vn((l + vec2(.8, 0.)) * .55 + s) + .6 * vn((l + vec2(.8, 0.)) * 1.15 + s), gy = vn((l + vec2(0., .8)) * .55 + s) + .6 * vn((l + vec2(0., .8)) * 1.15 + s);
+  vec2 g = slope(l, k) + .10 * vec2(gx - g0, gy - g0) + .05 * vec2(vn(l * .011 + s) - .5, vn(l * .011 + s + 40.) - .5);
+  // torn edge: thin, pale, turned slightly down
+  float rim = deckle * smoothstep(-7., 0., sd);
+  vec2 nb = vec2(box(l + vec2(1., 0.), h) - box(l - vec2(1., 0.), h), box(l + vec2(0., 1.), h) - box(l - vec2(0., 1.), h)) * .5;
+  g -= nb * rim * .42 * (.6 + .8 * vn(l * .4 + s));
+  c = mix(c, vec3(.962, .925, .85) * (.92 + .10 * vn(l * .8 + s)), rim * .6);
+  vec2 gb = vec2(g.x * pose.z - g.y * pose.w, g.x * pose.w + g.y * pose.z);
+  vec3 n = normalize(vec3(-gb, 1.)), L = normalize(LD);
+  float lit = dot(n, L) / L.z;
+  c *= clamp(.22 + .78 * lit, .4, 1.3);
+  if (deckle < .5) { c *= 1. - .30 * exp(-abs(sd + .8) / 1.); }
+  if (notch < 1.) { vec3 under = texture(tex, vec2(.012, .5)).rgb * (.42 + .5 * smoothstep(0., 24., -notch - 3. * l.y / 27.)); c = mix(c, under, 1. - smoothstep(-.6, .6, notch)); }
+  col = mix(col, c, a); if (a > .5) id = me;
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uS;
+  vec3 L = normalize(LD);
+  vec3 col = linen(p);
+  float w0 = vn(p * vec2(.0020, .0036) + 3.), wx = vn((p + vec2(4., 0.)) * vec2(.0020, .0036) + 3.), wy = vn((p + vec2(0., 4.)) * vec2(.0020, .0036) + 3.);
+  vec3 nl = normalize(vec3(-(wx - w0) * 13., -(wy - w0) * 13., 1.)); col *= .30 + .70 * dot(nl, L) / L.z;
+  float id = -1.;
+  lay(col, id, 4., p, t4, uPose[4], uHalf[4], uCurl[4], 0.);
+  lay(col, id, 1., p, t1, uPose[1], uHalf[1], uCurl[1], 1.);
+  lay(col, id, 3., p, t3, uPose[3], uHalf[3], uCurl[3], 1.);
+  lay(col, id, 0., p, t0, uPose[0], uHalf[0], uCurl[0], 1.);
+  lay(col, id, 2., p, t2, uPose[2], uHalf[2], uCurl[2], 1.);
+  lay(col, id, 5., p, t5, uPose[5], uHalf[5], uCurl[5], 1.);
+
+  // the cancel: one strike of a rubber stamp across whatever lies there
+  vec2 cu = (p - uCup.zw) / vec2(170.) + .5;
+  if (cu.x > 0. && cu.x < 1. && cu.y > 0. && cu.y < 1. && id >= 0.) {
+    float ink = texture(tC, cu).a * (.55 + .75 * smoothstep(.28, .62, fbm(p * .11 + 5.))) * (.75 + .5 * vn(p * .9));
+    col = mix(col, vec3(.085, .10, .085), clamp(ink, 0., .93));
+  }
+
+  // where somebody put a cup down
+  vec2 v = p - uCup.xy; float r = length(v), an = atan(v.y, v.x);
+  float R = 97. + 1.6 * vn(vec2(an * 2., 1.)) , wob = .35 + .75 * vn(vec2(an * 1.4 + 2., 7.)), gap = smoothstep(.16, .34, vn(vec2(an * 1.15 + 9., 3.)));
+  float stain = gap * wob * (.55 * exp(-pow((r - R) / 4.2, 2.)) + .75 * exp(-pow((r - R - 4.6) / 1.1, 2.)) + .30 * exp(-pow((r - R + 6.) / 1.4, 2.)));
+  stain += .045 * smoothstep(R, R - 12., r) * (.5 + vn(p * .03));
+  vec2 dr = v - vec2(104., -92.); stain += .5 * (exp(-pow((length(dr) - 6.5) / 1.2, 2.)) + .4 * smoothstep(7., 5., length(dr)));
+  dr = v - vec2(121., -74.); stain += .5 * smoothstep(3.4, 2.4, length(dr));
+  if (id != 2. && id != 1.) col *= mix(vec3(1.), vec3(.60, .385, .20), clamp(stain, 0., 1.));
+
+  col *= 1.07 - .20 * pow(length((p - vec2(620., 380.)) / vec2(1280., 960.)), 2.2);
+  col += (h21(gl_FragCoord.xy) - .5) * .018;
+  o = vec4(max(col, 0.), 1.);
+}
+</script>
+
+<script>
+(async () => {
+  const DPR = window.devicePixelRatio || 1, S = Math.min(DPR, 1.5), W = 1600, H = 1100;
+  const INK = "#1b211a", PAPER = "#f3ebda", AGED = "#ead6b8", MOSS = "#55653f", MADDER = "#96412a", CREAM = "#f4ead4";
+  await Promise.all(["700 90px 'Cormorant Garamond'", "600 26px 'Cormorant Garamond'", "400 12px 'IBM Plex Mono'", "500 12px 'IBM Plex Mono'", "600 12px 'IBM Plex Mono'", "400 20px 'Homemade Apple'"].map((f) => document.fonts.load(f, "Gloriosa")));
+  await document.fonts.ready;
+  let seed = 29; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const canvas = (w, h, s = 1) => { const c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s); const x = c.getContext("2d", { willReadFrequently: true }); x.scale(s, s); x.imageSmoothingQuality = "high"; return x; };
+  const load = async (n) => { const i = new Image(); i.src = `../../photos/botanica-herbal-tea/${n}.jpg`; await i.decode(); return i; };
+
+  /**
+   * Lifts a painted plant off its sheet. The sheet's own colour is measured cell by cell (old paper is never even),
+   * then alpha is the distance from it, and the paper is taken back out of the half-covered pixels.
+   */
+  const cutout = (img, [bx, by, bw, bh], outW, { lo = 15, hi = 46, speck = 90, hole = 40, wipe = [] } = {}) => {
+    const sx = bx * img.width, sy = by * img.height, sw = bw * img.width, sh = bh * img.height, w = Math.round(outW), h = Math.round((outW * sh) / sw);
+    const x = canvas(w, h); x.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    const im = x.getImageData(0, 0, w, h), d = im.data;
+    const edge = [[], [], []]; for (let i = 0; i < w; i += 3) for (const y of [2, h - 3]) for (let c = 0; c < 3; c++) edge[c].push(d[(y * w + i) * 4 + c]);
+    for (let y = 0; y < h; y += 3) for (const i of [2, w - 3]) for (let c = 0; c < 3; c++) edge[c].push(d[(y * w + i) * 4 + c]);
+    const base = edge.map((e) => e.sort((a, b) => a - b)[e.length >> 1]);
+    const C = 40, gw = Math.ceil(w / C) + 1, gh = Math.ceil(h / C) + 1, cell = new Float32Array(gw * gh * 3), n = new Float32Array(gw * gh);
+    for (let y = 0; y < h; y += 2) for (let i = 0; i < w; i += 2) { const k = (y * w + i) * 4; if (Math.abs(d[k] - base[0]) + Math.abs(d[k + 1] - base[1]) + Math.abs(d[k + 2] - base[2]) > 54) continue; const g = Math.floor(y / C) * gw + Math.floor(i / C); n[g] += 1; for (let c = 0; c < 3; c++) cell[g * 3 + c] += d[k + c]; }
+    for (let g = 0; g < n.length; g++) if (n[g] > 60) for (let c = 0; c < 3; c++) cell[g * 3 + c] /= n[g]; else { n[g] = 0; for (let c = 0; c < 3; c++) cell[g * 3 + c] = base[c]; }
+    for (let pass = 0; pass < 3; pass++) { const o = cell.slice(); for (let y = 0; y < gh; y++) for (let i = 0; i < gw; i++) for (let c = 0; c < 3; c++) { let s = 0, q = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const u = i + a, v = y + b; if (u < 0 || v < 0 || u >= gw || v >= gh) continue; const m = n[v * gw + u] ? 1 : 0.15; s += o[(v * gw + u) * 3 + c] * m; q += m; } cell[(y * gw + i) * 3 + c] = s / q; } }
+    const A = new Float32Array(w * h), P = [0, 0, 0];
+    const paper = (i, y) => { const u = Math.max(0, i / C - 0.5), v = Math.max(0, y / C - 0.5), a = Math.min(gw - 2, Math.floor(u)), b = Math.min(gh - 2, Math.floor(v)), f = Math.min(1, u - a), e = Math.min(1, v - b), k = (b * gw + a) * 3; for (let c = 0; c < 3; c++) P[c] = (cell[k + c] * (1 - f) + cell[k + 3 + c] * f) * (1 - e) + (cell[k + gw * 3 + c] * (1 - f) + cell[k + gw * 3 + 3 + c] * f) * e; };
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const k = (y * w + i) * 4; paper(i, y); const r = d[k] - P[0], g = d[k + 1] - P[1], b = d[k + 2] - P[2]; const t = Math.min(1, Math.max(0, (Math.sqrt(r * r + g * g + b * b) - lo) / (hi - lo))); A[y * w + i] = t * t * (3 - 2 * t); }
+    wipe.forEach(([a, b, c, e]) => { for (let y = Math.round(b * h); y < Math.min(h, e * h); y++) for (let i = Math.round(a * w); i < Math.min(w, c * w); i++) A[y * w + i] = 0; });
+    // drop foxing and dust, close pinholes
+    const seen = new Uint8Array(w * h), stack = new Int32Array(w * h);
+    for (let s = 0; s < w * h; s++) { if (seen[s]) continue; const fg = A[s] > 0.3; let top = 0, len = 0; stack[top++] = s; seen[s] = 1; const list = [];
+      while (top) { const q = stack[--top]; len++; if (len < 400) list.push(q); const i = q % w; for (const v of [i > 0 ? q - 1 : -1, i < w - 1 ? q + 1 : -1, q - w, q + w]) if (v >= 0 && v < w * h && !seen[v] && (A[v] > 0.3) === fg) { seen[v] = 1; stack[top++] = v; } }
+      if (fg && len < speck) list.forEach((q) => { A[q] = 0; }); else if (!fg && len < hole) list.forEach((q) => { A[q] = 1; }); }
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const q = y * w + i, k = q * 4, a = A[q]; if (a > 0.02 && a < 0.98) { paper(i, y); for (let c = 0; c < 3; c++) d[k + c] = Math.max(0, Math.min(255, P[c] + (d[k + c] - P[c]) / Math.max(a, 0.25))); } d[k + 3] = a * 255; }
+    x.putImageData(im, 0, 0); return x.canvas;
+  };
+
+  // ink never covers rag paper perfectly
+  const salt = canvas(300, 300); for (let i = 0; i < 5200; i++) { salt.fillStyle = `rgba(0,0,0,${0.05 + rnd() * 0.22})`; const r = 0.3 + rnd() * rnd() * 1.1; salt.beginPath(); salt.arc(rnd() * 300, rnd() * 300, r, 0, 7); salt.fill(); }
+  const fit = (x, str, font, width) => { x.font = font.replace("$", 100); return (width / x.measureText(str).width) * 100; };
+
+  const CW = 400, CH = 566, TS = 2;
+  const front = ({ ground, type, words, plant, at, note, foxing }) => {
+    const x = canvas(CW, CH, TS); x.fillStyle = PAPER; x.fillRect(0, 0, CW, CH);
+    const pr = canvas(CW, CH, TS); pr.beginPath(); pr.rect(13, 13, CW - 26, 505); pr.clip();
+    pr.fillStyle = ground; pr.fillRect(0, 0, CW, CH);
+    if (foxing) for (let i = 0; i < 240; i++) { pr.fillStyle = `rgba(150,92,44,${0.03 + rnd() * 0.10})`; pr.beginPath(); pr.arc(rnd() * CW, rnd() * CH, 0.5 + rnd() * rnd() * 5, 0, 7); pr.fill(); }
+    const word = ([str, y, size, front2, xo = 0]) => { const s = Math.min(size || 999, fit(pr, str, "700 $px 'Cormorant Garamond'", 346)); pr.font = `700 ${s}px 'Cormorant Garamond'`; pr.letterSpacing = `${-0.012 * s}px`; pr.fillStyle = type; pr.fillText(str, 25 + xo, y); };
+    words.filter((w) => !w[3]).forEach(word);
+    pr.drawImage(plant, at[0], at[1], at[2], (at[2] * plant.height) / plant.width);
+    words.filter((w) => w[3]).forEach(word);
+    pr.globalCompositeOperation = "destination-out"; pr.fillStyle = pr.createPattern(salt.canvas, "repeat"); pr.fillRect(0, 0, CW, CH);
+    x.drawImage(pr.canvas, 0, 0, CW, CH);
+    x.fillStyle = INK; x.font = "600 12.4px 'IBM Plex Mono'"; x.fillText(note[0], 25, 536.5); x.font = "400 11.4px 'IBM Plex Mono'"; x.fillText(note[1], 25, 552);
+    return x.canvas;
+  };
+
+  const [gl0, di0, fr0, ec0] = await Promise.all(["gloriosa", "dictamnus", "fritillaria", "echinops"].map(load));
+  const gloriosa = cutout(gl0, [0.075, 0.075, 0.855, 0.87], 980, { wipe: [[0.955, 0.965, 1, 1]] });
+  const dictamnus = cutout(di0, [0.155, 0.1, 0.695, 0.8], 900, { wipe: [[0.8, 0.915, 1, 1], [0.04, 0.5, 0.356, 0.72]] });
+  const fritillaria = cutout(fr0, [0.075, 0.03, 0.85, 0.85], 900, { wipe: [[0.9, 0, 1, 0.04]] });
+  const echinops = cutout(ec0, [0.04, 0.062, 0.88, 0.89], 1000, { wipe: [[0, 0.93, 0.3, 1]] });
+
+  const cards = [
+    front({ ground: INK, type: CREAM, plant: gloriosa, at: [8, 112, 380], words: [["Gloriosa", 98], ["superba", 176, 92], ["poisons.", 500, 0, true]], note: ["Every part of it, seed to root.", "Pierre-Joseph Redouté, about 1810 · 2015.604.2"] }),
+    front({ ground: AGED, type: INK, foxing: true, plant: dictamnus, at: [58, 98, 340], words: [["Dictamnus", 88], ["albus", 164, 92], ["burns.", 500, 0, true]], note: ["On a hot day its scent can be lit with a match.", "Balthasar van der Ast, about 1620–30 · 2016.307"] }),
+    front({ ground: MOSS, type: CREAM, plant: fritillaria, at: [22, 92, 350], words: [["Fritillaria", 92], ["imperialis", 394, 0], ["stinks.", 501, 0, true]], note: ["Of fox, from the bulb up.", "Pierre-Joseph Redouté, 1802–16 · 2019.282.43"] }),
+    front({ ground: MADDER, type: CREAM, plant: echinops, at: [14, 92, 360], words: [["Echinops", 96], ["stabs.", 500, 0, true]], note: ["Greek for “looks like a hedgehog”.", "James Sowerby, before 1822 · X.768"] }),
+  ];
+
+  // ── the sleeve ──
+  const SW = 700, SH = 420, sl = canvas(SW, SH, TS); sl.fillStyle = MADDER; sl.fillRect(0, 0, SW, SH);
+  sl.fillStyle = CREAM; sl.font = "700 212px 'Cormorant Garamond'"; sl.letterSpacing = "-5px"; sl.fillText("Not for", 26, 176); sl.fillText("Tea", 26, 346); sl.letterSpacing = "0px";
+  sl.font = "600 28px 'Cormorant Garamond'"; sl.fillText("Four plants that fight back.", 352, 248);
+  sl.font = "500 15px 'IBM Plex Mono'"; ["3 October to 29 November 2026", "Nettle Room, Surat", "4 pm to 8 pm, closed Mondays", "Tea is served at the end."].forEach((t, i) => sl.fillText(t, 353, 280 + i * 21.5));
+  sl.font = "400 11.4px 'IBM Plex Mono'"; sl.fillText("Four cards. Plates: The Metropolitan Museum of Art, Open Access, public domain (CC0).", 34, 392);
+
+  // ── the card that has been posted ──
+  const BW = 566, BH = 400, bk = canvas(BW, BH, TS); bk.fillStyle = PAPER; bk.fillRect(0, 0, BW, BH);
+  bk.fillStyle = INK; bk.fillRect(318, 26, 1, 300);
+  bk.font = "400 10.6px 'IBM Plex Mono'"; bk.fillText("Gloriosa superba. P. J. Redouté, watercolour and gilt on vellum, about 1810.", 24, 362); bk.fillText("The Metropolitan Museum of Art, Open Access, CC0, 2015.604.2", 24, 377);
+  bk.fillStyle = "#25314a"; bk.font = "400 17.5px 'Homemade Apple'";
+  ["Nani,", "four flowers, and every", "one of them wants to hurt", "you. The red one is worst.", "At the end they give you", "tea. Nobody drank first.", "Come with me on Sunday?", "                       Mithu"].forEach((t, i) => bk.fillText(t, 24 + (rnd() - 0.5) * 4, 58 + i * 36.5));
+  [0, 1, 2, 3].forEach((i) => { bk.fillStyle = "rgba(27,33,26,.5)"; bk.fillRect(340, 214 + i * 36, 200, 0.9); });
+  bk.fillStyle = "#25314a"; ["Savita Desai", "2, Ambika Niwas", "Station Road", "Navsari 396445"].forEach((t, i) => bk.fillText(t, 345 + (rnd() - 0.5) * 5, 209 + i * 36));
+  // its stamp: a cup you should not drink from
+  const st = canvas(92, 112, TS); st.fillStyle = "#f8f1e2"; st.fillRect(0, 0, 92, 112); st.globalCompositeOperation = "destination-out";
+  for (let i = 0; i <= 12; i++) for (const y of [0, 112]) { st.beginPath(); st.arc((i * 92) / 12, y, 2.5, 0, 7); st.fill(); } for (let i = 0; i <= 15; i++) for (const a of [0, 92]) { st.beginPath(); st.arc(a, (i * 112) / 15, 2.5, 0, 7); st.fill(); }
+  st.globalCompositeOperation = "source-over"; st.fillStyle = MOSS; st.fillRect(8, 8, 76, 96); st.save(); st.beginPath(); st.rect(8, 8, 76, 96); st.clip();
+  st.drawImage(gloriosa, 60, 130, 390, 420, 12, 10, 58, 62.4);
+  st.fillStyle = CREAM; st.beginPath(); st.moveTo(24, 62); st.lineTo(66, 62); st.bezierCurveTo(66, 82, 57, 90, 45, 90); st.bezierCurveTo(33, 90, 24, 82, 24, 62); st.fill(); st.lineWidth = 3.4; st.strokeStyle = CREAM; st.beginPath(); st.ellipse(67.5, 71, 6.5, 7, 0, 0, 7); st.stroke(); st.beginPath(); st.ellipse(45, 93.5, 25, 3.2, 0, 0, 7); st.fill();
+  st.restore();
+  bk.save(); bk.translate(446, 22); bk.rotate(0.02); bk.shadowColor = "rgba(40,30,15,.5)"; bk.shadowBlur = 3 * TS; bk.shadowOffsetX = 1.2 * TS; bk.shadowOffsetY = 1.6 * TS; bk.drawImage(st.canvas, 0, 0, 92, 112); bk.restore();
+
+  // ── the rubber stamp ──
+  const cz = canvas(170, 170, 3); cz.translate(85, 85); cz.rotate(-0.24); cz.strokeStyle = cz.fillStyle = "#000"; cz.lineWidth = 2.4; cz.beginPath(); cz.arc(0, 0, 66, 0, 7); cz.stroke(); cz.lineWidth = 1.5; cz.beginPath(); cz.arc(0, 0, 43, 0, 7); cz.stroke();
+  cz.font = "600 14px 'IBM Plex Mono'"; cz.textAlign = "center"; cz.textBaseline = "middle";
+  const ring = (str, mid, dir) => { const step = 0.205; [...str].forEach((ch, i) => { const a = mid + dir * (i - (str.length - 1) / 2) * step; cz.save(); cz.rotate(a); cz.translate(0, -54.5 * dir); if (dir < 0) cz.rotate(0); cz.fillText(ch, 0, 0); cz.restore(); }); };
+  ring("NETTLE ROOM", 0, 1); ring("SURAT", 0, -1);
+  cz.font = "600 17px 'IBM Plex Mono'"; cz.fillText("17 OCT", 0, -10); cz.fillText("2026", 0, 10); cz.fillRect(-43, -23, 86, 1.6); cz.fillRect(-43, 21, 86, 1.6);
+
+  // ── lay it all on the cloth ──
+  const deg = Math.PI / 180;
+  // twelve columns of 130 px from x = 21: each card is centred on three of them
+  const pose = [[215.7, 348, -3.4], [605.2, 306, 1.6], [994.8, 334, -1.8], [1384.3, 386, 2.6], [394, 862, -1.7], [1284, 852, 2.4]];
+  const half = [...Array(4).fill([CW * 0.4835, CH * 0.4835]), [SW / 2, SH / 2], [BW / 2, BH / 2]];
+  const curl = [[-0.6, 0.8, 50, 0.00036], [0.7, 0.71, 60, 0.0003], [0.35, 0.94, 70, 0.00034], [0.8, -0.6, 50, 0.00036], [0, 1, 160, 0.00006], [0.86, 0.5, 50, 0.00026]];
+  const art = [...cards, sl.canvas, bk.canvas, cz.canvas].map((c) => { const x = c.getContext("2d"); return { w: c.width, h: c.height, d: new Uint8Array(x.getImageData(0, 0, c.width, c.height).data.buffer) }; });
+
+  const WW = Math.round(W * S), HH = Math.round(H * S), cv = document.createElement("canvas"); cv.width = WW; cv.height = HH;
+  const gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+  art.forEach((t, i) => {
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, t.w, t.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, t.d); gl.generateMipmap(gl.TEXTURE_2D);
+    for (const [k, v] of [["TEXTURE_MIN_FILTER", "LINEAR_MIPMAP_LINEAR"], ["TEXTURE_MAG_FILTER", "LINEAR"], ["TEXTURE_WRAP_S", "CLAMP_TO_EDGE"], ["TEXTURE_WRAP_T", "CLAMP_TO_EDGE"]]) gl.texParameteri(gl.TEXTURE_2D, gl[k], gl[v]);
+  });
+  if (gl.isContextLost()) throw new Error("WebGL context was lost before drawing");
+  const sh = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader failed"); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, document.getElementById("fs").textContent.trim()));
+  gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const U = (n) => gl.getUniformLocation(pr, n);
+  gl.uniform2f(U("uRes"), WW, HH); gl.uniform1f(U("uS"), S); ["t0", "t1", "t2", "t3", "t4", "t5", "tC"].forEach((n, i) => gl.uniform1i(U(n), i));
+  gl.uniform4fv(U("uPose"), new Float32Array(pose.flatMap(([x, y, a]) => [x, y, Math.cos(a * deg), Math.sin(a * deg)])));
+  gl.uniform2fv(U("uHalf"), new Float32Array(half.flat())); gl.uniform4fv(U("uCurl"), new Float32Array(curl.flat()));
+  gl.uniform4f(U("uCup"), 868, 890, 1508, 672);
+  const out = document.getElementById("table"); out.width = WW; out.height = HH; const ctx = out.getContext("2d");
+  gl.viewport(0, 0, WW, HH); gl.enable(gl.SCISSOR_TEST);
+  const T = 512, buf = new Uint8Array(T * T * 4);
+  for (let y = 0; y < HH; y += T) for (let x = 0; x < WW; x += T) {
+    const w = Math.min(T, WW - x), h = Math.min(T, HH - y); gl.scissor(x, y, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    const im = ctx.createImageData(w, h); for (let j = 0; j < h; j += 1) im.data.set(buf.subarray((h - 1 - j) * w * 4, (h - j) * w * 4), j * w * 4); ctx.putImageData(im, x, HH - y - h);
+  }
+  window.__ready = true;
+})().catch((e) => { document.body.insertAdjacentHTML("beforeend", `<pre data-overlap style="position:absolute;top:0;left:0;color:#000;font:20px Menlo;white-space:pre-wrap">${e.message || "unknown error"}\n${(e.stack || "").slice(0, 600)}</pre>`); window.__ready = true; throw e; });
+</script>
+</body>
+</html>

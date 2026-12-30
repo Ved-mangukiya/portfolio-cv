@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x2000">
+<title>Saurashtra by Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Kumar+One&family=Anek+Gujarati:wdth,wght@75..125,500..800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1400px; height: 2000px; overflow: hidden; background: #f3e5c7; }
+  canvas { position: absolute; inset: 0; }
+  .t { position: absolute; top: 78px; font: 700 31px/1.24 "Josefin Sans"; letter-spacing: .055em; white-space: nowrap; }
+  .from { left: 82px; color: #d0e2d4; }
+  .to { right: 82px; text-align: right; color: #073039; margin-right: -.055em; }
+  .g { position: absolute; top: 1878px; font: 400 53px/1.3 "Kumar One"; white-space: nowrap; }
+  .gl { right: 908px; color: #d0e2d4; }
+  .gr { left: 908px; color: #f0b651; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<canvas id="sheet"></canvas>
+<div class="t from">LEAVE SURAT<br>NINE AT NIGHT</div>
+<div class="t to">REACH VERAVAL<br>NINE IN THE MORNING</div>
+<div class="g gl" lang="gu">રાતે ગાડી,</div>
+<div class="g gr" lang="gu">સવારે દરિયો.</div>
+<script src="litho.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>

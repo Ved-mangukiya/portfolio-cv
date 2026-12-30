@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1980">
+<title>Apollo 8, December 1968. Poster, A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bone: #f0efea; --ink: #0b0d10; --gold: #c99a49; --m: 56px; --p: 109.08px; }
+  html, body { margin: 0; background: var(--ink); overflow: hidden; }
+  #sheet { position: relative; width: 1400px; height: 1980px; font: 400 16.5px/22px Jost, sans-serif; color: var(--bone); font-feature-settings: "tnum" 1; }
+  canvas { position: absolute; inset: 0; width: 1400px; height: 1980px; }
+  #sheet > div, #sheet > p, #sheet > h1, #sheet > table { position: absolute; margin: 0; }
+  .mid { font: 400 50px/54px Jost, sans-serif; letter-spacing: -.012em; white-space: nowrap; }
+  .c1 { left: var(--m); } .c10 { left: calc(var(--m) + 9 * var(--p)); }
+  table { border-collapse: collapse; top: 232px; left: var(--m); }
+  td { padding: 0; height: 24px; white-space: nowrap; vertical-align: top; }
+  td:nth-child(1) { width: 72px; } td:nth-child(2) { width: 92px; } td:nth-child(3) { width: 90px; }
+  td:nth-child(1), td:nth-child(3) { opacity: .62; }
+  tr.day td { padding-top: 9px; } tr.head td { opacity: .62; }
+  .black { color: #0d0e10; }
+  #marks { inset: 0; }
+  .t { font-size: 14px; line-height: 14px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="sheet">
+  <canvas id="c"></canvas>
+
+  <h1 class="mid c1" style="top:52px">Apollo 8<br>21–27 December 1968</h1>
+  <p class="c1" style="top:169px">Frank Borman, James A. Lovell Jr., William A. Anders</p>
+
+  <table>
+    <tr class="head"><td></td><td>Elapsed</td><td>Universal</td><td></td></tr>
+    <tr class="day"><td>21 Dec</td><td>000:00:00</td><td>12:51:00</td><td>Launch, Pad 39A</td></tr>
+    <tr><td></td><td>002:50:37</td><td>15:41:37</td><td>Third stage fires for the Moon</td></tr>
+    <tr><td></td><td>010:59:59</td><td>23:50:59</td><td>First midcourse correction</td></tr>
+    <tr class="day"><td>22 Dec</td><td>031:10:36</td><td>20:01:36</td><td>First of six television broadcasts</td></tr>
+    <tr class="day"><td>23 Dec</td><td>055:38</td><td>20:29</td><td>Into the Moon’s sphere of influence</td></tr>
+    <tr class="day"><td>24 Dec</td><td>068:58</td><td>09:49</td><td>Behind the Moon, signal lost</td></tr>
+    <tr><td></td><td>069:08:20</td><td>09:59:20</td><td>Engine fires, lunar orbit</td></tr>
+    <tr><td></td><td>069:33:52</td><td>10:24:52</td><td>Voice contact again</td></tr>
+    <tr><td></td><td>075:48:39</td><td>16:39:39</td><td>Earthrise photographed</td></tr>
+    <tr class="day"><td>25 Dec</td><td>085:43:03</td><td>02:34:03</td><td>Fourth broadcast, from lunar orbit</td></tr>
+    <tr><td></td><td>089:19:16</td><td>06:10:16</td><td>Engine fires for home</td></tr>
+    <tr class="day"><td>27 Dec</td><td>146:46:12</td><td>15:37:12</td><td>Entry</td></tr>
+    <tr><td></td><td>147:00:42</td><td>15:51:42</td><td>Splashdown, Pacific Ocean</td></tr>
+  </table>
+
+  <div class="c10" style="top:56px;width:306px">
+    <p style="margin:0 0 11px">The gold line is the free-return path. Leave the Earth at the right speed and the Moon’s gravity swings you round behind it and sends you home with the engine off. It draws an eight.</p>
+    <p style="margin:0 0 11px">Apollo 8 rode it as far as the Moon. Then, out of radio contact, the crew fired the engine, stayed for ten orbits and fired it again to come home.</p>
+    <p style="margin:0">Line, white Earth and black Moon share one scale, worked out for two bodies 384,400&nbsp;km apart and seen from the south. Marks are hours since leaving the Earth. The photograph keeps its own scale.</p>
+  </div>
+
+  <div class="mid c1 black" style="top:1720px">We’ll see you<br>on the other side.</div>
+  <p class="c1 black" style="top:1840px">James Lovell, 068:57:26.<br>The signal goes a minute later.</p>
+  <div class="mid c10 black" style="top:1774px">Burn complete.</div>
+  <p class="c10 black" style="top:1840px">Lovell again, 069:33:52,<br>after 35 minutes of silence.</p>
+
+  <p class="c1 black t" style="top:1905px">Photograph: NASA, AS08-14-2383, from lunar orbit. Times: NASA, elapsed and universal.</p>
+  <div id="marks"></div>
+</div>
+<script>window.__ready = false;</script>
+<script src="route.js"></script>
+<script src="print.js"></script>
+</body>
+</html>

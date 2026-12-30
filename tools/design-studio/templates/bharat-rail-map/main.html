@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1120">
+<title>Five lines, one home: a folded rail diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f5f4f0; --black: #141414; --sea: #dfe4e4; }
+  html, body { margin: 0; background: #46494b; overflow: hidden; }
+  #board { position: relative; width: 1600px; height: 1120px; background: radial-gradient(1300px 900px at 30% 20%, #5a5d5f, #3d4042); }
+  #lift, #sheet { position: absolute; inset: 0; }
+  #lift { filter: blur(5px); opacity: .75; transform: translate(4px, 6px); }
+  #lift i { position: absolute; inset: 0; background: #15171a; }
+  #sheet { background: var(--paper); font: 500 15.5px/18px "Hind Vadodara", sans-serif; color: var(--black); }
+  #sheet svg, #sheet canvas { position: absolute; inset: 0; width: 1600px; height: 1120px; }
+  .st { position: absolute; white-space: nowrap; font-weight: 600; font-size: 17px; line-height: 18px; }
+  .st i { display: block; font-style: normal; font-weight: 500; font-size: 15px; line-height: 17px; }
+  .st.c { text-align: center; } .st.l { text-align: right; }
+  .sea { position: absolute; color: #6c7a7d; font-size: 15.5px; line-height: 18px; white-space: nowrap; }
+  h1, h2, h3, p { position: absolute; margin: 0; font-weight: 700; }
+  h1 { font-size: 76px; line-height: 80px; letter-spacing: -.022em; white-space: nowrap; }
+  h1.gu { letter-spacing: 0; }
+  h2 { font-size: 152px; line-height: 152px; letter-spacing: -.035em; }
+  h2.gu { letter-spacing: -.005em; }
+  p { font-weight: 500; font-size: 15.5px; line-height: 20px; }
+  table { position: absolute; left: 1226px; top: 92px; border-collapse: collapse; width: 330px; }
+  td { padding: 0; height: 34px; vertical-align: middle; white-space: nowrap; font-weight: 600; font-size: 17px; line-height: 18px; }
+  td b { display: block; height: 15.4px; width: 46px; }
+  td span { font-weight: 500; font-size: 15px; margin-left: 7px; }
+  td:first-child { width: 62px; } td:last-child { text-align: right; }
+</style>
+</head>
+<body>
+<div id="board">
+  <div id="lift"><i></i></div>
+  <div id="sheet">
+    <svg id="map" viewBox="0 0 1600 1120"></svg>
+    <div id="names"></div>
+
+    <h2 data-overlap style="left:1122px;top:545px">Surat</h2>
+    <h2 data-overlap class="gu" lang="gu" style="left:1124px;top:678px">સુરત</h2>
+
+    <h1 data-overlap style="left:44px;top:850px">Five lines,<br>one home</h1>
+    <p style="left:46px;top:1019px;width:338px">One colour for each line, one dot for each stop, and only 0, 45 and 90 degrees to draw it with. Home gets the diamond.</p>
+    <h1 data-overlap class="gu" lang="gu" style="left:436px;top:850px">પાંચ લાઇન,<br>એક ઘર</h1>
+    <p lang="gu" style="left:438px;top:1019px;width:340px">દરેક લાઇનનો એક રંગ, દરેક સ્ટોપનું એક ટપકું, અને આખો નકશો ફક્ત 0, 45 અને 90 ડિગ્રીમાં. ઘરને મળ્યો હીરો.</p>
+
+    <p style="left:1288px;top:49px;font-weight:700;font-size:17px;white-space:nowrap">How far from home<span lang="gu" style="font-weight:600;font-size:15.5px;margin-left:9px">ઘરથી કેટલું દૂર</span></p>
+    <table>
+      <tr><td><b style="background:#d9281f"></b></td><td>Umargam Road<span lang="gu">ઉમરગામ રોડ</span></td><td>125 km</td></tr>
+      <tr><td></td><td>Palanpur<span lang="gu">પાલનપુર</span></td><td>370 km</td></tr>
+      <tr><td><b style="background:#009150"></b></td><td>Navapur<span lang="gu">નવાપુર</span></td><td>105 km</td></tr>
+      <tr><td></td><td>Dahod<span lang="gu">દાહોદ</span></td><td>275 km</td></tr>
+      <tr><td><b style="background:#1463cc"></b></td><td>Okha<span lang="gu">ઓખા</span></td><td>730 km</td></tr>
+      <tr><td><b style="background:#fabc05"></b></td><td>Bhuj<span lang="gu">ભુજ</span></td><td>590 km</td></tr>
+      <tr><td><b style="background:#f4761b"></b></td><td>Somnath<span lang="gu">સોમનાથ</span></td><td>665 km</td></tr>
+    </table>
+
+    <p style="left:1226px;top:960px;width:340px;font-weight:700;font-size:14.6px;white-space:nowrap">CONCEPTUAL DIAGRAM — NOT FOR NAVIGATION</p>
+    <p lang="gu" style="left:1226px;top:981px;width:340px;font-weight:600">સમજવા માટેનો નકશો, મુસાફરી ગોઠવવા માટે નહીં</p>
+    <p style="left:1226px;top:1011px;width:338px;font-size:14.5px;line-height:19px"><span id="count"></span> selected stations of the Western Railway, in true order. Distances to the nearest 5 km. Navapur stands on the state line, half in Gujarat, half in Maharashtra. Drawn independently, not issued by the railway.</p>
+    <canvas id="folds"></canvas>
+  </div>
+</div>
+<script>window.__ready = false;</script>
+<script src="map.js"></script>
+</body>
+</html>

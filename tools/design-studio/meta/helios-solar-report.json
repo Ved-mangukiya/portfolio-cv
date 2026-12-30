@@ -1,0 +1,71 @@
+{
+  "id": "helios-solar-report",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "brochures",
+  "style": "corporate",
+  "year": 2026,
+  "badge": { "en": "Annual report", "gu": "વાર્ષિક રિપોર્ટ" },
+  "title": { "en": "Helios Grid — Annual Sustainability Report", "gu": "Helios Grid — વાર્ષિક સસ્ટેનેબિલિટી રિપોર્ટ" },
+  "category": { "en": "Brochure · annual report", "gu": "બ્રોશર · વાર્ષિક રિપોર્ટ" },
+  "summary": {
+    "en": "Cover and four pages of a report for an invented solar and wind company. The sun on the cover is a chart: 365 rays, each as long as the daylight in Surat on that day of 2026. The daylight is real, the company's figures are illustrative.",
+    "gu": "એક કાલ્પનિક સોલાર અને વિન્ડ કંપનીના રિપોર્ટનું કવર અને ચાર પાનાં. કવર પરનો સૂરજ હકીકતમાં એક ચાર્ટ છે: 365 કિરણ, અને દરેક કિરણ 2026 ના એ દિવસે સુરતમાં જેટલું અજવાળું હોય એટલું લાંબું. અજવાળાના આંકડા સાચા છે, કંપનીના આંકડા ફક્ત નમૂના માટે છે."
+  },
+  "marginNote": { "en": "Nobody drew this sun. Dates did.", "gu": "આ સૂરજ તારીખોએ દોર્યો છે." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Cover, opened", "image": "portfolio/posts/helios-solar-report.webp" },
+    { "label": "Opening page", "image": "portfolio/posts/helios-solar-report-p1.webp" },
+    { "label": "The year in short", "image": "portfolio/posts/helios-solar-report-p2.webp" },
+    { "label": "Where the power came from", "image": "portfolio/posts/helios-solar-report-p3.webp" },
+    { "label": "The ledger", "image": "portfolio/posts/helios-solar-report-p4.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A yearly report for a small power company that owns solar panels, wind turbines and batteries. A cover, an opening page, the year in short, one page on energy, one on promises.",
+    "objective": "Make people pick up a report they are not paid to read, then give them numbers that agree from page to page.",
+    "audience": "Customers, the lenders, and the people who work there.",
+    "concept": "One ray stands for one thing, all the way through. On the cover it is a day: 365 of them, measured from the centre, build a sun that sits off-centre inside its own twelve-hour ring, because summer days are longer than winter ones. Inside, a ray is one unit in a hundred, then a month, then a promise. And everything leans at 21.17 degrees, which is Surat's latitude and also the usual tilt for a fixed panel there.",
+    "typography": "Space Grotesk for everything, from a number as wide as the page to a 16 px footnote. One family keeps the report in one voice, and its round, plain figures suit pages that are mostly numbers.",
+    "composition": "The cover lies on the table at 21.17 degrees. Its fold runs through the centre of the sun, and the two inks change places there: yellow on green for January to June, green on yellow for July to December. The same slope cuts the photograph on the first page and the flap on the last.",
+    "techniques": "The rays are calculated from the solar declination formula, sunrise to sunset, and checked against published almanac times. They all have the same width, so towards the centre they run into each other and become a solid disc. The aerial photograph is split by hue and printed in the two colours of the report. The sun on the back flap is pressed without ink.",
+    "tools": "HTML, CSS and SVG, rendered in Chrome · day lengths calculated in JavaScript · sharp for the photo grade · aerial photo of a solar farm near Mead, Nebraska, from Wikimedia Commons (CC0)",
+    "palette": [
+      { "hex": "#FFC60A", "role": "Sun" },
+      { "hex": "#0F3B2A", "role": "Forest" },
+      { "hex": "#F2F4F2", "role": "Paper" },
+      { "hex": "#E3AC00", "role": "Sun, in the chart" },
+      { "hex": "#007A4D", "role": "Wind, in the chart" }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "spiralOrigin": { "x": 50, "y": 50, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [50, 50],
+    "rings": 4,
+    "spokes": 17,
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 5,
+    "baselines": 0,
+    "ratioLabel": "A4 cover opened flat, 420 × 297 mm · board 1.45 : 1",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "circle", "x": 50, "y": 50, "r": 25.78, "label": "12 hours" },
+      { "type": "line", "from": [0, 78.16], "to": [100, 21.84], "label": "21.17°" },
+      { "type": "line", "from": [36.69, 0], "to": [63.31, 100], "label": "fold" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 50, "y": 50, "label": "2026, across the fold" },
+      { "step": 2, "x": 65.6, "y": 86.3, "label": "21 June, past the ring" },
+      { "step": 3, "x": 88.5, "y": 71.2, "label": "The name" },
+      { "step": 4, "x": 37.8, "y": 20, "label": "22 December, short of it" },
+      { "step": 5, "x": 11.1, "y": 34.9, "label": "How to read it" }
+    ],
+    "rationale": {
+      "en": "Everything is measured from one point on the fold. Each ring is four hours further out, so the third ring is the twelve-hour line and the rays can be read against it. A seventeenth of a circle is 21.18 degrees, Surat's latitude to a hundredth, so with seventeen spokes one of them lies exactly along the tilt of the cover.",
+      "gu": "બધું ફોલ્ડ પરના એક જ બિંદુથી માપ્યું છે. દરેક ગોળ અંદરના ગોળથી ચાર કલાક બહાર છે, એટલે ત્રીજો ગોળ બાર કલાકનો છે અને કિરણોની લંબાઈ એની સામે માપી શકાય. ગોળના સત્તરમા ભાગનો ખૂણો 21.18 ડિગ્રી થાય, એટલે લગભગ સુરતનો અક્ષાંશ. એટલે સત્તર લાઇનમાંથી એક લાઇન કવરના ઢાળ પર બરાબર બેસે છે."
+    }
+  }
+}

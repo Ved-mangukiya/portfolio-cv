@@ -1,0 +1,95 @@
+{
+  "id": "aura-campaign",
+  "archiveTier": "flagship",
+  "featuredSlot": 9,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "campaigns",
+  "style": "editorial-fashion",
+  "driveId": "1pO2TDADL7PWXXGwv993f3wN8y9er-0eW",
+  "badge": {
+    "en": "Label Map",
+    "gu": "લેબલ મેપ"
+  },
+  "method": {
+    "en": "3D Label Map + Campaign",
+    "gu": "3D લેબલ મેપ + કેમ્પેન"
+  },
+  "title": {
+    "en": "Aura Botanicals — Label-Mapped Skincare Ad",
+    "gu": "Aura Botanicals — લેબલ-મેપ્ડ સ્કિનકેર એડ"
+  },
+  "category": {
+    "en": "Advertising & photo manipulation",
+    "gu": "એડવર્ટાઇઝિંગ અને ફોટો મેનિપ્યુલેશન"
+  },
+  "summary": {
+    "en": "Apothecary ad where programmatic typography is 3D-perspective warped and multiply-blended directly inside a blank physical bottle label in studio sunlight photography.",
+    "gu": "અસલી સ્ટુડિયો ફોટામાં બોટલના ખાલી લેબલ પર CSS 3D પર્સ્પેક્ટિવથી બ્રાન્ડિંગ મેપ કરીને બનાવેલી સ્કિનકેર એડ."
+  },
+  "marginNote": {
+    "en": "Tilt the type with the bottle.",
+    "gu": "બોટલ જેટલી ત્રાંસી, અક્ષર એટલા ત્રાંસા."
+  },
+  "image": "portfolio/posts/aura-campaign.webp",
+  "thumb": "portfolio/posts/aura-campaign-600.webp",
+  "ratio": "square",
+  "caseStudy": {
+    "brief": "Art-direct a high-contrast botanical skincare launch ad using studio sunlit glass refraction photography.",
+    "objective": "Avoid artificial floating UI badges and integrate custom product branding physically onto an unbranded studio bottle.",
+    "audience": "D2C skincare buyers and clean-beauty retail platforms.",
+    "concept": "Pure Refraction: split 54/46 square composition contrasting prismatic sunlit amber glass against deep forest typography, with 'AURA BOTANICALS / 20% Vit-C Ferulic' warped in 3D space onto the bottle's blank paper label so natural light and shadows fall over the ink.",
+    "typography": "Playfair Display (600 / 600 italic editorial headline) · DM Sans (500/700 clinical data & CTA)",
+    "palette": [
+      {
+        "hex": "#0D261F",
+        "role": "Background · Deep Forest"
+      },
+      {
+        "hex": "#F5F0E4",
+        "role": "Text · Warm Ivory"
+      },
+      {
+        "hex": "#D4A338",
+        "role": "Accent · Botanical Gold"
+      },
+      {
+        "hex": "#111312",
+        "role": "Ink · Bottle Label"
+      }
+    ],
+    "composition": "Asymmetric vertical split dividing raw photographic energy on the left from disciplined clinical typography on the right.",
+    "techniques": "CSS 3D perspective + rotateZ/rotateY transform + mix-blend-mode: multiply physical label compositing.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Studio Bottle Photo · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 26.5, "y": 64.5, "rotation": 90, "flipX": false, "flipY": false },
+    "focalPoint": [26.5, 64.5],
+    "columns": 1,
+    "gutterPct": 0,
+    "marginPct": 4.5,
+    "baselines": 0,
+    "ratioLabel": "1 : 1 square · split 54 / 46",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "line", "from": [54, 100], "to": [54, 0], "label": "panel edge at 54%" },
+      { "type": "line", "from": [26.9, 77], "to": [44.3, 13.9], "label": "bottle axis, 15° lean", "dash": true },
+      { "type": "poly", "points": [[38.7, 63], [36, 73.4], [21.1, 69], [23.9, 58.9]], "label": "printed label" },
+      { "type": "poly", "points": [[58.6, 63.9], [58.6, 56.9], [95.5, 56.9], [95.5, 63.9]], "label": "pH and packaging" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 36, "y": 46, "label": "Amber bottle" },
+      { "step": 2, "x": 26.5, "y": 64.5, "label": "Label" },
+      { "step": 3, "x": 73.5, "y": 17, "label": "Headline" },
+      { "step": 4, "x": 73, "y": 60.5, "label": "pH and packaging" },
+      { "step": 5, "x": 62.9, "y": 92.6, "label": "Price" }
+    ],
+    "rationale": {
+      "en": "The panels split 54/46. The golden lines belong to the bottle: it leans 15°, and its axis crosses the upper-left golden point at the shoulder. The lower golden line joins the top of the label to the pH and packaging row, so the pack and its facts are read at the same height.",
+      "gu": "પેનલ 54/46માં વહેંચાયેલી છે. ગોલ્ડન લાઇનો બોટલ માટે છે: બોટલ 15° નમેલી છે અને તેની ધરી ખભા પાસે ગોલ્ડન પોઇન્ટ (38.2%, 38.2%)માંથી પસાર થાય છે. નીચેની ગોલ્ડન લાઇન લેબલની ઉપરની ધારને pH અને પેકેજિંગની લાઇન સાથે જોડે છે, એટલે બોટલ અને તેની વિગત એક જ ઊંચાઈએ વંચાય છે."
+    }
+  }
+}

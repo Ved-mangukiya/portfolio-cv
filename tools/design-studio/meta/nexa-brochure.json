@@ -1,0 +1,125 @@
+{
+  "id": "nexa-brochure",
+  "archiveTier": "flagship",
+  "featuredSlot": 3,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "brochures",
+  "style": "corporate",
+  "driveId": "1CFX0oZ8ytokdcdiVTWfRL9o1D4h2GyRI",
+  "badge": {
+    "en": "4 A4 Pages",
+    "gu": "4 A4 પેજ"
+  },
+  "method": {
+    "en": "HTML · CSS + Enterprise IT Grid",
+    "gu": "HTML · CSS + IT કોર્પોરેટ ગ્રિડ"
+  },
+  "title": {
+    "en": "NexaGrid Systems — 4-Page A4 Tech Brochure",
+    "gu": "NexaGrid Systems — 4-પેજ A4 IT કોર્પોરેટ બ્રોશર"
+  },
+  "category": {
+    "en": "Print & editorial · IT corporate brochure",
+    "gu": "પ્રિન્ટ અને એડિટોરિયલ · IT બ્રોશર"
+  },
+  "summary": {
+    "en": "4-page B2B technology & UI QA engineering brochure covering company mission, automated testing & web engineering practices, industries served, and how sprints are delivered.",
+    "gu": "4-પેજ B2B ટેક્નોલોજી અને UI QA એન્જિનિયરિંગ બ્રોશર — કંપની મિશન, કોર સર્વિસિસ, ઇન્ડસ્ટ્રીઝ અને કોન્ટેક્ટ."
+  },
+  "marginNote": {
+    "en": "One fold. Four pages. No staples.",
+    "gu": "એક ફોલ્ડ, ચાર પેજ, સ્ટેપલ નહીં."
+  },
+  "image": "portfolio/posts/nexa-brochure.webp",
+  "thumb": "portfolio/posts/nexa-brochure-600.webp",
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Cover & Spread Mockup",
+      "image": "portfolio/posts/nexa-brochure.webp"
+    },
+    {
+      "label": "Page 01 · Cover Profile",
+      "image": "portfolio/posts/nexa-brochure-p1.webp"
+    },
+    {
+      "label": "Page 02 · About & Culture",
+      "image": "portfolio/posts/nexa-brochure-p2.webp"
+    },
+    {
+      "label": "Page 03 · Core Practices",
+      "image": "portfolio/posts/nexa-brochure-p3.webp"
+    },
+    {
+      "label": "Page 04 · Why Us & Back",
+      "image": "portfolio/posts/nexa-brochure-p4.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Design a 4-page B2B corporate capabilities brochure for a fictional software engineering and automated UI QA firm.",
+    "objective": "Present technical services (UI QA, React frontends, sheet/PDF automation, e-commerce catalog ops) clearly for non-technical founders and IT leads.",
+    "audience": "SaaS founders, IT agency directors, and e-commerce operations heads.",
+    "concept": "Precision Infrastructure: deep midnight slate covers paired with crisp ice-white interior specification sheets, engineering cobalt accents, and structured capability rows.",
+    "typography": "Space Grotesk (700/500 headlines) · IBM Plex Sans (400/600 body) · JetBrains Mono (500/700 stack tags)",
+    "palette": [
+      {
+        "hex": "#0B1120",
+        "role": "Primary · Midnight Slate"
+      },
+      {
+        "hex": "#2563EB",
+        "role": "Accent · Engineering Cobalt"
+      },
+      {
+        "hex": "#F8FAFC",
+        "role": "Background · Ice Surface"
+      },
+      {
+        "hex": "#10B981",
+        "role": "Secondary · Uptime Mint"
+      },
+      {
+        "hex": "#334155",
+        "role": "Text · Slate Ink"
+      }
+    ],
+    "composition": "Modular B2B dossier layout, strict hairline rules, 4-column sector matrix, structured back cover.",
+    "techniques": "Dual-contrast cover/back framing around clean white interior technical spreads, QR dossier link.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Server Hardware Photography · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": { "x": 16.6, "y": 27.5, "rotation": 180, "flipX": false, "flipY": false },
+    "focalPoint": [16.6, 27.5],
+    "columns": 5,
+    "gutterPct": 1.3,
+    "marginPct": 3.6,
+    "baselines": 0,
+    "ratioLabel": "4 A4 pages = 1 folded A3 sheet · board 1.416 : 1",
+    "bleedMm": 3,
+    "trimMm": [622, 439],
+    "foldLinesPct": [60],
+    "guides": [
+      { "type": "poly", "points": [[8.62, 81.76], [6.62, 14.18], [40.35, 12.2], [42.34, 79.72]], "label": "cover, turned 2.4°" },
+      { "type": "poly", "points": [[28.62, 82.53], [28.67, 80.55], [42.34, 79.72], [40.64, 22], [91.35, 24.51], [89.84, 85.55]], "label": "spread, turned 2°" },
+      { "type": "line", "from": [60.74, 23], "to": [59.23, 84.04], "label": "the real spine" },
+      { "type": "line", "from": [16.15, 21.4], "to": [17.6, 48.3], "label": "seam runs into the headline" },
+      { "type": "line", "from": [7.69, 48.78], "to": [41.38, 46.78], "label": "blue rule" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 16.6, "y": 27.5, "label": "Metal clasp" },
+      { "step": 2, "x": 18.5, "y": 56.3, "label": "Headline" },
+      { "step": 3, "x": 71.5, "y": 29.2, "label": "Four practices" },
+      { "step": 4, "x": 75, "y": 42, "label": "Service rows" },
+      { "step": 5, "x": 75.3, "y": 59.2, "label": "Sector strip" }
+    ],
+    "rationale": {
+      "en": "Four A4 pages are one A3 sheet folded once, so the board hangs on a single crease at 60%. The spread is turned 2° clockwise, which is why the real spine leans off the dashed fold line, and the cover is turned 2.4° the other way. On the cover, the seam in the metal runs straight down from the round clasp into the headline.",
+      "gu": "ચાર A4 પેજ એટલે એક જ A3 શીટ, એક વાર વાળેલી. એટલે આખું બોર્ડ 60% પરના એક ફોલ્ડ પર ઊભું છે. સ્પ્રેડ 2° જમણે ફેરવેલી છે, એટલે સાચી સ્પાઇન ડૅશવાળી ફોલ્ડ લાઇનથી સહેજ ત્રાંસી દેખાય છે, અને કવર 2.4° બીજી બાજુ નમે છે. કવરના ફોટામાં મેટલનો ઊભો સાંધો ગોળ ક્લાસ્પથી સીધો હેડલાઇન તરફ ઊતરે છે."
+    }
+  }
+}

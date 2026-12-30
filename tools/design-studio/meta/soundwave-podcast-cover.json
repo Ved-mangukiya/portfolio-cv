@@ -1,0 +1,71 @@
+{
+  "id": "soundwave-podcast-cover",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "digital",
+  "style": "noir",
+  "year": 2026,
+  "badge": { "en": "Cover + 2 Episodes", "gu": "કવર + 2 એપિસોડ" },
+  "title": {
+    "en": "Quiet Builds — Podcast Cover Art & Episode Cards",
+    "gu": "Quiet Builds — પોડકાસ્ટ કવર અને એપિસોડ કાર્ડ"
+  },
+  "category": { "en": "Digital · podcast", "gu": "ડિજિટલ · પોડકાસ્ટ" },
+  "summary": {
+    "en": "Cover art for a podcast that leaves the pauses in. The title is the waveform: a line of cold studs, then one word that grows out of it in hot copper rods. It is drawn on a grid of 64 columns, so on a phone, at 64 px, every rod is exactly one pixel wide.",
+    "gu": "વાતચીતની વચ્ચેની ચુપકીદી કાઢી ન નાખતા પોડકાસ્ટનું કવર. ટાઇટલ પોતે જ વેવફોર્મ છે: પહેલાં ઠંડાં ટપકાંની શાંત લીટી, પછી એમાંથી ગરમ તાંબાના સળિયામાં ઊભો થતો એક જ મોટો શબ્દ. આખી ડિઝાઇન 64 કોલમની ગ્રિડ પર દોરી છે, એટલે ફોનમાં 64 પિક્સેલ પર દરેક સળિયો બરાબર એક પિક્સેલ જેટલો રહે છે."
+  },
+  "marginNote": { "en": "One loud word. Leave the rest.", "gu": "એક જ શબ્દ મોટો, બાકી ચૂપ." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Cover, two episodes, 64 px", "image": "portfolio/posts/soundwave-podcast-cover.webp" }
+  ],
+  "caseStudy": {
+    "brief": "Square cover art and two episode cards for Quiet Builds, an invented show about people who make things slowly. The name has to be readable at 64 px, the size it is most often seen.",
+    "objective": "Draw the smallest size first and let the big one grow out of it, instead of shrinking a finished cover and hoping.",
+    "audience": "People who listen while they work with their hands, and pick a show from a grid of tiny squares.",
+    "concept": "The show is 32 minutes long and its waveform has 64 columns, half a minute each. Copper is talk, a steel stud is a pause. QUIET stays seven rows high in cold steel. BUILDS starts at eleven rows and ends at thirty-seven, getting hotter as it gets louder. Each episode follows the same rule with one loud word of its own, and the silent minutes on its card are counted from its own studs.",
+    "typography": "The loud words are not a font. Each letter is a row of rods on the 64-column grid, stems three rods wide with two dark columns inside and between letters, so the counters stay open at one pixel per rod. Syne for the episode titles, DM Sans for running text, IBM Plex Mono for the episode numbers.",
+    "composition": "One line runs through everything. The cover, the two cards and the thumbnail hang on it at 12.5, 4, 4 and 1 pixel per column, so the board fades out from left to right like a sound. The space above and below the cards is left empty on purpose.",
+    "techniques": "The microphone is a macro photograph graded to charcoal, with only the copper ring of its capsule kept warm. The rods are lit in linear light with a softbox on the left and a thin strip on the right, reflect their neighbours at the edges, and throw copper light back on the mesh. The 64 px circle is a true reduction: each of its pixels is the average of one whole cell of the cover.",
+    "tools": "HTML and canvas, with the metal lit pixel by pixel in JavaScript, rendered in Chrome · photos by Dejan Krsmanovic, Wikimedia Commons, CC BY 2.0",
+    "palette": [
+      { "hex": "#111214", "role": "Charcoal" },
+      { "hex": "#DEA061", "role": "Copper, loudest" },
+      { "hex": "#AB7757", "role": "Copper, first letter" },
+      { "hex": "#A39D9A", "role": "Cold steel" },
+      { "hex": "#EDE9DF", "role": "Text" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 38.2, "y": 50, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [38.2, 50],
+    "columns": 12,
+    "gutterPct": 2.75,
+    "marginPct": 3.5,
+    "baselines": 16,
+    "ratioLabel": "Cover 1 : 1 · 64 columns · board 3 : 2",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "line", "from": [0, 50], "to": [100, 50], "label": "the pause" },
+      { "type": "rect", "x": 3.5, "y": 11.9, "w": 50, "h": 75, "label": "12.5 px a column" },
+      { "type": "rect", "x": 56.25, "y": 37.8, "w": 16, "h": 24, "label": "4 px" },
+      { "type": "rect", "x": 75, "y": 37.8, "w": 16, "h": 24, "label": "4 px" },
+      { "type": "circle", "x": 95.25, "y": 50, "r": 2, "label": "1 px" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 45.9, "y": 50, "label": "S, the loudest" },
+      { "step": 2, "x": 10.5, "y": 50, "label": "B, where it starts" },
+      { "step": 3, "x": 16, "y": 32.5, "label": "Quiet" },
+      { "step": 4, "x": 64, "y": 50, "label": "Episode one" },
+      { "step": 5, "x": 83, "y": 50, "label": "Episode two" },
+      { "step": 6, "x": 95.2, "y": 50, "label": "64 px" }
+    ],
+    "rationale": {
+      "en": "Everything hangs on the centre line, which is the show at rest. The episode cards fit between the two golden horizontals, and the golden vertical runs down through the open middle of the D, where the word turns from warm to hot.",
+      "gu": "બધું જ વચ્ચેની લીટી પર લટકેલું છે, એ લીટી એટલે શાંત પોડકાસ્ટ. એપિસોડનાં બંને કાર્ડ બે આડી ગોલ્ડન લાઇનની વચ્ચે બેસે છે, અને ઊભી ગોલ્ડન લાઇન D અક્ષરની ખાલી જગ્યામાંથી પસાર થાય છે, જ્યાં શબ્દ હૂંફાળામાંથી ગરમ થવા માંડે છે."
+    }
+  }
+}

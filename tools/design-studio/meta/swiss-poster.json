@@ -1,0 +1,100 @@
+{
+  "id": "swiss-poster",
+  "archiveTier": "flagship",
+  "featuredSlot": 6,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "swiss",
+  "driveId": "1WxzX3zLghyZaZlxqGn6bW0L_c-xyTrvd",
+  "badge": {
+    "en": "4:5 Poster",
+    "gu": "4:5 પોસ્ટર"
+  },
+  "method": {
+    "en": "Swiss Grid · Experimental Type",
+    "gu": "સ્વિસ ગ્રિડ · એક્સપેરિમેન્ટલ ટાઇપ"
+  },
+  "title": {
+    "en": "Kinetic Form ’26 — Experimental Swiss Poster",
+    "gu": "Kinetic Form ’26 — એક્સપેરિમેન્ટલ સ્વિસ પોસ્ટર"
+  },
+  "category": {
+    "en": "Experimental typography poster",
+    "gu": "એક્સપેરિમેન્ટલ ટાઇપોગ્રાફી પોસ્ટર"
+  },
+  "summary": {
+    "en": "Brutalist exhibition poster intersecting silver-gelatin concrete architecture with boundary-breaking Syne typography, multiply blend modes, and a diagonal vermilion slash.",
+    "gu": "કોંક્રિટ બિલ્ડિંગનો બ્લેક એન્ડ વ્હાઇટ ફોટો, એની ઉપર કાગળની બહાર નીકળી જતા Syne ના અક્ષર, અને એક ત્રાંસી લાલ પટ્ટી."
+  },
+  "marginNote": {
+    "en": "One tilted bar, six straight columns.",
+    "gu": "છ સીધી કોલમ, એક ત્રાંસી પટ્ટી."
+  },
+  "image": "portfolio/posts/swiss-poster.webp",
+  "thumb": "portfolio/posts/swiss-poster-600.webp",
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Design an A3 exhibition poster for a fictional architecture and graphic design symposium in Surat.",
+    "objective": "Stop viewers immediately through raw structural tension, kinetic letterforms, and zero decorative gradients or drop shadows.",
+    "audience": "Graphic designers, architects, and creative directors.",
+    "concept": "Breaking the Fourth Wall: monumental 'KINETIC FORM' headlines bleed off the left edge (the '26' runs off the right) and fuse with monochrome brutalist concrete via CSS mix-blend-mode: multiply, pierced by a single angled Signal Vermilion bar.",
+    "typography": "Syne (800 ultra-bold headline) · Archivo Black (400 monumental numerals) · JetBrains Mono (500/700 grid index)",
+    "palette": [
+      {
+        "hex": "#F1EFEA",
+        "role": "Background · Raw Newsprint"
+      },
+      {
+        "hex": "#0B0B0C",
+        "role": "Primary · Carbon Black"
+      },
+      {
+        "hex": "#E12D1B",
+        "role": "Accent · Signal Vermilion"
+      },
+      {
+        "hex": "#8C8B88",
+        "role": "Secondary · Concrete Grey"
+      }
+    ],
+    "composition": "Strict 6-column visible Swiss hairline grid, diagonal dynamic shear, extreme scale contrast (290px vs 11.5px).",
+    "techniques": "Monochrome silver-gelatin photo grading, CSS mix-blend-mode typography over architectural geometry.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Brutalist Photography · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "modular-6",
+    "spiralOrigin": { "x": 51.2, "y": 34.5, "rotation": 90, "flipX": true, "flipY": false },
+    "focalPoint": [51.2, 34.5],
+    "columns": 6,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "4 : 5 portrait · 297 × 371 mm at A3 width",
+    "bleedMm": 3,
+    "trimMm": [297, 371],
+    "guides": [
+      { "type": "poly", "points": [[83.33, 16], [83.33, 0], [100, 0], [100, 16]], "label": "sixth column", "tone": "signal" },
+      { "type": "poly", "points": [[16.64, 78.4], [16.64, 15.99], [85, 15.99], [85, 81.31], [16.64, 81.31]], "label": "photo, from column 2" },
+      { "type": "poly", "points": [[0, 46.95], [0, 43.85], [47.85, 38.5], [48.35, 41.55]], "label": "bar, tilted 8°", "tone": "signal" },
+      { "type": "line", "from": [85, 48.9], "to": [51.9, 19.9] },
+      { "type": "line", "from": [51.3, 19.9], "to": [21.2, 41.5] },
+      { "type": "line", "from": [53.6, 81.3], "to": [51.15, 34.55], "label": "corner seam", "tone": "faint" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 36, "y": 11, "label": "Headline" },
+      { "step": 2, "x": 87.6, "y": 12.2, "label": "Red 04" },
+      { "step": 3, "x": 51.2, "y": 34.5, "label": "Concrete corner" },
+      { "step": 4, "x": 24, "y": 42.7, "label": "Red bar" },
+      { "step": 5, "x": 8.8, "y": 29, "label": "Speakers" },
+      { "step": 6, "x": 87, "y": 87.6, "label": "26" }
+    ],
+    "rationale": {
+      "en": "Six 200px columns with no gutters, and their hairlines are printed on the poster. The red square is the whole sixth column. The photo starts on the first line, runs just past the fifth, and hangs from the bottom edge of that square, at 16%. The concrete beams meet near the centre line, and the red bar, tilted 8°, is the only printed shape that is not square to it.",
+      "gu": "200pxની છ કોલમ, વચ્ચે કોઈ ગેપ નહીં, અને તેની પાતળી લાઇનો પોસ્ટર પર જ છપાયેલી છે. લાલ ચોરસ આખી છઠ્ઠી કોલમ છે; ફોટો પહેલી લાઇનથી શરૂ થાય છે અને લાલ ચોરસની નીચેની ધાર સાથે, 16% પર, લાઇનમાં છે. કોંક્રિટના બીમ વચ્ચેની લાઇન પાસે મળે છે, અને 8° ત્રાંસી લાલ પટ્ટી જ એક એવો શેપ છે જે આ ગ્રિડમાં સીધો નથી બેસતો."
+    }
+  }
+}

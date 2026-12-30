@@ -1,0 +1,511 @@
+{
+  "id": "nocturne-vinyl-sleeve",
+  "archiveTier": "flagship",
+  "featuredSlot": 12,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "packaging",
+  "style": "noir",
+  "year": 2026,
+  "badge": {
+    "en": "12in LP + Booklet",
+    "gu": "12in LP + બુકલેટ"
+  },
+  "title": {
+    "en": "Nocturne 09 — Jazz LP Sleeve",
+    "gu": "Nocturne 09 — જાઝ LP સ્લીવ"
+  },
+  "category": {
+    "en": "Packaging · music",
+    "gu": "પેકેજિંગ · મ્યુઝિક"
+  },
+  "summary": {
+    "en": "An LP sleeve and booklet for a jazz quartet split between Mumbai and Tokyo on the night of a real lunar eclipse. The die-cut window is the moon and the record is the shadow: pull it out and the light comes back, put it away and the moon goes red.",
+    "gu": "જાઝના ચાર જણના ગ્રુપમાં બે મુંબઈમાં, બે ટોક્યોમાં, અને બંને શહેર પર એક જ ચંદ્રગ્રહણ: એ રાતનું LP કવર અને બુકલેટ. કવરમાં કાપેલી ગોળ બારી એ ચાંદો અને રેકોર્ડ એ પડછાયો: રેકોર્ડ બહાર ખેંચો તો અજવાળું પાછું આવે, અંદર મૂકો તો ચાંદો લાલ થઈ જાય."
+  },
+  "marginNote": {
+    "en": "Pull the record, free the moon.",
+    "gu": "રેકોર્ડ ખેંચો, ચાંદો છૂટે."
+  },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Sleeve and record",
+      "image": "portfolio/posts/nocturne-vinyl-sleeve.webp"
+    },
+    {
+      "label": "Booklet, centre spread",
+      "image": "portfolio/posts/nocturne-vinyl-sleeve-p1.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Sleeve, label and booklet for Nocturne 09, an invented jazz record played by one quartet in two rooms: sax and piano in Mumbai, bass and drums in Tokyo.",
+    "objective": "Make the packaging do something in the hand. A dark sleeve with brass type is easy; this one had to change when the record moves.",
+    "audience": "People who still buy records, and read the notes while side A plays.",
+    "concept": "On 7-8 September 2025 a total lunar eclipse stood over both cities at the same moment. The sleeve replays it. The window is the moon, the black disc is Earth's shadow and the red label is the moon inside that shadow. The record is 2.73 times as wide as the window, the same ratio as shadow to moon that night. The tunes run 6:22, 4:06, 4:06 and 6:22: the four phases at a tenth of their real length, so the bands on the vinyl are a scale drawing of the eclipse.",
+    "typography": "Instrument Sans, condensed for the tunes, with each line sized by its running time. Newsreader for the liner notes. IBM Plex Mono for clock times and durations.",
+    "composition": "The moon's centre and the record's spindle stand on the two golden verticals. The rules that hold the track list circle the window, run straight to the open edge and carry on as the gaps between tracks, because the spindle sits exactly on that edge.",
+    "techniques": "The sleeve is one still from a small ray tracer written for it: circular groove highlights, stamped foil, ring wear and a lacquer reflection, all from seeded noise. The moon is a photo of an engraved saxophone bell, toned to brass in the window and to dark red on the label. In the booklet the eclipse is drawn to scale, the contact points set the column widths, and the text changes ink where the shadow's edge crosses it.",
+    "tools": "HTML, CSS, SVG and canvas, rendered in Chrome · photo of an alto saxophone by Adolphe Sax, about 1855, The Metropolitan Museum of Art, from Wikimedia Commons (CC0) · eclipse data from NASA",
+    "palette": [
+      {
+        "hex": "#101012",
+        "role": "Board, vinyl and shadow"
+      },
+      {
+        "hex": "#D4A857",
+        "role": "Brass foil and moon"
+      },
+      {
+        "hex": "#C9994A",
+        "role": "Brass ink, booklet"
+      },
+      {
+        "hex": "#7A2326",
+        "role": "Eclipse red, label only"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": {
+      "x": 38.2,
+      "y": 46.2,
+      "rotation": 0,
+      "flipX": true,
+      "flipY": true
+    },
+    "focalPoint": [
+      38.2,
+      46.2
+    ],
+    "columns": 3,
+    "gutterPct": 0,
+    "marginPct": 14.6,
+    "baselines": 0,
+    "ratioLabel": "12in LP, 315 mm jacket · board 1.6 : 1",
+    "bleedMm": 3,
+    "trimMm": [
+      615,
+      384
+    ],
+    "guides": [
+      {
+        "type": "poly",
+        "points": [
+          [
+            15.58,
+            7.46
+          ],
+          [
+            61.8,
+            4.7
+          ],
+          [
+            61.8,
+            86.6
+          ],
+          [
+            15.58,
+            85.92
+          ]
+        ],
+        "label": "jacket, 315 mm"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            32.52,
+            36.47
+          ],
+          [
+            33.88,
+            34.52
+          ],
+          [
+            35.44,
+            33.13
+          ],
+          [
+            37.14,
+            32.35
+          ],
+          [
+            38.9,
+            32.22
+          ],
+          [
+            40.63,
+            32.75
+          ],
+          [
+            42.25,
+            33.93
+          ],
+          [
+            43.67,
+            35.69
+          ],
+          [
+            44.85,
+            37.96
+          ],
+          [
+            45.7,
+            40.62
+          ],
+          [
+            46.2,
+            43.55
+          ],
+          [
+            46.32,
+            46.61
+          ],
+          [
+            46.05,
+            49.65
+          ],
+          [
+            45.4,
+            52.52
+          ],
+          [
+            44.41,
+            55.09
+          ],
+          [
+            43.13,
+            57.22
+          ],
+          [
+            41.62,
+            58.83
+          ],
+          [
+            39.95,
+            59.83
+          ],
+          [
+            38.2,
+            60.18
+          ],
+          [
+            36.45,
+            59.86
+          ],
+          [
+            34.8,
+            58.9
+          ],
+          [
+            33.31,
+            57.34
+          ],
+          [
+            32.05,
+            55.26
+          ],
+          [
+            31.09,
+            52.76
+          ],
+          [
+            30.46,
+            49.95
+          ],
+          [
+            30.2,
+            46.97
+          ],
+          [
+            30.31,
+            43.95
+          ],
+          [
+            30.8,
+            41.03
+          ],
+          [
+            31.63,
+            38.35
+          ]
+        ],
+        "label": "moon window, 110 mm"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            61.93,
+            6.7
+          ],
+          [
+            64.93,
+            6.86
+          ],
+          [
+            67.9,
+            7.69
+          ],
+          [
+            70.78,
+            9.18
+          ],
+          [
+            73.53,
+            11.31
+          ],
+          [
+            76.08,
+            14.04
+          ],
+          [
+            78.41,
+            17.33
+          ],
+          [
+            80.45,
+            21.13
+          ],
+          [
+            82.18,
+            25.37
+          ],
+          [
+            83.56,
+            29.98
+          ],
+          [
+            84.56,
+            34.87
+          ],
+          [
+            85.17,
+            39.95
+          ],
+          [
+            85.38,
+            45.14
+          ],
+          [
+            85.17,
+            50.34
+          ],
+          [
+            84.56,
+            55.45
+          ],
+          [
+            83.56,
+            60.39
+          ],
+          [
+            82.18,
+            65.06
+          ],
+          [
+            80.45,
+            69.37
+          ],
+          [
+            78.41,
+            73.27
+          ],
+          [
+            76.08,
+            76.66
+          ],
+          [
+            73.53,
+            79.51
+          ],
+          [
+            70.78,
+            81.76
+          ],
+          [
+            67.9,
+            83.38
+          ],
+          [
+            64.93,
+            84.34
+          ],
+          [
+            61.93,
+            84.64
+          ]
+        ],
+        "label": "record, 300 mm"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            61.93,
+            32.68
+          ],
+          [
+            63.63,
+            32.95
+          ],
+          [
+            65.26,
+            33.86
+          ],
+          [
+            66.72,
+            35.36
+          ],
+          [
+            67.94,
+            37.39
+          ],
+          [
+            68.87,
+            39.84
+          ],
+          [
+            69.44,
+            42.59
+          ],
+          [
+            69.63,
+            45.5
+          ],
+          [
+            69.44,
+            48.41
+          ],
+          [
+            68.87,
+            51.19
+          ],
+          [
+            67.94,
+            53.68
+          ],
+          [
+            66.72,
+            55.76
+          ],
+          [
+            65.26,
+            57.33
+          ],
+          [
+            63.63,
+            58.32
+          ],
+          [
+            61.93,
+            58.66
+          ]
+        ],
+        "label": "red label"
+      },
+      {
+        "type": "line",
+        "from": [
+          38.2,
+          9.03
+        ],
+        "to": [
+          61.8,
+          7.69
+        ],
+        "tone": "faint",
+        "label": "track rules"
+      },
+      {
+        "type": "line",
+        "from": [
+          38.2,
+          15.37
+        ],
+        "to": [
+          61.8,
+          14.16
+        ],
+        "tone": "faint"
+      },
+      {
+        "type": "line",
+        "from": [
+          38.2,
+          19.72
+        ],
+        "to": [
+          61.8,
+          18.61
+        ],
+        "tone": "faint"
+      },
+      {
+        "type": "line",
+        "from": [
+          38.2,
+          24.07
+        ],
+        "to": [
+          61.8,
+          23.06
+        ],
+        "tone": "faint"
+      },
+      {
+        "type": "line",
+        "from": [
+          38.2,
+          30.41
+        ],
+        "to": [
+          61.8,
+          29.53
+        ],
+        "tone": "faint"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 36,
+        "y": 46.2,
+        "label": "Moon"
+      },
+      {
+        "step": 2,
+        "x": 25,
+        "y": 24.5,
+        "label": "Title on the outer rule"
+      },
+      {
+        "step": 3,
+        "x": 46.5,
+        "y": 11.8,
+        "label": "Track list"
+      },
+      {
+        "step": 4,
+        "x": 76.5,
+        "y": 32,
+        "label": "Light on the grooves"
+      },
+      {
+        "step": 5,
+        "x": 65.4,
+        "y": 43,
+        "label": "Red label"
+      }
+    ],
+    "rationale": {
+      "en": "The moon's centre stands on the left golden vertical and the record's spindle on the right one, at 38.2% and 61.8%. That gap is half the jacket, so the rules can leave the window as circles, run straight across, and meet the record at the exact height of the gaps between its tracks. The lower golden line falls on the rule above First Train.",
+      "gu": "ચાંદાનું સેન્ટર ડાબી ગોલ્ડન ઊભી લાઇન પર છે અને રેકોર્ડનું વચ્ચેનું કાણું જમણી લાઇન પર, એટલે કે 38.2% અને 61.8%. આ અંતર બરાબર અડધા કવર જેટલું છે, એટલે સોનેરી લાઇનો બારીની ફરતે ગોળ ફરે છે, પછી સીધી જાય છે અને રેકોર્ડ પર બે ટ્રેક વચ્ચેની જગ્યાએ જ જઈને મળે છે. નીચેની ગોલ્ડન લાઇન First Train ની ઉપરની લાઇન પર બેસે છે."
+    }
+  }
+}

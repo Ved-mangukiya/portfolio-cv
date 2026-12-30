@@ -1,0 +1,30 @@
+[
+  {
+    "name": "grille",
+    "provider": "Wikimedia Commons",
+    "title": "Details of Modern Condenser Microphone (41511946120).jpg",
+    "author": "Dejan Krsmanovic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Details_of_Modern_Condenser_Microphone_(41511946120).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Details_of_Modern_Condenser_Microphone_%2841511946120%29.jpg/3840px-Details_of_Modern_Condenser_Microphone_%2841511946120%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2592",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/soundwave-podcast-cover/grille.jpg",
+    "sha256": "d8bf6595b05a52a6a4529338f7c37db66a7f61794f0543a4784533cdbe7e0b81"
+  },
+  {
+    "name": "pair",
+    "provider": "Wikimedia Commons",
+    "title": "Details of Modern Condenser Microphone (44316982361).jpg",
+    "author": "Dejan Krsmanovic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Details_of_Modern_Condenser_Microphone_(44316982361).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Details_of_Modern_Condenser_Microphone_%2844316982361%29.jpg/3840px-Details_of_Modern_Condenser_Microphone_%2844316982361%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2563",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/soundwave-podcast-cover/pair.jpg",
+    "sha256": "34081a66231fb8b235a2e382e2b2104b8bd36b736e057a1e00809a2a6493dc39"
+  }
+]

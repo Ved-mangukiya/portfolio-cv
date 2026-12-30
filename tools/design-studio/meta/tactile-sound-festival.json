@@ -1,0 +1,184 @@
+{
+  "id": "tactile-sound-festival",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "editorial",
+  "style": "paper-cut",
+  "year": 2026,
+  "badge": {
+    "en": "Cut-and-paste zine",
+    "gu": "કટ-એન્ડ-પેસ્ટ ઝીન"
+  },
+  "title": {
+    "en": "Modular Dusk — Ambient Synth Zine",
+    "gu": "Modular Dusk — એમ્બિયન્ટ સિન્થ ઝીન"
+  },
+  "category": {
+    "en": "Editorial · music zine",
+    "gu": "એડિટોરિયલ · મ્યુઝિક ઝીન"
+  },
+  "summary": {
+    "en": "The programme for an invented synth night on a terrace in Rander, made as a torn-paper paste-up on a mosaic floor. The sun is a photocopied knob turned to dusk, the moon is a jack socket, and one patch cable joins them.",
+    "gu": "રાંદેરના એક ધાબા પર થતી કાલ્પનિક સિન્થ નાઇટનું ઝીન, જાણે મોઝેક ટાઇલ્સ પર બેસીને કાગળ ફાડીને ચોંટાડ્યું હોય. સૂરજ એટલે ફોટોકોપી કરેલો નોબ, ચાંદો એટલે જેક સોકેટ, અને બંનેને જોડતો એક પેચ કેબલ."
+  },
+  "marginNote": {
+    "en": "patch the sun into the moon",
+    "gu": "સૂરજને ચાંદા સાથે પેચ કરો"
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Cover paste-up",
+      "image": "portfolio/posts/tactile-sound-festival.webp"
+    },
+    {
+      "label": "Pages 6 and 7",
+      "image": "portfolio/posts/tactile-sound-festival-p1.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "A programme zine for a small modular-synth evening that starts when the sun goes down. It had to look made by hand, at 1 a.m., on a kitchen floor.",
+    "objective": "Say what kind of night it is before anyone reads a word, then give the date, times, place and price without breaking the mess.",
+    "audience": "People who already own a patch cable, and their neighbours who want to know when it stops.",
+    "concept": "Dusk is the moment you patch the sun into the moon. The knob on the cover is the setting sun with its pointer on 'dusk'; the moon is a quarter-inch jack; the sea is three torn waveforms (sine, saw, square) and the word DUSK sinks into it. Inside, one red wire leaves an old Bakelite switchboard, runs under every act in time order, and ends unplugged at the last one, Load Shedding. The hook is true physics: Indian mains hum at 50 Hz, which is a G, 35 cents sharp, so everyone tunes to the wall.",
+    "typography": "Every headline letter comes from a different 'newspaper': Libre Franklin, Playfair Display, UnifrakturCook, League Gothic, Alfa Slab One, Abril Fatface, Bodoni Moda and Ultra. Typed strips in Special Elite, embossed labels in Courier Prime, marker in Covered By Your Grace, Gujarati small ads in Noto Serif Gujarati.",
+    "composition": "A radial grid centred on the sun, rings every 140 px. The knob fills ring two, the torn edge of the sun is ring three, the moon sits on ring four, the sea touches the bottom of ring two, and the dial ticks follow the 30-degree spokes.",
+    "techniques": "A small paper engine draws every sheet with a torn white core, loose fibres, creases and its own lifted shadow from one light. Photos go through a 45-degree dot screen with dust and drum streaks, so the dust on the black copy becomes the stars.",
+    "tools": "HTML and Canvas 2D (JavaScript), rendered in Chrome · photos from Wikimedia Commons (CC0; the soda bottles by Liz West, CC BY 2.0)",
+    "palette": [
+      {
+        "hex": "#E8412A",
+        "role": "Tomato paper"
+      },
+      {
+        "hex": "#1F43CF",
+        "role": "Cobalt paper"
+      },
+      {
+        "hex": "#FBDC66",
+        "role": "Butter paper"
+      },
+      {
+        "hex": "#1A1817",
+        "role": "Photocopy black"
+      },
+      {
+        "hex": "#F1EDE4",
+        "role": "Torn paper core"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "spiralOrigin": {
+      "x": 45.7,
+      "y": 44.8,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      45.7,
+      44.8
+    ],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 4,
+    "baselines": 18,
+    "ratioLabel": "A5 zine cover · 7 : 9",
+    "bleedMm": 3,
+    "trimMm": [
+      148,
+      190
+    ],
+    "guides": [
+      {
+        "type": "circle",
+        "x": 45.7,
+        "y": 44.8,
+        "r": 30.1,
+        "label": "sun, torn edge"
+      },
+      {
+        "type": "circle",
+        "x": 80.7,
+        "y": 29.7,
+        "r": 8,
+        "label": "moon jack"
+      },
+      {
+        "type": "circle",
+        "x": 45.7,
+        "y": 24,
+        "r": 3.7,
+        "label": "dusk"
+      },
+      {
+        "type": "line",
+        "from": [
+          1,
+          60.2
+        ],
+        "to": [
+          99,
+          60.2
+        ],
+        "label": "sea level"
+      },
+      {
+        "type": "rect",
+        "x": 2,
+        "y": 2,
+        "w": 96,
+        "h": 17.6,
+        "label": "MODULAR"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 45.7,
+        "y": 44.8,
+        "label": "Knob, the setting sun"
+      },
+      {
+        "step": 2,
+        "x": 45.7,
+        "y": 24,
+        "label": "Pointer at dusk"
+      },
+      {
+        "step": 3,
+        "x": 80.7,
+        "y": 29.7,
+        "label": "Moon jack"
+      },
+      {
+        "step": 4,
+        "x": 82,
+        "y": 53,
+        "label": "Cable drops to the sea"
+      },
+      {
+        "step": 5,
+        "x": 47,
+        "y": 71,
+        "label": "DUSK sinking"
+      },
+      {
+        "step": 6,
+        "x": 77.5,
+        "y": 91,
+        "label": "Date"
+      }
+    ],
+    "rationale": {
+      "en": "A knob has a centre, so the page has one too. Rings and spokes grow from the sun: the pointer, the ticks and the moon all sit on them, and the messy paper can go as wild as it likes because the geometry underneath holds.",
+      "gu": "નોબને કેન્દ્ર હોય, એટલે પાનાને પણ કેન્દ્ર આપ્યું. રિંગ અને સ્પોક સૂરજમાંથી નીકળે છે: પોઇન્ટર, ડાયલના કાપા અને ચાંદો બધા એના પર જ બેસે છે. નીચેની ભૂમિતિ પાકી છે, એટલે ઉપરનો ફાટેલો કાગળ ગમે તેટલી મસ્તી કરી શકે."
+    }
+  }
+}

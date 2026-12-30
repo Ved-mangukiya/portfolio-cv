@@ -1,0 +1,10 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1240px;height:1754px;overflow:hidden}
+body{position:relative;background:#F5F3EE;color:#111;font-family:"Archivo",sans-serif;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+.art{position:absolute;left:0;top:0;width:1240px;height:1754px;display:block;overflow:visible;font-family:"Archivo",sans-serif}
+.note{position:absolute}
+.note h2{font-weight:900;font-stretch:125%;font-size:33px;line-height:36px;letter-spacing:-.3px}
+.note p{margin-top:12px;font-weight:500;font-size:19px;line-height:27px}
+.mono,.mono text{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.ink{position:absolute;inset:0;pointer-events:none;background:url(specks.png) 0 0/512px 512px}
+.tooth{position:absolute;inset:0;pointer-events:none;background:url(tooth.png) 0 0/512px 512px}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Monsoon 21°N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #131313; } body { width: 1600px; height: 1000px; overflow: hidden; } canvas { display: block; width: 1600px; height: 1000px; }</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="rain.js"></script>
+<script>
+/* 9A. Kerala, 4 June. What everybody in Surat says comes down out of the cloud. */
+page(async (g) => {
+  const pic = await load("kerala2"), sea = 683;
+  g.drawImage(silver(pic, [0.037, 0, 0.963, 1], 1545, 1000, { black: 0.05, white: 0.86, gamma: 1.35, light: 0.82, grain: 0.055,
+    // the sky is held down where the captions cross it and left bright behind the palms
+    burn: (x, y) => mix(0.42, 1, ramp(0.2, 0.62, y)) * mix(1, 0.62, ramp(0.7, 1, y)) * mix(mix(0.64, 1, ramp(0.76, 0.9, x)), 1, ramp(0.655, 0.72, y)) }), 0, 0, 1545, 1000);
+  rainWord(g, "TEN", { x: 84, y: 96, w: 672, cap: 262, lean: 0, seed: 21, stretch: "expanded", gap: 0, tail: 210, drip: 0.62 });
+  rainWord(g, "DAYS", { x: 846, y: 96, w: 640, cap: 262, lean: 0, seed: 22, stretch: "normal", gap: 0, tail: 210, drip: 0.62 });
+  const drops = [
+    ["4 June. The rain reaches Kerala,", 1130, 420, 940], ["three days late.", 1098, 552, 0],
+    ["It is 1,300 kilometres from Surat", 700, 400, 0], ["and coming north at walking pace.", 668, 424, 0],
+    ["Everyone here has been saying ten days", 420, 380, 0], ["since the middle of May. So has the man", 388, 402, 0], ["who repairs umbrellas, and he should know.", 356, 390, 0],
+  ];
+  const layer = sheet(1600 * DPR, 1000 * DPR), l = layer.getContext("2d"); l.scale(DPR, DPR);
+  drops.forEach(([s, x, y]) => {
+    const size = 24, long = fall(l, s, { x, y, size, weight: 600, speed: 0.12 }), foot = y + long + 10;
+    // where the line meets the water
+    g.save(); g.translate(x, foot); [[26, 0.55], [48, 0.26], [76, 0.12]].forEach(([r, a]) => { g.strokeStyle = `rgba(236,233,226,${a})`; g.lineWidth = 1.4; g.beginPath(); g.ellipse(0, 0, r, r * 0.17, 0, 0, 7); g.stroke(); }); g.restore();
+  });
+  g.drawImage(layer, 0, 0, 1600, 1000);
+  filmEdge(g, [9]); ring(g, 1557, northing(21.5), 30, 24, 7, { seed: 31 });
+  folio(g, "9A", 9.7, "Kerala backwaters, 8 August 2014", 1514);
+  fold(g);
+});
+</script>
+</body>
+</html>

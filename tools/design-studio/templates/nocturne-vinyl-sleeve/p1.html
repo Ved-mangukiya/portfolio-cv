@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1800x900">
+<title>Nocturne 09, booklet, centre spread</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=block" rel="stylesheet">
+<style>
+  /*
+   * The spread is the eclipse drawn to scale. r is the moon; everything else follows from the sky:
+   * umbra 2.734r, path 1.010r off the shadow's axis (NASA, 7 Sep 2025), contacts where the circles touch.
+   * The five contacts are also the column edges, so a column is as wide as its tune is long.
+   */
+  :root {
+    --brass: #c9994a; --brass-type: #d9ae5e; --ink: #100e0c;
+    --c1: 163.1px; --c2: 611.1px; --c3: 900px; --c4: 1188.9px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1800px; height: 900px; overflow: hidden; background: var(--brass); }
+  body { position: relative; font-family: "Newsreader", serif; font-optical-sizing: auto; }
+  canvas, svg, .copy { position: absolute; inset: 0; width: 1800px; height: 900px; }
+  .copy { color: var(--ink); }
+  .night { color: var(--brass-type); clip-path: circle(560.4px at 900px 450px); }
+
+  .tune { position: absolute; }
+  .tune h2 { font: 600 24px/24px "Instrument Sans"; font-stretch: 78%; letter-spacing: 0; white-space: nowrap; }
+  .tune h2 i { font: 500 14px/22px "IBM Plex Mono"; letter-spacing: -0.02em; margin-right: 9px; }
+  .tune p { font-size: 17.3px; line-height: 21.6px; margin-top: 5px; letter-spacing: 0.002em; text-wrap: pretty; }
+  /* one weight for both inks, or the two settings would break their lines differently */
+  .tune p { font-weight: 430; }
+  .a { top: 467px; } .b { top: 694px; }
+  .k1 { left: var(--c1); width: 424px; } .k2 { left: var(--c2); width: 266px; }
+  .k3 { left: calc(var(--c3) + 14px); width: 262px; } .k4 { left: calc(var(--c4) + 4px); width: 432px; }
+
+  .clock { position: absolute; font-family: "Instrument Sans"; font-stretch: 80%; }
+  .clock b { display: block; font-weight: 600; font-size: 71px; line-height: 66px; letter-spacing: -0.025em; }
+  .clock span { display: block; font-size: 18px; line-height: 22px; font-weight: 500; font-stretch: 100%; }
+  .clock b + span { margin-bottom: 14px; }
+  .clock em { display: block; font: 400 17.3px/22px "Newsreader"; margin-top: 2px; }
+
+  .margin { position: absolute; transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; font: 500 14.5px/19px "Instrument Sans"; }
+  .crescent span { position: absolute; white-space: nowrap; font-size: 17.3px; line-height: 21.6px; color: var(--brass-type); }
+  .crescent span.head { font: 600 24px/24px "Instrument Sans"; font-stretch: 78%; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<canvas id="field"></canvas>
+
+<div class="copy on-brass">
+  <div class="clock" data-overlap style="left:62px;top:136px">
+    <b>21:57</b><span>Mumbai</span><b>01:27</b><span>Tokyo</span>
+  </div>
+  <div class="clock" data-overlap style="left:1588px;top:136px">
+    <b>01:26</b><span>Mumbai</span><b>04:56</b><span>Tokyo</span>
+  </div>
+
+  <section class="tune a k1"><h2><i>A1</i>Trains Still Running</h2>
+    <p>Sunday night, raining, and the moon is a rumour. The window leaks, so the piano lid stays down. At three minutes to ten Natsu says, from Tokyo, that something has taken a bite out of the left side. We take their word for it. The locals go past below every few minutes, and we leave gaps in the tune where the trains are.</p></section>
+  <section class="tune a k2"><h2><i>A2</i>Shutters Down</h2>
+    <p>Eleven o’clock. The whole lane pulls its shutters down, the longest drum roll I know. Natsu says the moon is now the colour of brick. We turn off the lamp and play this one by the light of the tape machine.</p></section>
+  <section class="tune a k3"><h2><i>A3</i>Monday Comes In</h2>
+    <p>The middle bar lands on the deepest minute, 23:41. I look up at wet cloud and bow to it anyway. We stop at eight minutes to twelve and sit still, and Monday comes in without knocking.</p></section>
+  <section class="tune a k4"><h2><i>A4</i>Last Local</h2>
+    <p>Tokyo tells us the light is coming back, from the left. Here the rain gives up, too late to be useful. About one, the last local goes, and our street is finally as quiet as theirs. I lay the horn on its side and there is the moon, very small, sitting in the bell. That is where the sleeve comes from.</p></section>
+
+  <section class="tune b k1"><h2><i>B1</i>Last Train Gone</h2>
+    <p>After the last train our street is so quiet that the click in my headphones sounds like somebody walking behind me. Ken has tuned the snare down for the landlord’s sake. The sky is clear. I hold the phone out of the window so that Mumbai can hear the moon. It sounds like an air conditioner.</p></section>
+  <section class="tune b k2"><h2><i>B2</i>Vending Machine Light</h2>
+    <p>The only light left in the street is a drinks machine. It hums a G, slightly sharp. So does Sohrab’s fridge: both cities run on fifty hertz. That is why the record is in G, slightly sharp.</p></section>
+  <section class="tune b k3"><h2><i>B3</i>Newspaper Bikes</h2>
+    <p>Ten past three. The first newspaper bike climbs the hill in one gear. It is on the tape, 1:40 into this tune. On side A it turns up a sixteenth late, like everything we do, and Ira answers it.</p></section>
+  <section class="tune b k4"><h2><i>B4</i>First Train</h2>
+    <p>The shadow slides off and the crows start. About half past four the first train goes by. Ira says their last one has just left, so for a few minutes there was a train in both cities and hardly anyone on either. Ken makes toast. The moon goes down behind the laundry, whole again, as if nothing had happened.</p></section>
+
+  <p class="margin" style="left:112px;top:648px">Side A. Ira Kapadia, Mumbai</p>
+  <p class="margin" style="left:112px;top:872px">Side B. Natsu Arai, Tokyo</p>
+  <p class="margin" style="left:1690px;top:874px">The moon on the sleeve is the bell of an alto saxophone built by<br>Adolphe Sax in Paris about 1855. Photograph: The Metropolitan<br>Museum of Art. Eclipse of 7–8 September 2025, times from NASA.</p>
+</div>
+
+<canvas id="shadow"></canvas>
+<svg id="lines" viewBox="0 0 1800 900" fill="none"></svg>
+<div class="crescent" id="in"></div>
+<div class="crescent" id="out"></div>
+<canvas id="finish" style="mix-blend-mode:normal"></canvas>
+
+<script src="record.js"></script>
+<script>
+(async () => {
+  const W = 1800, H = 900, R = 205;
+  const U = 2.7336 * R;            // umbra: 0.7364 / 0.2694 degrees
+  const OFF = 1.0097 * R;          // distance of the moon's path from the shadow's axis
+  const CY = 450, PATH = CY - OFF;
+  const outer = Math.sqrt((U + R) ** 2 - OFF ** 2);
+  const inner = Math.sqrt((U - R) ** 2 - OFF ** 2);
+  const contacts = [900 - outer, 900 - inner, 900, 900 + inner, 900 + outer];
+  const S = Math.min(2, devicePixelRatio || 1);
+  await Promise.all(['17px "Newsreader"', '600 21px "Instrument Sans"', '500 14px "Instrument Sans"', '500 14px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+
+  // Brass text inside the shadow is the same setting as the black text outside it.
+  const night = document.querySelector(".on-brass").cloneNode(true);
+  night.className = "copy night";
+  night.setAttribute("aria-hidden", "true");
+  night.setAttribute("data-overlap", "");
+  document.getElementById("shadow").after(night);
+
+  /* the sheet: brass ink on uncoated board */
+  const layer = (id) => {
+    const c = document.getElementById(id);
+    c.width = W * S;
+    c.height = H * S;
+    return c.getContext("2d");
+  };
+  const field = layer("field");
+  const im = field.createImageData(W * S, H * S);
+  const rnd = seeded(77);
+  for (let y = 0; y < H * S; y += 1) {
+    for (let x = 0; x < W * S; x += 1) {
+      const mx = x / S, my = y / S;
+      const sheen = Math.exp(-(((mx * 0.94 + my * 0.34 - 330) / 250) ** 2)) + 0.8 * Math.exp(-(((mx * 0.94 + my * 0.34 - 1660) / 190) ** 2));
+      const cloud = fbm(mx * 0.006, my * 0.006 + 8, 4) - 0.5;
+      const flake = (noiseTile(mx * 1.9, my * 1.9) - 0.5) * 0.5 + (rnd() - 0.5) * 0.55;
+      const k = 0.9 + 0.17 * sheen + cloud * 0.2 + flake * 0.075;
+      const o = (y * W * S + x) * 4;
+      im.data[o] = Math.min(255, 197 * k + 10 * sheen);
+      im.data[o + 1] = Math.min(255, 150 * k + 12 * sheen);
+      im.data[o + 2] = Math.min(255, 72 * k + 16 * sheen);
+      im.data[o + 3] = 255;
+    }
+  }
+  field.putImageData(im, 0, 0);
+
+  /* the shadow: solid black with the record's grooves in gloss varnish, and the moon at greatest eclipse */
+  const g = layer("shadow");
+  g.scale(S, S);
+  g.save();
+  g.beginPath();
+  g.arc(900, CY, U, 0, 7);
+  g.fillStyle = "#100f10";
+  g.fill();
+  g.clip();
+  for (let r = 206; r < U - 6; r += 2.6) {
+    g.strokeStyle = `rgba(226,190,120,${0.012 + 0.03 * noiseTile(r * 0.31, 4) ** 2})`;
+    g.lineWidth = 0.9;
+    g.beginPath();
+    g.arc(900, CY, r, 0, 7);
+    g.stroke();
+  }
+  g.restore();
+
+  const N = 1024;
+  const map = await moonMap(N);
+  const face = document.createElement("canvas");
+  face.width = face.height = N;
+  const f = face.getContext("2d");
+  const px = f.createImageData(N, N);
+  for (let y = 0; y < N; y += 1) {
+    for (let x = 0; x < N; x += 1) {
+      const i = y * N + x;
+      const dx = (x / N) * 2 - 1, dy = (y / N) * 2 - 1;
+      const d = Math.hypot(dx, dy);
+      const limb = Math.sqrt(Math.max(0, 1 - Math.min(1, d) ** 2 * 0.8));
+      // lit by every sunrise and sunset on Earth at once: brighter towards the edge of the shadow
+      const lift = 0.62 + 0.62 * Math.max(0, -dy * 0.75 + 0.2);
+      const m = Math.min(1, (0.12 + 0.98 * map[i]) * (0.52 + 0.52 * limb) * lift);
+      px.data[i * 4] = 34 + 172 * m ** 1.05;
+      px.data[i * 4 + 1] = 9 + 62 * m ** 1.75;
+      px.data[i * 4 + 2] = 11 + 44 * m ** 1.6;
+      px.data[i * 4 + 3] = 255 * Math.min(1, Math.max(0, (1 - d) * (R * S) * 1.2));
+    }
+  }
+  f.putImageData(px, 0, 0);
+  g.imageSmoothingQuality = "high";
+  g.drawImage(face, 900 - R, PATH - R, R * 2, R * 2);
+
+  /* outlines of the other four contacts: black on brass, brass on black */
+  const ring = (x, stroke, clip) => `<circle cx="${x}" cy="${PATH}" r="${R}" stroke="${stroke}" stroke-width="1.5" ${clip ? 'clip-path="url(#u)"' : ""}/>`;
+  const axis = (stroke, clip) =>
+    `<g stroke="${stroke}" stroke-width="1.5" ${clip ? 'clip-path="url(#u)"' : ""}><path d="M${contacts[0]} 679H${contacts[4]}"/>${contacts
+      .map((x) => `<path d="M${x} 672V686"/>`)
+      .join("")}</g>`;
+  document.getElementById("lines").innerHTML =
+    `<defs><clipPath id="u"><circle cx="900" cy="${CY}" r="${U}"/></clipPath><mask id="o"><path fill="#fff" d="M0 0H1800V900H0Z"/><circle cx="900" cy="${CY}" r="${U}" fill="#000"/></mask></defs>` +
+    `<g mask="url(#o)">${ring(contacts[0], "#100e0c")}${ring(contacts[4], "#100e0c")}${axis("#100e0c")}</g>` +
+    `${ring(contacts[1], "#b98d47", true)}${ring(contacts[3], "#b98d47", true)}${axis("#b98d47", true)}`;
+
+  /* two crescents of text, held between the moon and its own outline. Every line has the same measure. */
+  const ruler = document.createElement("canvas").getContext("2d");
+  const crescent = (id, cx, inset, head, text, firstY) => {
+    const box = document.getElementById(id);
+    const measure = inner - 44;
+    const at = (y) => cx + Math.sqrt(Math.max(0, R ** 2 - (y - PATH) ** 2)) * (id === "in" ? -1 : 1) + inset;
+    let y = firstY;
+    const put = (t, cls) => {
+      const s = document.createElement("span");
+      s.textContent = t;
+      if (cls) s.className = cls;
+      s.style.left = `${at(y + 11)}px`;
+      s.style.top = `${y}px`;
+      box.append(s);
+      y += cls ? 26 : 21.6;
+    };
+    put(head, "head");
+    ruler.font = '400 17.3px "Newsreader"';
+    const width = (t) => ruler.measureText(t).width;
+    const breakAt = (max) => {
+      const lines = [];
+      let line = "";
+      for (const w of text.split(" ")) {
+        if (line && width(`${line} ${w}`) > max) {
+          lines.push(line);
+          line = w;
+        } else line = line ? `${line} ${w}` : w;
+      }
+      return [...lines, line];
+    };
+    // the measure that gives the fullest last line and the least rag
+    let best = null;
+    for (let max = measure; max > measure - 26; max -= 1) {
+      const lines = breakAt(max);
+      const rag = lines.slice(0, -1).reduce((a, l) => a + (max - width(l)) ** 2, 0) / lines.length;
+      const score = rag + (width(lines.at(-1)) < max * 0.55 ? 4000 : 0) + (measure - max) * 6;
+      if (!best || score < best.score) best = { score, lines };
+    }
+    best.lines.forEach((l) => put(l));
+  };
+  crescent("in", contacts[1], 24, "Two rooms, one clock",
+    "Ira and Sohrab were in Mumbai, Natsu and Ken in Tokyo, and the line between us ran 125 milliseconds late. At 120 beats a minute that is one sixteenth note exactly. So in Mumbai, Tokyo is always a sixteenth behind, and in Tokyo, Mumbai is. Side A is the tape from one room, side B the tape from the other. It is the same performance and it is not the same record.", 92);
+  crescent("out", 900, 24, "Ten times faster than the sky",
+    "From first bite to last, the shadow took 209 minutes and 24 seconds to cross the moon. Each side takes 20 minutes and 56 seconds. The four tunes are the four parts of the crossing, cut to scale: in, deeper, back, out. Tilt the record to the light and the bands are a drawing of that night. We began at 23:31:15, so that the middle would land on the deepest minute.", 92);
+
+  /* finish: fold, press grain, a little lift where the sheet bends */
+  const z = layer("finish");
+  z.scale(S, S);
+  const fold = z.createLinearGradient(820, 0, 980, 0);
+  [[0, "rgba(0,0,0,0)"], [0.4, "rgba(0,0,0,.16)"], [0.497, "rgba(0,0,0,.5)"], [0.5, "rgba(0,0,0,.85)"], [0.506, "rgba(255,225,170,.16)"], [0.62, "rgba(255,225,170,.05)"], [1, "rgba(255,225,170,0)"]].forEach(([p, c]) => fold.addColorStop(p, c));
+  z.fillStyle = fold;
+  z.fillRect(820, 0, 160, 900);
+  const edge = z.createLinearGradient(0, 0, 1800, 0);
+  [[0, "rgba(40,22,4,.34)"], [0.05, "rgba(40,22,4,0)"], [0.95, "rgba(40,22,4,0)"], [1, "rgba(40,22,4,.3)"]].forEach(([p, c]) => edge.addColorStop(p, c));
+  z.fillStyle = edge;
+  z.fillRect(0, 0, 1800, 900);
+  const dust = seeded(5);
+  for (let i = 0; i < 5200; i += 1) {
+    z.fillStyle = dust() > 0.5 ? `rgba(0,0,0,${0.16 * dust()})` : `rgba(255,232,190,${0.1 * dust()})`;
+    z.fillRect(dust() * W, dust() * H, 0.6 + dust() * 0.9, 0.6 + dust() * 0.9);
+  }
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

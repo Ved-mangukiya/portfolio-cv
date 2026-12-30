@@ -1,0 +1,58 @@
+[
+  {
+    "name": "gloriosa",
+    "provider": "The Met Open Access",
+    "title": "Gloriosa Superba (Climbing Lily)",
+    "author": "Pierre Joseph Redouté",
+    "license": "CC0 (Met Open Access)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/697703",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP880040.jpg",
+    "dimensions": "2822x3650",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/botanica-herbal-tea/gloriosa.jpg",
+    "sha256": "b4ed46314c88ade892260ba30d6a18994f593949688a2d879547d61912601f3e"
+  },
+  {
+    "name": "fritillaria",
+    "provider": "The Met Open Access",
+    "title": "Plate 131, Fritillaria Imperialis, from \"Les Liliacées\"",
+    "author": "Pierre Joseph Redouté",
+    "license": "CC0 (Met Open Access)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/828288",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP-18599-001.jpg",
+    "dimensions": "2565x3714",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/botanica-herbal-tea/fritillaria.jpg",
+    "sha256": "1fcd3262e60ad55e8315a209ba4835638304b5e6a1daa2b3c752b87a38d1d6a1"
+  },
+  {
+    "name": "dictamnus",
+    "provider": "The Met Open Access",
+    "title": "A Dictamnus",
+    "author": "Balthasar van der Ast",
+    "license": "CC0 (Met Open Access)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/697835",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP870149.jpg",
+    "dimensions": "2717x3704",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/botanica-herbal-tea/dictamnus.jpg",
+    "sha256": "dba2f7d72bad0de613433a56a3ae2f0525035a015260f2bf74d82da59d7d488c"
+  },
+  {
+    "name": "echinops",
+    "provider": "The Met Open Access",
+    "title": "Study of a thistle",
+    "author": "James Sowerby",
+    "license": "CC0 (Met Open Access)",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pageUrl": "https://www.metmuseum.org/art/collection/search/359630",
+    "downloadUrl": "https://images.metmuseum.org/CRDImages/dp/original/DP806035.jpg",
+    "dimensions": "2577x3782",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/botanica-herbal-tea/echinops.jpg",
+    "sha256": "fc133662fcc31a5a7da89ad9dc3af3179337a9fddeaffb133dd150a7ad2f65ab"
+  }
+]

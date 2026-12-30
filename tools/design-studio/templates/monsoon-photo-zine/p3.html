@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Monsoon 21°N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #131313; } body { width: 1600px; height: 1000px; overflow: hidden; } canvas { display: block; width: 1600px; height: 1000px; }</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="rain.js"></script>
+<script src="cloud.js"></script>
+<script>
+/* 21A. Surat. No picture. The children's shout for rain is the only cloud there is. */
+page(async (g) => {
+  g.fillStyle = "#e6e3dc"; g.fillRect(0, 0, 1600, 1000);
+  const r = rng(43), say = ["આ", "વ", " ", "રે", " ", "વ", "ર", "સા", "દ", " "], letters = say.filter((c) => c.trim());
+  // the cloud is set in type: where it is dark the letters are bolder and bigger, and the line is printed again on top of itself
+  g.fillStyle = "#131313"; g.textBaseline = "alphabetic"; const line = 12;
+  [[0, 0, 0], [0.3, 4.1, 4], [0.55, 8.2, 7], [0.78, 2, 11]].forEach(([over, dy, dx]) => {
+    for (let row = -1; row < 42; row += 1) {
+      let x = -26 - ((row * 47) % 61) - dx, i = Math.abs(row * 3 + dx) % say.length; const y = row * line + dy;
+      while (x < 1556) {
+        const d = cloud(x + 5, y - 4), c = say[i % say.length], size = Math.round((9.5 + 7.5 * d) * 2) / 2; i += 1;
+        if (!c.trim()) { x += size * 0.24; continue; }
+        g.font = `${100 + 100 * Math.round(clamp((d - over) / (1 - over)) * 7)} ${size}px "Anek Gujarati"`; if (d > over + 0.04) g.fillText(c, x, y); x += g.measureText(c).width;
+      }
+    }
+  });
+  // virga: rain that leaves the cloud and dries up before it reaches the ground
+  [[58, 6], [139, 4], [204, 7], [393, 7], [462, 3], [551, 6], [628, 5], [716, 4]].forEach(([x, n]) => {
+    let y = 330; while (cloud(x + 6, y) > 0.03 && y < 520) y += 4; y += 16 + 44 * r();
+    letters.slice(0, n).forEach((c, j) => { g.font = `${600 - 90 * j} ${20 - 1.1 * j}px "Anek Gujarati"`; g.globalAlpha = 1 - 0.07 * j; g.fillText(c, x + 3 * (r() - 0.5), y); y += 23 + 8.5 * j; }); g.globalAlpha = 1;
+  });
+  const bar = (a, b, s) => wax(g, [a, [mix(a[0], b[0], 0.36) + 2, mix(a[1], b[1], 0.36) - 3], [mix(a[0], b[0], 0.7) - 1, mix(a[1], b[1], 0.7) + 2], b], 11, { seed: s });
+  bar([866, 477], [1503, 470], 51); bar([1494, 456], [1487, 898], 52); bar([1505, 888], [868, 893], 53); bar([881, 905], [884, 461], 54);
+  hand(g, "21A", 904, 914, 60, 8, 9);
+  [["24 June, a Wednesday.", 1296], ["It came.", 1252], ["I put the camera down", 1176], ["and went up to the terrace.", 1132]].forEach(([s, x]) => fall(g, s, { x, y: 500, size: 25, weight: 600, ink: INK, speed: 0.08 }));
+  fall(g, "What children here shout at the sky:", { x: 330, y: 560, size: 21, weight: 600, ink: INK, speed: 0.08 }); fall(g, "come, rain.", { x: 298, y: 560, size: 21, weight: 600, ink: INK, speed: 0.08 });
+  filmEdge(g, [21]); ring(g, 1557, northing(21.5), 30, 24, 7, { seed: 31 });
+  fold(g, { staples: true, white: true });
+});
+</script>
+</body>
+</html>

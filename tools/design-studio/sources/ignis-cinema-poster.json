@@ -1,0 +1,58 @@
+[
+  {
+    "name": "embers",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Dunedin sparks (Unsplash).jpg",
+    "author": "Krystle Mikaere krystledunedin",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Dunedin_sparks_(Unsplash).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Dunedin_sparks_%28Unsplash%29.jpg/3840px-Dunedin_sparks_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/ignis-cinema-poster/embers.jpg",
+    "sha256": "8ed9d660a53a46a79d8fc1d27cfbe19eb1757815e7950d18b6fe0493d232fa5d"
+  },
+  {
+    "name": "crust",
+    "provider": "Wikimedia Commons",
+    "title": "October 7, 2021 — Kīlauea eruption (96963).jpg",
+    "author": "USGS Hawaiian Volcano Observatory",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:October_7,_2021_%E2%80%94_K%C4%ABlauea_eruption_(96963).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/October_7%2C_2021_%E2%80%94_K%C4%ABlauea_eruption_%2896963%29.jpg/3840px-October_7%2C_2021_%E2%80%94_K%C4%ABlauea_eruption_%2896963%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/ignis-cinema-poster/crust.jpg",
+    "sha256": "2b184068a38e028ed06c251c9019ab1136feb2e48eac25f6ea342d0033531ea8"
+  },
+  {
+    "name": "streaks",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Flying Sparks (Unsplash).jpg",
+    "author": "Johannes Groll followhansi",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Flying_Sparks_(Unsplash).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Flying_Sparks_%28Unsplash%29.jpg/3840px-Flying_Sparks_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/ignis-cinema-poster/streaks.jpg",
+    "sha256": "373c176495a4eec53350590b156a4aa15170399e75351f0a24a07c108980d1b0"
+  },
+  {
+    "name": "lamplighter",
+    "provider": "Wikimedia Commons",
+    "title": "Lampar Krizovnicke Namesti Praha 2023 A.jpg",
+    "author": "Mojmir Churavy",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Lampar_Krizovnicke_Namesti_Praha_2023_A.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Lampar_Krizovnicke_Namesti_Praha_2023_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "1200x1600",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/ignis-cinema-poster/lamplighter.jpg",
+    "sha256": "8cc777354a022170095e4106e5c3336adef8d41d306ce2b19bbf292381ca5c9b"
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "id": "vastu-brochure",
+  "archiveTier": "flagship",
+  "featuredSlot": 2,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "brochures",
+  "style": "editorial-fashion",
+  "driveId": "14_XT5j2P9-BYi3QdyAdUHAKgOH8u1dEh",
+  "badge": {
+    "en": "4 A4 Pages",
+    "gu": "4 A4 પેજ"
+  },
+  "method": {
+    "en": "HTML · CSS + 4K Architecture",
+    "gu": "HTML · CSS + 4K આર્કિટેક્ચર"
+  },
+  "title": {
+    "en": "Vastu & Void — 4-Page A4 Architecture Brochure",
+    "gu": "Vastu & Void — 4-પેજ A4 આર્કિટેક્ચર બ્રોશર"
+  },
+  "category": {
+    "en": "Print & editorial · architecture brochure",
+    "gu": "પ્રિન્ટ અને એડિટોરિયલ · આર્કિટેક્ચર બ્રોશર"
+  },
+  "summary": {
+    "en": "Complete 4-page A4 architectural practice monograph (Cover Manifesto, About & Climate Philosophy, Spatial Services & Material Index, Execution Advantages & Contact) built with limestone warmth.",
+    "gu": "સંપૂર્ણ 4-પેજ A4 આર્કિટેક્ચર સ્ટુડિયો બ્રોશર (કવર, સ્ટુડિયો ફિલોસોફી, જગ્યાની ડિઝાઇન અને મટિરિયલ ઇન્ડેક્સ, કોન્ટેક્ટ)."
+  },
+  "marginNote": {
+    "en": "The light does the drawing here.",
+    "gu": "અહીં ડ્રોઇંગ તડકો જ કરે છે."
+  },
+  "image": "portfolio/posts/vastu-brochure.webp",
+  "thumb": "portfolio/posts/vastu-brochure-600.webp",
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Cover & Spread Mockup",
+      "image": "portfolio/posts/vastu-brochure.webp"
+    },
+    {
+      "label": "Page 01 · Cover Manifesto",
+      "image": "portfolio/posts/vastu-brochure-p1.webp"
+    },
+    {
+      "label": "Page 02 · About & Vision",
+      "image": "portfolio/posts/vastu-brochure-p2.webp"
+    },
+    {
+      "label": "Page 03 · Services & Stone",
+      "image": "portfolio/posts/vastu-brochure-p3.webp"
+    },
+    {
+      "label": "Page 04 · Why Us & Contact",
+      "image": "portfolio/posts/vastu-brochure-p4.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Create a 4-page A4 studio profile brochure for a fictional Surat architecture & interior practice focused on passive-cooled concrete and stone spaces.",
+    "objective": "Present studio philosophy, leadership approach, architectural services, and material palette with serene editorial pacing.",
+    "audience": "Private residential homeowners, boutique workspace founders, and hospitality developers.",
+    "concept": "Light, Mass & Climate: contrast sunlit raw concrete photography with warm travertine paper tones, refined Cormorant Garamond serif headlines, and disciplined monospace labels.",
+    "typography": "Cormorant Garamond (600/700 display & quotes) · Plus Jakarta Sans (400/600 body) · Space Mono (400/700 index metadata)",
+    "palette": [
+      {
+        "hex": "#EAE6DF",
+        "role": "Background · Limestone"
+      },
+      {
+        "hex": "#181715",
+        "role": "Primary · Basalt Ink"
+      },
+      {
+        "hex": "#9E5A3C",
+        "role": "Accent · Terracotta Earth"
+      },
+      {
+        "hex": "#6E6A63",
+        "role": "Secondary · Raw Concrete"
+      },
+      {
+        "hex": "#F7F5F0",
+        "role": "Surface · Warm Plaster"
+      }
+    ],
+    "composition": "A4 editorial grid (1240×1754px), full-bleed cover photography with vertical scrim, balanced 50/50 studio spread.",
+    "techniques": "Architectural tonal grading, multi-page consistent folio headers/footers, physical cover + spread presentation.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Concrete Interior Photography · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 25, "y": 45, "rotation": 180, "flipX": false, "flipY": false },
+    "focalPoint": [25, 45],
+    "columns": 5,
+    "gutterPct": 1.3,
+    "marginPct": 3.6,
+    "baselines": 0,
+    "ratioLabel": "4 A4 pages, 210 × 297 mm · board 1.416 : 1",
+    "bleedMm": 3,
+    "trimMm": [622, 439],
+    "foldLinesPct": [60],
+    "guides": [
+      { "type": "poly", "points": [[8.62, 81.76], [6.62, 14.18], [40.35, 12.2], [42.34, 79.72]], "label": "cover, turned 2.4°" },
+      { "type": "poly", "points": [[28.62, 82.53], [28.67, 80.55], [42.34, 79.72], [40.64, 22], [91.35, 24.51], [89.84, 85.55]], "label": "spread, turned 2°" },
+      { "type": "line", "from": [60.74, 23], "to": [59.23, 84.04], "label": "spine at 60%" },
+      { "type": "poly", "points": [[18.4, 37.8], [32.4, 36.6], [20.2, 79.5], [18.6, 80]], "label": "light shaft" },
+      { "type": "line", "from": [26.2, 37], "to": [18.5, 62.3], "tone": "faint" },
+      { "type": "poly", "points": [[61.9, 45.25], [89.1, 46.55], [88.7, 63.25], [61.5, 61.95]], "label": "building photo" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 25, "y": 45, "label": "Light shaft" },
+      { "step": 2, "x": 17, "y": 67, "label": "Headline" },
+      { "step": 3, "x": 75.7, "y": 52, "label": "Concrete corner" },
+      { "step": 4, "x": 72.6, "y": 29, "label": "Practice scope" }
+    ],
+    "rationale": {
+      "en": "Both golden horizontals are in use on the cover: sunlight meets the concrete at 38%, and the text block starts at 62%, so the wall between them stays empty for the light. The right golden vertical runs down the margin of page 3, where the building photo begins. The light shaft narrows on its way down and points into the headline.",
+      "gu": "કવર પર બંને ગોલ્ડન આડી લાઇન કામ કરે છે: 38% પર દીવાલ પર તડકો ચાલુ થાય છે અને 62% પર લખાણ, એટલે વચ્ચેની દીવાલ તડકા માટે ખાલી છોડી છે. જમણી ગોલ્ડન ઊભી લાઇન પેજ 3ના માર્જિન પર છે, ત્યાંથી જ બિલ્ડિંગનો ફોટો ચાલુ થાય છે. તડકાનો પટ્ટો નીચે જતાં સાંકડો થાય છે અને નજરને સીધી હેડલાઇન પર લઈ આવે છે."
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "id": "ledger-fintech-carousel",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "digital",
+  "style": "corporate",
+  "year": 2026,
+  "badge": {
+    "en": "5-Slide Carousel",
+    "gu": "5-સ્લાઇડ કેરોસેલ"
+  },
+  "title": {
+    "en": "ClearLedger — 5-Slide Personal Finance Carousel",
+    "gu": "ClearLedger — પૈસાનું ગણિત સમજાવતું 5-સ્લાઇડ કેરોસેલ"
+  },
+  "category": {
+    "en": "Digital · education",
+    "gu": "ડિજિટલ · શિક્ષણ"
+  },
+  "summary": {
+    "en": "A five-slide lesson on compounding where the swipe is the maths. At 7.2% a year money doubles in ten years, so every slide is exactly ten years and one green curve runs through all five without a break.",
+    "gu": "કમ્પાઉન્ડિંગ સમજાવતું પાંચ સ્લાઇડનું કેરોસેલ, જેમાં સ્વાઇપ એ જ ગણિત છે. વર્ષે 7.2% ના દરે પૈસા દસ વર્ષે ડબલ થાય, એટલે દરેક સ્લાઇડ બરાબર દસ વર્ષની છે અને એક જ લીલો વળાંક પાંચેય સ્લાઇડમાંથી તૂટ્યા વગર પસાર થાય છે."
+  },
+  "marginNote": {
+    "en": "One swipe, ten years.",
+    "gu": "એક સ્વાઇપ એટલે દસ વર્ષ."
+  },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Front page",
+      "image": "portfolio/posts/ledger-fintech-carousel.webp"
+    },
+    {
+      "label": "1 · Every swipe doubles your money",
+      "image": "portfolio/posts/ledger-fintech-carousel-p1.webp"
+    },
+    {
+      "label": "2 · 72 ÷ rate = years to double",
+      "image": "portfolio/posts/ledger-fintech-carousel-p2.webp"
+    },
+    {
+      "label": "3 · Interest earns interest",
+      "image": "portfolio/posts/ledger-fintech-carousel-p3.webp"
+    },
+    {
+      "label": "4 · The next slide pays more",
+      "image": "portfolio/posts/ledger-fintech-carousel-p4.webp"
+    },
+    {
+      "label": "5 · Start late, lose this slide",
+      "image": "portfolio/posts/ledger-fintech-carousel-p5.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Explain compound interest in five social slides, in the voice of a salmon-pink newspaper, to someone who has never opened a finance app.",
+    "objective": "A 17-year-old should be able to repeat the rule of 72 the next day, and say why waiting ten years costs half the money.",
+    "audience": "Teenagers with a first ₹10,000 and no interest in finance.",
+    "concept": "A carousel moves in equal steps, and so does doubling. At 7.2% a year money doubles in ten years, so one slide is ten years and one swipe is one doubling. The curve looks like nothing on slide one and fills slide five. Slide four holds the argument: the last ten years earn ₹1,62,041, more than the first forty put together, ₹1,51,358. A small figure lies on the curve the whole way and never moves. Only the hair grows.",
+    "typography": "Newsreader for the headlines, upright and tightly set like a front page. Inter for the explanations. IBM Plex Mono for the sums and the tables, so the digits line up.",
+    "composition": "The board is a front page. The headline takes the top third. The strip is folded into five equal leaves across the full width, and the year-by-year table under each leaf is the working for that slide. The standfirst stands in the fifth of the same five columns.",
+    "techniques": "One function of age produces every amount, bar and point on the curve, so the slides, the tables and the headline cannot disagree. Slide two checks the shortcut against the exact answers, including 36%, where it drifts. Green is kept for the money and the rate that grows it. The assumptions are printed: one deposit, 7.2% every year, no tax.",
+    "tools": "HTML, CSS and SVG, rendered in Chrome. No photographs.",
+    "palette": [
+      {
+        "hex": "#F8C9AD",
+        "role": "Slides · salmon newsprint"
+      },
+      {
+        "hex": "#FBDCC8",
+        "role": "Front page · paler salmon"
+      },
+      {
+        "hex": "#14191F",
+        "role": "Ink"
+      },
+      {
+        "hex": "#1E5A3E",
+        "role": "The money"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": {
+      "x": 98,
+      "y": 42,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      98,
+      42
+    ],
+    "columns": 5,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 0,
+    "ratioLabel": "Slides 4 : 5 · strip 4 : 1 · board 16 : 10",
+    "bleedMm": 0,
+    "foldLinesPct": [
+      20,
+      40,
+      60,
+      80
+    ],
+    "guides": [
+      {
+        "type": "poly",
+        "points": [
+          [
+            0,
+            71.2
+          ],
+          [
+            4,
+            71.2
+          ],
+          [
+            8,
+            71.3
+          ],
+          [
+            12,
+            71.3
+          ],
+          [
+            16,
+            71.3
+          ],
+          [
+            20,
+            71.2
+          ],
+          [
+            24,
+            70.7
+          ],
+          [
+            28,
+            70.2
+          ],
+          [
+            32,
+            69.6
+          ],
+          [
+            36,
+            68.9
+          ],
+          [
+            40,
+            68.2
+          ],
+          [
+            44,
+            67.8
+          ],
+          [
+            48,
+            67.3
+          ],
+          [
+            52,
+            66.7
+          ],
+          [
+            56,
+            66
+          ],
+          [
+            60,
+            65.2
+          ],
+          [
+            64,
+            63.8
+          ],
+          [
+            68,
+            62.2
+          ],
+          [
+            72,
+            60.4
+          ],
+          [
+            76,
+            58.4
+          ],
+          [
+            80,
+            56.1
+          ],
+          [
+            84,
+            53.9
+          ],
+          [
+            88,
+            51.4
+          ],
+          [
+            92,
+            48.5
+          ],
+          [
+            96,
+            45
+          ],
+          [
+            100,
+            41.1
+          ],
+          [
+            100,
+            73.2
+          ],
+          [
+            80,
+            72.2
+          ],
+          [
+            60,
+            73.2
+          ],
+          [
+            40,
+            72.2
+          ],
+          [
+            20,
+            73.2
+          ],
+          [
+            0,
+            72.2
+          ]
+        ],
+        "label": "one curve, 50 years"
+      },
+      {
+        "type": "poly",
+        "points": [
+          [
+            0,
+            37.2
+          ],
+          [
+            20,
+            38.3
+          ],
+          [
+            40,
+            37.2
+          ],
+          [
+            60,
+            38.3
+          ],
+          [
+            80,
+            37.2
+          ],
+          [
+            100,
+            38.3
+          ],
+          [
+            100,
+            78.3
+          ],
+          [
+            80,
+            77.2
+          ],
+          [
+            60,
+            78.3
+          ],
+          [
+            40,
+            77.2
+          ],
+          [
+            20,
+            78.3
+          ],
+          [
+            0,
+            77.2
+          ]
+        ],
+        "label": "one sheet, four folds"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 32,
+        "y": 15,
+        "label": "Headline"
+      },
+      {
+        "step": 2,
+        "x": 38,
+        "y": 29,
+        "label": "The amount"
+      },
+      {
+        "step": 3,
+        "x": 15,
+        "y": 70,
+        "label": "Doing nothing, at 24"
+      },
+      {
+        "step": 4,
+        "x": 62,
+        "y": 64,
+        "label": "The curve lifts"
+      },
+      {
+        "step": 5,
+        "x": 98,
+        "y": 42,
+        "label": "Age 67"
+      },
+      {
+        "step": 6,
+        "x": 88,
+        "y": 90,
+        "label": "The working"
+      }
+    ],
+    "rationale": {
+      "en": "The folds cut the strip into five equal leaves of ten years each, and the tables below stand in the same five columns. The base line runs through every leaf, so the only thing that rises is the money. After the headline the eye drops to the left edge and climbs along the curve.",
+      "gu": "ફોલ્ડની લાઇનો પટ્ટીને દસ-દસ વર્ષના પાંચ સરખા ભાગમાં વહેંચે છે, અને નીચેના કોઠા પણ એ જ પાંચ કોલમમાં છે. નીચેની જાડી લાઇન પાંચેય સ્લાઇડમાંથી પસાર થાય છે, એટલે ઉપર ચઢે છે ફક્ત પૈસા. હેડલાઇન વાંચ્યા પછી નજર ડાબી ધાર પર ઊતરે છે અને લીલા વળાંક સાથે જમણે ઉપર ચઢે છે."
+    }
+  }
+}

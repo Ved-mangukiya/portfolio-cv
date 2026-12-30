@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x1800">
+<title>Modular Dusk, programme zine, cover paste-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Bodoni+Moda:opsz,wght@6..96,900&family=Courier+Prime:wght@400;700&family=Covered+By+Your+Grace&family=League+Gothic&family=Libre+Franklin:ital,wght@0,700;0,900;1,900&family=Noto+Serif+Gujarati:wght@400;700;900&family=Old+Standard+TT:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Rock+Salt&family=Special+Elite&family=Ultra&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #55524f; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>window.__ready = false;</script>
+<script src="paper.js"></script>
+<script src="words.js"></script>
+<script>
+const { stage, image, fonts, floor, piece, rect, disc, poly, flat, blackCopy, photocopy, letter, tape, staple, stroke, scrawl,
+        dymo, cord, plug, room, snips, rng, fbm1, TAU, column, inked, cast, lerp } = Paper;
+const TOMATO = "#e8412a", COBALT = "#1f43cf", BUTTER = "#fbdc66", COPY = "#1a1817", WHITE = "#f1ede4", NEWS = "#d9d5c9";
+const PHOTOS = "../../photos/tactile-sound-festival/";
+const deg = (d) => (d * Math.PI) / 180;
+
+(async () => {
+  const [ka, kb] = await Promise.all([image(PHOTOS + "knobs-a.jpg"), image(PHOTOS + "knobs-b.jpg")]);
+  const gu = "આજે સાંજે ધાબા પર સૂર્યાસ્ત અમદાવાદ ખોવાયેલ છે ૦૧૨૩૪૫૬૭૮૯";
+  await fonts([
+    ['400 40px "Abril Fatface"', "U"], ['400 40px "Alfa Slab One"', "A"], ['900 40px "Bodoni Moda"', "R"], ['400 40px "Courier Prime"', "a"], ['700 40px "Courier Prime"', "a"],
+    ['400 40px "Covered By Your Grace"', "a₹"], ['400 40px "League Gothic"', "U"], ['900 40px "Libre Franklin"', "D"], ['700 40px "Libre Franklin"', "D"], ['italic 900 40px "Libre Franklin"', "L"],
+    ['400 40px "Noto Serif Gujarati"', gu], ['700 40px "Noto Serif Gujarati"', gu], ['900 40px "Noto Serif Gujarati"', gu], ['400 40px "Old Standard TT"', "a"], ['700 40px "Old Standard TT"', "a"],
+    ['900 40px "Playfair Display"', "M"], ['italic 900 40px "Playfair Display"', "S"], ['400 40px "Rock Salt"', "a"], ['400 40px "Special Elite"', "a₹"], ['400 40px "Ultra"', "K"], ['700 40px "UnifrakturCook"', "D"],
+  ]);
+
+  const ctx = stage(document.getElementById("c"), 1400, 1800);
+
+  /* ---- floor, offcuts ---- */
+  floor({ seed: 4, dim: 0.66 });
+  snips([[24, 212, 15, TOMATO], [1376, 1010, 17, WHITE], [22, 1236, 12, BUTTER], [1384, 330, 13, COBALT], [640, 1790, 14, WHITE], [1150, 14, 15, NEWS], [300, 12, 11, TOMATO], [16, 700, 9, WHITE], [1386, 1480, 12, TOMATO]], 5);
+
+  /* ---- the zine itself: inside pages, then the butter cover sheet ---- */
+  const sheet = (dx, dy, rot, face, o = {}) =>
+    piece({ edges: rect(1298, 1706, { skew: 2.5, seed: 31 + dx }), x: 700 + dx, y: 902 + dy, rot: deg(rot), seed: 31 + dx, face, lift: 3, ...o });
+  sheet(7, 7, -0.55, flat("#e9e5db"), { lift: 9 });
+  sheet(4, 4, -0.8, flat("#f0ece2"), { lift: 1.5 });
+  sheet(0, 0, -0.7, flat(BUTTER), { lift: 2.5, crease: 0.85, curl: [{ x: 640, y: 850, r: 190, h: 14 }, { x: 640, y: -840, r: 120, h: 6 }] });
+
+  /* ---- night: a sheet that came out of the machine black. The dust is the stars ---- */
+  const nightEdge = Array.from({ length: 60 }, (_, i) => {
+    const t = i / 59;
+    return [1378 - t * 1356, lerp(706, 420, Math.min(1, t * 1.25)) + Math.sin(t * 7) * 16];
+  });
+  piece({
+    seed: 12,
+    edges: [
+      { pts: [[34, 38], [1372, 22]], wobble: 1.5 },
+      { pts: [[1372, 22], [1378, 706]], wobble: 1.5 },
+      { pts: nightEdge, tear: 1, amp: 9, rough: 2.4, white: [5, 26] },
+      { pts: [nightEdge[59], [34, 38]], wobble: 1.5 },
+    ],
+    lift: 4,
+    curl: [{ x: 1370, y: 690, r: 150, h: 10 }],
+    crease: 0.8,
+    face: (g, b) => blackCopy(g, b, { seed: 9, stars: 1.15 }),
+  });
+
+  /* ---- the sun ---- */
+  // radial construction: rings every 140 px, spokes every 30 degrees, centred on the sun
+  const SUN = { x: 640, y: 806, r: 422 };
+  piece({ edges: disc(SUN.r, { amp: 8, rough: 2.3, white: [4, 19] }), x: SUN.x, y: SUN.y, seed: 23, lift: 5, curl: [{ x: 330, y: -300, r: 200, h: 7 }], face: flat(TOMATO), crease: 0.8 });
+
+  /* ---- a dial, in marker ---- */
+  const at = (a, r) => [SUN.x + Math.sin(deg(a)) * r, SUN.y - Math.cos(deg(a)) * r];
+  for (let a = -120; a <= 120; a += 30) {
+    if (!a || a === -30) continue;
+    const j = Math.sin(a * 7.3) * 5;
+    stroke([at(a, 336 + j), at(a + 0.6, 384 - j)], a % 60 ? 9 : 12, COPY, { seed: 200 + a, taper: 0.05 });
+  }
+  scrawl("chai", ...at(-46, 344), 64, { rot: deg(-26), seed: 5, align: "center" });
+  scrawl("dusk", ...at(-22, 342), 78, { rot: deg(-14), seed: 6, align: "center", heavy: 1.2 });
+  scrawl("dinner", ...at(45, 338), 56, { rot: deg(17), seed: 8, align: "center" });
+  scrawl("drone", ...at(104, 330), 52, { rot: deg(4), seed: 9, align: "center" });
+
+  /* ---- the knob ---- */
+  const V = 1300, K = 0.71;
+  const crop = [0.17, 0.5, 0.22, 0.32];
+  const ch = (0.32 * kb.naturalHeight) / (0.22 * kb.naturalWidth) * V;
+  const knob = [[148, 830], [155, 760], [180, 705], [222, 655], [300, 612], [380, 575], [430, 545], [434, 515], [455, 470], [500, 425], [560, 392], [640, 370], [715, 370], [745, 388], [800, 402], [870, 455], [925, 525], [965, 600], [990, 690], [997, 780], [985, 860], [955, 930], [905, 990], [850, 1030], [790, 1052], [735, 1055], [722, 1036], [650, 1032], [600, 1050], [555, 1075], [520, 1098], [470, 1120], [400, 1132], [330, 1122], [270, 1092], [215, 1040], [180, 985], [158, 915]];
+  const cut = [[118, 838], [128, 742], [168, 668], [250, 604], [398, 530], [416, 466], [470, 402], [556, 352], [650, 334], [768, 346], [872, 410], [958, 502], [1016, 634], [1036, 772], [1018, 884], [962, 992], [872, 1064], [742, 1094], [628, 1076], [540, 1128], [410, 1168], [300, 1146], [206, 1076], [146, 962]];
+  const pivot = [735, 705];
+  const local = ([x, y]) => [(x - pivot[0]) * K, (y - pivot[1]) * K];
+  const toner = photocopy(kb, crop, V * K, ch * K, { cell: 5, angle: 45, black: 0.055, white: 0.47, gamma: 0.82, noise: 0.12, seed: 14 });
+  piece({
+    edges: poly(cut.map(local), { wobble: 1.1 }),
+    x: SUN.x + 40, y: SUN.y + 10, rot: deg(-4),
+    seed: 41, lift: 9, crease: 0.45,
+    curl: [{ x: -430, y: 180, r: 230, h: 12 }],
+    face: (g, b) => {
+      g.fillStyle = WHITE;
+      g.fillRect(b.x, b.y, b.w, b.h);
+      g.save();
+      g.clip(Paper.pathOf(knob.map(local)));
+      g.drawImage(toner, -pivot[0] * K, -pivot[1] * K, V * K, ch * K);
+      g.restore();
+    },
+  });
+
+  /* ---- jacks: one where the pointer stops, one is the moon ---- */
+  const jack = (cx, cy, r, src, o = {}) => {
+    const [px, py, pr] = src;
+    const w = (pr * 1.14) / ka.naturalWidth, h = (pr * 1.14) / ka.naturalHeight;
+    const im = photocopy(ka, [px / ka.naturalWidth - w, py / ka.naturalHeight - h, w * 2, h * 2], r * 2.28, r * 2.28, { cell: o.cell || 4, black: 0.1, white: 0.68, gamma: 0.8, seed: o.seed || 2 });
+    const m = o.margin ?? 13;
+    piece({
+      edges: poly(Array.from({ length: o.sides || 13 }, (_, i) => { const a = (i / (o.sides || 13)) * TAU + 0.2; const q = r + m + Math.sin(i * 5.1) * 2.6; return [Math.cos(a) * q, Math.sin(a) * q]; }), { wobble: 0.6 }),
+      x: cx, y: cy, rot: deg(o.rot || 0), seed: o.seed || 2, lift: o.lift ?? 6, crease: 0.35,
+      face: (g, b) => {
+        g.fillStyle = WHITE; g.fillRect(b.x, b.y, b.w, b.h);
+        g.save(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.clip();
+        g.drawImage(im, -r * 1.14, -r * 1.14, r * 2.28, r * 2.28);
+        g.restore();
+      },
+    });
+  };
+  const k1 = 3840 / 1500;
+  const DUSK = at(0, 374);
+  const MOON = at(61, 560);
+  jack(DUSK[0], DUSK[1], 52, [271 * k1, 248 * k1, 68 * k1], { seed: 6, margin: 10, cell: 3.4 });
+  jack(MOON[0], MOON[1], 112, [342 * k1, 778 * k1, 71 * k1], { seed: 7, margin: 15, sides: 17, cell: 4.4 });
+
+  /* ---- the patch cable ---- */
+  const p1 = plug(DUSK[0] + 4, DUSK[1], deg(-10), { scale: 1.02 });
+  const p2 = plug(MOON[0] + 4, MOON[1] + 6, deg(56), { scale: 1.12 });
+  const route = [
+    [p1.x, p1.y], [p1.x + 52, p1.y - 4], [904, 424], [972, 520], [1000, 660], [1016, 820], [1068, 972],
+    [1176, 1034], [1258, 968], [1238, 862], [1144, 838], [1072, 926], [1082, 1064], [1176, 1150], [1286, 1082],
+    [1328, 930], [1312, 790], [p2.x + 28, p2.y + 40], [p2.x, p2.y],
+  ];
+  const lay = Paper.smoothLine(route, 24);
+  const half = 24 * 10 + 5;
+  cord(lay.slice(0, half + 3), 19, COBALT, { seed: 3, raw: true, lift: (t) => 4 + t * 9 });
+  cord(lay.slice(half), 19, COBALT, { seed: 4, raw: true, bare: 30, lift: (t) => 13 + Math.sin(t * Math.PI) * 9 });
+
+  tape(1004, 700, 96, 35, deg(3), 5, { bump: [0, 15] });
+
+  /* ---- the sea is three waveforms: sine, saw, square ---- */
+  const strip = (fn, o) => {
+    const top = Array.from({ length: 700 }, (_, i) => { const x = o.x0 + ((o.x1 - o.x0) * i) / 699; return [x, fn(x)]; });
+    return piece({
+      ...o,
+      edges: [
+        { pts: top, tear: 1, amp: o.amp ?? 4, rough: o.rough ?? 2, white: o.white || [5, 24] },
+        { pts: [top[699], [o.x1 + 3, o.y1]], tear: 1, amp: 4, white: [1, 9] },
+        { pts: [[o.x1 + 3, o.y1], [o.x0 - 3, o.y1 + (o.slope || 0)]], tear: o.tb ?? 0, white: [1, 6] },
+        { pts: [[o.x0 - 3, o.y1 + (o.slope || 0)], top[0]], tear: 1, amp: 4, white: [1, 9] },
+      ],
+    });
+  };
+  const drift = fbm1(91, 3);
+  const sine = (x) => 1084 + Math.sin((x + 86) / 392 * TAU) * (43 + drift(x / 300) * 9) + drift(x / 180) * 8 - (x - 700) * 0.012;
+  strip(sine, { x0: 16, x1: 1384, y1: 1520, seed: 51, lift: 8, curl: [{ x: 1384, y: 1080, r: 180, h: 14 }], face: flat(COBALT), crease: 0.95 });
+
+  letter({ ch: "D", prev: "N", next: "A", gap: 12, font: '900 $px "Libre Franklin"', h: 236, x: 214, y: 1232, rot: deg(-5), paper: "#e4e0d5", ink: "#191716", seed: 71, lift: 6, pad: [24, 28, 26, 26], curl: [{ x: 120, y: 140, r: 90, h: 8 }] });
+  letter({ ch: "U", font: '400 $px "Abril Fatface"', h: 236, x: 508, y: 1262, rot: deg(3.5), paper: BUTTER, ink: "#191716", seed: 72, lift: 7, pad: [22, 20, 30, 20], torn: "r", white: [2, 13] });
+  letter({ ch: "S", font: 'italic 900 $px "Playfair Display"', h: 246, x: 806, y: 1300, rot: deg(-4), paper: TOMATO, ink: "#f4f0e6", mode: "source-over", seed: 73, lift: 6, pad: [24, 30, 26, 30] });
+  letter({ ch: "K", prev: "S", next: "Y", gap: 16, font: '400 $px "Ultra"', h: 230, x: 1118, y: 1334, rot: deg(4.5), paper: "#efebe2", ink: "#191716", seed: 74, lift: 7, pad: [26, 20, 40, 22], torn: "l", white: [2, 12], curl: [{ x: 170, y: -130, r: 90, h: 10 }] });
+
+  const saw = (x) => { const p = 1 - ((((x + 40) / 196) % 1) + 1) % 1; return 1392 - p * 62 + drift(x / 120 + 9) * 9 + (x - 700) * 0.02; };
+  strip(saw, { x0: 20, x1: 1388, y1: 1640, seed: 52, lift: 6, face: Words.newsprint({ seed: 3 }), crease: 0.9, white: [5, 20], curl: [{ x: 20, y: 1390, r: 150, h: 12 }] });
+
+  const square = (x) => { const p = (((x + 20) / 236) % 1 + 1) % 1; const e = Math.min(1, Math.max(0, (Math.abs(p - 0.5) - 0.235) / 0.03)); return 1500 + (e - 0.5) * 56 + drift(x / 100 + 30) * 7 + (x - 700) * -0.012; };
+  strip(square, { x0: 14, x1: 1386, y1: 1778, slope: 8, seed: 53, lift: 7, face: (g, b) => blackCopy(g, b, { seed: 19, stars: 0.6 }), crease: 0.8, white: [5, 22] });
+
+  /* ---- MODULAR, out of seven different papers ---- */
+  letter({ ch: "M", prev: "I", next: "E", gap: 7, font: '900 $px "Playfair Display"', h: 190, x: 172, y: 212, rot: deg(-5), paper: "#e2ded3", ink: "#191716", seed: 81, lift: 5, pad: [26, 20, 26, 18] });
+  letter({ ch: "O", font: '400 $px "Abril Fatface"', h: 164, x: 382, y: 168, rot: deg(7), paper: TOMATO, ink: "#f7f3ea", mode: "source-over", seed: 82, lift: 6, pad: [18, 20, 18, 20] });
+  letter({ ch: "D", font: '700 $px "UnifrakturCook"', h: 196, x: 556, y: 226, rot: deg(-4), paper: "#efeadc", ink: "#191716", seed: 83, lift: 5, pad: [24, 18, 26, 20], torn: "b", white: [2, 13] });
+  letter({ ch: "U", prev: "O", next: "R", gap: 5, font: '400 $px "League Gothic"', h: 246, x: 722, y: 186, rot: deg(3), paper: "#f4f0e8", ink: "#191716", seed: 84, lift: 7, pad: [22, 20, 20, 20] });
+  letter({ ch: "L", font: 'italic 900 $px "Libre Franklin"', h: 158, x: 872, y: 236, rot: deg(-8), paper: BUTTER, ink: "#191716", seed: 85, lift: 5, pad: [20, 18, 20, 18] });
+  letter({ ch: "A", font: '400 $px "Alfa Slab One"', h: 186, x: 1040, y: 178, rot: deg(4), paper: COBALT, ink: "#f7f3ea", mode: "source-over", seed: 86, lift: 6, pad: [24, 12, 22, 12], torn: "t", white: [2, 14] });
+  letter({ ch: "R", prev: "A", next: "D", gap: 8, font: '900 $px "Bodoni Moda"', h: 200, x: 1248, y: 216, rot: deg(-4), paper: "#dcd8cc", ink: "#191716", seed: 87, lift: 6, pad: [26, 16, 24, 20], curl: [{ x: 110, y: 120, r: 80, h: 12 }] });
+
+  /* ---- tonight, in the language of the street ---- */
+  piece({
+    edges: rect(286, 96, { torn: "tblr", seed: 8, amp: 4, rough: 1.8, white: [2, 10], skew: 4 }), x: 190, y: 1000, rot: deg(-6), seed: 91, lift: 5, core: "#e9e5da",
+    face: (g, b) => {
+      g.fillStyle = NEWS; g.fillRect(b.x, b.y, b.w, b.h);
+      inked(g, b, (k) => { k.font = '900 62px "Noto Serif Gujarati"'; k.fillStyle = "#1c1a19"; k.textAlign = "center"; k.fillText("આજે સાંજે", 0, 22); }, { seed: 5 });
+    },
+  });
+
+  /* ---- when, where, how much ---- */
+  piece({
+    edges: rect(520, 176, { torn: "tl", seed: 9, amp: 5, white: [3, 14], skew: 5 }), x: 1086, y: 1634, rot: deg(-2.2), seed: 92, lift: 7, curl: [{ x: 250, y: 80, r: 110, h: 12 }], face: flat(BUTTER), crease: 0.7,
+  });
+  scrawl("SAT 12 DEC", 1084, 1644, 112, { align: "center", rot: deg(-2.6), seed: 12, heavy: 2.4 });
+  scrawl("doors at sunset, 17:58", 1090, 1694, 48, { align: "center", rot: deg(-2), seed: 13 });
+
+  dymo("20:00 FIFTY HERTZ CHOIR", 292, 1588, deg(-1.4), { color: "#c8321d", seed: 1, size: 25, h: 38 });
+  dymo("21:15 LIMBU SODA", 226, 1644, deg(1), { color: "#1d3fc4", seed: 2, size: 25, h: 38 });
+  dymo("22:40 LOAD SHEDDING", 258, 1702, deg(-0.7), { color: "#3a3739", seed: 3, size: 25, h: 38 });
+
+  const typed = (text, x, y, rot, size, seed) => {
+    ctx.save(); ctx.font = `400 ${size}px "Special Elite"`; const w = ctx.measureText(text).width; ctx.restore();
+    piece({ edges: rect(w + 26, size * 1.62, { skew: 2.4, seed }), x, y, rot: deg(rot), seed, lift: 3, crease: 0.3, face: (g, b) => {
+      g.fillStyle = "#f3efe7"; g.fillRect(b.x, b.y, b.w, b.h);
+      inked(g, b, (k) => { k.font = `400 ${size}px "Special Elite"`; k.fillStyle = "#1d1b1a"; k.fillText(text, -w / 2, size * 0.33); }, { seed, wear: 0.35 });
+    } });
+  };
+  typed("third-floor terrace, Rander, Surat", 604, 1748, 0.9, 23, 61);
+  typed("₹150 at the stairs. bring a cushion.", 1108, 1750, -1.6, 23, 62);
+  typed("after ten: headphones only", 634, 1694, -2.2, 23, 63);
+
+  /* ---- hands ---- */
+  tape(1296, 38, 120, 38, deg(38), 2);
+  tape(92, 56, 116, 38, deg(-42), 3);
+  tape(300, 760, 104, 36, deg(-58), 6);
+  tape(1336, 1206, 110, 38, deg(-70), 7);
+  staple(112, 1470, deg(-14), 36);
+  staple(690, 1446, deg(8), 36);
+  staple(1330, 1452, deg(-32), 36);
+  staple(858, 1562, deg(72), 36);
+
+  scrawl("patch the sun", 70, 494, 56, { rot: deg(-6), seed: 22 });
+  scrawl("into the moon", 64, 550, 56, { rot: deg(-6), seed: 23 });
+
+  room({ dark: 0.27 });
+  window.__ready = true;
+})().catch((e) => { console.error(e); window.__ready = true; throw e; });
+</script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1400x2075">
+<title>IGNIS, one-sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Six+Caps&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 2075px; overflow: hidden; background: #0b0a0a; }
+  .sheet { position: relative; width: 1400px; height: 2075px; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1400px; height: 2075px; display: block; }
+  .t { position: absolute; }
+
+  /* everything typographic is etched out of the emulsion, so it is lamp light, not ink */
+  .title { left: 173px; top: 1508px; width: 1055px; height: 300px; display: flex; justify-content: space-between; color: #ff7f22; filter: url(#etch) drop-shadow(0 0 4px rgba(255, 92, 0, .55)) drop-shadow(0 0 22px rgba(255, 84, 0, .20)); }
+  .title span { font: 400 398px/300px "League Gothic"; font-stretch: 75%; height: 300px; display: block; }
+  .sub { left: 0; width: 1400px; top: 1404px; text-align: center; font: 500 32px/1 "Archivo"; letter-spacing: .2px; color: #ffedd0; text-shadow: 0 0 3px #0b0a0a, 0 0 7px #0b0a0a, 0 0 16px rgba(255, 110, 10, .5); }
+
+  .billing { left: 176px; top: 1832px; width: 1048px; color: #d9772a; font: 400 31px/36px "Six Caps"; text-transform: uppercase; white-space: nowrap; }
+  .billing div { display: flex; gap: 15px; align-items: center; height: 37px; width: max-content; letter-spacing: var(--ls, 2px); }
+  .billing b { font-weight: 400; display: inline-flex; align-items: center; }
+  .billing i { font: 400 13.5px/12.5px "League Gothic"; font-stretch: 75%; letter-spacing: .55px; text-align: right; color: #b05c1d; margin-right: 6px; display: inline-block; }
+  .billing i.l { margin: 0 0 0 5px; text-align: left; }
+  .when { left: 176px; width: 1048px; top: 2001px; display: flex; justify-content: space-between; font: 400 31px/1 "League Gothic"; font-stretch: 75%; letter-spacing: 5.2px; text-transform: uppercase; color: #ffb163; }
+
+  .edge { font: 500 15px/1 "Archivo"; letter-spacing: 5px; color: #a04409; white-space: nowrap; transform-origin: 0 0; }
+</style>
+<script>window.__ready = false;</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="etch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35 .5" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="sheet">
+  <canvas id="film"></canvas>
+  <div class="t sub">Someone has to put it out.</div>
+  <div class="t title" data-overlap><span>I</span><span>G</span><span>N</span><span>I</span><span>S</span></div>
+  <div class="t billing">
+    <div><b>Ninth Lamp Pictures<i class="l">pre-<br>sents</i></b><b><i>in association<br>with</i>The Night Watch</b><b><i>a</i>Town Gas Company<i class="l">pro-<br>duction</i></b><b>“Ignis”</b><b>The Lamplighter</b><b>The Glassblower</b></div>
+    <div><b>The Inspector of Mines</b><b>The Widow at Number Nine</b><b><i>and</i>The Girl with One Match</b><b><i>casting<br>by</i>Whoever Was Awake</b><b><i>costumes<br>by</i>The Asbestos Room</b></div>
+    <div><b><i>music<br>by</i>A Transformer, Humming</b><b><i>sound<br>by</i>One Wire, Cooling</b><b><i>stunts<br>by</i>The Moths</b><b><i>special<br>effects</i>Fire</b><b><i>production<br>designer</i>Soot</b><b><i>edited<br>by</i>The Projector Gate</b></div>
+    <div><b><i>director of<br>photography</i>The Only Lamp in the Room</b><b><i>produced<br>by</i>The Power Company</b><b><i>written<br>by</i>The Man Who Struck It</b><b><i>directed<br>by</i>The Man Who Let It Burn</b></div>
+  </div>
+  <div class="t when"><span>One print. One cinema.</span><span>21 December, the longest night</span></div>
+  <div class="t edge" style="left:44px;top:470px;transform:rotate(-90deg)">NITRATE FILM</div>
+  <div class="t edge" style="left:1356px;top:1392px;transform:rotate(90deg)">NO NAKED LIGHT</div>
+</div>
+
+<script type="x-shader" id="fs">#version 300 es
+precision highp float;
+precision highp sampler2D;
+uniform vec2 uRes;
+uniform float uDpr;
+uniform vec4 uLobe[260];
+uniform int uN;
+uniform sampler2D uEmber, uCrust, uSpark, uMan;
+uniform vec4 uManBox;
+uniform vec4 uTa[28];
+uniform vec4 uTb[28];
+uniform int uTn;
+out vec4 o;
+
+const vec2 C = vec2(740., 793.);
+const float R0 = 585.;
+const float HZ = 1283.;
+const float PI = 3.14159265;
+
+float h11(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+vec2 h22(vec2 p) { float n = h21(p); return vec2(n, h21(p + n + 7.7)); }
+float vn(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * f * (f * (f * 6. - 15.) + 10.);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float a = .5, s = 0.;
+  for (int i = 0; i < 5; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 17.3; a *= .5; }
+  return s;
+}
+vec3 worley(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  float a = 9., b = 9., id = 0.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y), q = h22(i + g);
+    float d = length(g + q - f);
+    if (d < a) { b = a; a = d; id = q.x; } else if (d < b) b = d;
+  }
+  return vec3(a, b, id);
+}
+float ridge(float x) {
+  return -(16. * (vn(vec2(x * .006, 3.)) - .5) + 8. * (vn(vec2(x * .021, 9.)) - .5) + 3.2 * (vn(vec2(x * .07, 5.)) - .5) + 1.6 * (vn(vec2(x * .23, 2.)) - .5));
+}
+float rbox(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+
+vec3 ramp(float t) {
+  t = clamp(t, 0., 1.25);
+  vec3 c = vec3(.040, .036, .035);
+  c = mix(c, vec3(.075, .060, .054), smoothstep(.00, .07, t));
+  c = mix(c, vec3(.190, .085, .045), smoothstep(.05, .17, t));
+  c = mix(c, vec3(.440, .130, .020), smoothstep(.14, .30, t));
+  c = mix(c, vec3(.800, .270, .015), smoothstep(.27, .47, t));
+  c = mix(c, vec3(1.00, .450, .060), smoothstep(.44, .62, t));
+  c = mix(c, vec3(1.00, .650, .220), smoothstep(.60, .78, t));
+  c = mix(c, vec3(1.00, .850, .560), smoothstep(.76, .93, t));
+  c = mix(c, vec3(1.00, .965, .870), smoothstep(.91, 1.10, t));
+  return c;
+}
+
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;
+  vec2 q = p - C;
+  float r = length(q), th = atan(q.y, q.x);
+  vec2 dir = q / max(r, 1.);
+  float tu = atan(dir.x, -dir.y);
+
+  // ── the hole ─────────────────────────────────────────────
+vec2 w = p + 70. * (vec2(vn(p * .0046 + 2.), vn(p * .0046 + 51.)) - .5) + 24. * (vec2(vn(p * .013), vn(p * .013 + 40.)) - .5) + 10. * (vec2(vn(p * .037 + 11.), vn(p * .037 + 70.)) - .5) + 4. * (vec2(vn(p * .12), vn(p * .12 + 9.)) - .5);
+  float dh = 1e5;
+  for (int i = 0; i < uN; i++) { vec4 c = uLobe[i]; dh = min(dh, length(w - c.xy) - c.z); }
+  // film that has not gone yet: charred tongues and one or two threads
+  vec2 wt = p + 22. * (vec2(vn(p * .017 + 5.), vn(p * .017 + 33.)) - .5) + 9. * (vec2(vn(p * .055), vn(p * .055 + 8.)) - .5) + 3. * (vec2(vn(p * .19), vn(p * .19 + 4.)) - .5);
+  float dt = 1e5;
+  for (int i = 0; i < uTn; i++) {
+    vec2 A = uTa[i].xy, B = uTa[i].zw, ab = B - A;
+    float t = clamp(dot(wt - A, ab) / dot(ab, ab), 0., 1.);
+    vec2 m = mix(A, B, t) + vec2(-ab.y, ab.x) * uTb[i].z * t * (1. - t);
+    dt = min(dt, length(wt - m) - mix(uTb[i].x, uTb[i].y, pow(t, .55)));
+  }
+  dh = max(dh, -dt);
+  float hz = HZ + ridge(p.x) - ridge(535.);
+  float below = p.y - hz;
+  float d = max(dh, below);
+
+  // ── film layout ──────────────────────────────────────────
+  float fy = mod(p.y - 49.5, 1425.) - 712.5;
+  float frame = rbox(vec2(p.x - 700., fy), vec2(525., 704.), 14.);
+  float img = 1. - smoothstep(-.6, .6, frame);
+  float mainFrame = step(49.5, p.y) * step(p.y, 1474.5);
+
+  vec2 pw = p;
+  float melt = exp(-max(dh, 0.) / 34.);
+  pw += dir * melt * -16. + melt * 10. * (vec2(vn(p * .03), vn(p * .03 + 5.)) - .5);
+  vec2 pf = vec2(abs(pw.x - 700.) - 563., mod(pw.y - 2. + 47.5, 95.) - 47.5);
+  float dp = rbox(pf, vec2(28., 20.), 10.);
+
+  // ── lamp ─────────────────────────────────────────────────
+  float rn = r / R0;
+  float lamp = 1.13 - .31 * smoothstep(.42, 1.05, rn);
+
+  // ── sparks: two real photographs, one bent round the rim, one laid on as shot ──
+  float arc = tu * R0;
+  float sp = 0.;
+#ifdef FILM
+  for (int k = 0; k < 2; k++) {
+    float fk = float(k);
+    float s = (k == 0) ? .30 : .46;
+    float a = arc + 60. * (vn(vec2(tu * 4. + fk * 9., r * .006)) - .5) + (r - R0) * (.10 - .30 * fk);
+    float W = 230. + 90. * fk;
+    float t = 0.;
+    for (int j = 0; j < 2; j++) {
+      float cell = floor(a / W + .5 * float(j));
+      float f = a / W + .5 * float(j) - cell;
+      vec2 rj = h22(vec2(cell, 3. + fk * 5. + float(j)));
+      float u = .06 + rj.x * .20 + (f * W) / (3840. * s);
+      float v = .90 - .20 * rj.y - (r - R0 + 40.) / (2560. * s);
+      t = max(t, texture(uEmber, vec2(u, v)).r * smoothstep(0., .32, f) * smoothstep(1., .68, f));
+    }
+    float gust = smoothstep(.30, .72, vn(vec2(tu * 3.3 + 4., fk * 7.)));
+    float env = smoothstep(-30., 10., r - R0) * exp(-max(r - R0, 0.) / (50. + 190. * gust)) * (.25 + .75 * gust);
+    sp += pow(smoothstep(.40, .95, t), 2.2) * env * 1.8 * smoothstep(-.16, -.62, dir.y) * smoothstep(.30, .60, vn(p * .016 + fk * 20.));
+  }
+#endif
+  float fan = 0.;
+#ifdef FILM
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k);
+    vec2 e = q;
+    float rot = (k == 0) ? .10 : (k == 1) ? .42 : -.95;
+    if (k == 1) e.x = -e.x;
+    e = mat2(cos(rot), sin(rot), -sin(rot), cos(rot)) * e;
+    vec2 su = vec2(.462, .600) + e / vec2(3840., 2560.) / ((k == 2) ? .70 : .56);
+    if (su.x > 0. && su.x < 1. && su.y > 0. && su.y < 1.) {
+      float t = texture(uSpark, su).r; t *= .72 + .28 * smoothstep(.2, .9, vn(e * .006));
+      float ang = atan(e.y, e.x);
+      float win = smoothstep(-1.62, -1.40, ang) * smoothstep(.36, .10, ang);
+      fan = max(fan, pow(smoothstep(.36, .92, t), 1.4) * win * ((k == 2) ? .30 : (k == 1) ? .62 : .95));
+    }
+  }
+  fan *= smoothstep(R0 - 60., R0 + 30., r) * exp(-max(r - R0, 0.) / 420.);
+#endif
+  float up = smoothstep(.34, -.05, dir.y - .30);
+  sp = (sp + fan * 1.1) * up;
+
+  // ── emulsion ─────────────────────────────────────────────
+  float dd = max(d, 0.);
+  float scorch = 0., froth = 0., blister = 0., crack = 0., ember = 0., crust = 0., film = 0.;
+#ifdef FILM
+  float hot = smoothstep(.28, .74, vn(vec2(tu * 2.6 + 1.7, 2.)));            // where the melt is running
+  float rim = 7. + 60. * vn(vec2(tu * 7., 1.)) * vn(vec2(tu * 23., 4.)) + 10. * hot;
+  float nz = fbm(p * .013);
+  scorch = (.20 + .16 * hot) * exp(-dd / (30. + 40. * hot)) * (.2 + 1.3 * nz) + .085 * exp(-dd / 150.) * (.3 + 1.1 * nz) + .030 * exp(-dd / 520.);
+
+  vec3 wa = worley(w * .090);
+  vec3 wb = worley(w * .034 + 13.);
+  froth = smoothstep(.04, .34, wa.y - wa.x) * (.15 + .85 * wa.z * wa.z) * (1.1 - wa.x) * exp(-max(dd - rim, 0.) / (10. + 34. * hot)) * (.25 + .75 * hot);
+  blister = smoothstep(.03, .20, wb.y - wb.x) * step(.58, wb.z) * (.3 + .7 * wb.z) * (1. - .8 * wb.x) * exp(-dd / (40. + 70. * hot)) * smoothstep(10., 46., dd) * hot;
+  vec2 pol = vec2(tu * 420., r * .50);
+  vec3 wc = worley(pol * .021 + 3.2 * fbm(p * .02));
+  crack = (1. - smoothstep(.0, .050, wc.y - wc.x)) * exp(-dd / 120.) * smoothstep(.40, .78, vn(p * .010 + 3.));
+
+  crust = 1. - smoothstep(rim * .62, rim, dd);
+  film = scorch + (froth * .62 + blister * .34 + crack * .40) * (1. - crust);
+  film *= mix(1., .10, crust);
+  float bead = smoothstep(.42, .80, vn(p * .045)) * .9 + .16;
+  ember = (exp(-dd / (1.2 + 2.2 * bead)) + .6 * exp(-dd / 7.) * bead) * bead;
+  film += ember * .85;
+
+  // sky haze and rays
+  float ray = pow(vn(vec2(tu * 24., 1.)), 3.) * .6 + pow(vn(vec2(tu * 67., 5.)), 4.) * .5;
+  film += .055 * ray * exp(-dd / 300.) * step(below, 0.);
+#endif
+
+  // ── ground: volcanic crust combed outward by the light ───
+  float g = smoothstep(-1., 1., below);
+  float gr = max(r - 470., 0.);
+  float gu = log(1. + gr / 70.) * .20 + .22;
+  float gv = (th - PI * .5) * 520. / (2560. * .62) + .47;
+  gv += .010 * (vn(p * .02) - .5);
+  float cr = texture(uCrust, vec2(gu, 1. - abs(1. - mod(gv, 2.)))).r;
+  cr = smoothstep(.06, .95, cr);
+  float bx = (p.x - C.x) / 420.;
+  float lit = exp(-max(below, 0.) / 74.) * exp(-bx * bx * .80) + .10 * exp(-max(below, 0.) / 260.) * exp(-bx * bx * .28);
+  float ground = lit * (.10 + 1.25 * cr) * .92 + .95 * exp(-abs(below) / 2.2) * exp(-bx * bx * .9);
+
+  float I = mix(film, ground, g);
+  float ash = g * cr * (.10 + .10 * exp(-max(below, 0.) / 300.));
+
+  // title frame and the sliver of the last frame are nearly black
+  float quiet = mix(.0, 1., mainFrame);
+  I = mix(I * .22 * exp(-abs(p.y - 1474.) / 200.) + .012, I, quiet);
+  ash *= mix(.55, 1., quiet);
+
+  // rebate is dense black, only heat shows
+  float rebate = scorch * .5 + (froth * .5 + blister * .25) * (1. - crust);
+  I = mix(rebate * mix(1., .10, crust) + ember * .85 * step(dh, 14.), I, img);
+  ash *= img;
+
+  // ── through the holes: straight lamp light ───────────────
+  float hole = 1. - smoothstep(-.7, .7, d);
+  float lip = 5. + 22. * vn(p * .021 + 6.) * vn(p * .008);
+  float edge = .46 * exp(min(d, 0.) / lip) + .13 * exp(min(d, 0.) / 46.);
+  float lampIn = lamp - edge;
+  I = mix(I, lampIn, hole);
+  ash *= 1. - hole;
+
+  float reach = max(dh, 0.);
+  float perfLight = 1.02 * exp(-reach / 420.) + .13;
+  float perf = (1. - smoothstep(-.7, .7, dp)) * (1. - hole);
+  float pin = perfLight * (1. - .28 * exp(min(dp, 0.) / 3.5));
+  I = mix(I, pin, perf);
+  I += (1. - perf) * (1. - hole) * perfLight * (.20 * exp(-max(dp, 0.) / 7.) + .09 * exp(-max(dp, 0.) / 30.));
+
+  // ── sparks fly over the film ─────────────────────────────
+  I += sp * (1. - hole) * .95;
+
+  // ── halation from the hole ───────────────────────────────
+  I += (1. - hole) * (.075 * exp(-dd / 12.) + .045 * exp(-dd / 80.) + .022 * exp(-dd / 300.));
+
+  // ── ash lifting off the edge: black against the lamp, embers against the dark ──
+  for (int k = 0; k < 3; k++) {
+    float cs = (k == 0) ? 92. : (k == 1) ? 47. : 27.;
+    vec2 gq = p / cs + float(k) * 31.7, gi = floor(gq);
+    vec2 rn2 = h22(gi + 5.);
+    float keep = step(h21(gi + 71.), .30 * smoothstep(R0 * .35, R0 * 1.02, r) * smoothstep(1.7 * R0, R0, r) * smoothstep(1240., 1000., p.y));
+    vec2 fc = (fract(gq) - (.25 + .5 * rn2)) * cs;
+    float an = 6.28 * h21(gi + 33.), sz = cs * (.03 + .085 * h21(gi + 12.));
+    fc = mat2(cos(an), sin(an), -sin(an), cos(an)) * fc;
+    float fl = length(fc * vec2(1., 2.2)) + sz * .9 * (vn(fc * .35 + gi * 3.) - .5) - sz;
+    float fm = keep * (1. - smoothstep(-.5, .8, fl));
+    I = mix(I, mix(.45 + .5 * rn2.y, .16 + .55 * exp(min(fl, 0.) / 1.2), hole), fm * mix(.85, 1., hole) * mix(step(.45, rn2.x), 1., hole));
+  }
+
+  // ── the lamplighter ──────────────────────────────────────
+  vec2 mu = (p - uManBox.xy) / uManBox.zw;
+  if (mu.x > 0. && mu.x < 1. && mu.y > 0. && mu.y < 1.) {
+    vec2 m = texture(uMan, mu).rg;
+    float glare = .03 + .10 * smoothstep(1200., 1040., p.y) + .22 * smoothstep(1090., 960., p.y);
+    I = mix(I, glare * step(p.y, 1290.) + .02, m.r * (1. - .0 * m.g));
+    ash *= 1. - m.r;
+  }
+
+  // ── his shadow, thrown down the slope ────────────────────
+  vec2 F = vec2(535., 1284.);
+  float thF = atan(F.y - C.y, F.x - C.x), rF = length(F - C);
+  if (r > rF && below > 0.) {
+    float hgt = (r - rF) * .52;
+    vec2 sp2 = vec2(F.x + (th - thF) * -rF * .92, F.y - hgt);
+    vec2 su = (sp2 - uManBox.xy) / uManBox.zw;
+    float sm = 0.;
+    if (su.x > 0. && su.x < 1. && su.y > 0. && su.y < 1.) sm = texture(uMan, su).g;
+    I *= 1. - .93 * sm * g;
+    ash *= 1. - .8 * sm * g;
+  }
+
+  // ── wear: scratches, dust, grain ─────────────────────────
+  float sc = 0.;
+  for (int k = 0; k < 7; k++) {
+    float fk = float(k);
+    float x = 190. + 1020. * h11(fk * 3.7 + 1.) + 5. * (vn(vec2(p.y * .003, fk)) - .5);
+    sc += (1. - smoothstep(.3, 1.1, abs(p.x - x))) * smoothstep(.45, .8, vn(vec2(p.y * .006 + fk * 9., fk)));
+  }
+  I += sc * .07 * (1. - hole) * img;
+
+  float gn = h21(gl_FragCoord.xy + 3.) + h21(floor(gl_FragCoord.xy * .5) + 91.) - 1.;
+  I += gn * (.018 + .05 * clamp(I * (1.05 - I), 0., .3));
+
+  vec3 col = ramp(I) + vec3(.98, .95, .93) * ash * (1. - smoothstep(.25, .8, I));
+  col += (h21(gl_FragCoord.xy * 1.7 + 5.) - .5) / 255.;
+  o = vec4(col, 1.);
+}
+</script>
+
+<script>
+(async () => {
+  const DPR = window.devicePixelRatio || 1;
+  const S = Math.min(DPR, 1.36), W = Math.round(1400 * S), H = Math.round(2075 * S);
+  const P = "../../photos/ignis-cinema-poster/";
+  let seed = 7;
+  const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+  // ── the melt: one big disc, then bubbles that have burst into it ──
+  const C = [740, 793], R0 = 585;
+  const lobes = [[C[0], C[1], R0 - 16]];
+  const ring = (n, rMin, rMax, sink, jitter) => {
+    for (let i = 0; i < n; i += 1) {
+      const a = ((i + rnd() * 0.9) / n) * Math.PI * 2;
+      const r = rMin + (rMax - rMin) * rnd() ** 1.8;
+      const dist = R0 - r * sink + (rnd() - 0.5) * jitter;
+      lobes.push([C[0] + Math.cos(a) * dist, C[1] + Math.sin(a) * dist, r]);
+    }
+  };
+  ring(9, 90, 230, 0.93, 40);
+  // small bubbles come in runs, not evenly
+  for (let i = 0; i < 118; i += 1) {
+    const run = [0.35, 1.05, 2.5, 3.35, 3.9, 4.65, 5.5][i % 7];
+    const a = run + (rnd() + rnd() - 1) * 0.34, r = 4 + 30 * rnd() ** 2.4;
+    lobes.push([C[0] + Math.cos(a) * (R0 + 2 + (rnd() - 0.4) * 26), C[1] + Math.sin(a) * (R0 + 2 + (rnd() - 0.4) * 26), r]);
+  }
+  // the burn is travelling up and to the right, through the perforations
+  [[1205, 520, 150], [1296, 640, 92], [1120, 372, 120], [1350, 548, 54], [1186, 318, 66], [1330, 455, 38], [262, 470, 90], [208, 622, 58]].forEach((l) => lobes.push(l));
+  // tongues: base on the rim, tip in the light, [bend]
+  const tongues = [
+    [-2.72, 150, 34, 3, 0.25, -0.10], [-2.38, 62, 26, 2, -0.2, 0.10], [-2.02, 96, 20, 1.5, 0.3, 0.16], [-1.60, 46, 30, 3, 0.1, 0],
+    [-1.22, 120, 30, 2, -0.35, -0.14], [-0.96, 56, 18, 1.5, 0.2, 0.1], [-0.50, 84, 30, 2, 0.3, 0.2], [-0.06, 130, 40, 3, -0.25, 0.16],
+    [0.26, 70, 24, 2, 0.2, -0.1], [2.98, 88, 32, 2, -0.3, -0.12], [2.72, 54, 22, 2, 0.2, 0.05], [0.52, 90, 20, 1.5, 0.3, -0.2],
+  ];
+  const ta = [], tb = [];
+  for (const [a, len, base, tip, bend, lean] of tongues) {
+    const ax = C[0] + Math.cos(a) * (R0 + 34), ay = C[1] + Math.sin(a) * (R0 + 34);
+    const l = len + 34;
+    ta.push(ax, ay, ax - Math.cos(a + lean * 3) * l, ay - Math.sin(a + lean * 3) * l);
+    tb.push(base, tip, bend, 0);
+  }
+
+  // bubbles that burst on their own, ahead of the edge
+  for (let i = 0; i < 46; i += 1) {
+    const a = rnd() * Math.PI * 2, dist = R0 + 14 + 150 * rnd() ** 2;
+    lobes.push([C[0] + Math.cos(a) * dist, C[1] + Math.sin(a) * dist, 1.6 + 11 * rnd() ** 3]);
+  }
+
+  // ── the lamplighter, traced from a photograph (CC0) and reduced to an outline ──
+  const FIG = "M165 300C172 262 214 206 262 200C292 198 312 210 325 228C346 222 372 226 388 240C402 256 396 276 372 296L382 312L388 338L386 372C384 404 374 428 358 444L362 466C400 496 440 534 458 576C478 568 508 570 527 580L556 590C562 600 552 610 545 616L544 634L530 646C544 662 548 690 530 728L526 748C520 776 500 790 436 830L428 900L420 950C418 1060 416 1200 405 1330C390 1384 336 1412 262 1435L257 1500L255 1562C300 1570 338 1580 341 1606C338 1626 306 1638 266 1637C286 1664 330 1700 366 1716C386 1732 388 1752 378 1768C346 1784 300 1790 250 1778C204 1770 160 1764 130 1744C128 1722 140 1700 145 1674C128 1668 124 1650 135 1602C128 1540 124 1470 125 1402C112 1390 110 1360 112 1324L64 1338C66 1210 82 1060 104 960C116 912 124 860 122 806C94 792 66 778 50 760C64 690 82 620 106 560C130 490 170 430 218 406L224 388C204 366 180 330 165 300Z";
+  const K = 0.0760, FOOT = [250, 1785], AT = [535, 1286];
+  const box = [360, 860, 360, 440];
+  const manCanvas = (blur) => {
+    const c = document.createElement("canvas");
+    c.width = box[2] * 2; c.height = box[3] * 2;
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+    if (blur) x.filter = `blur(${blur * 2}px)`;
+    x.setTransform(2 * K, 0, 0, 2 * K, 2 * (AT[0] - box[0] - FOOT[0] * K), 2 * (AT[1] - box[1] - FOOT[1] * K));
+    x.fillStyle = "#fff";
+    x.fill(new Path2D(FIG));
+    // the pole: a straight, stout stick with a brass torch and a hook for the gas tap
+    const T = (l, off) => [422 + 0.193 * l + off, 1120 - l + off * 0.193];
+    const L = 3560, hw = 21;
+    const poly = (pts) => { x.beginPath(); pts.forEach(([u, v], i) => (i ? x.lineTo(u, v) : x.moveTo(u, v))); x.closePath(); x.fill(); };
+    poly([T(0, -hw), T(L, -hw), T(L, hw), T(0, hw)]);
+    poly([T(L - 40, -34), T(L + 30, -52), T(L + 250, -52), T(L + 300, -26), T(L + 300, 26), T(L + 250, 52), T(L + 30, 52), T(L - 40, 34)]);
+    x.lineWidth = 34; x.lineCap = "round"; x.strokeStyle = "#fff"; x.beginPath();
+    x.moveTo(...T(L + 60, 40)); x.bezierCurveTo(...T(L + 70, 190), ...T(L + 250, 210), ...T(L + 260, 120)); x.stroke();
+    return x.getImageData(0, 0, c.width, c.height);
+  };
+
+  // ── pixels first: Chrome drops a software GL context if photos are decoded after it exists ──
+  const queue = [];
+  const photo = async (name, w, mix) => {
+    const im = new Image(); im.src = P + name; await im.decode();
+    const h = Math.round((w * im.naturalHeight) / im.naturalWidth);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, l = new Uint8Array(w * h);
+    for (let i = 0; i < l.length; i += 1) l[i] = d[i * 4] * mix[0] + d[i * 4 + 1] * mix[1] + d[i * 4 + 2] * mix[2];
+    queue.push([w, h, "r", l]);
+  };
+  await photo("embers.jpg", 3000, [0.6, 0.4, 0]);
+  await photo("crust.jpg", 3000, [0.3, 0.59, 0.11]);
+  await photo("streaks.jpg", 3000, [0.62, 0.38, 0]);
+  const sharp = manCanvas(0), soft = manCanvas(1.4);
+  const rg = new Uint8Array(sharp.width * sharp.height * 2);
+  for (let i = 0; i < sharp.width * sharp.height; i += 1) { rg[i * 2] = sharp.data[i * 4]; rg[i * 2 + 1] = soft.data[i * 4]; }
+  queue.push([sharp.width, sharp.height, "rg", rg]);
+  await document.fonts.ready;
+  await Promise.all(["31px 'Six Caps'", "14px 'League Gothic'"].map((f) => document.fonts.load(f)));
+  document.querySelectorAll(".billing div").forEach((row) => {
+    let lo = 0, hi = 9;
+    for (let i = 0; i < 24; i += 1) { const m = (lo + hi) / 2; row.style.setProperty("--ls", `${m}px`); if (row.getBoundingClientRect().width > 1048 + m) hi = m; else lo = m; }
+    row.dataset.ls = lo.toFixed(2);
+  });
+
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const gl = cv.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  queue.forEach(([w, h, fmt, data], unit) => {
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, fmt === "r" ? gl.R8 : gl.RG8, w, h, 0, fmt === "r" ? gl.RED : gl.RG, gl.UNSIGNED_BYTE, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  });
+  if (gl.isContextLost()) throw new Error("WebGL context was lost before drawing");
+
+  const src = document.getElementById("fs").textContent.trim();
+  const sh = (type, code) => { const o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) || "shader failed"); return o; };
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const program = (defs) => {
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, src.replace("#version 300 es", `#version 300 es\n${defs}`)));
+    gl.bindAttribLocation(pr, 0, "a"); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    const u = (n) => gl.getUniformLocation(pr, n);
+    gl.uniform2f(u("uRes"), W, H); gl.uniform1f(u("uDpr"), S);
+    ["uEmber", "uCrust", "uSpark", "uMan"].forEach((n, i) => gl.uniform1i(u(n), i));
+    gl.uniform4f(u("uManBox"), ...box);
+    gl.uniform4fv(u("uTa"), new Float32Array(ta)); gl.uniform4fv(u("uTb"), new Float32Array(tb));
+    return { pr, lobe: u("uLobe"), n: u("uN"), tn: u("uTn") };
+  };
+  const full = program("#define FILM"), plain = program("");
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  // Drawn in tiles: no draw call runs long enough to lose the context, and each tile only
+  // looks at the bubbles that can possibly be its nearest edge.
+  const out = document.getElementById("film"); out.width = W; out.height = H;
+  const ctx = out.getContext("2d");
+  gl.viewport(0, 0, W, H); gl.enable(gl.SCISSOR_TEST);
+  const T = 256, buf = new Uint8Array(T * T * 4), slack = 70;
+  for (let y = 0; y < H; y += T) for (let x = 0; x < W; x += T) {
+    const w = Math.min(T, W - x), h = Math.min(T, H - y);
+    const x0 = x / S, x1 = (x + w) / S, y1 = (H - y) / S, y0 = (H - y - h) / S;
+    const near = ([cx, cy]) => Math.hypot(Math.max(x0 - cx, 0, cx - x1), Math.max(y0 - cy, 0, cy - y1));
+    const far = ([cx, cy]) => Math.hypot(Math.max(Math.abs(cx - x0), Math.abs(cx - x1)), Math.max(Math.abs(cy - y0), Math.abs(cy - y1)));
+    const cap = Math.min(...lobes.map((l) => far(l) - l[2])) + slack;
+    const mine = lobes.filter((l) => near(l) - l[2] <= cap);
+    const inside = far(C) < R0 - 250, low = y0 > 1500;
+    const p = inside || low ? plain : full;
+    gl.useProgram(p.pr);
+    gl.uniform4fv(p.lobe, new Float32Array(mine.flatMap((l) => [...l, 0]))); gl.uniform1i(p.n, mine.length);
+    gl.uniform1i(p.tn, inside || low ? 0 : tongues.length);
+    gl.scissor(x, y, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    const im = ctx.createImageData(w, h);
+    for (let j = 0; j < h; j += 1) im.data.set(buf.subarray((h - 1 - j) * w * 4, (h - j) * w * 4), j * w * 4);
+    ctx.putImageData(im, x, H - y - h);
+  }
+  window.__ready = true;
+})().catch((e) => { document.body.insertAdjacentHTML("beforeend", `<pre data-overlap style="position:absolute;top:0;left:0;color:#fff;font:20px Menlo;white-space:pre-wrap">${e.message || 'unknown error'}</pre>`); window.__ready = true; throw e; });
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Helios Grid, sustainability report 2026: the ledger, and the flap of the back cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+  h1 { left: 72px; top: 72px; }
+  .ledger { position: absolute; left: 72px; top: 196px; width: 1096px; border-collapse: collapse; letter-spacing: -.012em; }
+  .ledger th { text-align: left; font-weight: 500; font-size: 17px; line-height: 20px; padding: 0 0 10px; color: #35564a; }
+  .ledger td { vertical-align: top; border-top: 1.5px solid rgba(15, 59, 42, .34); padding: 16px 26px 0 0; height: 82px; box-sizing: border-box; font-size: 23px; line-height: 27px; text-wrap: balance; }
+  .ledger td:nth-child(1) { width: 440px; }
+  .ledger td:nth-child(2) { width: 154px; font-weight: 700; }
+  .ledger td:nth-child(3) { width: 300px; font-size: 19px; line-height: 25px; }
+  .ledger td:nth-child(4) { font-size: 19px; line-height: 25px; padding-right: 0; }
+  .ledger i { display: block; height: 7px; width: 116px; margin: 9px 0 0; background: linear-gradient(90deg, var(--forest) var(--far), rgba(15, 59, 42, .2) var(--far)); }
+  .check { left: 72px; top: 910px; width: 470px; font-weight: 500; font-size: 23px; line-height: 30px; letter-spacing: -.016em; text-wrap: balance; }
+  .flaptext { left: 72px; color: var(--sun); font-size: 18px; line-height: 25px; letter-spacing: -.01em; width: 400px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>What we said, and what we did</h1>
+  <table class="ledger">
+    <tr><th>We said we would</th><th>Did we?</th><th></th><th>Who answers for it</th></tr>
+    <tr><td>Make 85% of our power from sun and wind of our own</td><td>Yes<i style="--far:100%"></i></td><td>87.8% over the year</td><td>Head of generation</td></tr>
+    <tr><td>Lose less than 3% on the way to the customer</td><td>No<i style="--far:0%"></i></td><td>3.4%. Two old transformers<br>go in March</td><td>Head of network</td></tr>
+    <tr><td>Stop washing panels with drinking water</td><td>Yes<i style="--far:100%"></i></td><td>Dry brushes only, since April</td><td>Site manager</td></tr>
+    <tr><td>Warn customers two days before every planned cut</td><td>Partly<i style="--far:61%"></i></td><td>19 cuts out of 31</td><td>Control room</td></tr>
+    <tr><td>Open the accounts to any customer who asks</td><td>Yes<i style="--far:100%"></i></td><td>Six asked, and six read them</td><td>Head of accounts</td></tr>
+    <tr><td>Grow something under every panel</td><td>Partly<i style="--far:49%"></i></td><td>34 hectares out of 70,<br>mostly turmeric</td><td>Land team</td></tr>
+    <tr><td>Pay the same for the same job</td><td>Yes<i style="--far:100%"></i></td><td>One gap found in May,<br>closed in June</td><td>Head of accounts</td></tr>
+  </table>
+  <p class="t check">Nobody signs off their own line. Accounts checks the network, the network checks the land, and the land team checks accounts.</p>
+  <svg id="art" viewBox="0 0 1240 1754" xmlns="http://www.w3.org/2000/svg"></svg>
+  <p class="t flaptext" style="top:1512px">The back cover folds in here. Its sun has twelve rays, one for each month, as long as that month's average day in Surat.</p>
+  <p class="t flaptext" style="top:1628px">Helios Grid is invented and its figures are illustrative. The daylight is real.</p>
+  <div class="sheet tooth"></div>
+  <div class="sheet left"></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+import { mark, tooth, LATITUDE } from "./sun.js";
+document.querySelector(".tooth").style.backgroundImage = tooth(7, 80);
+const LEFT = 1420, drop = 1240 * Math.tan((LATITUDE * Math.PI) / 180), R = LEFT - drop;
+const flap = `M0,${LEFT}L1240,${R}V1754H0Z`;
+const sun = mark(232), at = `translate(872 1462)`, WIDE = 27;
+const press = (dx, dy, color, blur, opacity) => `<g transform="translate(${dx} ${dy})" opacity="${opacity}" ${blur ? `filter="url(#${blur})"` : ""}><path d="${sun}" stroke="${color}" stroke-width="${WIDE}"/></g>`;
+document.getElementById("art").innerHTML = `
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#185440"/><stop offset=".45" stop-color="#0f3b2a"/><stop offset="1" stop-color="#0a2b1e"/></linearGradient>
+    <linearGradient id="raised" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#184d3a"/><stop offset="1" stop-color="#0d3627"/></linearGradient>
+    <filter id="s2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter><filter id="s7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="lift" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+    <clipPath id="on"><path d="${flap}"/></clipPath>
+    <mask id="face"><path d="${sun}" stroke="#fff" stroke-width="${WIDE}" transform="${at}"/></mask>
+  </defs>
+  <path d="M-40,${LEFT + 2}L1280,${R - 20}V1754H-40Z" fill="#07261a" opacity=".44" filter="url(#lift)" transform="translate(0 -6)"/>
+  <path d="${flap}" fill="url(#board)"/>
+  <path d="M0,${LEFT}L1240,${R}" stroke="#dfe7dc" stroke-width="3.2"/><path d="M0,${LEFT + 3}L1240,${R + 3}" stroke="#3f7a63" stroke-width="1.6"/>
+  <g clip-path="url(#on)"><g transform="${at}">
+    ${press(9, 11, "#041a11", "s7", 0.8)}${press(3.4, 4, "#03150d", "s2", 0.85)}${press(-3, -3.4, "#5fa388", "s2", 0.75)}
+  </g>
+  <g mask="url(#face)"><rect x="600" y="1190" width="520" height="520" fill="url(#raised)"/></g></g>`;
+await document.fonts.ready;
+window.__ready = true;
+</script>
+</body>
+</html>

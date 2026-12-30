@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only design studio, QA and performance tools. Never bundled into the site.",
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

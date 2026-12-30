@@ -1,0 +1,62 @@
+{
+  "id": "vortex-sneaker-drop",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "campaigns",
+  "style": "pop-sport",
+  "year": 2026,
+  "badge": { "en": "Launch poster", "gu": "લોન્ચ પોસ્ટર" },
+  "title": { "en": "Strata Run 02 — Running Shoe Drop Poster", "gu": "Strata Run 02 — રનિંગ શૂઝનું લોન્ચ પોસ્ટર" },
+  "category": { "en": "Campaign · sportswear", "gu": "કેમ્પેન · સ્પોર્ટ્સવેર" },
+  "summary": {
+    "en": "A launch poster for an invented running shoe. The word DROP is built from foam layers one millimetre thick, 28 under the heel and 20 under the forefoot, so the eight that are missing show what a shoe's drop is.",
+    "gu": "એક કાલ્પનિક રનિંગ શૂઝનું લોન્ચ પોસ્ટર. DROP શબ્દ એક-એક મિલીમીટરના ફોમના પડથી બન્યો છે: એડી નીચે 28 પડ, પંજા નીચે 20. જે આઠ પડ ઓછાં છે, એને જ શૂઝનો drop કહેવાય."
+  },
+  "marginNote": { "en": "Count the layers, it adds up.", "gu": "પડ ગણી જુઓ, હિસાબ બરાબર છે." },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Launch one running shoe with one sheet. The date has to be clear, and so does the number runners ask about first: the drop.",
+    "objective": "Explain heel-to-toe drop to someone who has never heard the word, and make them look at the shoe while they learn it.",
+    "audience": "Weekend runners in Surat, and everyone who buys running shoes and never runs.",
+    "concept": "For a runner, the drop is how much higher the heel sits than the forefoot. For a shop, a drop is a launch. Here both are the same picture: the word DROP is a cross-section of the sole, cut in layers of one millimetre. The D stands 28 layers high, the P stands 20, and the shoe dives down the slope between them. Eight layers are missing, so the drop is 8 mm, the launch is on 8/8 at 8 am, and the price is ₹8,800.",
+    "typography": "DROP is drawn, not typed, because its top edge has to follow the sole. Anybody in its narrow, heavy cuts carries the loud lines. Martian Mono carries the notes, the weights and the number printed on every layer.",
+    "composition": "Each letter is three of twelve columns, each layer is one of 45 rows. The sole lies along the ramp, the lace runs off the top, and the D and the P run off the sides. The notes sit inside the letters, each one straight below the part it talks about.",
+    "techniques": "The shoe is a photograph, cut out with a mask. The maker's logo was rebuilt as plain fabric, an invented mark was printed in its place, and every part was recoloured on its own: ice upper, ultramarine overlays, orange gel. One hard light from the upper left throws the shoe's shadow on the wall and on the letters, and the orange foam bounces back into the sole.",
+    "tools": "HTML, CSS, SVG and canvas, rendered in Chrome · sharp for the cut-out and the recolouring · photo by Imani Bahati, from Wikimedia Commons (CC0)",
+    "palette": [
+      { "hex": "#2637E9", "role": "Wall" },
+      { "hex": "#FF4A12", "role": "Foam, layers 1 to 20" },
+      { "hex": "#FFA56E", "role": "Foam, the eight above" },
+      { "hex": "#EEF2FF", "role": "Upper and type" },
+      { "hex": "#0F179C", "role": "Shadow" }
+    ]
+  },
+  "framework": {
+    "primary": "swiss-12",
+    "spiralOrigin": { "x": 63.1, "y": 55.6, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [63.1, 55.6],
+    "columns": 12,
+    "gutterPct": 1,
+    "marginPct": 0,
+    "baselines": 45,
+    "ratioLabel": "700 × 900 mm poster · 1 : 1.286",
+    "bleedMm": 3,
+    "trimMm": [700, 900],
+    "guides": [
+      { "type": "line", "from": [0, 37.78], "to": [100, 37.78], "label": "layer 28, heel" },
+      { "type": "line", "from": [0, 55.56], "to": [100, 55.56], "label": "layer 20, forefoot" },
+      { "type": "line", "from": [15.93, 37.78], "to": [63.14, 55.56], "label": "" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 42, "y": 24, "label": "The shoe" },
+      { "step": 2, "x": 87.4, "y": 41.8, "label": "8 mm" },
+      { "step": 3, "x": 20, "y": 62, "label": "The word, in layers" },
+      { "step": 4, "x": 85.6, "y": 88.8, "label": "8/8, 8 am" }
+    ],
+    "rationale": {
+      "en": "Forty-five rows of 40 px run down the sheet. One row is one millimetre of foam, so the baseline grid is the sole itself, 28 rows high at the heel. Twelve columns carry four letters, three columns each. The two bold lines are the heel at layer 28 and the forefoot at layer 20, and the sole lies on the slope that joins them.",
+      "gu": "પોસ્ટરમાં ઉપરથી નીચે 40 px ની 45 લાઇન છે. એક લાઇન એટલે એક મિલીમીટર ફોમ, એટલે અહીં ગ્રિડ પોતે જ શૂઝનું તળિયું છે, એડી પાસે 28 લાઇન ઊંચું. બાર કોલમમાં ચાર અક્ષર છે, દરેકને ત્રણ કોલમ. બે મુખ્ય લાઇન એટલે 28મા પડ પર એડી અને 20મા પડ પર પંજો, અને એ બેને જોડતા ઢાળ પર શૂઝનું તળિયું બેસે છે."
+    }
+  }
+}

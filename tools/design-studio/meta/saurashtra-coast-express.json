@@ -1,0 +1,74 @@
+{
+  "id": "saurashtra-coast-express",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "regional",
+  "style": "art-deco",
+  "year": 2026,
+  "badge": { "en": "Litho Poster", "gu": "લિથો પોસ્ટર" },
+  "title": {
+    "en": "Saurashtra by Rail — Art Deco Travel Poster",
+    "gu": "Saurashtra by Rail — આર્ટ ડેકો ટ્રાવેલ પોસ્ટર"
+  },
+  "category": { "en": "Regional · travel poster", "gu": "દેશી · ટ્રાવેલ પોસ્ટર" },
+  "summary": {
+    "en": "A 1930s-style lithograph for an invented overnight train from Surat to the sea at Veraval. The headlamp is the centre of the sky: stars turn round it on the night half, and the sun steps out of it on the morning half.",
+    "gu": "સુરતથી વેરાવળના દરિયા સુધી જતી એક કાલ્પનિક રાતની ટ્રેન માટે 1930ના દાયકાની સ્ટાઇલનું લિથો પોસ્ટર. એન્જિનની હેડલાઇટ આખા આકાશનું કેન્દ્ર છે: રાતની બાજુ તારા એની આસપાસ ફરે છે અને સવારની બાજુ સૂરજ એમાંથી જ ઊગે છે."
+  },
+  "marginNote": { "en": "The lamp belongs to both halves.", "gu": "લેમ્પ રાતનો પણ, સવારનો પણ." },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "A travel poster for the Coast Express, an invented train that leaves Surat at nine at night and reaches Veraval at nine in the morning.",
+    "objective": "Say \"overnight to the sea\" in one look, before anyone reads a word.",
+    "audience": "Families and weekend travellers in South Gujarat who skip the Saurashtra coast because it feels too far away.",
+    "concept": "The sheet is split down the locomotive's fin. Left is night, right is morning, and every tone flips as it crosses the line, even inside the letter E on the name plate. Twelve hours is almost exactly the time the sky takes to turn half a circle, so star trails fill the left half and a stepped sun fills the right. The lamp is the only thing in the picture that is not split.",
+    "typography": "SAURASHTRA is drawn for this sheet: every A is a railway track with two rails and four ties, and the crossbar of the H is made of ties too. Josefin Sans sets the times and the name plate. Kumar One sets the Gujarati line, રાતે ગાડી, સવારે દરિયો: train at night, sea in the morning.",
+    "composition": "Radial. Every step in the sky is a multiple of 70 px from the lamp, the rays open every 15 degrees, and the uprights of the title point back at the same lamp. The horizon is low, at 68 percent, so the engine towers over flamingos no taller than its buffers.",
+    "techniques": "Ten opaque inks pressed through hard stencils by a small lithograph press written in JavaScript. No fade is a blend: each one is spattered dots of a single ink, the way litho artists flicked colour off a brush. The flamingos' shadows run from the point on the horizon under the sun.",
+    "tools": "HTML and JavaScript canvas, rendered in Chrome · no photos, everything is drawn in code",
+    "palette": [
+      { "hex": "#072D37", "role": "Night, and the ground under the title" },
+      { "hex": "#0C4A55", "role": "Deep teal sky steps" },
+      { "hex": "#D0E2D4", "role": "Moonlit metal" },
+      { "hex": "#E6A537", "role": "Gold, edges on the morning side" },
+      { "hex": "#EF5B42", "role": "Coral sun and flamingos" },
+      { "hex": "#F5E8CB", "role": "Bare paper" }
+    ]
+  },
+  "framework": {
+    "primary": "radial",
+    "rings": 10,
+    "spokes": 24,
+    "spiralOrigin": { "x": 50, "y": 38.2, "rotation": 90, "flipX": false, "flipY": false },
+    "focalPoint": [50, 38.2],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 5.8,
+    "baselines": 20,
+    "ratioLabel": "Travel poster 70 × 100 cm · 7 : 10",
+    "bleedMm": 3,
+    "trimMm": [700, 1000],
+    "guides": [
+      { "type": "line", "from": [50, 1.5], "to": [50, 98.5], "label": "night | morning", "tone": "signal" },
+      { "type": "circle", "x": 50, "y": 38.2, "r": 40, "label": "edge of the sun" },
+      { "type": "line", "from": [2.2, 68], "to": [97.8, 68], "label": "horizon" },
+      { "type": "line", "from": [50, 68], "to": [2.2, 97.7] },
+      { "type": "line", "from": [50, 68], "to": [97.8, 97.7] },
+      { "type": "line", "from": [50, 38.2], "to": [4.86, 91.9], "dash": true },
+      { "type": "line", "from": [50, 38.2], "to": [95.14, 91.9], "dash": true },
+      { "type": "poly", "points": [[12.84, 82.4], [87.16, 82.4], [95.14, 91.9], [4.86, 91.9]], "label": "title, aimed at the lamp" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 50, "y": 38.2, "label": "Headlamp" },
+      { "step": 2, "x": 10.7, "y": 58.4, "label": "Lighthouse, still night" },
+      { "step": 3, "x": 50, "y": 87.2, "label": "Title" },
+      { "step": 4, "x": 89.5, "y": 70.5, "label": "Flamingos, already morning" },
+      { "step": 5, "x": 80, "y": 5.4, "label": "Arrival time" }
+    ],
+    "rationale": {
+      "en": "Everything turns round the headlamp. The edge of the sun is a ring 560 px from it, every other step in the sky is a multiple of 70 px, and the rays open every 15 degrees. The uprights of SAURASHTRA aim at the same lamp, so the engine, the light and the lettering pull towards one point. The rails have their own vanishing point, lower down on the horizon.",
+      "gu": "બધું હેડલાઇટની આસપાસ ફરે છે. સૂરજની ધાર એનાથી 560 px દૂરની રિંગ છે, આકાશનું દરેક સ્ટેપ 70 px ના હિસાબે છે અને કિરણો દર 15 ડિગ્રીએ ખૂલે છે. SAURASHTRA ના અક્ષરોની ઊભી લાઇનો પણ એ જ લેમ્પ તરફ જાય છે, એટલે એન્જિન, પ્રકાશ અને અક્ષર એક જ બિંદુ તરફ ખેંચાય છે. પાટાનું વેનિશિંગ પોઇન્ટ અલગ છે, નીચે ક્ષિતિજ પર."
+    }
+  }
+}

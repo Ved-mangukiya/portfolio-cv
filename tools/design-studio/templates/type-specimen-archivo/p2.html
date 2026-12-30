@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Weight down, width across</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&display=block">
+<link rel="stylesheet" href="sheet.css">
+<style>
+  body{background:#D43B27}
+  .note{left:142px;top:1546px;width:600px}
+</style>
+</head>
+<body>
+<svg class="art" id="art" viewBox="0 0 1240 1754"></svg>
+<div class="ink"></div><div class="tooth"></div>
+<div class="note">
+  <h2>Weight down, width across</h2>
+  <p>Forty-nine letters, and no two are the same drawing. The seven white ones are printed on the folding strip, one to a panel.</p>
+</div>
+<script src="sheet.js"></script>
+<script>
+  begin(() => {
+    const word = [..."ARCHIVO"], wdth = word.map((_, i) => 62 + 10.5 * i), wght = word.map((_, i) => 300 + 100 * i), svg = document.getElementById("art");
+    // a column is as wide as its letter in Black, so the grid opens to the right exactly as the font does
+    const col = word.map((c, i) => width(c, 900, wdth[i])), L = 142, R = 1184, size = ((R - L) * 1000) / col.reduce((a, b) => a + b, 0), top = 118, pitch = 194, cap = 0.686 * size;
+    const mono = el("g", { class: "mono", fill: BLACK, "font-size": 19 }, svg);
+    let x = L; const xs = col.map((w) => { const a = x; x += (w * size) / 1000; return a; });
+    word.forEach((_, c) => el("text", { x: xs[c] + 9, y: 78 }, mono, wdth[c]));
+    word.forEach((_, r) => {
+      const base = top + cap + r * pitch;
+      el("text", { x: 62, y: base }, mono, wght[r]);
+      word.forEach((ch, c) => el("text", { x: xs[c], y: base, "font-size": size, style: face(wght[r], wdth[c]), fill: r === c ? PAPER : BLACK, "data-overlap": "" }, svg, ch));
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "orbit-nasa-poster",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "posters",
+  "style": "swiss",
+  "year": 2026,
+  "badge": { "en": "A2 museum poster", "gu": "A2 મ્યુઝિયમ પોસ્ટર" },
+  "title": { "en": "Apollo Telemetry — Archival Space Mission Poster", "gu": "Apollo Telemetry — સ્પેસ મિશનનું મ્યુઝિયમ પોસ્ટર" },
+  "category": { "en": "Poster · space", "gu": "પોસ્ટર · સ્પેસ" },
+  "summary": {
+    "en": "An A2 poster for Apollo 8, the first crewed flight to the Moon. The gold line is the real free-return path, worked out from gravity: it threads both O's in APOLLO, goes behind the Moon and draws the 8 by itself.",
+    "gu": "Apollo 8 માટેનું A2 પોસ્ટર, માણસોને લઈને ચંદ્ર સુધી ગયેલી પહેલી ઉડાન. સોનેરી લાઇન એટલે સાચો ફ્રી-રિટર્ન રસ્તો, ગુરુત્વાકર્ષણના ગણિતથી કાઢેલો: APOLLO ના બંને O માં દોરાની જેમ પરોવાય, ચંદ્ર પાછળ જાય અને પોતે જ 8 દોરી આપે."
+  },
+  "marginNote": { "en": "the route draws its own 8", "gu": "રસ્તો પોતે જ 8 દોરે છે" },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "A poster for the first trip to another world, made only from what the mission left behind: one photograph, its times, two things Jim Lovell said, and its route.",
+    "objective": "Show why the flight could be risked at all: the way out already contained the way home.",
+    "audience": "People who know the Earthrise photograph by heart and have never seen the line it was taken from.",
+    "concept": "Apollo 8 was launched onto a free-return path. If the engine had failed behind the Moon, gravity alone would have brought the crew back. Drawn in a frame that turns with the Earth and Moon, that path is a figure of eight, so the 8 in Apollo 8 is not typeset here, it is the route. It enters the first O over the top and under the bottom like thread, vanishes behind the Moon where the radio went dead, and returns through the last O. Lovell's last line before the silence and his first one after it share a baseline, with the Moon between them as the full stop.",
+    "typography": "One family, Jost, an open relative of Futura, because its O is close to a true circle and a line can run through the middle of it. Three sizes: 350 px, 50 px and 16.5 px. Tabular figures keep the times in columns.",
+    "composition": "Twelve columns with a 4 percent margin. One vertical axis carries the path, the photographed Earth and the midpoint between the two O's. The word runs the full measure and its first foot touches the lunar horizon. The black sky stops at that horizon and the Moon thins out into bare paper, so the bottom of the sheet is the Moon.",
+    "techniques": "The path is integrated with the restricted three-body equations, from 111 km above the far side to a 185 km pass at the Earth, and plotted to one scale with the white Earth and the black Moon. The lunar surface is rebuilt as a 45-degree halftone; the Earth keeps its own colours and is the only colour on the sheet. The line shifts in tone like stamped foil and turns into dashes where the Moon hides it.",
+    "tools": "HTML, CSS and Canvas 2D (JavaScript), rendered in Chrome · photograph AS08-14-2383, NASA, public domain · mission times from NASA SP-4029 and the NASA Space Science Data Coordinated Archive",
+    "palette": [
+      { "hex": "#0B0D10", "role": "Space black" },
+      { "hex": "#F0EEE7", "role": "Bone paper" },
+      { "hex": "#C99A49", "role": "Gold foil line" },
+      { "hex": "#3868B8", "role": "The Earth, the only colour" }
+    ]
+  },
+  "framework": {
+    "primary": "swiss-12",
+    "spiralOrigin": { "x": 66, "y": 41, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [66, 41],
+    "columns": 12,
+    "gutterPct": 1.5,
+    "marginPct": 4,
+    "baselines": 18,
+    "ratioLabel": "A2 sheet · 420 × 594 mm",
+    "bleedMm": 3,
+    "trimMm": [420, 594],
+    "guides": [
+      { "type": "line", "from": [66, 2], "to": [66, 96], "label": "one axis: path, Earth, Moon" },
+      { "type": "poly", "points": [[64.5,5],[65.3,4.6],[66,4.5],[66.9,4.6],[67.6,5],[68.2,10.7],[65.1,16.3],[61.3,21.6],[57.5,26.9],[53.8,32.3],[50.5,37.7],[47.7,43.4],[45.7,49.1],[44.5,55.1],[44.3,61],[45.2,66.9],[47.3,72.7],[50.4,78.2],[54.6,83.4],[59.7,88.1],[66,91.9],[72.4,88.1],[77.5,83.4],[81.7,78.2],[84.8,72.7],[86.8,66.9],[87.7,61],[87.6,55],[86.4,49.1],[84.3,43.3],[81.6,37.7],[78.3,32.2],[74.6,26.9],[70.7,21.6],[66.9,16.2],[63.9,10.7],[64.5,5]], "label": "free-return path" },
+      { "type": "circle", "x": 45, "y": 65.9, "r": 9.1, "label": "first O, out" },
+      { "type": "circle", "x": 87.1, "y": 65.9, "r": 9.1, "label": "last O, home" },
+      { "type": "line", "from": [0, 71.8], "to": [100, 77.8], "label": "lunar horizon" },
+      { "type": "line", "from": [4, 91.9], "to": [96, 91.9], "label": "one baseline, the Moon as full stop" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 66, "y": 41, "label": "Earth, the only colour" },
+      { "step": 2, "x": 45, "y": 65.9, "label": "Out through the first O" },
+      { "step": 3, "x": 66, "y": 91.6, "label": "Behind the Moon" },
+      { "step": 4, "x": 87.1, "y": 65.9, "label": "Home through the last O" },
+      { "step": 5, "x": 66, "y": 6.3, "label": "Back at the Earth" },
+      { "step": 6, "x": 20, "y": 22, "label": "The times" }
+    ],
+    "rationale": {
+      "en": "Twelve columns hold the word, the times and the notes to the same edges, so the one curve on the sheet is free to be a curve. The path is centred on a single axis with the photographed Earth above and the Moon below, and the two O's sit at equal distances from it, which is what lets one line pass through both.",
+      "gu": "બાર કોલમ APOLLO શબ્દ, સમય અને નોંધને એક જ કિનારી પર પકડી રાખે છે, એટલે આખા પોસ્ટરમાં એક જ વળાંક છૂટો રહી શકે. રસ્તો, ઉપર ફોટાવાળી પૃથ્વી અને નીચે ચંદ્ર એક જ ધરી પર છે. બંને O એ ધરીથી સરખા અંતરે છે, એટલે જ એક લાઇન બંનેમાંથી પસાર થઈ શકે છે."
+    }
+  }
+}

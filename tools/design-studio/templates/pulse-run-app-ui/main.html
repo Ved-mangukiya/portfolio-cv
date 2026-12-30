@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Tadko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #ff6220; }
+  body { width: 1600px; height: 1066px; position: relative; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 1600px; height: 1066px; display: block; }
+</style>
+</head>
+<body>
+<canvas id="set"></canvas>
+<script>window.__ready = false;</script>
+<script src="type.js"></script>
+<script src="screens.js"></script>
+<script src="paint.js"></script>
+<script src="scene.js"></script>
+<script>
+(async () => {
+  await Promise.all([600, 700, 800].map((w) => document.fonts.load(`${w} 20px "Plus Jakarta Sans"`, "0123456789")));
+  const runners = new Image(); runners.src = "runners.png"; await runners.decode();
+  drawScene(document.getElementById("set"), runners, [screenFast(), screenEasy(), screenDone()], floorPaint(), wallPaint());
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

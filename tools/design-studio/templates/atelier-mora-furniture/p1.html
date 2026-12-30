@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Atelier Mora, cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:opsz,wght@6..72,300..600&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="sheet.css">
+<style>
+html, body { width: 1240px; height: 1754px; }
+.up { position: absolute; transform-origin: 0 0; transform: rotate(-90deg); white-space: nowrap; }
+.name { left: 1068px; top: 1708px; font-size: 138px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.chair { left: 970px; top: 1702px; font-size: 42px; line-height: 1; font-weight: 500; letter-spacing: -.01em; }
+.note { left: 36px; top: 1702px; font-size: 25px; line-height: 1.3; color: #ddd3c3; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<svg class="art" id="art" width="1240" height="1754" viewBox="0 0 1240 1754"></svg>
+<h1 class="up name">Atelier Mora</h1>
+<p class="up chair">The Four-Pin Chair</p>
+<p class="up note news">One corner of the seat, cut through level.<br>Shown at three times life size.</p>
+<script src="joinery.js"></script><script src="corner.js"></script><script src="sheets.js"></script><script src="stock.js"></script>
+<script>
+document.getElementById("art").innerHTML = coverSection().svg;
+document.body.append(stock(1240, 1754, { folds: [{ x: 20 }], seed: 11, crack: 0.35 }));
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

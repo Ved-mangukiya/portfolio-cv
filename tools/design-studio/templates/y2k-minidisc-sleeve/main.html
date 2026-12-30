@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1100">
+<title>Tomorrow, Sunny: mini disc</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script>window.__ready = false;</script>
+<script src="chrome.js"></script>
+<script src="crt.js"></script>
+<style>
+:root{--navy:#0a2a66;--lime:#c8ff14}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1100px;overflow:hidden;background:#9fd2ec}
+body{position:relative;font-family:"M PLUS Rounded 1c",sans-serif;color:var(--navy)}
+.abs{position:absolute}
+
+/* Ground: it is still raining today */
+.ground{inset:-8px;background:url(../../photos/y2k-minidisc-sleeve/rain.jpg) 42% 60%/2050px auto;filter:blur(1px) saturate(1.1) hue-rotate(-14deg) brightness(1.2) contrast(1.16)}
+.day{inset:0;background:radial-gradient(900px 640px at 12% 2%,rgba(255,255,255,.8),rgba(214,243,255,.34) 45%,transparent 75%),linear-gradient(155deg,transparent 48%,rgba(9,60,132,.5));}
+
+/* Fold-out insert: five narrow panels in a zigzag */
+.insert{left:-235px;top:222px;width:2150px;height:640px;transform:rotate(5.2deg)}
+.under{position:absolute;left:0;right:0;top:20px;bottom:-26px;background:rgba(5,40,100,.62);filter:blur(20px)}
+.leaf{position:absolute;top:0;width:430px;height:640px;overflow:hidden;transform-origin:0 0}
+.leaf canvas,.leaf .fold{position:absolute;top:0;left:0;width:430px;height:640px}
+.leaf.up .fold{background:linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.12) 16%,rgba(255,255,255,.05) 60%,rgba(4,30,84,.14));box-shadow:inset 2px 0 rgba(255,255,255,.9),inset 0 2px rgba(255,255,255,.55),inset 0 -2px rgba(4,30,84,.35)}
+.leaf.down .fold{background:linear-gradient(90deg,rgba(0,44,104,.6),rgba(0,54,122,.34) 26%,rgba(0,54,122,.2));box-shadow:inset 2px 0 rgba(0,40,96,.55),inset 0 1.500px rgba(255,255,255,.3),inset 0 -2px rgba(4,30,84,.5)}
+.tv{position:absolute;font-family:"DotGothic16",monospace;color:#f7fdff;line-height:1;white-space:nowrap;text-shadow:0 0 7px rgba(120,210,255,.75),0 2px 0 rgba(4,24,92,.75)}
+.lime{color:#d9ff3c;text-shadow:0 0 8px rgba(190,255,30,.7),0 2px 0 rgba(4,40,70,.8)}
+.osd{position:absolute;left:24px;top:26px;width:386px;height:588px;background:rgba(0,58,142,.78)}
+.trk{display:grid;grid-template-columns:38px 1fr auto;font-size:24px;line-height:42px}
+
+/* The case and everything in it */
+.case{left:226px;top:295px;width:840px;height:770px;transform:rotate(-6deg) scale(.86)}
+.case>*{position:absolute}
+.cast{left:16px;top:24px;right:-36px;bottom:-44px;border-radius:44px;background:rgba(4,38,98,.72);filter:blur(24px)}
+.contact{left:4px;top:8px;right:-9px;bottom:-12px;border-radius:28px;background:rgba(3,30,84,.7);filter:blur(6px)}
+.caustic{left:70px;top:330px;right:50px;bottom:14px;border-radius:200px;background:radial-gradient(closest-side,rgba(212,255,80,.85),rgba(190,245,255,.6) 60%,transparent);filter:blur(34px)}
+.back{inset:0;border-radius:24px;backdrop-filter:blur(15px) brightness(1.16) saturate(1.1);background:linear-gradient(165deg,rgba(226,247,255,.5),rgba(132,205,243,.42))}
+.front{inset:0;backdrop-filter:blur(8px) brightness(1.06) saturate(1.05);background:linear-gradient(170deg,rgba(244,253,255,.40),rgba(206,239,253,.34) 45%,rgba(158,216,246,.42));clip-path:path("M24 0H289A131 131 0 0 0 551 0H816A24 24 0 0 1 840 24V746A24 24 0 0 1 816 770H24A24 24 0 0 1 0 746V24A24 24 0 0 1 24 0Z")}
+.cart{left:60px;top:-342px;width:720px;height:684px}
+.cart>*{position:absolute}
+.shell{inset:0;border-radius:18px;backdrop-filter:blur(2px) brightness(1.1) saturate(1.1);background:linear-gradient(150deg,rgba(236,250,255,.46),rgba(168,222,247,.30) 50%,rgba(120,196,238,.36))}
+.disc{left:40px;top:22px;width:640px;height:640px;border-radius:50%;background:
+  repeating-radial-gradient(circle,rgba(66,100,0,.13) 0 1px,transparent 1px 3.5px),
+  conic-gradient(from -38deg,rgba(255,255,255,0) 0,rgba(255,255,255,.96) 9deg,rgba(255,255,255,0) 22deg,rgba(160,240,255,.75) 30deg,rgba(255,255,255,0) 44deg,transparent 150deg,rgba(160,240,255,.5) 168deg,rgba(255,255,255,0) 176deg,rgba(255,255,255,.85) 187deg,rgba(255,255,255,0) 202deg,transparent 330deg,rgba(160,240,255,.55) 344deg,rgba(255,255,255,0) 354deg),
+  conic-gradient(from -38deg,#e6ff66,#c9ff12 40deg,#a4dd00 88deg,#c6fb10 130deg,#e9ff7a 180deg,#c9ff12 220deg,#93c800 272deg,#c6fb10 318deg,#e6ff66);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 0 7px rgba(214,250,255,.45),0 0 0 8.5px rgba(20,80,150,.35),0 10px 22px 6px rgba(40,96,40,.35)}
+.belt{left:-5px;top:566px;width:850px;height:138px;background:linear-gradient(180deg,#fff,#f4fbff 40%,#dff2fb);box-shadow:0 3px 4px rgba(8,50,110,.35),0 12px 22px rgba(8,50,110,.35)}
+.belt:before,.belt:after{content:"";position:absolute;top:0;bottom:0;width:15px}
+.belt:before{left:0;background:linear-gradient(90deg,rgba(10,50,110,.5),rgba(255,255,255,.7) 45%,transparent)}
+.belt:after{right:0;background:linear-gradient(270deg,rgba(10,50,110,.55),rgba(255,255,255,.55) 45%,transparent)}
+.belt>*{position:absolute;white-space:nowrap;line-height:1}
+#logo canvas{display:block;position:absolute}
+</style>
+</head>
+<body>
+<div class="abs ground"></div>
+<div class="abs day"></div>
+<div class="abs insert"><div class="under"></div><div id="insert"></div></div>
+
+<div class="abs case">
+  <div class="cast"></div><div class="contact"></div><div class="caustic"></div>
+  <div class="back"></div>
+  <div class="cart">
+    <div class="shell"></div>
+    <div class="disc"></div>
+    <svg id="mould" width="720" height="684" viewBox="0 0 720 684" style="left:0;top:0;overflow:visible"></svg>
+  </div>
+  <div class="front"></div>
+  <svg id="edges" width="840" height="770" viewBox="0 0 840 770" style="left:0;top:0;overflow:visible"></svg>
+  <div id="logo" style="left:0;top:0"></div>
+  <div class="belt">
+    <svg style="right:8px;top:0" width="200" height="138" viewBox="0 0 200 138"><g stroke="#c8ff14" stroke-width="8" stroke-linecap="round" id="beams"></g><path d="M34 138a66 66 0 0 1 132 0z" fill="#c8ff14"/></svg>
+    <span lang="ja" style="left:40px;top:36px;font-size:67px;font-weight:900;letter-spacing:-.02em" data-overlap>明日、晴れ。</span>
+    <span lang="ja" style="left:442px;top:38px;font-size:24px;font-weight:800" data-overlap>ミス・バロメーター</span>
+    <span lang="ja" style="left:442px;top:78px;font-size:20px;font-weight:700" data-overlap>全8曲　40分　¥2,500</span>
+  </div>
+</div>
+
+<script>
+/* ---- what is on the insert ---- */
+const tracks = [["barometer rising", "4:12"], ["0% chance", "3:48"], ["modem rain", "5:05"], ["cumulus club", "4:31"], ["high pressure (you)", "3:57"], ["sea breeze protocol", "6:20"], ["blue, then bluer", "4:44"], ["tomorrow, sunny", "7:23"]];
+const secs = tracks.reduce((s, [, t]) => s + t.split(":").reduce((m, v) => m * 60 + +v, 0), 0);
+const total = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+const LEAF = 430, TALL = 640, TILT = 2.5, DROP = LEAF * Math.tan((TILT * Math.PI) / 180);
+const words = [
+  `<div class="tv" style="left:268px;top:78px;font-size:30px">tonight</div><div class="tv" style="left:268px;top:266px;font-size:30px">dawn</div><div class="tv lime" style="left:268px;top:418px;font-size:30px">tomorrow</div>`,
+  "", "",
+  `<div class="osd"></div><div class="tv" style="left:46px;top:50px;font-size:46px">miss barometer</div>
+   <div class="tv" style="left:46px;top:122px;width:342px">${tracks.map(([n, t], i) => `<div class="trk${i === 7 ? " lime" : ""}"><span>${i + 1}</span><span>${n}</span><span>${t}</span></div>`).join("")}</div>
+   <div class="tv" style="left:46px;top:458px;width:342px;padding-top:13px;border-top:3px dotted rgba(230,248,255,.8);font-size:24px;display:flex;justify-content:space-between"><span>eight tracks</span><span>${total}</span></div>
+   <div class="tv" style="left:46px;top:520px;font-size:20px;line-height:27px;white-space:pre">recorded with the windows open.
+best played outdoors,
+one day early.</div>`,
+  "",
+];
+
+/* ---- cartridge: moulded shell, shutter, hub, screws ---- */
+const C = [360, 342];
+const polar = (r, deg) => [C[0] + Math.cos((deg * Math.PI) / 180) * r, C[1] + Math.sin((deg * Math.PI) / 180) * r];
+const screw = (x, y, r, a) => `<g transform="translate(${x} ${y})"><circle r="${r + 7}" fill="rgba(18,84,150,.20)"/><circle r="${r + 7}" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-dasharray="${(r + 7) * 2.4} 200" transform="rotate(20)"/><circle r="${r + 7}" fill="none" stroke="rgba(10,60,120,.6)" stroke-width="2" stroke-dasharray="${(r + 7) * 2.4} 200" transform="rotate(200)"/><circle r="${r}" fill="url(#steel)"/><circle r="${r}" fill="none" stroke="#0c3a70" stroke-width="1.2" opacity=".7"/><g transform="rotate(${a})"><path d="M${-r * 0.62} 0H${r * 0.62}M0 ${-r * 0.62}V${r * 0.62}" stroke="#0b2f5e" stroke-width="${r * 0.3}"/><path d="M${-r * 0.62} 1.5H${r * 0.62}" stroke="#fff" stroke-width="1" opacity=".8"/></g></g>`;
+const emboss = (d, w = 3) => `<path d="${d}" transform="translate(1.5 1.8)" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/><path d="${d}" fill="none" stroke="#12508f" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity=".62"/>`;
+const ribs = Array.from({ length: 9 }, (_, i) => `<rect x="14" y="${100 + i * 22}" width="22" height="9" rx="4.5" fill="rgba(255,255,255,.6)"/><rect x="14" y="${105 + i * 22}" width="22" height="5" rx="2.5" fill="rgba(14,70,136,.34)"/>`).join("");
+/* the printed sun: rays every 7.5 degrees, turned back by the tilt of the case so they sit square on the board */
+const rays = Array.from({ length: 48 }, (_, i) => { const a = i * 7.5 + 6; const [x0, y0] = polar(130, a), [x1, y1] = polar(i % 2 ? 176 : 209, a); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}"/>`; }).join("");
+const [ax, ay] = polar(258, 186), [bx, by] = polar(258, 366);
+document.getElementById("mould").innerHTML = `
+<defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".42" stop-color="#bcd9ea"/><stop offset=".52" stop-color="#4d7ea6"/><stop offset=".7" stop-color="#cfe9f6"/><stop offset="1" stop-color="#f6fdff"/></linearGradient>
+  <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9feff"/><stop offset=".16" stop-color="#b5d6ea"/><stop offset=".34" stop-color="#eafaff"/><stop offset=".47" stop-color="#7fb0d2"/><stop offset=".53" stop-color="#174b83"/><stop offset=".6" stop-color="#8fbddb"/><stop offset=".8" stop-color="#eefbff"/><stop offset="1" stop-color="#a9cde3"/></linearGradient>
+  <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f8ff" stop-opacity=".9"/><stop offset="1" stop-color="#7fb8dc" stop-opacity=".5"/></linearGradient>
+  <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .012" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1.4 0 -.52"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <path id="ring" d="M${ax} ${ay}A258 258 0 0 1 ${bx} ${by}"/>
+  <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g fill="none" stroke="#1c5a12" opacity=".62" stroke-width="5.5" stroke-linecap="round">${rays}</g>
+<text font-family="'M PLUS Rounded 1c'" font-weight="800" font-size="30" fill="#0d3f16" letter-spacing=".5" data-overlap><textPath href="#ring" startOffset="26">miss barometer</textPath></text>
+<text font-family="'M PLUS Rounded 1c'" font-weight="800" font-size="30" fill="#0d3f16" letter-spacing=".5" data-overlap><textPath href="#ring" startOffset="306">tomorrow, sunny</textPath></text>
+<!-- hub -->
+<circle cx="360" cy="342" r="106.6" fill="rgba(226,250,255,.55)" stroke="#fff" stroke-width="3"/><circle cx="360" cy="342" r="100" fill="none" stroke="rgba(16,86,60,.4)" stroke-width="1.5"/>
+<circle cx="360" cy="342" r="60" fill="url(#steel)" stroke="#0d3f6e" stroke-width="1.5"/><circle cx="360" cy="342" r="51" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/><circle cx="360" cy="342" r="17" fill="#0a2a55"/><path d="M349 354a17 17 0 0 0 26 -4" stroke="#bfe6fa" stroke-width="3" fill="none"/>
+<!-- well around the disc -->
+<circle cx="360" cy="342" r="333" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-dasharray="820 1300" transform="rotate(170 360 342)"/><circle cx="360" cy="342" r="333" fill="none" stroke="rgba(10,66,132,.5)" stroke-width="3" stroke-dasharray="820 1300" transform="rotate(-10 360 342)"/>
+<!-- shell edges: thick clear plastic -->
+<rect x="1.5" y="1.5" width="717" height="681" rx="17" fill="none" stroke="#fff" stroke-width="3"/><rect x="8" y="8" width="704" height="668" rx="12" fill="none" stroke="rgba(12,72,140,.42)" stroke-width="3"/><rect x="12" y="12" width="696" height="660" rx="10" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+<path d="M24 5H420" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".95"/><path d="M5 24V210" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M715 40V640" stroke="rgba(8,60,126,.5)" stroke-width="5"/>
+${ribs}
+<!-- shutter -->
+<rect x="548" y="124" width="166" height="436" rx="6" fill="rgba(8,56,118,.34)" filter="url(#b3)" transform="translate(-7 9)"/>
+<rect x="552" y="116" width="160" height="12" fill="url(#rail)"/><rect x="552" y="556" width="160" height="12" fill="url(#rail)"/>
+<rect x="550" y="128" width="164" height="428" rx="5" fill="url(#plate)"/><rect x="550" y="128" width="164" height="428" rx="5" fill="#fff" filter="url(#brush)" opacity=".5"/>
+<rect x="551" y="129" width="162" height="426" rx="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M551 134V551" stroke="#fff" stroke-width="4" opacity=".9"/><path d="M557 134V551" stroke="#0d4a86" stroke-width="1.5" opacity=".5"/>
+${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${590 + i * 14}" y="160" width="6" height="58" rx="3" fill="#0d4a86" opacity=".55"/><rect x="${593 + i * 14}" y="161" width="4" height="58" rx="2" fill="#fff" opacity=".9"/>`).join("")}
+${emboss("M610 480l34 -26l34 26M644 456V520", 6)}
+${screw(38, 38, 12, 24)}${screw(682, 38, 12, 71)}${screw(38, 646, 12, 10)}${screw(682, 646, 12, 48)}
+<g font-family="'M PLUS Rounded 1c'" font-weight="800" font-size="21" letter-spacing=".5"><text x="68" y="47.500" fill="#fff" data-overlap>this side to the sky</text><text x="66.500" y="45.700" fill="#1a5a98" data-overlap>this side to the sky</text></g>`;
+
+/* ---- case edges, with a thumb notch round the hub ---- */
+const lip = (m, r) => { const y = m, k = 131 + m, dx = Math.sqrt(k * k - y * y); return `M${m + r} ${m}H${420 - dx}A${k} ${k} 0 0 0 ${420 + dx} ${m}H${840 - m - r}A${r} ${r} 0 0 1 ${840 - m} ${m + r}V${770 - m - r}A${r} ${r} 0 0 1 ${840 - m - r} ${770 - m}H${m + r}A${r} ${r} 0 0 1 ${m} ${770 - m - r}V${m + r}A${r} ${r} 0 0 1 ${m + r} ${m}Z`; };
+document.getElementById("edges").innerHTML = `
+<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/><stop offset=".23" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="frost" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1.5 0 -.62"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+<path d="${lip(0, 24)}" fill="#fff" filter="url(#frost)" opacity=".34"/>
+<path d="${lip(1.5, 23)}" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="${lip(9, 17)}" fill="none" stroke="rgba(14,84,156,.36)" stroke-width="3"/><path d="${lip(13, 14)}" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="2"/>
+<path d="M30 4H286M554 4H810" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M30 11H284M556 11H810" stroke="rgba(10,74,146,.4)" stroke-width="3" stroke-linecap="round"/>
+<path d="M291 12A135 135 0 0 0 549 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M298 30A135 135 0 0 0 400 132" fill="none" stroke="rgba(10,74,146,.4)" stroke-width="3"/>
+<path d="M4.500 30V540" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><path d="M836 40V740" stroke="rgba(8,62,130,.5)" stroke-width="6" stroke-linecap="round"/>`;
+document.getElementById("beams").innerHTML = [-66, -44, -22, 0, 22, 44, 66].map((a) => { const r = ((a - 90) * Math.PI) / 180; return `<path d="M${100 + Math.cos(r) * 78} ${138 + Math.sin(r) * 78}L${100 + Math.cos(r) * 91} ${138 + Math.sin(r) * 91}"/>`; }).join("");
+
+/* ---- the logotype and the television picture ---- */
+(async () => {
+  await document.fonts.ready;
+  const bez = (p, t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
+  const c = liquidChrome({
+    w: 840, h: 420, ss: 2, goo: 9, sun: [0.46, -1],
+    lines: [
+      { text: "tomorrow,", x: 70, y: 52, scale: 0.67, gap: 44, weight: 34 },
+      { path: "M71 -4H24C8 -4 0 6 0 16C0 28 9 33 22 35L50 37C63 39 72 44 72 55C72 66 63 74 49 74H1", x: 88, y: 176, scale: 1.27, weight: 25 },
+      { path: "M70 -4V-3.9M2 74V73.9", x: 88, y: 176, scale: 1.27, weight: 31 },
+      { text: "unny", x: 237, y: 176, scale: 1.27, gap: 45, weight: 31 },
+    ],
+    extra: (k) => {
+      /* the tail of the y runs back under the word and lets go of one drop */
+      const tail = [[759, 250], [766, 352], [600, 340], [118, 314]];
+      for (let t = 0; t <= 1; t += 0.0015) { const [x, y] = bez(tail, t); k.beginPath(); k.arc(x, y, (39 * (1 - t) ** 0.8 + 6) / 2, 0, 7); k.fill(); }
+      [[116, 314, 9.5], [82, 317, 7.5]].forEach(([x, y, r]) => { k.beginPath(); k.arc(x, y, r + 1.5, 0, 7); k.fill(); });
+    },
+  });
+  c.style.left = "0px";
+  c.style.top = "150px";
+  c.style.filter = "drop-shadow(0 2px 1px rgba(4,40,96,.75)) drop-shadow(5px 14px 9px rgba(4,50,112,.55))";
+  document.getElementById("logo").append(c);
+
+  const img = new Image();
+  img.src = "../../photos/y2k-minidisc-sleeve/sky.jpg";
+  await img.decode();
+  const picture = crt(img, {
+    w: LEAF * 5, h: TALL, crop: [0, 0.285, 1, 0.445],
+    icons: [["rain", 268, 120, 9.6, "#f4fdff"], ["cloud", 268, 308, 9.6, "#f4fdff"], ["sun", 268, 460, 9.6, "#d2ff28"]],
+    tear: [[86, 104, 16], [498, 510, -11]],
+    shade: (x, y) => 1 - 0.5 * Math.exp(-(((x - 338) / 135) ** 2)) * (1 - 0.35 * Math.min(1, y / 640)),
+  });
+  document.getElementById("insert").innerHTML = words.map((inner, i) => `<div class="leaf ${i % 2 ? "down" : "up"}" style="left:${i * LEAF}px;transform:translateY(${i % 2 ? DROP : 0}px) skewY(${i % 2 ? -TILT : TILT}deg)"><canvas width="${LEAF * 2}" height="${TALL * 2}"></canvas><div class="fold"></div>${inner}</div>`).join("");
+  document.querySelectorAll(".leaf canvas").forEach((k, i) => k.getContext("2d").drawImage(picture, -i * LEAF * 2, 0));
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

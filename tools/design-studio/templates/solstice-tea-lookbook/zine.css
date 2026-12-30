@@ -1,0 +1,8 @@
+:root { --deep: #0f1e17; --wet: #213026; --sage: #b7c0ae; --mist: #eaede5; --amber: #c9822b; }
+html, body { margin: 0; background: #d9dfd6; overflow: hidden; }
+main { position: relative; width: 1240px; height: 1754px; overflow: hidden; color: var(--wet); font-family: "Newsreader", serif; }
+canvas { position: absolute; inset: 0; width: 1240px; height: 1754px; display: block; }
+/* rows are placed with their baseline on an altitude line */
+.row { position: absolute; white-space: nowrap; transform: translateY(calc(-100% + var(--drop, 9px))); font-kerning: normal; }
+.scale { position: absolute; left: 40px; font: 400 15px/1 "Space Mono", monospace; transform: translateY(-19px); color: var(--wet); opacity: .8; }
+.pale { color: var(--mist); }

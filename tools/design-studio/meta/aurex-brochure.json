@@ -1,0 +1,134 @@
+{
+  "id": "aurex-brochure",
+  "archiveTier": "flagship",
+  "featuredSlot": 1,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "brochures",
+  "style": "swiss",
+  "driveId": "1OwAoFmGRpSXa7ykI89_0sIHPz3ooH9o8",
+  "badge": {
+    "en": "6 A4 Pages",
+    "gu": "6 A4 પેજ"
+  },
+  "method": {
+    "en": "HTML · CSS · SVG + 4K Photo Grading",
+    "gu": "HTML · CSS · SVG + 4K ફોટો"
+  },
+  "title": {
+    "en": "Aurex Biopharma — 6-Page A4 Corporate Brochure",
+    "gu": "Aurex Biopharma — 6-પેજ A4 કોર્પોરેટ બ્રોશર"
+  },
+  "category": {
+    "en": "Print & editorial · 6-page brochure",
+    "gu": "પ્રિન્ટ અને એડિટોરિયલ · 6-પેજ બ્રોશર"
+  },
+  "summary": {
+    "en": "Complete 6-page A4 pharmaceutical concept publication (Cover, About & Vision, Formulations, QA Workflow, Packaging Matrix, Why Aurex & Back Cover) with its own label set on the photographed vial.",
+    "gu": "સંપૂર્ણ 6-પેજ A4 ફાર્મા કોન્સેપ્ટ બ્રોશર (કવર, અબાઉટ અને વિઝન, ફોર્મ્યુલેશન, QA વર્કફ્લો, પેકેજિંગ મેટ્રિક્સ, બેક કવર)."
+  },
+  "marginNote": {
+    "en": "One sharp vial. Everything else blurs.",
+    "gu": "એક શીશી શાર્પ, બાકી બધું ઝાંખું."
+  },
+  "image": "portfolio/posts/aurex-brochure.webp",
+  "thumb": "portfolio/posts/aurex-brochure-600.webp",
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Cover & Spread Mockup",
+      "image": "portfolio/posts/aurex-brochure.webp"
+    },
+    {
+      "label": "Page 01 · Cover & Intro",
+      "image": "portfolio/posts/aurex-brochure-p1.webp"
+    },
+    {
+      "label": "Page 02 · About & Vision",
+      "image": "portfolio/posts/aurex-brochure-p2.webp"
+    },
+    {
+      "label": "Page 03 · Products & Ops",
+      "image": "portfolio/posts/aurex-brochure-p3.webp"
+    },
+    {
+      "label": "Page 04 · QA Workflow",
+      "image": "portfolio/posts/aurex-brochure-p4.webp"
+    },
+    {
+      "label": "Page 05 · Storage Matrix",
+      "image": "portfolio/posts/aurex-brochure-p5.webp"
+    },
+    {
+      "label": "Page 06 · Why Us & Back",
+      "image": "portfolio/posts/aurex-brochure-p6.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Design a 6-page A4 corporate brochure for a fictional regional pharmaceutical formulation company targeting hospital pharmacies and clinic stockists (concept work with zero invented medical approvals).",
+    "objective": "Communicate cleanroom discipline, dosage clarity, and structured company credibility across 6 cohesive A4 pages.",
+    "audience": "Hospital pharmacy managers, regional medical distributors, and clinic buyers.",
+    "concept": "Swiss Clinical Monograph: strict 12-column grid pairing real laboratory vial/capsule photography (with flat label artwork set onto the vial on Page 1) against structured About, Operations, Workflow, and Back Cover sections.",
+    "typography": "Space Grotesk (700/500 display & headings) · IBM Plex Sans (400/600 editorial copy) · IBM Plex Mono (500/700 batch & data labels)",
+    "palette": [
+      {
+        "hex": "#0A2239",
+        "role": "Primary · Deep Cobalt"
+      },
+      {
+        "hex": "#0891B2",
+        "role": "Accent · Surgical Cyan"
+      },
+      {
+        "hex": "#F4F7FA",
+        "role": "Background · Sterile Ice"
+      },
+      {
+        "hex": "#FBBF24",
+        "role": "Secondary · Amber Accent"
+      },
+      {
+        "hex": "#0F172A",
+        "role": "Text · Ink Black"
+      }
+    ],
+    "composition": "A4 portrait (210×297mm @ 1240×1754px), 11.5mm side margins, 12-column modular grid, 3mm bleed awareness.",
+    "techniques": "Flat label artwork set onto a photographed glass vial, structured 4-stage QA workflow diagram, deterministic QR catalog block.",
+    "tools": "HTML5 · CSS3 · SVG · Chromium 2× Print Engine · Pexels 4K Pharma Photography"
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 20, "y": 32.1, "rotation": 180, "flipX": false, "flipY": false },
+    "focalPoint": [20, 32.1],
+    "columns": 5,
+    "gutterPct": 1.3,
+    "marginPct": 3.6,
+    "baselines": 0,
+    "ratioLabel": "6 A4 pages, 210 × 297 mm · board 1.416 : 1",
+    "bleedMm": 3,
+    "trimMm": [622, 439],
+    "foldLinesPct": [60],
+    "guides": [
+      { "type": "poly", "points": [[8.62, 81.76], [6.62, 14.18], [40.35, 12.2], [42.34, 79.72]], "label": "cover, turned 2.4°" },
+      { "type": "poly", "points": [[28.62, 82.53], [28.67, 80.55], [42.34, 79.72], [40.64, 22], [91.35, 24.51], [89.84, 85.55]], "label": "spread, turned 2°" },
+      { "type": "line", "from": [60.74, 23], "to": [59.23, 84.04], "label": "spine at 60%" },
+      { "type": "line", "from": [7.75, 51.1], "to": [41.44, 49.08], "label": "cyan rule" },
+      { "type": "rect", "x": 17.4, "y": 23.3, "w": 4, "h": 14.5 },
+      { "type": "poly", "points": [[62.03, 41.9], [62.3, 27.5], [75.45, 28.15], [75, 46.3], [61.9, 45.65]], "label": "amber bottles" },
+      { "type": "line", "from": [8, 65], "to": [90.3, 65], "tone": "faint", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 20, "y": 32.1, "label": "Labelled vial" },
+      { "step": 2, "x": 18.5, "y": 57.8, "label": "Headline" },
+      { "step": 3, "x": 69.6, "y": 36, "label": "Amber bottles" },
+      { "step": 4, "x": 75, "y": 52, "label": "Four product lines" }
+    ],
+    "rationale": {
+      "en": "The glass sits on the upper third line: the labelled vial at 32%, the right-hand vial on one power point, and the amber bottles on page 3 at the next. The cover paragraph and the navy strip on page 3 both stop at 65%, just above the lower line, so little more than the footers sits in the bottom third. The cover leans 2.4° left and the spread 2° right around a spine at 60%.",
+      "gu": "કાચની બધી વસ્તુ ઉપરની થર્ડ લાઇન પર છે: લેબલવાળી શીશી, એક પાવર પોઇન્ટ પર જમણી બાજુની શીશી, અને બીજા પાસે પેજ 3ની બ્રાઉન બોટલો. કવરનો ફકરો અને પેજ 3ની નેવી પટ્ટી બંને 65% પર અટકે છે, નીચેની થર્ડ લાઇનની જરાક ઉપર, એટલે નીચેના ત્રીજા ભાગમાં ફૂટર સિવાય ખાસ કંઈ નથી. કવર 2.4° ડાબી બાજુ નમેલું છે, સ્પ્રેડ 2° જમણી બાજુ, અને સ્પાઇન 60% પર આવે છે."
+    }
+  }
+}

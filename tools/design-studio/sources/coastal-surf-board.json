@@ -1,0 +1,16 @@
+[
+  {
+    "name": "wave",
+    "provider": "Unsplash via Wikimedia Commons",
+    "title": "Rolling wave crash (Unsplash).jpg",
+    "author": "Tim Marshall timmarshall",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rolling_wave_crash_(Unsplash).jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Rolling_wave_crash_%28Unsplash%29.jpg/3840px-Rolling_wave_crash_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/coastal-surf-board/wave.jpg",
+    "sha256": "c5bfe55bc74c4389537a8b63dee53c79f4d9f28fe3273d14e35a3af349b8f9af"
+  }
+]

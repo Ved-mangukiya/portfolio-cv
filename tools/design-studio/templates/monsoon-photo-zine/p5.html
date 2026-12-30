@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Monsoon 21°N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #131313; } body { width: 1600px; height: 1000px; overflow: hidden; } canvas { display: block; width: 1600px; height: 1000px; }</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="rain.js"></script>
+<script src="cover.js"></script>
+<script>
+/* The cover as it leaves the press: back on the left, front on the right. */
+page(async (g) => {
+  const marine = await load("marine");
+  g.drawImage(backCover(marine), 0, 0, 800, 1000); g.drawImage(frontCover(marine), 800, 0, 800, 1000);
+  fold(g);
+});
+</script>
+</body>
+</html>

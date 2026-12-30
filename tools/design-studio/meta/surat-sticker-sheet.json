@@ -1,0 +1,71 @@
+{
+  "id": "surat-sticker-sheet",
+  "archiveTier": "flagship",
+  "featuredSlot": 14,
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "branding",
+  "style": "stickers",
+  "year": 2026,
+  "badge": { "en": "11 Die-Cut Stickers", "gu": "11 ડાઇ-કટ સ્ટીકર" },
+  "title": { "en": "Surat Sticker Sheet — Vinyl for Software Testers", "gu": "Surat Sticker Sheet — સોફ્ટવેર ટેસ્ટર માટે વિનાઇલ સ્ટીકર" },
+  "category": { "en": "Branding · sticker pack", "gu": "બ્રાન્ડિંગ · સ્ટીકર પેક" },
+  "summary": {
+    "en": "Eleven die-cut stickers for people who test software and live in Surat, drawn as if eleven illustrators had shared the job. Each joke is true twice: a round brilliant diamond does have 58 facets, locho is said to have started as a failed batch of khaman, and a cow on the road is a real blocker.",
+    "gu": "સુરતમાં રહીને સોફ્ટવેર ટેસ્ટ કરનારા માટે અગિયાર ડાઇ-કટ સ્ટીકર, જાણે અગિયાર અલગ ઇલસ્ટ્રેટરે દોર્યા હોય. દરેક જોક બે રીતે સાચો છે: બ્રિલિયન્ટ-કટ હીરામાં ખરેખર 58 પાસા હોય, લોચો બગડેલાં ખમણમાંથી બન્યો એમ કહેવાય છે, અને રસ્તા વચ્ચે બેઠેલી ગાય તો સાચું બ્લોકર જ છે."
+  },
+  "marginNote": { "en": "Peel the corner. There's always one.", "gu": "ખૂણો ઉખેડો, એક તો નીકળશે જ." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "The full sheet", "image": "portfolio/posts/surat-sticker-sheet.webp" },
+    { "label": "Close-up: the stowaway", "image": "portfolio/posts/surat-sticker-sheet-p1.webp" },
+    { "label": "Close-up: the specimen", "image": "portfolio/posts/surat-sticker-sheet-p2.webp" }
+  ],
+  "caseStudy": {
+    "brief": "Draw a sticker pack for people who test software in Surat: chai, diamonds, textiles, kites and bug reports on one cutting mat.",
+    "objective": "Make each sticker funny on its own, stuck to a laptop with no explanation, and make the set look like a shoebox of stickers collected over years.",
+    "audience": "QA testers, developers and anyone from Surat who has waited for a build with a glass of chai.",
+    "concept": "Testing words and Surat words already overlap, so every sticker sits exactly on the overlap. The 57 facets that pass and the 1 that fails are the real count of a round brilliant. The shuttle is thread safe. The kite claims 0 open issues, until you peel its corner and find one more case written on the backing paper. The same pink beetle that cannot be reproduced in the jar is hiding in the crate marked SHIP IT.",
+    "typography": "Shrikhand (Gujarati truck lettering) · Mogra (લપેટ!) · Baloo Bhai 2 (the edible લોચો) · Bowlby One bent to fill the chilli · Londrina Solid (linocut) · Abril Fatface, Saira Stencil One, Lilita One, Rubik, Barlow Condensed and JetBrains Mono for the rest. EDGE CASE and the pixel alphabet are drawn from scratch.",
+    "composition": "A golden spiral opens from the one failed facet, runs over the chilli, through the plate of locho and under the wheels, and ends at the Gujarati lettering. Sizes go to extremes: the rickshaw is 23 cm wide, the gold QC oval 3.5 cm.",
+    "techniques": "Eleven drawing methods in one file: thick-line mascot with halftone, true brilliant-cut geometry projected facet by facet, engraving lines that swell with the shadow, pixel art on an 84 x 92 grid, airbrush from blurred strokes, stippled screen print, painted food relief, linocut gouges, sign painting, road-sign pictogram and gold foil. Then 3 mm white contours, vinyl edges, one shared window reflection and a corner folded back with a true mirror transform.",
+    "tools": "HTML, CSS, SVG and JavaScript, rendered in Chrome · Gujarati and display letters outlined from open-source fonts · no photographs",
+    "palette": [
+      { "hex": "#0C4A34", "role": "Cutting mat" },
+      { "hex": "#FFC41E", "role": "Rickshaw hood" },
+      { "hex": "#E9160C", "role": "Chilli" },
+      { "hex": "#EE2F88", "role": "The bug" },
+      { "hex": "#1493DD", "role": "Diamond" },
+      { "hex": "#D3EE35", "role": "Specimen jar" }
+    ]
+  },
+  "framework": {
+    "primary": "fibonacci",
+    "spiralOrigin": { "x": 72.6, "y": 35.9, "rotation": 0, "flipX": false, "flipY": true },
+    "focalPoint": [72.6, 35.9],
+    "columns": 6,
+    "gutterPct": 0,
+    "marginPct": 5,
+    "baselines": 26,
+    "ratioLabel": "40 × 30 cm of cutting mat · 4 : 3",
+    "bleedMm": 3,
+    "trimMm": [400, 300],
+    "guides": [
+      { "type": "poly", "points": [[35.8, 18.5], [47.8, 36.1], [33.6, 51.3], [21.7, 33]], "label": "kite" },
+      { "type": "poly", "points": [[49.3, 1.5], [58.4, 17.8], [43.3, 20.3]], "label": "road sign" },
+      { "type": "circle", "x": 87.75, "y": 80.7, "r": 10.55, "label": "plate" },
+      { "type": "line", "from": [40.5, 96.5], "to": [79.1, 90.7], "label": "knife, 5.5° off the ruler" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 30.6, "y": 67.7, "label": "SHIP IT crate" },
+      { "step": 2, "x": 66.4, "y": 63.8, "label": "The rickshaw looks up" },
+      { "step": 3, "x": 72.6, "y": 35.9, "label": "The failed facet" },
+      { "step": 4, "x": 45.7, "y": 35.8, "label": "Peeled corner case" },
+      { "step": 5, "x": 77, "y": 62.7, "label": "QC passed, third run" }
+    ],
+    "rationale": {
+      "en": "The eye of the golden spiral is the one red facet of the EDGE CASE diamond. The curve opens over the chilli, passes through the plate of locho, runs under the rickshaw's wheels and ends at the Gujarati lettering, so the whole sheet leads back to the thing that failed. The mat is printed at 40 px to the centimetre, and the six columns and 26 baselines fall on its real ruler lines.",
+      "gu": "ગોલ્ડન સ્પાયરલની આંખ EDGE CASE હીરાના એક લાલ પાસા પર છે. વળાંક મરચા ઉપરથી નીકળી લોચાની પ્લેટમાં થઈ, રિક્ષાનાં પૈડાં નીચેથી ગુજરાતી લેટરિંગ સુધી જાય છે, એટલે આખી શીટ ફરીને જે ફેલ થયું એની પાસે જ લાવે છે. મેટ પર 1 cm એટલે 40 px છે, અને 6 કોલમ તથા 26 બેઝલાઇન એની છાપેલી ફૂટપટ્ટીની લાઇન પર જ બેસે છે."
+    }
+  }
+}

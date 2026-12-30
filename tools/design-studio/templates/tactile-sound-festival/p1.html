@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1100">
+<title>Modular Dusk, programme zine, pages 6 and 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Bodoni+Moda:opsz,wght@6..96,900&family=Courier+Prime:wght@400;700&family=Covered+By+Your+Grace&family=League+Gothic&family=Libre+Franklin:ital,wght@0,700;0,900;1,900&family=Noto+Serif+Gujarati:wght@400;700;900&family=Old+Standard+TT:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Special+Elite&family=Ultra&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #55524f; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>window.__ready = false;</script>
+<script src="paper.js"></script>
+<script src="words.js"></script>
+<script>
+const { stage, image, fonts, floor, piece, rect, disc, poly, flat, blackCopy, letter, tape, staple, stroke, scrawl, cutout, typed,
+        dymo, cord, room, snips, cast, place, pathOf, TAU } = Paper;
+const TOMATO = "#e8412a", COBALT = "#1f43cf", BUTTER = "#fbdc66", COPY = "#1a1817", WHITE = "#f1ede4", NEWS = "#d9d5c9";
+const PHOTOS = "../../photos/tactile-sound-festival/";
+const deg = (d) => (d * Math.PI) / 180;
+
+(async () => {
+  const [fan, soda, socket, candle] = await Promise.all(["fan", "soda", "socket", "candle"].map((n) => image(`${PHOTOS}${n}.jpg`)));
+  const gu = "આજે સાંજે ધાબા પર સૂર્યાસ્ત ખોવાયેલ છે જોઈએ વેચવાનું સૂચના હવામાન ૦૧૨૩૪૫૬૭૮૯";
+  await fonts([
+    ['400 40px "Abril Fatface"', "U"], ['400 40px "Alfa Slab One"', "A"], ['900 40px "Bodoni Moda"', "R"], ['700 40px "Courier Prime"', "a"],
+    ['400 40px "Covered By Your Grace"', "a₹"], ['400 40px "League Gothic"', "U"], ['900 40px "Libre Franklin"', "D"], ['italic 900 40px "Libre Franklin"', "L"],
+    ['400 40px "Noto Serif Gujarati"', gu], ['900 40px "Noto Serif Gujarati"', gu], ['400 40px "Old Standard TT"', "a"], ['700 40px "Old Standard TT"', "a"],
+    ['900 40px "Playfair Display"', "M"], ['italic 900 40px "Playfair Display"', "S"], ['400 40px "Special Elite"', "a₹"], ['400 40px "Ultra"', "K"], ['700 40px "UnifrakturCook"', "D"],
+  ]);
+  const ctx = stage(document.getElementById("c"), 1600, 1100);
+
+  floor({ seed: 14, dim: 0.66, ox: 210, oy: 60, rot: -0.03 });
+  snips([[20, 300, 13, BUTTER], [1582, 620, 14, COBALT], [1576, 1040, 15, TOMATO], [700, 1086, 13, WHITE], [24, 1010, 11, TOMATO], [1100, 14, 12, WHITE]], 15);
+
+  /* ---- six sheets folded once, open in the middle ---- */
+  const FOLD = 800;
+  const page = (side, inset, face, o = {}) => {
+    const x0 = side < 0 ? 46 + inset : FOLD, x1 = side < 0 ? FOLD : 1554 - inset;
+    piece({
+      edges: [
+        { pts: [[x0, 46], [x1, 46]], wobble: 0.8 }, { pts: [[x1, 46], [x1, 1054]], wobble: 0.5 },
+        { pts: [[x1, 1054], [x0, 1054]], wobble: 0.8 }, { pts: [[x0, 1054], [x0, 46]], wobble: 0.5 },
+      ], seed: 40 + side * 3 + inset, face, crease: 0.8, lift: 2, rim: 0.3, ...o,
+    });
+  };
+  for (const s of [-1, 1]) {
+    page(s, -9, flat("#e3dfd5"), { lift: 9, crease: 0.2 });
+    page(s, -6, flat("#efebe2"), { lift: 1, crease: 0.2 });
+    page(s, -3, flat("#dcd8ce"), { lift: 1, crease: 0.2 });
+  }
+  page(-1, 0, flat(COBALT), { curl: [{ x: 60, y: 1040, r: 170, h: 12 }] });
+  page(1, 0, flat(BUTTER), { curl: [{ x: 1540, y: 1040, r: 190, h: 14 }] });
+
+  /* ---- the gutter ---- */
+  const shade = (x0, x1, stops, mode) => {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    stops.forEach(([t, c]) => g.addColorStop(t, c));
+    ctx.save(); ctx.globalCompositeOperation = mode; ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 46, Math.abs(x1 - x0), 1008); ctx.restore();
+  };
+  shade(FOLD - 150, FOLD, [[0, "rgba(18,12,40,0)"], [0.55, "rgba(18,12,40,.14)"], [0.93, "rgba(18,12,40,.52)"], [1, "rgba(18,12,40,.8)"]], "multiply");
+  shade(FOLD, FOLD + 170, [[0, "rgba(40,24,20,.62)"], [0.06, "rgba(40,24,20,.3)"], [0.35, "rgba(40,24,20,.1)"], [1, "rgba(40,24,20,0)"]], "multiply");
+  shade(FOLD + 40, FOLD + 330, [[0, "rgba(255,255,255,0)"], [0.4, "rgba(255,255,255,.34)"], [1, "rgba(255,255,255,0)"]], "soft-light");
+  shade(FOLD - 330, FOLD - 80, [[0, "rgba(255,255,255,0)"], [0.55, "rgba(255,255,255,.3)"], [1, "rgba(255,255,255,0)"]], "soft-light");
+  staple(FOLD, 270, Math.PI / 2, 44);
+  staple(FOLD, 830, Math.PI / 2, 44);
+
+  /* ---- the wall: a switchboard, photocopied ---- */
+  const B = { x: 268, y: 736, w: 398, h: 464, rot: deg(-2.5) };
+  cutout(socket, [0.163, 0.44, 0.612, 0.535], {
+    size: [B.w, B.h], unit: [612, 713], cut: [[8, 6], [602, 14], [608, 360], [600, 704], [300, 700], [12, 708], [4, 380]],
+    x: B.x, y: B.y, rot: B.rot, seed: 31, lift: 8, tones: { cell: 4.2, black: 0.07, white: 0.6, gamma: 0.85, seed: 32 },
+    curl: [{ x: 190, y: -220, r: 110, h: 10 }],
+  });
+  // where the bottom-right socket landed on the board
+  const socketAt = place([[(0.655 - 0.163 - 0.306) / 0.612 * B.w, (0.905 - 0.44 - 0.2675) / 0.535 * B.h]], B)[0];
+
+  /* ---- one wire for the whole night ---- */
+  const plugTop = (x, y) => {
+    // a round Bakelite plug seen from above, cord leaving at the bottom right
+    const ring = (r, n = 40) => Array.from({ length: n }, (_, i) => [x + Math.cos((i / n) * TAU) * r, y + Math.sin((i / n) * TAU) * r]);
+    cast(ring(41), { lift: 16, blur: 9, alpha: 0.5 });
+    cast(ring(41), { lift: 6, blur: 3, alpha: 0.5 });
+    const disc2 = (r, c, dx = 0, dy = 0) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, TAU); ctx.fill(); };
+    disc2(41, "#0f0e10");
+    let g = ctx.createRadialGradient(x - 14, y - 20, 4, x, y, 44);
+    g.addColorStop(0, "#5a585d"); g.addColorStop(0.45, "#2b2a2e"); g.addColorStop(1, "#141316");
+    disc2(39, g);
+    g = ctx.createLinearGradient(x - 24, y - 24, x + 24, y + 24);
+    g.addColorStop(0, "#17161a"); g.addColorStop(1, "#4a484e");
+    disc2(27, g);
+    g = ctx.createRadialGradient(x - 9, y - 12, 2, x, y, 26);
+    g.addColorStop(0, "#4c4a50"); g.addColorStop(1, "#1d1c20");
+    disc2(24, g);
+    ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 37, Math.PI * 1.05, Math.PI * 1.5); ctx.stroke(); ctx.restore();
+    disc2(5, "#c9a24a"); ctx.save(); ctx.strokeStyle = "#5a4312"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 4, y + 2); ctx.lineTo(x + 4, y - 2); ctx.stroke(); ctx.restore();
+  };
+  const [sx, sy] = socketAt;
+  const wire = [
+    [sx + 34, sy + 14], [sx + 90, sy + 34], [560, 996], [668, 1006], [770, 962], [838, 850], [846, 690], [828, 520], [852, 380],
+    [940, 306], [1010, 292], [1096, 340], [1130, 440], [1118, 560], [1180, 690], [1310, 690], [1430, 650], [1512, 700], [1530, 820], [1476, 926], [1380, 960], [1306, 926], [1284, 872],
+  ];
+  const lay = Paper.smoothLine(wire, 24);
+  cord(lay, 18, TOMATO, { raw: true, seed: 5, lift: (t) => 5 + Math.sin(t * 17) * 3 + 3 });
+  plugTop(sx, sy);
+
+  /* the other end: pulled out, lying on its side */
+  const loose = (x, y, rot) => {
+    const pts = place([[0, -13], [16, -28], [66, -30], [70, 30], [16, 28], [0, 13]], { x, y, rot });
+    cast(pts, { lift: 12, blur: 8, alpha: 0.42 }); cast(pts, { lift: 4, blur: 2.6, alpha: 0.5 });
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    const brass = (h) => { const g = ctx.createLinearGradient(0, -h, 0, h); [[0, "#fff1c2"], [0.3, "#d9b253"], [0.7, "#8a6420"], [1, "#c49a3e"]].forEach(([t, c]) => g.addColorStop(t, c)); return g; };
+    for (const [yy, h, l] of [[-19, 3.2, 27], [19, 3.2, 27], [0, 4.6, 38]]) {
+      ctx.save(); ctx.translate(66, yy); ctx.fillStyle = "rgba(24,16,20,.35)"; ctx.fillRect(3, 5, l, h * 2); ctx.fillStyle = brass(h);
+      ctx.beginPath(); ctx.moveTo(0, -h); ctx.lineTo(l - 4, -h); ctx.quadraticCurveTo(l + 1, 0, l - 4, h); ctx.lineTo(0, h); ctx.fill(); ctx.restore();
+    }
+    const g = ctx.createLinearGradient(-12, -30, 12, 30);
+    [[0, "#6b686e"], [0.18, "#3b393e"], [0.6, "#1c1b1e"], [1, "#0e0d10"]].forEach(([t, c]) => g.addColorStop(t, c));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(6, -28, 20, -28); ctx.lineTo(64, -30); ctx.lineTo(70, -26); ctx.lineTo(70, 26); ctx.lineTo(64, 30); ctx.lineTo(20, 28); ctx.quadraticCurveTo(6, 28, 0, 12); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(18, -25.5); ctx.lineTo(62, -27.5); ctx.stroke();
+    ctx.fillStyle = "rgba(0,0,0,.4)"; for (let i = 0; i < 5; i += 1) ctx.fillRect(24 + i * 7, -18, 2.4, 36);
+    ctx.restore();
+  };
+  loose(1286, 882, deg(-112));
+
+  /* ---- TUNE TO THE WALL ---- */
+  letter({ ch: "T", prev: "S", next: "O", gap: 8, font: '900 $px "Libre Franklin"', h: 150, x: 146, y: 162, rot: deg(-4), paper: "#e2ded3", ink: "#191716", seed: 101, lift: 5, pad: [22, 16, 22, 16] });
+  letter({ ch: "U", font: '400 $px "Abril Fatface"', h: 138, x: 294, y: 148, rot: deg(5), paper: TOMATO, ink: "#f7f3ea", mode: "source-over", seed: 102, lift: 6, pad: [18, 14, 18, 14] });
+  letter({ ch: "N", font: '700 $px "UnifrakturCook"', h: 146, x: 444, y: 172, rot: deg(-3), paper: BUTTER, ink: "#191716", seed: 103, lift: 5, pad: [20, 14, 22, 14], torn: "b", white: [2, 11] });
+  letter({ ch: "E", prev: "R", next: "S", gap: 9, font: '900 $px "Playfair Display"', h: 158, x: 598, y: 152, rot: deg(4), paper: "#f4f0e8", ink: "#191716", seed: 104, lift: 6, pad: [20, 18, 22, 18] });
+  letter({ ch: "to the", font: 'italic 900 $px "Playfair Display"', h: 46, x: 684, y: 270, rot: deg(-7), paper: "#dcd8cc", ink: "#191716", seed: 105, lift: 7, pad: [15, 18, 15, 18] });
+  letter({ ch: "W", font: '400 $px "Ultra"', h: 148, x: 180, y: 384, rot: deg(3), paper: "#f1ede5", ink: "#191716", seed: 106, lift: 6, pad: [22, 14, 22, 14] });
+  letter({ ch: "A", font: '400 $px "Alfa Slab One"', h: 160, x: 392, y: 400, rot: deg(-5), paper: COPY, ink: "#f4f0e6", mode: "source-over", seed: 107, lift: 6, pad: [20, 12, 20, 12], torn: "t", white: [2, 12] });
+  letter({ ch: "L", next: "O", gap: 12, font: '400 $px "League Gothic"', h: 196, x: 538, y: 398, rot: deg(4), paper: "#e4e0d5", ink: "#191716", seed: 108, lift: 7, pad: [20, 22, 20, 20] });
+  letter({ ch: "L", font: 'italic 900 $px "Libre Franklin"', h: 144, x: 664, y: 416, rot: deg(-6), paper: TOMATO, ink: "#191716", seed: 109, lift: 5, pad: [20, 16, 20, 16], curl: [{ x: 70, y: 90, r: 70, h: 10 }] });
+
+  const L = 486;
+  typed("the mains here hum at 50 Hz.", L, 566, deg(-1.4), 19, 111, { align: "left" });
+  typed("that is a G, 35 cents sharp.", L - 6, 606, deg(0.8), 19, 112, { align: "left" });
+  typed("so on Saturday", L + 8, 660, deg(-0.8), 19, 113, { align: "left" });
+  typed("every oscillator", L + 2, 698, deg(1.2), 19, 114, { align: "left" });
+  typed("tunes to the wall.", L + 10, 737, deg(-1.1), 19, 115, { align: "left" });
+  scrawl("the oldest synth", 508, 836, 41, { color: "#fdf6dc", mode: "source-over", rot: deg(-4), seed: 21 });
+  scrawl("in the building", 512, 878, 41, { color: "#fdf6dc", mode: "source-over", rot: deg(-4), seed: 22 });
+
+  /* ---- 20:00 ---- */
+  cutout(fan, [0.25, 0.02, 0.65, 0.85], {
+    size: [414, 360], unit: [1035, 900], pivot: [402, 512], x: 1010, y: 292, rot: deg(6), seed: 51, lift: 9,
+    cut: [[142, 70], [172, 34], [246, 18], [272, 60], [352, 232], [424, 376], [474, 372], [514, 412], [510, 464], [566, 462], [704, 494], [932, 546], [928, 596], [902, 668], [780, 656], [618, 624], [524, 606], [490, 606], [440, 616], [394, 612], [330, 700], [252, 780], [180, 856], [92, 794], [156, 686], [246, 586], [312, 544], [300, 480], [304, 440], [236, 300]],
+    tones: { cell: 3.8, black: 0.06, white: 0.42, gamma: 0.8, seed: 52, noise: 0.1 },
+  });
+  dymo("20:00", 912, 98, deg(-3), { color: "#c8321d", seed: 4, size: 32, h: 46 });
+  letter({ ch: "FIFTY", font: '400 $px "League Gothic"', h: 90, x: 1226, y: 116, rot: deg(-2.5), paper: "#f4f0e8", ink: "#191716", seed: 121, lift: 5, pad: [15, 16, 15, 16] });
+  letter({ ch: "HERTZ", font: '400 $px "Ultra"', h: 56, x: 1404, y: 194, rot: deg(3), paper: TOMATO, ink: "#f7f3ea", mode: "source-over", seed: 122, lift: 6, pad: [15, 16, 16, 16] });
+  letter({ ch: "Choir", font: '700 $px "UnifrakturCook"', h: 72, x: 1262, y: 256, rot: deg(-3), paper: "#dcd8cc", ink: "#191716", seed: 123, lift: 6, pad: [14, 18, 14, 18], torn: "r", white: [2, 9] });
+  typed("six ceiling fans, one mixer,", 1216, 336, deg(1), 18, 124, { align: "left" });
+  typed("all on speed two.", 1240, 372, deg(-1.2), 18, 125, { align: "left" });
+
+  /* ---- 21:15 ---- */
+  const bottle = [[300, 14], [395, 10], [490, 13], [510, 28], [521, 60], [527, 110], [531, 170], [541, 246], [536, 285], [553, 350], [582, 440], [612, 540], [636, 640], [654, 740], [662, 830], [664, 898], [93, 898], [104, 800], [118, 720], [141, 620], [171, 520], [206, 420], [240, 330], [262, 272], [250, 246], [257, 170], [261, 105], [268, 60], [280, 28]];
+  cutout(soda, [0, 0, 0.62, 1], {
+    size: [292, 330], unit: [795, 900], pivot: [380, 520], x: 1422, y: 584, rot: deg(9), seed: 61, lift: 9,
+    mask: bottle,
+    cut: [[270, -16], [400, -24], [520, -14], [552, 40], [562, 160], [574, 250], [570, 300], [612, 430], [650, 552], [684, 700], [700, 850], [696, 926], [380, 936], [62, 924], [70, 800], [104, 620], [160, 460], [218, 310], [222, 240], [230, 90]],
+    tones: { cell: 3.8, black: 0.1, white: 0.78, gamma: 0.95, seed: 62 },
+    curl: [{ x: 0, y: -190, r: 90, h: 8 }],
+  });
+  const marble = place([[(393 - 380) * 292 / 795, (742 - 520) * 330 / 900]], { x: 1422, y: 584, rot: deg(9) })[0];
+  piece({ edges: poly(Array.from({ length: 13 }, (_, i) => [Math.cos((i / 13) * TAU) * (30 + (i % 3)), Math.sin((i / 13) * TAU) * (30 + ((i * 2) % 3))]), { wobble: 0.8 }), x: marble[0], y: marble[1], seed: 63, lift: 3, face: flat(COBALT), crease: 0.6 });
+  dymo("21:15", 990, 506, deg(2), { color: "#1d3fc4", seed: 5, size: 32, h: 46 });
+  letter({ ch: "Limbu", font: '900 $px "Bodoni Moda"', h: 72, x: 1068, y: 588, rot: deg(-3), paper: "#f4f0e8", ink: "#191716", seed: 131, lift: 6, pad: [16, 18, 16, 18] });
+  letter({ ch: "SODA", font: 'italic 900 $px "Libre Franklin"', h: 60, x: 1246, y: 676, rot: deg(2.5), paper: COBALT, ink: "#f7f3ea", mode: "source-over", seed: 132, lift: 6, pad: [17, 18, 17, 18], torn: "b", white: [2, 10] });
+  typed("two oscillators, a few cents apart.", 876, 738, deg(-0.8), 18, 133, { align: "left" });
+  typed("slow beating, black salt.", 898, 773, deg(1.1), 18, 134, { align: "left" });
+
+  /* ---- 22:40 ---- */
+  cutout(candle, [0.27, 0.02, 0.46, 0.98], {
+    size: [156, 254], unit: [100, 100], x: 944, y: 912, rot: deg(-5), seed: 71, lift: 7, paper: BUTTER,
+    edges: rect(150, 242, { torn: "tblr", seed: 72, amp: 4, white: [4, 13], skew: 4 }), tones: { cell: 3.4, black: 0.16, white: 0.92, gamma: 0.8, seed: 73, see: [0.92, 0.08, 0] },
+  });
+  dymo("22:40", 1094, 834, deg(-2), { color: "#3a3739", seed: 6, size: 32, h: 46 });
+  letter({ ch: "LOAD", font: '900 $px "Libre Franklin"', h: 52, x: 1110, y: 898, rot: deg(2), paper: COPY, ink: "#f4f0e6", mode: "source-over", seed: 141, lift: 6, pad: [15, 16, 15, 16] });
+  letter({ ch: "SHEDDING", font: '400 $px "League Gothic"', h: 60, x: 1142, y: 968, rot: deg(-1.6), paper: "#f4f0e8", ink: "#191716", seed: 142, lift: 6, pad: [14, 16, 14, 16] });
+  typed("battery set. nobody plugs in.", 1044, 1026, deg(0.7), 18, 143, { align: "left" });
+  scrawl("unplugged,", 1412, 818, 44, { rot: deg(-7), seed: 31, align: "center" });
+  scrawl("obviously", 1416, 860, 44, { rot: deg(-7), seed: 32, align: "center" });
+
+  tape(120, 520, 92, 34, deg(-46), 21);
+  tape(430, 510, 88, 34, deg(38), 22);
+  tape(874, 818, 84, 32, deg(-40), 23);
+  tape(1476, 430, 86, 33, deg(50), 24);
+  scrawl("6", 78, 1030, 46, { color: "#fdf6dc", mode: "source-over", seed: 41 });
+  scrawl("7", 1510, 1034, 46, { seed: 42 });
+
+  room({ dark: 0.26, x: 0.3, y: 0.2 });
+  window.__ready = true;
+})().catch((e) => { console.error(e); window.__ready = true; throw e; });
+</script>
+</body>
+</html>

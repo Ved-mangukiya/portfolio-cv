@@ -1,0 +1,73 @@
+{
+  "id": "midnight-comic-issue",
+  "archiveTier": "flagship",
+  "featuredSlot": 15,
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "editorial",
+  "style": "comic",
+  "year": 2026,
+  "badge": { "en": "Cover + 2 Pages", "gu": "કવર + 2 પાનાં" },
+  "title": { "en": "Midnight Regression — Comic, Issue 1", "gu": "Midnight Regression — કોમિક, અંક 1" },
+  "category": { "en": "Editorial · comic", "gu": "એડિટોરિયલ · કોમિક" },
+  "summary": {
+    "en": "A cover and two story pages about a tester alone in the office at 2 a.m., hunting a bug that only exists while nobody is looking at it. Half the cover is the monster; where the torch hits it, there is only a ceiling fan.",
+    "gu": "રાતે 2 વાગ્યે ઓફિસમાં એકલા રહી ગયેલા ટેસ્ટરની કોમિક, એક કવર અને બે પાનાં. બગ એવો કે કોઈ જોતું ન હોય ત્યારે જ દેખાય. કવર પર અડધો રાક્ષસ છે, અને જ્યાં ટોર્ચનું અજવાળું પડે ત્યાં ખાલી પંખો."
+  },
+  "marginNote": { "en": "The beam eats the monster.", "gu": "ટોર્ચ મારો, રાક્ષસ ગાયબ." },
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Cover", "image": "portfolio/posts/midnight-comic-issue.webp" },
+    { "label": "Page 1", "image": "portfolio/posts/midnight-comic-issue-p1.webp" },
+    { "label": "Page 2", "image": "portfolio/posts/midnight-comic-issue-p2.webp" }
+  ],
+  "caseStudy": {
+    "brief": "Write and draw the first issue of a comic set in a software office after midnight: a cover and two story pages, loud enough for a newsstand and complete enough to read in a minute.",
+    "objective": "Take a joke every tester knows, the bug that vanishes the moment you show it to someone, and make it a monster story with a start, a turn and an ending.",
+    "audience": "Anyone who has closed a ticket as \"cannot reproduce\" at two in the morning, and comic readers who have never filed a bug in their life.",
+    "concept": "The bug is shy. It exists only where nobody is looking, so light is the thing that hides it. On the cover the torch beam cuts the monster in half: outside the beam are legs, a fang and a red eye, inside it is an ordinary ceiling fan. On page 1 the beam finds an empty corridor with legs all round it. On page 2 the tester works it out, covers both eyes and lets the webcam take the picture. The last panel repeats the first, same desk and same camera, with the wrong hands on the keys.",
+    "typography": "The title and every sound effect are cut as polygons and bent to the panel they live in, so ZOOM! runs down the same corridor as the torch. Shantell Sans, upright and heavy italic, letters the balloons and captions. Jersey 10 appears only on the screens.",
+    "composition": "One diagonal splits the cover: the left edge of the beam, from the lens to the top of the page. The story pages use leaning gutters that flip direction from row to row. Page 1 turns from newsprint to black at the third row, when the lights go out, and page 2 stays black.",
+    "techniques": "Ink lines that swell and taper, dots that grow with the shadow, and one pinhole camera each for the office, the corridor and the laptop. The hands are built from bones in space, so the fingers land on real keys. Count the legs wherever the whole creature is in view: there are always nine.",
+    "tools": "Drawn entirely as SVG with JavaScript, rendered in Chrome. No photos and no stock art.",
+    "palette": [
+      { "hex": "#131015", "role": "Ink" },
+      { "hex": "#1D4AB8", "role": "Cobalt, the dark" },
+      { "hex": "#5F86DC", "role": "Edge light" },
+      { "hex": "#FCC417", "role": "Torchlight" },
+      { "hex": "#DC2A1C", "role": "Alarm" },
+      { "hex": "#ECDFC2", "role": "Newsprint" }
+    ]
+  },
+  "framework": {
+    "primary": "comic-gutter",
+    "spiralOrigin": { "x": 44.1, "y": 41.9, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [44.1, 41.9],
+    "columns": 6,
+    "gutterPct": 2,
+    "marginPct": 4,
+    "baselines": 21,
+    "ratioLabel": "Single issue 170 × 255 mm · 2 : 3",
+    "bleedMm": 3,
+    "trimMm": [170, 255],
+    "guides": [
+      { "type": "poly", "points": [[73.9, 0], [100, 0], [100, 51.6], [36.9, 75.9]], "label": "panel 2: looking" },
+      { "type": "poly", "points": [[4.3, 6.1], [95.6, 3.4], [95.6, 18.3], [4.4, 14.5]], "label": "MIDNIGHT wedge" },
+      { "type": "poly", "points": [[4.4, 16], [95.4, 19.6], [95.3, 26.1], [4.7, 27.5]], "label": "REGRESSION wedge" },
+      { "type": "circle", "x": 44.1, "y": 41.9, "r": 7.9, "label": "red eye" },
+      { "type": "circle", "x": 77, "y": 42.3, "r": 21.8, "label": "sweep of the fan" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 50, "y": 11, "label": "Title" },
+      { "step": 2, "x": 44.1, "y": 41.9, "label": "Red eye in the dark" },
+      { "step": 3, "x": 77, "y": 42.3, "label": "Just a fan" },
+      { "step": 4, "x": 36.9, "y": 75.9, "label": "Torch" },
+      { "step": 5, "x": 54.3, "y": 85, "label": "What the tester says" },
+      { "step": 6, "x": 77, "y": 94.3, "label": "Steps to reproduce" }
+    ],
+    "rationale": {
+      "en": "On this cover the torch beam does the job of a gutter. Its left edge runs from the lens, past the red eye, to the top of the page and makes two panels: what is there when nobody looks, and what is there when the torch does. A second, thinner gutter cuts the title into two leaning wedges.",
+      "gu": "કોમિકમાં બે પેનલ વચ્ચે ખાલી પટ્ટી હોય; આ કવરમાં એ કામ ટોર્ચનું અજવાળું કરે છે. એની ડાબી ધાર ટોર્ચથી નીકળી, લાલ આંખની બાજુમાંથી છેક ઉપર સુધી જાય છે અને ચિત્રના બે ભાગ કરે છે: કોઈ જોતું ન હોય ત્યારે શું છે, અને ટોર્ચ મારો ત્યારે શું છે. બીજી પાતળી ત્રાંસી પટ્ટી ટાઇટલને બે ટુકડામાં કાપે છે."
+    }
+  }
+}

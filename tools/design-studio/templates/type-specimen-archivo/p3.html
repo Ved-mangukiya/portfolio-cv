@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Justified by the width axis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&display=block">
+<link rel="stylesheet" href="sheet.css">
+<style>
+  .note{left:190px;top:1599px;width:760px}
+</style>
+</head>
+<body>
+<svg class="art" id="art" viewBox="0 0 1240 1754"></svg>
+<div class="ink"></div><div class="tooth"></div>
+<div class="note">
+  <h2>Justified by the width axis</h2>
+  <p>No tracking, no stretching, no bigger word spaces. Each line got its weight and its size, then moved along the width axis until it reached the margin. Red is where it stopped.</p>
+</div>
+<script src="sheet.js"></script>
+<script>
+  // seven pangrams, one to a weight; the size steps up as the weight does.
+  // weight, size, lines, and how far each baseline is below the last
+  const WALL = [
+    [300, 56, ["Jackdaws love my big sphinx of quartz"], [100]],
+    [400, 62, ["Quick zephyrs blow, vexing daft Jim"], [59]],
+    [500, 68, ["Pack my box with five dozen liquor jugs"], [65]],
+    [600, 74, ["How vexingly quick daft zebras jump"], [70]],
+    [700, 81, ["The five boxing wizards jump quickly"], [77]],
+    [800, 126, ["Sphinx of black", "quartz, judge my vow"], [122, 120]],
+    [900, 259, ["Waltz,", "nymph, for", "quick jigs", "vex Bud"], [230, 233, 242, 242]],
+  ];
+  // white space at the left and right of each edge letter, at six widths from 62 to 125,
+  // so that ink meets the margin, not the invisible box round the letter
+  const SIDE = {
+    300: { "J": [[3,56],[13,67],[24,78],[34,89],[40,90],[45,90]], "z": [[16,21],[22,25],[28,29],[34,33],[35,34],[36,36]] },
+    400: { "Q": [[36,36],[41,41],[46,46],[51,51],[65,65],[78,78]], "m": [[51,46],[57,52],[63,58],[69,64],[73,67],[77,71]] },
+    500: { "P": [[55,15],[64,19],[73,23],[81,27],[92,31],[103,35]], "s": [[19,24],[25,29],[31,34],[37,39],[39,41],[40,44]] },
+    600: { "H": [[52,52],[60,60],[68,68],[76,76],[86,86],[97,97]], "p": [[45,30],[52,33],[58,36],[65,39],[68,44],[71,50]] },
+    700: { "T": [[13,13],[17,17],[21,21],[25,25],[25,25],[25,25]], "y": [[7,1],[6,2],[5,3],[4,4],[4,4],[4,4]] },
+    800: { "S": [[25,18],[32,25],[38,33],[44,40],[47,42],[50,44]], "k": [[38,5],[46,6],[54,7],[62,7],[64,9],[65,10]], "q": [[25,38],[29,47],[33,55],[37,63],[40,64],[42,65]], "w": [[5,5],[4,4],[3,3],[1,1],[2,2],[2,2]] },
+    900: { "W": [[2,2],[3,3],[4,4],[5,5],[5,5],[5,5]], ",": [[41,39],[48,46],[54,53],[61,60],[61,60],[60,60]], "n": [[33,30],[42,40],[51,49],[60,59],[60,59],[60,59]], "r": [[33,-5],[42,-2],[51,1],[60,4],[60,5],[60,6]], "q": [[20,33],[25,42],[31,52],[36,61],[36,61],[36,60]], "s": [[21,20],[25,25],[30,29],[34,34],[34,34],[34,34]], "v": [[5,5],[3,3],[2,2],[0,0],[0,0],[0,0]], "d": [[20,33],[25,42],[31,52],[36,61],[36,61],[36,60]] }
+  };
+  const side = (ch, wght, wdth, k) => { const t = (wdth - 62) / 12.6, i = Math.min(4, Math.floor(t)), s = SIDE[wght][ch]; return s[i][k] + (s[i + 1][k] - s[i][k]) * (t - i); };
+  begin(() => {
+    const L = 190, R = 1178, svg = document.getElementById("art"), mono = el("g", { class: "mono", "font-size": 18 }, svg);
+    let y = 0;
+    for (const [wght, size, lines, drops] of WALL) {
+      const letters = new Set(lines.join("").toLowerCase().replace(/[^a-z]/g, "")).size;
+      if (letters !== 26) throw new Error("not a pangram: " + lines.join(" "));
+      lines.forEach((text, i) => {
+        const need = ((R - L) * 1000) / size;
+        const ink = (w) => width(text, wght, w) - side(text[0], wght, w, 0) - side(text[text.length - 1], wght, w, 1);
+        let lo = 62, hi = 125;
+        if (ink(lo) > need || ink(hi) < need) throw new Error("cannot reach the margin: " + text);
+        for (let k = 0; k < 18; k += 1) { const mid = (lo + hi) / 2; if (ink(mid) < need) lo = mid; else hi = mid; }
+        const wdth = (lo + hi) / 2;
+        y += drops[i];
+        el("text", { x: L - (side(text[0], wght, wdth, 0) * size) / 1000, y, "font-size": size, style: face(wght, wdth.toFixed(3)), fill: BLACK, "xml:space": "preserve", "data-overlap": "" }, svg, text);
+        if (!i) el("text", { x: 62, y, fill: BLACK }, mono, wght);
+        el("text", { x: 104, y, fill: RED }, mono, wdth.toFixed(1));
+      });
+    }
+  });
+</script>
+</body>
+</html>

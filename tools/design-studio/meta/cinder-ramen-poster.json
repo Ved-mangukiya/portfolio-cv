@@ -1,0 +1,399 @@
+{
+  "id": "cinder-ramen-poster",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "posters",
+  "style": "fmcg",
+  "year": 2026,
+  "badge": {
+    "en": "A3 Poster",
+    "gu": "A3 પોસ્ટર"
+  },
+  "title": {
+    "en": "Cinder Ramen — Late-Night Noodle Bar Poster",
+    "gu": "Cinder Ramen — મોડી રાતના નૂડલ બારનું પોસ્ટર"
+  },
+  "category": {
+    "en": "Poster · food",
+    "gu": "પોસ્ટર · ફૂડ"
+  },
+  "summary": {
+    "en": "A poster for an invented noodle bar in Surat that opens at nine at night. The steam off one bowl climbs up the sheet and turns into the name, white on the lit side and ember red on the other, and starts to come apart just as you read it.",
+    "gu": "સુરતમાં રાતે નવ વાગ્યે ખૂલતા એક કાલ્પનિક નૂડલ બારનું પોસ્ટર. એક બાઉલની વરાળ ઉપર ચડતાં ચડતાં નામ બની જાય છે, અજવાળાની બાજુ સફેદ અને બીજી બાજુ અંગારા જેવી લાલ, અને વંચાય ત્યાં સુધીમાં તો વિખેરાવા માંડે છે."
+  },
+  "marginNote": {
+    "en": "No signboard. Follow the steam.",
+    "gu": "બોર્ડ નથી, વરાળ પાછળ ચાલો"
+  },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "An A3 poster for Cinder, an invented late-night ramen bar behind the dyeing mills in Pandesara, Surat.",
+    "objective": "Make people hungry from across a dark road. One bowl, one word, and everything else small enough that you have to walk up to it.",
+    "audience": "The loom shift coming off work, night-bus passengers, students in exam week.",
+    "concept": "The headline is made of the thing you would smell first. Six very tall letters stand in the broth and rise as steam: narrow at the bowl, wide at the top, ragged at both ends. The bowl is lit from the left by one lamp, so each letter is bone white on that side and ember red on the other. The mark is a half-circle bowl under five bars of steam.",
+    "typography": "The headline letters are drawn for this poster, 180 mm tall with 13 mm strokes at A3, then given to the draught. The small copy is Noto Sans, and one line of it runs along the lip of the bowl.",
+    "composition": "The bowl is wider than the sheet and cropped on both sides. The word starts just inside its back lip, spreads as it climbs and takes the top half. The egg yolk is the brightest warm spot, two fifths of the way across, right under the letters.",
+    "techniques": "The steam is computed, not photographed: every pixel is traced backwards through a slow turbulent updraught and gathers density wherever its path crosses a letter. The bowl is a photograph with its rim measured, the table removed, relit from one side and printed in soot, bone and ember. The spinach is pushed into the dark so that only yolk, pumpkin and broth stay hot.",
+    "tools": "HTML, SVG and canvas, rendered in Chrome · photo of a vegetarian ramen by Guilhem Vellut, from Wikimedia Commons (CC BY 2.0)",
+    "palette": [
+      {
+        "hex": "#14110F",
+        "role": "Soot"
+      },
+      {
+        "hex": "#F1EADF",
+        "role": "Bone, the lit side"
+      },
+      {
+        "hex": "#D8412A",
+        "role": "Ember, seal and shadow side"
+      },
+      {
+        "hex": "#E9794F",
+        "role": "Small hot type"
+      },
+      {
+        "hex": "#8C7355",
+        "role": "Noodles and clay"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "fibonacci",
+    "spiralOrigin": {
+      "x": 39.6,
+      "y": 77.8,
+      "rotation": 90,
+      "flipX": false,
+      "flipY": false
+    },
+    "focalPoint": [
+      39.6,
+      77.8
+    ],
+    "columns": 6,
+    "gutterPct": 0,
+    "marginPct": 4.4,
+    "baselines": 0,
+    "ratioLabel": "A3 portrait, 297 × 420 mm · 1 : 1.414",
+    "bleedMm": 3,
+    "trimMm": [
+      297,
+      420
+    ],
+    "guides": [
+      {
+        "type": "poly",
+        "points": [
+          [
+            1.37,
+            60.01
+          ],
+          [
+            3.9,
+            57.76
+          ],
+          [
+            6.93,
+            55.63
+          ],
+          [
+            10.44,
+            53.66
+          ],
+          [
+            14.38,
+            51.87
+          ],
+          [
+            18.71,
+            50.28
+          ],
+          [
+            23.38,
+            48.9
+          ],
+          [
+            28.35,
+            47.75
+          ],
+          [
+            33.55,
+            46.85
+          ],
+          [
+            38.93,
+            46.19
+          ],
+          [
+            44.44,
+            45.8
+          ],
+          [
+            50.0,
+            45.66
+          ],
+          [
+            55.56,
+            45.8
+          ],
+          [
+            61.07,
+            46.19
+          ],
+          [
+            66.45,
+            46.85
+          ],
+          [
+            71.65,
+            47.75
+          ],
+          [
+            76.62,
+            48.9
+          ],
+          [
+            81.29,
+            50.28
+          ],
+          [
+            85.62,
+            51.87
+          ],
+          [
+            89.56,
+            53.66
+          ],
+          [
+            93.07,
+            55.63
+          ],
+          [
+            96.1,
+            57.76
+          ],
+          [
+            98.63,
+            60.01
+          ],
+          [
+            100,
+            62.37
+          ],
+          [
+            100,
+            64.82
+          ],
+          [
+            100,
+            67.32
+          ],
+          [
+            100,
+            69.85
+          ],
+          [
+            100,
+            72.38
+          ],
+          [
+            100,
+            74.88
+          ],
+          [
+            100,
+            77.32
+          ],
+          [
+            98.63,
+            79.69
+          ],
+          [
+            96.1,
+            81.94
+          ],
+          [
+            93.07,
+            84.06
+          ],
+          [
+            89.56,
+            86.03
+          ],
+          [
+            85.62,
+            87.82
+          ],
+          [
+            81.29,
+            89.42
+          ],
+          [
+            76.62,
+            90.79
+          ],
+          [
+            71.65,
+            91.94
+          ],
+          [
+            66.45,
+            92.85
+          ],
+          [
+            61.07,
+            93.51
+          ],
+          [
+            55.56,
+            93.9
+          ],
+          [
+            50.0,
+            94.03
+          ],
+          [
+            44.44,
+            93.9
+          ],
+          [
+            38.93,
+            93.51
+          ],
+          [
+            33.55,
+            92.85
+          ],
+          [
+            28.35,
+            91.94
+          ],
+          [
+            23.38,
+            90.79
+          ],
+          [
+            18.71,
+            89.42
+          ],
+          [
+            14.38,
+            87.82
+          ],
+          [
+            10.44,
+            86.03
+          ],
+          [
+            6.93,
+            84.06
+          ],
+          [
+            3.9,
+            81.94
+          ],
+          [
+            1.37,
+            79.69
+          ],
+          [
+            0,
+            77.32
+          ],
+          [
+            0,
+            74.88
+          ],
+          [
+            0,
+            72.38
+          ],
+          [
+            0,
+            69.85
+          ],
+          [
+            0,
+            67.32
+          ],
+          [
+            0,
+            64.82
+          ],
+          [
+            0,
+            62.37
+          ]
+        ],
+        "tone": "faint",
+        "label": "rim"
+      },
+      {
+        "type": "line",
+        "from": [
+          18.9,
+          53.6
+        ],
+        "to": [
+          4.0,
+          10.8
+        ],
+        "label": "word",
+        "tone": "faint"
+      },
+      {
+        "type": "line",
+        "from": [
+          82.3,
+          53.6
+        ],
+        "to": [
+          96.0,
+          10.8
+        ],
+        "tone": "faint"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 50,
+        "y": 28,
+        "label": "CINDER"
+      },
+      {
+        "step": 2,
+        "x": 39.6,
+        "y": 77.8,
+        "label": "Egg yolk"
+      },
+      {
+        "step": 3,
+        "x": 63,
+        "y": 69.5,
+        "label": "Charred pumpkin"
+      },
+      {
+        "step": 4,
+        "x": 50,
+        "y": 91.5,
+        "label": "Line on the rim"
+      },
+      {
+        "step": 5,
+        "x": 92.4,
+        "y": 94.3,
+        "label": "Seal"
+      }
+    ],
+    "rationale": {
+      "en": "The golden spiral opens from the egg yolk. Its small turns go round the egg, the next runs under the front of the bowl and up its right side, and the largest sweeps back across the word. The bowl is centred and wider than the sheet. The word starts inside its back lip and is 40% wider by the time it reaches the top.",
+      "gu": "ગોલ્ડન સ્પાયરલ ઈંડાની જરદીમાંથી ખૂલે છે. નાના આંટા ઈંડાની ફરતે છે, પછીનો આંટો બાઉલની આગળની ધાર નીચેથી નીકળીને જમણી બાજુ ઉપર ચડે છે, અને સૌથી મોટો આંટો આખા શબ્દની આરપાર જાય છે. બાઉલ બરાબર વચ્ચે છે અને પોસ્ટરથી પણ પહોળો છે. શબ્દ એની પાછળની ધારની અંદરથી શરૂ થાય છે અને ઉપર પહોંચતાં 40% પહોળો થઈ જાય છે."
+    }
+  }
+}

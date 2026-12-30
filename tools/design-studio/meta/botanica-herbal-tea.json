@@ -1,0 +1,72 @@
+{
+  "id": "botanica-herbal-tea",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "editorial",
+  "style": "botanical",
+  "year": 2026,
+  "badge": { "en": "4 Postcards + Sleeve", "gu": "4 પોસ્ટકાર્ડ + કવર" },
+  "title": {
+    "en": "Met Flora: Not for Tea — Botanical Exhibition Cards",
+    "gu": "Met Flora: Not for Tea — વનસ્પતિ પ્રદર્શનનાં પોસ્ટકાર્ડ"
+  },
+  "category": { "en": "Editorial · exhibition", "gu": "એડિટોરિયલ · પ્રદર્શન" },
+  "summary": {
+    "en": "Four postcards for an invented exhibition about plants that defend themselves. Each Latin name opens a blunt English sentence: Gloriosa superba poisons, Dictamnus albus burns, Fritillaria imperialis stinks, Echinops stabs.",
+    "gu": "પોતાનો બચાવ જાતે કરતા છોડ વિશેના એક કાલ્પનિક પ્રદર્શનનાં ચાર પોસ્ટકાર્ડ. દરેક લેટિન નામ પછી અંગ્રેજીનો એક જ સીધો શબ્દ આવે છે: Gloriosa superba ઝેરી છે, Dictamnus albus સળગે છે, Fritillaria imperialis ગંધાય છે અને Echinops ભોંકાય છે."
+  },
+  "marginNote": { "en": "Beautiful. Please do not boil.", "gu": "સુંદર છે, પણ ઉકાળશો નહીં." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Turn four public-domain botanical plates from the Met's open collection into a set of exhibition postcards, and give them a reason to belong together.",
+    "objective": "Sell the exhibition from the postcard rack. The idea should land from two metres away, and the small print should make people want the whole set.",
+    "audience": "People who walk past a museum shop and would not normally stop for old plant drawings.",
+    "concept": "Botanical plates are usually sold as pretty. These four plants are all armed, so the show is called Not for Tea. The Latin name starts the sentence and one English verb ends it: poisons, burns, stinks, stabs. Each plant stands in front of its name and behind its verb. One card is turned over and already posted: a grandchild writes that the gallery serves tea at the end, and nobody drank first. A cup has left its ring on the cloth anyway.",
+    "typography": "Cormorant Garamond Bold sets the Latin and the verb in one weight and one colour, so they read as a single flat sentence. The first word and the verb are fitted to the same width, which makes the short verbs the loudest thing on every card. IBM Plex Mono gives the facts. Homemade Apple writes the message.",
+    "composition": "Twelve columns, three to a card. The cards are turned a few degrees and staggered by up to 80 px, as if someone dealt them. The sleeve holds the lower left with the largest type on the board. The cancel is struck where the posted card meets Echinops, so one mark ties the two rows together.",
+    "techniques": "Each plant is lifted off its sheet by measuring the old paper cell by cell and taking that colour out, so the leaves sit cleanly on flat ink. A WebGL shader weaves the linen thread by thread, tears the deckle edges, bends every card a little and casts all the shadows from one light.",
+    "tools": "HTML, canvas and a hand-written WebGL shader, rendered in Chrome · plates by Redouté, van der Ast and Sowerby from The Met Open Access (CC0)",
+    "palette": [
+      { "hex": "#F3EBDA", "role": "Rag paper" },
+      { "hex": "#1B211A", "role": "Ink" },
+      { "hex": "#55653F", "role": "Moss" },
+      { "hex": "#96412A", "role": "Madder red" },
+      { "hex": "#EAD6B8", "role": "Aged sheet" }
+    ]
+  },
+  "framework": {
+    "primary": "swiss-12",
+    "spiralOrigin": { "x": 24.5, "y": 77.5, "rotation": 0, "flipX": true, "flipY": true },
+    "focalPoint": [24.5, 77.5],
+    "columns": 12,
+    "gutterPct": 0.4,
+    "marginPct": 1.3,
+    "baselines": 0,
+    "ratioLabel": "Cards 120 × 170 mm · board 16 : 11",
+    "bleedMm": 3,
+    "trimMm": [480, 330],
+    "guides": [
+      { "type": "poly", "points": [[0.4, 7.8], [24.5, 5.8], [26.6, 55.4], [2.4, 57.5]], "label": "3 columns" },
+      { "type": "poly", "points": [[26.2, 2.5], [50.4, 3.4], [49.4, 53.2], [25.3, 52.2]], "label": "3 columns" },
+      { "type": "poly", "points": [[49.6, 6], [73.7, 4.9], [74.8, 54.7], [50.6, 55.8]], "label": "3 columns" },
+      { "type": "poly", "points": [[75.2, 9.4], [99.4, 11], [97.8, 60.7], [73.7, 59.1]], "label": "3 columns" },
+      { "type": "poly", "points": [[2.4, 60.2], [46.1, 58.3], [46.9, 96.5], [3.1, 98.4]], "label": "sleeve" },
+      { "type": "poly", "points": [[63.1, 58.2], [98.4, 60.4], [97.4, 96.7], [62.1, 94.5]], "label": "posted card" },
+      { "type": "circle", "x": 94.3, "y": 61.1, "r": 4.1, "label": "cancel" },
+      { "type": "circle", "x": 54.3, "y": 80.9, "r": 6.1, "label": "cup" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 24.5, "y": 77.5, "label": "Not for Tea" },
+      { "step": 2, "x": 13.8, "y": 48.5, "label": "poisons." },
+      { "step": 3, "x": 62.4, "y": 46.8, "label": "stinks." },
+      { "step": 4, "x": 86.2, "y": 51.5, "label": "stabs." },
+      { "step": 5, "x": 94.3, "y": 61.1, "label": "Cancel" },
+      { "step": 6, "x": 71.5, "y": 76, "label": "The message" }
+    ],
+    "rationale": {
+      "en": "The top row is a strict grid: four cards, three columns each, centred on their columns and then turned by hand. The bottom row breaks it on purpose, with a wide sleeve, a cup ring and a landscape card. The cancel sits across the join, so the eye drops from the plants to the message.",
+      "gu": "ઉપરની હરોળ ચોક્કસ ગ્રિડ પર છે: ચાર કાર્ડ, દરેકને ત્રણ કોલમ, અને પછી હાથે મૂક્યાં હોય એમ થોડાં ત્રાંસાં. નીચેની હરોળ જાણી જોઈને એ ગ્રિડ તોડે છે: પહોળું કવર, કપનો ડાઘ અને આડું કાર્ડ. ટપાલનો સિક્કો બંને હરોળના સાંધા પર પડે છે, એટલે નજર છોડ પરથી સીધી પત્ર પર ઊતરે છે."
+    }
+  }
+}

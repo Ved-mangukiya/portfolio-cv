@@ -1,0 +1,75 @@
+{
+  "id": "atelier-mora-furniture",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "brochures",
+  "style": "blueprint",
+  "year": 2026,
+  "badge": { "en": "Fold-out + 4 Pages", "gu": "ફોલ્ડ-આઉટ + 4 પાનાં" },
+  "title": {
+    "en": "Atelier Mora — Sculptural Timber Chair Catalog",
+    "gu": "Atelier Mora — લાકડાની ખુરશીનું કેટલોગ"
+  },
+  "category": { "en": "Brochures · furniture", "gu": "બ્રોશર · ફર્નિચર" },
+  "summary": {
+    "en": "A catalogue for a single chair, where the hero is the joint. Two rails cross inside the leg and one red steel pin locks them. Pull the four pins and the chair lies flat.",
+    "gu": "એક જ ખુરશીનું કેટલોગ, અને એનો હીરો ખુરશી નહીં પણ એનો સાંધો છે. પાયાની અંદર લાકડાની બે પટ્ટી એકબીજાને ક્રોસ કરે છે અને સ્ટીલની એક લાલ પિન બંનેને લૉક કરે છે. ચાર પિન ખેંચી લો એટલે ખુરશી છૂટી પડીને સપાટ થઈ જાય."
+  },
+  "marginNote": { "en": "Only the pin gets the red.", "gu": "લાલ રંગ ફક્ત પિન માટે." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Fold-out sheet", "image": "portfolio/posts/atelier-mora-furniture.webp" },
+    { "label": "Page 1, cover", "image": "portfolio/posts/atelier-mora-furniture-p1.webp" },
+    { "label": "Page 2, the joint", "image": "portfolio/posts/atelier-mora-furniture-p2.webp" },
+    { "label": "Page 3, the drawing", "image": "portfolio/posts/atelier-mora-furniture-p3.webp" },
+    { "label": "Page 4, timbers and orders", "image": "portfolio/posts/atelier-mora-furniture-p4.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A catalogue for Atelier Mora, an invented furniture workshop in Surat that makes one chair: a fold-out sheet and four A4 pages.",
+    "objective": "Sell the chair by explaining how its corner works, with measurements that agree in every view.",
+    "audience": "Architects, and anyone who turns a chair upside down before buying it.",
+    "concept": "The joint is the hero and the chair is a toy standing on it. The side rail's tenon has a window, the front rail's tenon slides through that window, and a pin drops through both. Red oxide, the primer used on steel gates, is kept for the pin alone, so you can follow it from the cover, where it is a disc sliced level, to the backrest, which stands on the two long ones.",
+    "typography": "Archivo at 700, a little condensed, for the headlines and for the numbers printed on the wood in the same slant as the drawing. Newsreader tells the story. Space Mono is only for measurements.",
+    "composition": "The fold-out is built on a 30 mm isometric grid. The leg is two cells wide, each tenon is two cells long, and both rails stand one cell away from the leg. The three axes meet at the pin, left of centre, which leaves the upper right for the headline and the far rail for a chair at one sixteenth size.",
+    "techniques": "Each stick is a solid block of growth rings and every face is a slice through that block, so a ring that leaves the end grain carries on down the side. All five sheets read their sizes from one list: 60 mm leg, 28 mm tenons, 16 mm pin. The page-three cutting list and the weights on page four come from the same numbers. Paper mottle and worn folds are added on top.",
+    "tools": "SVG drawn by code, paper texture on canvas, rendered in Chrome · no photographs",
+    "palette": [
+      { "hex": "#402B1D", "role": "Smoked oak" },
+      { "hex": "#7B4E30", "role": "Wood in shade" },
+      { "hex": "#B98B60", "role": "Wood in light" },
+      { "hex": "#EDE9E1", "role": "Chalk" },
+      { "hex": "#C4452C", "role": "Red oxide, pins only" }
+    ]
+  },
+  "framework": {
+    "primary": "isometric",
+    "spiralOrigin": { "x": 40, "y": 17, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [40, 17],
+    "columns": 15,
+    "gutterPct": 0,
+    "marginPct": 3.5,
+    "baselines": 16,
+    "ratioLabel": "Fold-out 600 × 400 mm · 30 mm isometric grid",
+    "bleedMm": 3,
+    "trimMm": [600, 400],
+    "foldLinesPct": [50],
+    "guides": [
+      { "type": "line", "from": [40, 100], "to": [40, 0], "label": "pin and leg" },
+      { "type": "line", "from": [0, 83.5], "to": [40, 48.9], "label": "side rail" },
+      { "type": "line", "from": [40, 48.9], "to": [99, 100], "label": "front rail" },
+      { "type": "rect", "x": 80, "y": 49, "w": 13.5, "h": 31, "label": "the chair, 1 : 16" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 40, "y": 14, "label": "The pin" },
+      { "step": 2, "x": 72, "y": 14, "label": "What it does" },
+      { "step": 3, "x": 13.5, "y": 76, "label": "Side rail goes in" },
+      { "step": 4, "x": 70, "y": 80, "label": "Front rail follows" },
+      { "step": 5, "x": 87, "y": 64, "label": "The whole chair" }
+    ],
+    "rationale": {
+      "en": "A corner has three directions and so does this grid. The pin runs straight up, the side rail leaves to the left at 30 degrees and the front rail to the right, and every edge of the leg and the tenons lands on a 30 mm line.",
+      "gu": "ખૂણાની ત્રણ દિશા હોય છે અને આ ગ્રિડની પણ ત્રણ જ છે. પિન સીધી ઉપર જાય છે, બાજુની પટ્ટી 30 ડિગ્રીએ ડાબે નીકળે છે અને આગળની પટ્ટી જમણે. પાયા અને સાંધાની દરેક ધાર 30 mm ની લાઇન પર જ બેસે છે."
+    }
+  }
+}

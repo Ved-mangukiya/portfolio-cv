@@ -1,0 +1,167 @@
+{
+  "id": "kora-ceramics-book",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "editorial",
+  "style": "editorial-fashion",
+  "year": 2026,
+  "badge": {
+    "en": "Full-Wrap Dust Jacket",
+    "gu": "આખું ડસ્ટ જેકેટ"
+  },
+  "title": {
+    "en": "Kora Kiln — Handmade Stoneware Book Jacket",
+    "gu": "Kora Kiln — હાથે બનાવેલા સ્ટોનવેરની બુકનું જેકેટ"
+  },
+  "category": {
+    "en": "Editorial · book jacket",
+    "gu": "એડિટોરિયલ · બુક જેકેટ"
+  },
+  "summary": {
+    "en": "A full dust jacket for an invented book about one small pottery. The pot on the front is cut at its axis and its clay is drawn out to the left, so the finger ridges run across the front, round the spine and over the back. The title is painted in wet white slip, and the wheel has started to drag it.",
+    "gu": "એક નાની પોટરી વિશેની કાલ્પનિક બુકનું આખું ડસ્ટ જેકેટ. આગળના ઘડાને વચ્ચેથી કાપીને એની માટી ડાબી બાજુ ખેંચી છે, એટલે આંગળીની ધારીઓ ફ્રન્ટ પરથી સ્પાઇન ફરીને છેક પાછળ સુધી જાય છે. ટાઇટલ ભીની સફેદ સ્લિપથી લખ્યું છે, અને ફરતો ચાકડો એને ખેંચવા માંડ્યો છે."
+  },
+  "marginNote": {
+    "en": "Careful, the title is still wet.",
+    "gu": "સાચવજો, ટાઇટલ હજી ભીનું છે."
+  },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Design the wrap-round jacket of a book about one pottery and one year of its work: back, spine and front in a single piece, with a barcode that would scan.",
+    "objective": "Make the book feel thrown, not printed, and let a person see at once that the front, the spine and the back are one surface.",
+    "audience": "People who buy clay by the bag, and people who only buy the bowls.",
+    "concept": "A pot has no front and no back. It has one ridge that goes round. So the jacket has one picture that goes round as well, and on the front cover two hands are still working on it. Kora is the everyday word for a clay pot that has never held water, which is also what a new book is.",
+    "typography": "Cormorant Bold for the title, painted as white slip with relief and dry-brush streaks. Cormorant again for the quote and the spine. Inter for the small text on the clay, because thin serifs drown in ridges. IBM Plex Mono for the ISBN.",
+    "composition": "Three panels on two fold lines, 210 + 28 + 210 mm. The rim of the pot is the horizon at one third of the height: dry chalk above it for ink, wet clay below it for slip.",
+    "techniques": "At its axis every ellipse of a pot is level, so one column of the photograph can be stretched sideways without a seam. The stretched ridges climb by one ridge on the way round, like the spiral a potter leaves. Hands cut out by hand and by colour. The blue workshop wall is replaced by brushed chalk, the clay is regraded to terracotta. The ISBN is an invented number with a correct check digit, drawn as a real EAN-13 barcode.",
+    "tools": "HTML, CSS, SVG and JavaScript, photograph retouched pixel by pixel in Node with sharp · Photo: Swapnil Dwivedi, Unsplash via Wikimedia Commons, CC0",
+    "palette": [
+      {
+        "hex": "#EFECE5",
+        "role": "Chalk slip"
+      },
+      {
+        "hex": "#BD7350",
+        "role": "Wet terracotta"
+      },
+      {
+        "hex": "#7C513D",
+        "role": "Clay in shade"
+      },
+      {
+        "hex": "#38190E",
+        "role": "Bottom of a ridge"
+      },
+      {
+        "hex": "#2A1710",
+        "role": "Printing ink"
+      }
+    ]
+  },
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": {
+      "x": 78.6,
+      "y": 68,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false
+    },
+    "foldLinesPct": [
+      46.875,
+      53.125
+    ],
+    "focalPoint": [
+      78.6,
+      68
+    ],
+    "columns": 8,
+    "gutterPct": 1,
+    "marginPct": 3.75,
+    "baselines": 36,
+    "ratioLabel": "210 + 28 + 210 × 280 mm",
+    "bleedMm": 3,
+    "trimMm": [
+      448,
+      280
+    ],
+    "guides": [
+      {
+        "type": "line",
+        "from": [
+          0,
+          33.6
+        ],
+        "to": [
+          100,
+          33.6
+        ],
+        "label": "rim of the pot"
+      },
+      {
+        "type": "line",
+        "from": [
+          77.4,
+          0
+        ],
+        "to": [
+          77.4,
+          100
+        ],
+        "label": "axis: the cut"
+      },
+      {
+        "type": "line",
+        "from": [
+          53.1,
+          89.7
+        ],
+        "to": [
+          100,
+          89.7
+        ],
+        "label": "title baseline"
+      }
+    ],
+    "eyeFlow": [
+      {
+        "step": 1,
+        "x": 78.6,
+        "y": 68,
+        "label": "Fingertips on the clay"
+      },
+      {
+        "step": 2,
+        "x": 76,
+        "y": 84,
+        "label": "Title in wet slip"
+      },
+      {
+        "step": 3,
+        "x": 50,
+        "y": 48,
+        "label": "Ridges go round the spine"
+      },
+      {
+        "step": 4,
+        "x": 14,
+        "y": 51,
+        "label": "What kora means"
+      },
+      {
+        "step": 5,
+        "x": 15.5,
+        "y": 10,
+        "label": "The bucket"
+      }
+    ],
+    "rationale": {
+      "en": "The two fold lines are the only hard structure, and the picture ignores them on purpose. The rim of the pot becomes a horizon at one third of the height and crosses all three panels. The pot's axis, at 77 percent, is where the photograph stops and the stretched clay begins, and the fingertips press right beside it.",
+      "gu": "બે ફોલ્ડ લાઇન જ પાકું માળખું છે, અને ચિત્ર એને જાણી જોઈને ગણકારતું નથી. ઘડાની કિનારી 1/3 ઊંચાઈ પર ક્ષિતિજ બનીને ત્રણેય પેનલ પરથી પસાર થાય છે. 77% પર ઘડાની ધરી છે: ત્યાં ફોટો પૂરો થાય, ખેંચેલી માટી શરૂ થાય, અને આંગળીનાં ટેરવાં બરાબર એની બાજુમાં જ દબાય છે."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "nails-2",
+  "archiveTier": "vault",
+  "projectType": {
+    "en": "Client Work",
+    "gu": "ક્લાયન્ટ કામ"
+  },
+  "discipline": "client",
+  "style": "botanical",
+  "driveId": "12lRTl1SKuRHMBwpBuDy-iNXVYPZ4QsKI",
+  "badge": {
+    "en": "Basic · 25 Days",
+    "gu": "બેઝિક · 25 દિવસ"
+  },
+  "title": {
+    "en": "Basic course — syllabus carousel #1",
+    "gu": "બેઝિક કોર્સ — સિલેબસ કેરોસેલ #1"
+  },
+  "category": {
+    "en": "Carousel & print layout",
+    "gu": "કેરોસેલ અને પ્રિન્ટ લેઆઉટ"
+  },
+  "summary": {
+    "en": "Open-book carousel page listing the full basic-course syllabus with pricing, duration and schedule blocks.",
+    "gu": "ખુલ્લી બુક જેવું કેરોસેલ પેજ: બેઝિક કોર્સનો આખો સિલેબસ, ફી, દિવસ અને ટાઇમ સાથે."
+  },
+  "marginNote": {
+    "en": "The ribbon is the gutter.",
+    "gu": "રિબનથી જ બે પેજ છૂટાં પડે"
+  },
+  "image": "portfolio/posts/nails-post-2.webp",
+  "thumb": "portfolio/posts/nails-post-2-600.webp",
+  "ratio": "square",
+  "framework": {
+    "primary": "trifold",
+    "spiralOrigin": { "x": 73.9, "y": 21.9, "rotation": 180, "flipX": true, "flipY": false },
+    "focalPoint": [73.9, 21.9],
+    "columns": 2,
+    "gutterPct": 3,
+    "marginPct": 6.6,
+    "baselines": 0,
+    "ratioLabel": "1 : 1 Instagram post · 1200 × 1200 px",
+    "bleedMm": 0,
+    "foldLinesPct": [51.2],
+    "guides": [
+      { "type": "poly", "points": [[7, 85.2], [7, 16.7], [49.5, 16.7], [49.5, 85.2]], "label": "left page: details and fee" },
+      { "type": "poly", "points": [[52.5, 85.2], [52.5, 16.7], [93.8, 16.7], [93.8, 85.2]], "label": "right page: 30 nail arts" },
+      { "type": "rect", "x": 15.2, "y": 74.5, "w": 27.6, "h": 9.3 },
+      { "type": "line", "from": [18.1, 73], "to": [18.1, 30], "tone": "faint", "dash": true },
+      { "type": "line", "from": [61.2, 84], "to": [61.2, 26], "tone": "faint", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 49.7, "y": 7.3, "label": "Logo" },
+      { "step": 2, "x": 27.4, "y": 34.6, "label": "Basic Course Details" },
+      { "step": 3, "x": 29, "y": 79.2, "label": "Fee plaque" },
+      { "step": 4, "x": 73.9, "y": 21.9, "label": "Basic Art Course" },
+      { "step": 5, "x": 68, "y": 50, "label": "Nail art list" }
+    ],
+    "rationale": {
+      "en": "The open book gives the layout: one fold at 51%, with the ribbon lying along it. The left page holds the course details and the fee plaque, the right page the 30 nail arts. Each list has its own left edge, at 18% and 61%, so they read one after the other.",
+      "gu": "લેઆઉટ ખુલ્લી બુકમાંથી આવે છે: 51% પર એક ફોલ્ડ, અને તેની ઉપર રિબન. ડાબા પેજ પર કોર્સની વિગત અને ફીની પ્લેટ, જમણા પેજ પર 30 નેઇલ આર્ટનું લિસ્ટ. બંને લિસ્ટની ડાબી ધાર પોતપોતાની છે, 18% અને 61% પર, એટલે એક પછી એક આરામથી વંચાય છે."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "cinema-criterion-box",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "packaging",
+  "style": "noir",
+  "year": 2026,
+  "badge": { "en": "Film box set", "gu": "ફિલ્મ બોક્સસેટ" },
+  "title": {
+    "en": "Kino Archive — Classic World Cinema Boxset Sleeve",
+    "gu": "Kino Archive — જૂની ફિલ્મોનો બોક્સસેટ"
+  },
+  "category": { "en": "Packaging · slipcase, three films, booklet", "gu": "પેકેજિંગ · સ્લિપકેસ, ત્રણ ફિલ્મ, બુકલેટ" },
+  "summary": {
+    "en": "A cloth slipcase for three invented films. Stacked together, the three spines make one picture of a man at a lit door and his huge shadow. Pull out film one and the man goes with it, but the shadow stays.",
+    "gu": "ત્રણ કાલ્પનિક ફિલ્મો માટે કાપડ ચડાવેલું સ્લિપકેસ. ત્રણેય સ્પાઇન સાથે હોય ત્યારે એક જ ચિત્ર બને છે: અજવાળાવાળા દરવાજે ઊભેલો માણસ અને એનો મોટો પડછાયો. પહેલી ફિલ્મ બહાર કાઢો તો માણસ એની સાથે જતો રહે, પણ પડછાયો ત્યાં જ રહે."
+  },
+  "marginNote": { "en": "The spines are the screen", "gu": "સ્પાઇન એ જ પડદો" },
+  "ratio": "landscape",
+  "fit": "contain",
+  "gallery": [
+    { "label": "Box set, film one pulled out", "image": "portfolio/posts/cinema-criterion-box.webp" },
+    { "label": "He is home, he went out", "image": "portfolio/posts/cinema-criterion-box-p1.webp" }
+  ],
+  "caseStudy": {
+    "brief": "A slipcase, three film sleeves, a booklet and a disc for a set of three old films about one man and one door. All three films are invented.",
+    "objective": "Make the spines worth looking at. They are the side of a box set that people see every day, and usually the side nobody designs.",
+    "audience": "People who still buy films as objects and keep them on a shelf.",
+    "concept": "The box lies flat, so its three spines stack into one frame of 122 by 66 mm, the shape of a cinema screen. The man is printed on film one only. His shadow climbs across all three. When he goes out, the shadow stays in.",
+    "typography": "Instrument Sans Bold fills the lid the way a title card fills a screen. Each spine carries one big number, a title in two lines and the running time in IBM Plex Mono. 78, 91 and 104 minutes add up to the 273 on the lid.",
+    "composition": "The right edge of the case stands on the golden section of the width, and the near corner of the pulled film on the golden section of the height. The vermilion stripe crosses the lid, drops down the spines and then steps out with the film, so the only coloured line is broken too. A doorway cuts the light on the table, the same as in the picture.",
+    "techniques": "The whole set was modelled in millimetres and ray traced: cloth with one thread over and one under, silver foil, laminated card, page edges, the fine rings on the disc. The spine picture uses one drawing of the man twice, once at 18 mm and once at 57 mm, softer toward the hat. Film grain goes on last.",
+    "tools": "Ray tracer written in C for this piece · HTML, CSS and SVG, rendered in Chrome. No photographs.",
+    "palette": [
+      { "hex": "#151515", "role": "Black cloth" },
+      { "hex": "#E3E2DE", "role": "The lit wall" },
+      { "hex": "#C9C8C6", "role": "Silver foil" },
+      { "hex": "#A9A69F", "role": "Table in the light" },
+      { "hex": "#DE3A1C", "role": "The one vermilion stripe" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 61.8, "y": 38.2, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [47.8, 44.4],
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 4,
+    "baselines": 16,
+    "ratioLabel": "Box set, 3 : 2 · spine picture 1.85 : 1",
+    "bleedMm": 3,
+    "trimMm": [184, 76],
+    "guides": [
+      { "type": "line", "from": [61.8, 0], "to": [61.8, 100], "label": "golden section, edge of the case", "tone": "signal" },
+      { "type": "line", "from": [0, 61.8], "to": [100, 61.8], "label": "golden section, corner of film one", "tone": "signal" },
+      { "type": "poly", "points": [[31.16, 33.08], [61.13, 24.63], [60.96, 40.33], [31.54, 49.29]], "label": "picture on films 2 and 3" },
+      { "type": "poly", "points": [[21.46, 61.92], [66.51, 47.62], [66.37, 55.45], [21.75, 70.12]], "label": "film one, 46 mm out" },
+      { "type": "line", "from": [17.59, 10.51], "to": [30.71, 30.49], "label": "stripe on the lid" },
+      { "type": "line", "from": [31.16, 49.48], "to": [35.89, 57.34], "label": "stripe steps out" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 42, "y": 21.5, "label": "Kino Archive" },
+      { "step": 2, "x": 47.8, "y": 37, "label": "The shadow" },
+      { "step": 3, "x": 42.7, "y": 59, "label": "The man, gone out" },
+      { "step": 4, "x": 24.2, "y": 65.5, "label": "Film one" },
+      { "step": 5, "x": 46, "y": 87, "label": "Where was the light?" }
+    ],
+    "rationale": {
+      "en": "The golden sections cross right beside the break. The vertical one runs down the right edge of the case and the horizontal one touches the near corner of the pulled film, so the step between them is where the eye stops and sees that the man has left.",
+      "gu": "ગોલ્ડન સેક્શનની બે લીટી બરાબર ત્યાં મળે છે જ્યાં ચિત્ર તૂટે છે. ઊભી લીટી કેસની જમણી ધાર પર છે અને આડી લીટી બહાર કાઢેલી ફિલ્મના ખૂણાને અડે છે. એટલે આંખ એ પગથિયા પર અટકે અને ખબર પડે કે માણસ તો જતો રહ્યો."
+    }
+  }
+}

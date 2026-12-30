@@ -1,0 +1,68 @@
+{
+  "id": "pulse-run-app-ui",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "digital",
+  "style": "pop-sport",
+  "year": 2026,
+  "badge": { "en": "3 Phone Screens", "gu": "3 ફોન સ્ક્રીન" },
+  "title": {
+    "en": "Tadko — Interval Running App for Full Sun",
+    "gu": "Tadko — ભરતડકે વંચાય એવી રનિંગ એપ"
+  },
+  "category": { "en": "Digital · running app", "gu": "ડિજિટલ · રનિંગ એપ" },
+  "summary": {
+    "en": "An interval app for people who run in full sun. While you move, the screen shows one number as tall as the phone and fills up like a progress bar; the splits wait until you stop.",
+    "gu": "તડકામાં દોડનારા માટેની ઇન્ટરવલ એપ. તમે દોડતા હો ત્યારે આખી સ્ક્રીન પર એક જ મોટો આંકડો દેખાય અને સ્ક્રીન પોતે જ પ્રોગ્રેસ બારની જેમ ભરાતી જાય; બાકીની વિગત તમે ઊભા રહો પછી જ આવે."
+  },
+  "marginNote": { "en": "Size beats sunlight.", "gu": "તડકા સામે સાઇઝ જ જીતે." },
+  "ratio": "landscape",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Three screens for Tadko, an invented interval timer named after the Gujarati word for strong sunshine: the fast part, the easy part and the finished run.",
+    "objective": "Let a runner read the screen at arm's length, at noon, without slowing down.",
+    "audience": "People who run in the open with the phone in their hand, on roads and tracks that have no shade.",
+    "concept": "While you run you get one number and nothing to decode. The 38 is the seconds left, and orange climbs the glass behind it as the time goes. The easy minute turns the screen black, and white runs out of it with the last seconds, so you know which part you are in from the corner of your eye. The rest waits. The set says the same: each phone throws a runner's shadow, sprinting, then jogging, then standing with hands on hips, and only the one who has stopped gets figures to read.",
+    "typography": "The big numerals are drawn for this app. Each one is a centre line that stretches until it fills the glass, while the stroke keeps the same thickness, so 38 and 7 can both be the full height of the phone. Plus Jakarta Sans sets everything else, never lighter than 600.",
+    "composition": "Eye level is on the upper third, at the height of a runner's chest, and every lane line, phone edge and painted word runs to one point on it, far off to the left. The phones grow in the order you meet them, 38, 7, 15:00, and the painted line in the lane reads the same way.",
+    "techniques": "The workout adds up: six fast reps of 90 seconds and six easy minutes make 15:00, the twelve distances make 3,160 m, and every pace is its time over its distance. Contrast is calculated. Black on white is 21:1 and black on this orange is 7.02:1; one step darker and it falls under 7. The sun figures assume a 2,000-nit screen, 100,000 lux and glass that reflects 4.5 percent. Under that, even black on white drops to 2.4:1, so size has to do the work.",
+    "tools": "HTML, JavaScript canvas and WebGL, rendered in Chrome · runner shadows cut from photos on Wikimedia Commons (public domain and CC0)",
+    "palette": [
+      { "hex": "#FF6220", "role": "Hot orange: the fast part, and the track" },
+      { "hex": "#FFFFFF", "role": "Time still to run, and lane paint" },
+      { "hex": "#000000", "role": "Numbers, and the easy part" },
+      { "hex": "#461102", "role": "Runners' shadows" }
+    ]
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 36.1, "y": 40.7, "rotation": 0, "flipX": true, "flipY": false },
+    "focalPoint": [36.1, 40.7],
+    "columns": 3,
+    "gutterPct": 0,
+    "marginPct": 4,
+    "baselines": 12,
+    "ratioLabel": "Phones 71.5 × 147.6 mm · board 3 : 2",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "line", "from": [0, 33.33], "to": [100, 33.33], "label": "eye level, a runner's chest", "tone": "signal" },
+      { "type": "poly", "points": [[6.4, 12.84], [18.09, 14.48], [14.99, 64.19], [3.66, 59.56]], "label": "sprinting" },
+      { "type": "poly", "points": [[29.57, 13.04], [44.73, 12.97], [42.98, 70.28], [28.06, 66.36]], "label": "jogging" },
+      { "type": "poly", "points": [[61.71, 12.36], [82.36, 10.51], [82.36, 78.2], [61.71, 74.56]], "label": "stopped" },
+      { "type": "line", "from": [0, 65.95], "to": [100, 84.9], "label": "lane line", "dash": true },
+      { "type": "line", "from": [0, 21.39], "to": [100, 14.46], "label": "line on the wall", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 10.6, "y": 38, "label": "38 seconds to go" },
+      { "step": 2, "x": 24.3, "y": 36, "label": "Its shadow is sprinting" },
+      { "step": 3, "x": 36.1, "y": 40.7, "label": "7, on black: easy" },
+      { "step": 4, "x": 72, "y": 21.5, "label": "15:00, finished" },
+      { "step": 5, "x": 88, "y": 34, "label": "Hands on hips, now read" },
+      { "step": 6, "x": 50, "y": 81, "label": "The rule, painted in the lane" }
+    ],
+    "rationale": {
+      "en": "Eye level sits exactly on the upper third, and every lane line, phone edge and painted word runs to one point on it. The jogging phone stands on the left vertical third and the finished one on the right, so the sprinting phone and the stopped runner can sit out towards the edges with room round them.",
+      "gu": "આંખનું લેવલ બરાબર ઉપરના ત્રીજા ભાગની લાઇન પર છે, અને ટ્રેકની લાઇનો, ફોનની ધાર અને જમીન પર લખેલા શબ્દો બધું એ જ લાઇન પરના એક બિંદુ તરફ જાય છે. ધીમે દોડતો ફોન ડાબી ઊભી લાઇન પર છે અને પૂરું થયેલું જમણી પર, એટલે પહેલા ફોન અને ઊભા રહેલા દોડનારને કિનારા તરફ ખુલ્લી જગ્યા મળે છે."
+    }
+  }
+}

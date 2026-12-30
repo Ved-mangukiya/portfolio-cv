@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1000">
+<title>Monsoon 21°N</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html, body { margin: 0; background: #131313; } body { width: 1600px; height: 1000px; overflow: hidden; } canvas { display: block; width: 1600px; height: 1000px; }</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="rain.js"></script>
+<script src="cover.js"></script>
+<script src="scene.js"></script>
+<script>
+/* The zine on a wet road. The road, the spray and the splash are a photograph of rain in Kuala Lumpur. */
+page(async (g) => {
+  const [marine, kerala, kl] = await Promise.all(["marine", "kerala2", "kl"].map(load));
+  const road = silver(kl, [0, 0.1508, 0.669, 0.6276], 1600, 1000, { black: 0.05, white: 0.86, gamma: 1.25, light: 0.92, grain: 0.05,
+    burn: (x, y) => mix(0.5, 1, ramp(0, 0.34, y)) * mix(1, 0.5, ramp(0.74, 0.98, y)) * mix(0.72, 1, ramp(0, 0.3, x)) * mix(1, 0.8, ramp(0.3, 0.6, y) * (1 - ramp(0.66, 0.74, y))) });
+  // what shows of the first spread behind the cover: its right-hand edge
+  const inside = sheet(1600, 2000), i = inside.getContext("2d"); i.scale(2, 2);
+  i.drawImage(silver(kerala, [0.52, 0, 0.48, 1], 800, 1000, { gamma: 1.3, light: 0.9, scale: 2 }), 0, 0, 800, 1000); i.translate(-800, 0); filmEdge(i, [9]); ring(i, 1557, northing(21.5), 30, 24, 7, { seed: 31 });
+  const set = sheet(1600 * DPR, 1000 * DPR); drawSet(set, frontCover(marine), inside, road);
+  g.drawImage(set, 0, 0, 1600, 1000);
+});
+</script>
+</body>
+</html>

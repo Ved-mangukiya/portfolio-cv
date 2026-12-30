@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1100">
+<title>Helios Grid, sustainability report 2026: the cover, opened flat</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --sun: #ffc60a; --forest: #0f3b2a; }
+  html, body { margin: 0; background: #dfe4de; }
+  .board { position: relative; width: 1600px; height: 1100px; overflow: hidden; background: #dfe4de; font-family: "Space Grotesk", sans-serif; }
+  .table, .light { position: absolute; inset: 0; }
+  .table { background: radial-gradient(130% 120% at 18% 6%, #f6f8f4 0%, #e6eae4 42%, #c3cbc4 100%); }
+  .table::after { content: ""; position: absolute; inset: 0; background: var(--tooth); background-size: 700px; mix-blend-mode: soft-light; opacity: .55; }
+
+  /* An open A4 cover, lying face down, turned by the latitude it is about. */
+  .cover { position: absolute; left: 86px; top: 45px; width: 1428px; height: 1010px; transform: rotate(-21.17deg); }
+  .cast { box-shadow: 2px 7px 7px rgba(16, 34, 26, .5), 7px 26px 34px rgba(16, 34, 26, .36), 18px 70px 90px rgba(16, 34, 26, .26); border-radius: 2px; }
+  .leaves { box-shadow: 1px 1.4px 0 #f7f8f5, 1.6px 2.6px 0 #b8c0b8, 2.6px 3.8px 0 #f4f6f2, 3.2px 5px 0 #aab3ab, 4.2px 6.2px 0 #eef1ec; border-radius: 2px; }
+  .print { overflow: hidden; border-radius: 2px; }
+  .print svg { display: block; width: 1428px; height: 1010px; }
+  .print text { font-family: "Space Grotesk", sans-serif; }
+
+  /* The note follows the curve of the sun. */
+  .note { position: absolute; left: 75px; top: 52px; width: 330px; height: 470px; color: var(--forest); font-weight: 500; font-size: 18px; line-height: 25px; letter-spacing: -.012em; }
+  .note::before { content: ""; float: right; width: 330px; height: 470px; shape-outside: circle(512px at 639px 453px); }
+  .note p { margin: 0 0 12px; }
+
+  /* The sheet rises to the fold and drops behind it. The light only strengthens the ink, it never lies on top of it as fog. */
+  .bend { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 25, 16, .12) 0, rgba(5, 25, 16, 0) 9%, rgba(3, 16, 10, 0) 49.9%, rgba(3, 16, 10, .52) 50.12%, rgba(3, 16, 10, .2) 51.6%, rgba(3, 16, 10, .07) 57%, rgba(3, 16, 10, 0) 70%); }
+  .sheen { position: absolute; inset: 0; mix-blend-mode: soft-light; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .2) 45%, rgba(255, 255, 255, .5) 49.5%, rgba(255, 255, 255, .62) 49.9%, rgba(255, 255, 255, 0) 50.1%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, .2) 100%); }
+  .grain { position: absolute; inset: 0; background: var(--tooth); background-size: 600px; mix-blend-mode: soft-light; opacity: .42; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="table"></div>
+  <div class="cover cast"></div>
+  <div class="cover leaves"></div>
+  <div class="cover print" data-overlap="">
+    <svg id="art" viewBox="-714 -505 1428 1010" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="note">
+      <p>Each ray is one day of 2026, as long as the daylight in Surat that day. The thin ring is twelve hours.</p>
+      <p>The two dots are the longest day, 21 June, 13 h 25 min, and the shortest, 22 December, 10 h 50 min.</p>
+    </div>
+    <div class="bend"></div>
+    <div class="sheen"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="cover staples"><svg id="wire" viewBox="-714 -505 1428 1010" width="1428" height="1010" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+import { days, months, turn, polar, ray, arc, tooth, LONGEST, SHORTEST } from "./sun.js";
+
+document.documentElement.style.setProperty("--tooth", tooth(9, 74));
+const HOUR = 34.375, RING = 12 * HOUR; // the twelve-hour ring is 412.5 px, three quarters of half the board
+const rays = days.map((d) => ray(turn(d.n), 0, d.hours * HOUR)).join("");
+const long = days.filter((d) => d.hours > 12);
+// where the days are shorter than twelve hours the ring shows as a line, elsewhere as a gap in the rays
+const winter = arc(turn(long.at(-1).n + 1), 360 + turn(long[0].n - 1), RING);
+const dot = (n) => { const [x, y] = polar(turn(n), days[n - 1].hours * HOUR + 10); return `<circle cx="${x}" cy="${y}" r="4.6" fill="currentColor"/>`; };
+
+const names = (from, to) => months.map((m, i) => {
+  const a = turn(m.middle), low = a > 90 && a < 270, r = low ? 486 : 475;
+  return i < from || i > to ? "" : `<path id="m${i}" d="${low ? arc(a + 9, a - 9, r) : arc(a - 9, a + 9, r)}" fill="none"/><text font-size="16" font-weight="500" fill="currentColor"><textPath href="#m${i}" startOffset="50%" text-anchor="middle">${m.name}</textPath></text>`;
+}).join("");
+
+/**
+ * One drawing, printed in two ways: yellow on green to the right of the fold, green on yellow to the left.
+ * Rays this wide touch each other 215 px from the centre. The disc inside that only closes the hairlines between them.
+ */
+const side = (id, ground, ink, first, last) => `<g clip-path="url(#${id})" style="color:${ink}">
+  <rect x="-714" y="-505" width="1428" height="1010" fill="${ground}"/>
+  <path d="${rays}" stroke="${ink}" stroke-width="3.7"/>
+  <circle r="${(3.7 * 365) / (2 * Math.PI) - 1}" fill="${ink}"/>
+  <circle r="${RING}" fill="none" stroke="${ground}" stroke-width="3"/>
+  <path d="${winter}" fill="none" stroke="${ink}" stroke-width="1.7"/>
+  ${dot(LONGEST)}${dot(SHORTEST)}${names(first, last)}
+  <g font-size="152" font-weight="700" letter-spacing="-7" fill="${ground}"><text x="-7" y="54" text-anchor="end">20</text><text x="7" y="54">26</text></g>
+</g>`;
+
+document.getElementById("art").innerHTML = `
+  <defs><clipPath id="front"><rect x="0" y="-505" width="714" height="1010"/></clipPath><clipPath id="back"><rect x="-714" y="-505" width="714" height="1010"/></clipPath>
+  <path id="ring" d="${arc(17, 60, RING + 8)}"/></defs>
+  ${side("back", "var(--sun)", "var(--forest)", 6, 11)}
+  ${side("front", "var(--forest)", "var(--sun)", 0, 5)}
+  <text font-size="16" font-weight="500" fill="var(--sun)"><textPath href="#ring">12 hours</textPath></text>
+  <text id="name" x="636" y="424" text-anchor="end" font-size="60" font-weight="700" letter-spacing="-2.4" fill="var(--sun)">Helios Grid</text>
+  <text id="what" x="636" y="460" text-anchor="end" font-size="29" font-weight="500" letter-spacing="-.6" fill="var(--sun)">Sustainability report</text>`;
+
+document.getElementById("wire").innerHTML = `<defs><linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6d7672"/><stop offset=".35" stop-color="#fbfcfb"/><stop offset="1" stop-color="#4b5450"/></linearGradient></defs>
+  ${[-262, 262].map((y) => `<rect x="-.2" y="${y - 18}" width="4.6" height="40" rx="2" fill="#03140c" opacity=".5"/><rect x="-1.9" y="${y - 20}" width="3.8" height="40" rx="1.7" fill="url(#steel)"/>`).join("")}`;
+
+await document.fonts.ready;
+// both lines of the name end up exactly as wide as each other
+const name = document.getElementById("name"), what = document.getElementById("what");
+what.setAttribute("font-size", (29 * name.getComputedTextLength()) / what.getComputedTextLength());
+window.__ready = true;
+</script>
+</body>
+</html>

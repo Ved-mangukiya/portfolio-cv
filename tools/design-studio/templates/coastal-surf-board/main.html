@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Tide 23, five boards against the shed wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bone: #f3f1e9; --teal: #17303c; --coral: #d66840; }
+  html, body { margin: 0; background: #d66840; overflow: hidden; }
+  #wall { position: relative; width: 1600px; height: 1066px; font: 500 17px/25px "DM Sans", sans-serif; color: var(--teal); }
+  canvas { position: absolute; inset: 0; width: 1600px; height: 1066px; }
+  h1 { position: absolute; left: 150px; top: 38px; margin: 0; font: 900 101px/105px Anybody, sans-serif; font-stretch: 78%; letter-spacing: -.01em; color: var(--bone); white-space: nowrap; }
+  .say { position: absolute; left: 154px; top: 254px; width: 470px; margin: 0; font-size: 18px; line-height: 24px; }
+  .len { position: absolute; display: flex; align-items: baseline; gap: 9px; white-space: nowrap; }
+  .len b { font: 900 36px/38px Anybody, sans-serif; font-stretch: 78%; color: var(--bone); }
+  .len span { font-size: 15px; line-height: 18px; }
+  .spec { position: absolute; top: 1041px; width: 260px; text-align: center; font-size: 13.5px; line-height: 16px; white-space: nowrap; color: #3a4a4d; }
+</style>
+</head>
+<body>
+<div id="wall">
+  <canvas id="c"></canvas>
+  <h1>7′5″, give or<br>take 23 inches</h1>
+  <p class="say">Low water is steep and wants a short board. High water goes soft and wants a long one. So we shape five, one for every 93 minutes of a rising tide.</p>
+  <div id="labels"></div>
+</div>
+<script>window.__ready = false;</script>
+<script src="boards.js"></script>
+</body>
+</html>

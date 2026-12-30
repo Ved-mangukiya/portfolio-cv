@@ -1,0 +1,66 @@
+{
+  "id": "glass-monolith-render",
+  "archiveTier": "vault",
+  "projectType": { "en": "Self-Initiated Concept", "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
+  "discipline": "posters",
+  "style": "sculptural-3d",
+  "year": 2026,
+  "badge": { "en": "3D render", "gu": "3D રેન્ડર" },
+  "title": { "en": "STILL — Sculpture Show Poster", "gu": "STILL — શિલ્પ પ્રદર્શનનું પોસ્ટર" },
+  "category": { "en": "Poster · 3D scene", "gu": "પોસ્ટર · 3D સીન" },
+  "summary": {
+    "en": "A poster for an invented sculpture show, built as a real 3D scene instead of a photo. The missing letter I in STILL is the sculpture itself: one block of glass that holds up eighteen tonnes of concrete and splits the light passing through it.",
+    "gu": "એક કાલ્પનિક શિલ્પ પ્રદર્શનનું પોસ્ટર, ફોટાને બદલે સાચો 3D સીન બનાવીને તૈયાર કર્યું છે. STILL શબ્દમાં જે I ખૂટે છે એ જ શિલ્પ છે: કાચનો એક જ બ્લોક અઢાર ટન કોંક્રિટ ઊંચકીને ઊભો છે અને એમાંથી નીકળતો પ્રકાશ રંગોમાં છૂટો પડે છે."
+  },
+  "marginNote": { "en": "The I does all the work.", "gu": "બધો ભાર આ I ઉપર છે." },
+  "ratio": "portrait",
+  "fit": "contain",
+  "caseStudy": {
+    "brief": "Announce a show of heavy, quiet sculpture with one sheet that still works from across a road.",
+    "objective": "Let people feel the weight before they read a word, then give them a reason to come closer and read the small lines.",
+    "audience": "Gallery visitors, architecture students, and anyone waiting at the bus stop opposite.",
+    "concept": "The word STILL is cast into a concrete wall with its I left out, and the sculpture stands in the gap: base, glass, block. Everything is stacked dry, so the clear piece carries the whole 18.4 tonne block. It is modelled as dense flint, a real lead glass almost twice as heavy as concrete, and the lead is also why it spreads light so widely. The weight and the colour turn out to be the same fact.",
+    "typography": "Anton for STILL, cut 46 cm deep into the wall as geometry rather than set on top. Instrument Sans for the information. Big Shoulders Stencil for the weights painted on the concrete and etched on the glass.",
+    "composition": "The letters and the glass share one baseline at 61.8% of the height and one cap line at 23.6%, so the glass reads as a letter. The block runs off the right edge, the light comes in from the left, and the spectrum carries the eye down to the front.",
+    "techniques": "The light is traced in a WebGL shader: one sample per pixel per pass, up to 32 passes, with a slot in the ceiling as the lamp, one bounce between surfaces, a noise filter, and a separate full-size pass for the concrete skin. The spectrum is calculated, not painted. Each wavelength is bent by the published refractive index of SF11 glass and lands where it really would; only its colour is adjusted to fit a screen.",
+    "tools": "Three.js (WebGL) with a light-tracing shader written for this piece · HTML, CSS and SVG, rendered in Chrome · no photographs",
+    "palette": [
+      { "hex": "#31353A", "role": "Cast block in shadow" },
+      { "hex": "#6D747C", "role": "Concrete wall" },
+      { "hex": "#C5C9CD", "role": "Brushed steel edge" },
+      { "hex": "#E4E9EC", "role": "Type" },
+      { "hex": "#6553A8", "role": "Spectrum, violet end" },
+      { "hex": "#A5504B", "role": "Spectrum, red end" }
+    ]
+  },
+  "framework": {
+    "primary": "golden-grid",
+    "spiralOrigin": { "x": 59.7, "y": 61.7, "rotation": 0, "flipX": false, "flipY": false },
+    "focalPoint": [59.7, 61.7],
+    "columns": 12,
+    "gutterPct": 2,
+    "marginPct": 5.2,
+    "baselines": 18,
+    "ratioLabel": "700 × 990 mm poster · 1 : 1.414",
+    "bleedMm": 3,
+    "trimMm": [700, 990],
+    "guides": [
+      { "type": "line", "from": [0, 23.65], "to": [100, 23.65], "label": "cap line 23.6% = 38.2% × 0.618" },
+      { "type": "rect", "x": 47.2, "y": 23.3, "w": 14.6, "h": 38.9, "label": "glass = the letter I" },
+      { "type": "rect", "x": 12.3, "y": 6, "w": 87.7, "h": 15.6, "label": "18.4 t block" },
+      { "type": "circle", "x": 24.6, "y": 4.6, "r": 2.8, "label": "steel ball" },
+      { "type": "poly", "points": [[59, 71.3], [64.6, 71.3], [97, 100], [54, 100]], "label": "" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 74, "y": 86, "label": "Spectrum" },
+      { "step": 2, "x": 53.5, "y": 44, "label": "Glass, the letter I" },
+      { "step": 3, "x": 55, "y": 13.5, "label": "The block it carries" },
+      { "step": 4, "x": 20, "y": 43, "label": "The word in the wall" },
+      { "step": 5, "x": 20, "y": 81, "label": "Eighteen tonnes" }
+    ],
+    "rationale": {
+      "en": "Two golden sections cross where the light leaves the glass: its right edge stands on the 61.8% vertical, and the whole word stands on the 61.8% horizontal. The letters are 38.2% of the sheet tall, which puts their cap line at 23.6%, right under the block. Everything heavy sits above that line, everything bright falls below it.",
+      "gu": "બે ગોલ્ડન લાઇન બરાબર ત્યાં મળે છે જ્યાંથી પ્રકાશ કાચની બહાર નીકળે છે: કાચની જમણી ધાર 61.8% ની ઊભી લાઇન પર છે, અને આખો શબ્દ 61.8% ની આડી લાઇન પર ઊભો છે. અક્ષરની ઊંચાઈ પોસ્ટરના 38.2% છે, એટલે ઉપરની લાઇન 23.6% પર આવે, બ્લોકની બરાબર નીચે. જે ભારે છે એ બધું એની ઉપર, જે ચમકે છે એ બધું નીચે."
+    }
+  }
+}

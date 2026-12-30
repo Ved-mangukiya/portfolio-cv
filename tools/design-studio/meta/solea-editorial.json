@@ -1,0 +1,112 @@
+{
+  "id": "solea-editorial",
+  "archiveTier": "flagship",
+  "featuredSlot": 4,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "editorial",
+  "style": "editorial-fashion",
+  "driveId": "15VJeuBT4O-7HeDngEIShVKN1NyUxQriV",
+  "badge": {
+    "en": "3 Looks",
+    "gu": "3 લુક"
+  },
+  "method": {
+    "en": "HTML · CSS + 4K Portrait",
+    "gu": "HTML · CSS + 4K પોર્ટ્રેટ"
+  },
+  "title": {
+    "en": "Soléa Atelier — SS ’26 Linen Lookbook (3 Looks)",
+    "gu": "Soléa Atelier — SS ’26 લિનન લુકબુક (3 લુક)"
+  },
+  "category": {
+    "en": "Editorial & fashion lookbook",
+    "gu": "એડિટોરિયલ અને ફેશન લુકબુક"
+  },
+  "summary": {
+    "en": "3-part coastal linen lookbook pairing sunlit portrait photography with monumental off-canvas Instrument Serif display typography, rotated vertical colophon, and earth-dye palette.",
+    "gu": "ત્રણ ભાગની લિનન લુકબુક: તડકામાં પાડેલા પોર્ટ્રેટ, પાનાની બહાર નીકળી જતા Instrument Serif ના મોટા અક્ષર, અને માટી જેવા રંગો."
+  },
+  "marginNote": {
+    "en": "Crop the R. Trust the reader.",
+    "gu": "R કાપો, વાંચનાર સમજી જશે."
+  },
+  "image": "portfolio/posts/solea-editorial.webp",
+  "thumb": "portfolio/posts/solea-editorial-600.webp",
+  "ratio": "portrait",
+  "fit": "contain",
+  "gallery": [
+    {
+      "label": "Look 01 · Flax Wrap",
+      "image": "portfolio/posts/solea-editorial.webp"
+    },
+    {
+      "label": "Look 02 · Studio Drapery",
+      "image": "portfolio/posts/solea-editorial-p2.webp"
+    },
+    {
+      "label": "Look 03 · Menswear Resort",
+      "image": "portfolio/posts/solea-editorial-p3.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Art-direct a 3-look seasonal lookbook series for an independent coastal linen label launching its Summer Resort 2026 drop.",
+    "objective": "Evoke tactile warmth and understated luxury through negative space and extreme typographic scale contrast across 3 distinct editorial frames.",
+    "audience": "Design-conscious apparel buyers and boutique fashion editors.",
+    "concept": "Archival Paper & Sunlight: oversized editorial serif type, cropped by the left edge on Look 01, paired with crisp mono garment specs across three natural-light portraits. The earth-dye chips sit on Look 01.",
+    "typography": "Instrument Serif (400 / 400 italic display) · Plus Jakarta Sans (500 editorial copy) · Space Mono (400/700 garment telemetry)",
+    "palette": [
+      {
+        "hex": "#ECE5D8",
+        "role": "Background · Raw Travertine"
+      },
+      {
+        "hex": "#1F1813",
+        "role": "Text · Espresso Ink"
+      },
+      {
+        "hex": "#B45338",
+        "role": "Accent · Sunbaked Clay"
+      },
+      {
+        "hex": "#5F6F52",
+        "role": "Secondary · Olive Dye"
+      },
+      {
+        "hex": "#FAF7F2",
+        "role": "Surface · Bone Paper"
+      }
+    ],
+    "composition": "Asymmetric 37/63 editorial split, off-canvas headline crop, vertical rotated colophon, zero card borders.",
+    "techniques": "Soft horizontal paper-fade mask blending photo edge seamlessly into archival backdrop, optical baseline alignment.",
+    "tools": "HTML5 · CSS3 · Pexels 4K Editorial Photography · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 74.4, "y": 32.4, "rotation": 270, "flipX": true, "flipY": false },
+    "focalPoint": [74.4, 32.4],
+    "columns": 8,
+    "gutterPct": 2.4,
+    "marginPct": 4.67,
+    "baselines": 0,
+    "ratioLabel": "4 : 5 portrait frame · 1200 × 1500 px",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "line", "from": [32.9, 6], "to": [32.9, 30.5], "label": "“Linen” stops at 33%" },
+      { "type": "poly", "points": [[4.67, 95.8], [4.67, 74.8], [37.13, 74.8], [37.13, 95.8]], "label": "text column, to 37%" },
+      { "type": "line", "from": [64.6, 16.2], "to": [64.6, 100], "label": "centre of the figure", "tone": "faint", "dash": true }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 74.4, "y": 33, "label": "Face" },
+      { "step": 2, "x": 16, "y": 20, "label": "Headline" },
+      { "step": 3, "x": 20.9, "y": 83, "label": "Fabric note and spec" },
+      { "step": 4, "x": 10.5, "y": 94.8, "label": "Dye chips" }
+    ],
+    "rationale": {
+      "en": "The type keeps to the left third: “Linen” stops at 33% of the width. The model's eyes are on the upper third line and the body stands on the right one, so the face sits close to the upper-right power point. The text column below runs a little past the line, to 37%, and the paper fades into the photo between them.",
+      "gu": "ટાઇપ ડાબા ત્રીજા ભાગમાં રહે છે: “Linen” પહોળાઈના 33% પર પૂરું થાય છે. મોડેલની આંખો ઉપરની થર્ડ લાઇન પર છે અને શરીર જમણી થર્ડ લાઇન પર, એટલે ચહેરો ઉપર-જમણા પાવર પોઇન્ટની પાસે આવે છે. નીચેની ટેક્સ્ટ કોલમ થોડી આગળ 37% સુધી જાય છે, અને વચ્ચે કાગળ ધીમે ધીમે ફોટામાં ભળી જાય છે."
+    }
+  }
+}

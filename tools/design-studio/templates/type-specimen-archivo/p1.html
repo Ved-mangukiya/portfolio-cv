@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>One line of type</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@500&display=block">
+<link rel="stylesheet" href="sheet.css">
+<style>
+  .note{left:62px;top:1484px;width:480px}
+  .hang{position:absolute;left:630px;top:1532px;width:440px;font-weight:500;font-size:19px;line-height:27px}
+</style>
+</head>
+<body>
+<svg class="art" id="art" viewBox="0 0 1240 1754" data-bleed></svg>
+<div class="ink"></div><div class="tooth"></div>
+<div class="note">
+  <h2>One line of type</h2>
+  <p>At <span id="pt"></span> points a single line of Archivo Black fills an A4 sheet from edge to edge. The top of the paper is the ascender, the bottom is the descender. The red numbers are thousandths of the type size.</p>
+</div>
+<p class="hang">The a drops <span id="over"></span> below the baseline on purpose. If it stopped at the line it would look short. Capitals grow with weight too: 686 in Light, <span id="cap"></span> here in Black.</p>
+<script src="sheet.js"></script>
+<script>
+  begin(() => {
+    const m = metrics(900), total = m.ascender + m.descender, size = (1754 * 1000) / total, u = size / 1000, base = m.ascender * u;
+    const svg = document.getElementById("art"), y = (v) => base - v * u;
+    document.getElementById("pt").textContent = Math.round(((297 / 25.4) * 72 * 1000) / total);
+    document.getElementById("over").textContent = m.over;
+    document.getElementById("cap").textContent = m.cap;
+    // the a starts on the seventh of twelve columns; the A takes what is left
+    const c = document.createElement("canvas").getContext("2d"); c.font = "900 1000px Archivo";
+    const x = 630 - (width("Aa", 900, 100) - width("a", 900, 100) - c.measureText("a").actualBoundingBoxLeft) * u;
+    el("text", { x, y: base, "font-size": size, style: face(900, 100), fill: BLACK, "data-bleed": "", "data-overlap": "" }, svg, "Aa");
+    const g = el("g", { class: "mono", fill: RED, "font-size": 23 }, svg), at = 441;
+    for (const [name, v, dy] of [["cap height", m.cap, -13], ["x-height", m.x, -13], ["baseline", 0, 33]]) {
+      el("rect", { x: 0, y: y(v) - 1.5, width: 1240, height: 3, fill: RED }, g);
+      el("text", { x: at, y: y(v) + dy }, g, `${name} ${v}`);
+    }
+    el("text", { x: at, y: 34 }, g, `ascender ${m.ascender}`);
+    el("text", { x: at, y: 1754 - 18 }, g, `descender −${m.descender}`);
+  });
+</script>
+</body>
+</html>

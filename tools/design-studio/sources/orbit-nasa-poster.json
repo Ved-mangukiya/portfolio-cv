@@ -1,0 +1,16 @@
+[
+  {
+    "name": "earthrise",
+    "provider": "Wikimedia Commons",
+    "title": "AS08-14-2383.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:AS08-14-2383.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/AS08-14-2383.jpg/3840px-AS08-14-2383.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x3840",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/orbit-nasa-poster/earthrise.jpg",
+    "sha256": "e04f5960777cdcc0e3022cde7dd1c06adab0d3cecc6fcded9fab37c63d0bfec9"
+  }
+]

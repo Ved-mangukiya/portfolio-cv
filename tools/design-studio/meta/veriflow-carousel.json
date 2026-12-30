@@ -1,0 +1,120 @@
+{
+  "id": "veriflow-carousel",
+  "archiveTier": "flagship",
+  "featuredSlot": 5,
+  "projectType": {
+    "en": "Self-Initiated Concept",
+    "gu": "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ"
+  },
+  "discipline": "digital",
+  "style": "blueprint",
+  "driveId": "1-l7Da-ce5_x83v0Mh8DLB-VHl4so9dtd",
+  "badge": {
+    "en": "5 Slides",
+    "gu": "5 સ્લાઇડ"
+  },
+  "method": {
+    "en": "HTML · CSS · 5-Slide System",
+    "gu": "HTML · CSS · 5-સ્લાઇડ સિસ્ટમ"
+  },
+  "title": {
+    "en": "VeriFlow QA — 5-Slide Technical Carousel",
+    "gu": "VeriFlow QA — 5-સ્લાઇડ ટેકનિકલ કેરોસેલ"
+  },
+  "category": {
+    "en": "Multi-slide Instagram carousel",
+    "gu": "મલ્ટિ-સ્લાઇડ Instagram કેરોસેલ"
+  },
+  "summary": {
+    "en": "Complete 5-slide educational carousel built on an amber datum line that keeps the same height on every slide, stepped breakpoint blocks, and live CSS layout-leak diagrams.",
+    "gu": "દરેક સ્લાઇડ પર એક જ ઊંચાઈએ રહેતી ડેટમ લાઇન, બ્રેકપોઇન્ટ ડાયાગ્રામ અને UI QA કોડ સ્પેક સાથે 5-સ્લાઇડનું સંપૂર્ણ કેરોસેલ."
+  },
+  "marginNote": {
+    "en": "Every fifth line is a third.",
+    "gu": "દર પાંચમી લાઇને ત્રીજો ભાગ પૂરો."
+  },
+  "image": "portfolio/posts/veriflow-carousel.webp",
+  "thumb": "portfolio/posts/veriflow-carousel-600.webp",
+  "ratio": "square",
+  "gallery": [
+    {
+      "label": "Slide 01 · Hook (48% Bug Stat)",
+      "image": "portfolio/posts/veriflow-s1.webp"
+    },
+    {
+      "label": "Slide 02 · The 3px Overflow Leak",
+      "image": "portfolio/posts/veriflow-s2.webp"
+    },
+    {
+      "label": "Slide 03 · Proportional Viewports",
+      "image": "portfolio/posts/veriflow-s3.webp"
+    },
+    {
+      "label": "Slide 04 · Code-Level Assertions",
+      "image": "portfolio/posts/veriflow-s4.webp"
+    },
+    {
+      "label": "Slide 05 · Release Checklist",
+      "image": "portfolio/posts/veriflow-s5.webp"
+    }
+  ],
+  "caseStudy": {
+    "brief": "Create a 5-slide LinkedIn/Instagram carousel explaining why automated responsive UI QA catches layout bugs missed in desktop reviews.",
+    "objective": "Maintain unmistakable visual continuity across all 5 swipeable frames while giving each slide a distinct structural diagram.",
+    "audience": "Software engineering leads, UI QA engineers, and IT agencies.",
+    "concept": "Bauhaus Darkroom Blueprint: an industrial 80px grid and a 2px amber datum line at one fixed height lock all 5 slides into one unified visual narrative, progressing from bold hook statistic to side-by-side overflow proof, stepped device bars, code gate, and actionable checklist.",
+    "typography": "Bricolage Grotesque (800 display & titles) · IBM Plex Mono (500/700 telemetry, code & footer indices)",
+    "palette": [
+      {
+        "hex": "#0D0F12",
+        "role": "Background · Matte Obsidian"
+      },
+      {
+        "hex": "#F5B700",
+        "role": "Accent · Industrial Amber"
+      },
+      {
+        "hex": "#F4F4F0",
+        "role": "Text · Chalk White"
+      },
+      {
+        "hex": "#1E242D",
+        "role": "Grid · Blueprint Hairline"
+      },
+      {
+        "hex": "#22C55E",
+        "role": "Status · Pass Green"
+      }
+    ],
+    "composition": "Locked top datum header & bottom continuity rail across all 5 frames; progressive visual pacing from macro numeral to structured checklist.",
+    "techniques": "Pure HTML/CSS structural overflow diagramming (literal 118% overflowing element inside Slide 02) with zero decorative illustrations.",
+    "tools": "HTML5 · CSS3 · Chromium 2× Renderer"
+  },
+  "framework": {
+    "primary": "thirds",
+    "spiralOrigin": { "x": 23.3, "y": 41.7, "rotation": 180, "flipX": false, "flipY": false },
+    "focalPoint": [23.3, 41.7],
+    "columns": 15,
+    "gutterPct": 0,
+    "marginPct": 0,
+    "baselines": 15,
+    "ratioLabel": "1 : 1 slide · 1200 × 1200 px · 80 px squares",
+    "bleedMm": 0,
+    "guides": [
+      { "type": "line", "from": [5.33, 8], "to": [94.67, 8], "label": "datum line at 8%" },
+      { "type": "line", "from": [5.33, 92.25], "to": [94.67, 92.25], "label": "footer rule" },
+      { "type": "line", "from": [5.33, 100], "to": [5.33, 0], "label": "64px margin", "tone": "faint", "dash": true },
+      { "type": "rect", "x": 5.33, "y": 31.5, "w": 71.5, "h": 37.2, "tone": "faint" }
+    ],
+    "eyeFlow": [
+      { "step": 1, "x": 23.3, "y": 41.7, "label": "48%" },
+      { "step": 2, "x": 41, "y": 56.5, "label": "Headline" },
+      { "step": 3, "x": 37.5, "y": 66.7, "label": "Paragraph" },
+      { "step": 4, "x": 91.5, "y": 94.7, "label": "Swipe" }
+    ],
+    "rationale": {
+      "en": "The slide is drawn on a visible grid of 15 × 15 squares, 80px each, so every fifth grid line is also a third. The 48% and the headline fill the middle third, with one small line spilling past it above and below. The rest is empty apart from the header on the datum line at 8% and the footer. Text hangs on a 64px margin, not on the grid.",
+      "gu": "સ્લાઇડ પાછળ 80pxના ચોરસની 15 × 15 ગ્રિડ દેખાય છે, એટલે દર પાંચમી લાઇન થર્ડ લાઇન પણ છે. 48% અને હેડલાઇન વચ્ચેના ત્રીજા ભાગમાં છે, ફક્ત એક-એક નાની લાઇન ઉપર અને નીચે બહાર નીકળે છે. બાકી 8% પરની ડેટમ લાઇન અને ફૂટર સિવાય સ્લાઇડ ખાલી છે. લખાણ ગ્રિડ પર નહીં, 64pxના માર્જિન પર ગોઠવેલું છે."
+    }
+  }
+}

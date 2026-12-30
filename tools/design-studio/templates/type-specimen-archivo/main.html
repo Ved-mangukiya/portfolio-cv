@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1100">
+<title>Archivo Brutal, folding specimen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block">
+<style>
+  /* margin 68, twelve columns of 100 with 24 between them, 37 baselines of 26.05 */
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1600px;height:1100px;overflow:hidden;background:#D43B27;position:relative;font-family:"Archivo",sans-serif;color:#F5F3EE;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+  .photo{position:absolute;inset:0;width:1600px;height:1100px;display:block}
+  h1,p,#words{position:absolute;left:68px;white-space:nowrap}
+  h1{top:60.5px;font-weight:900;font-stretch:125%;font-size:47px;line-height:48px;letter-spacing:-.6px}
+  p{font-weight:500;font-size:18.5px;line-height:26.054px}
+  .what{top:127px}
+  .turn{top:908.6px;color:#111;font-weight:600}
+  #words{top:934.9px;font-size:54px;line-height:54px;display:flex;gap:33px;color:#111}
+  #words b{font-weight:inherit}
+  .by{top:1016.5px;color:#111;font-size:15px;line-height:21px}
+</style>
+</head>
+<body>
+<img class="photo" src="plate.jpg?3" alt="" data-bleed>
+<h1>Archivo Brutal</h1>
+<p class="what">One strip of paper, seven letters. Every panel is a<br>weight heavier and 10.5 wider than the one before,<br>from Light 300 at width 62 to Black 900 at width 125.</p>
+<p class="turn">Fold panels behind and it also says</p>
+<div id="words"></div>
+<p class="by">Archivo is an open-source typeface. Set it, stretch it, fold it.</p>
+<script>
+  window.__ready = false;
+  // every word is a run of the strip, so each letter keeps the weight and width of its own panel
+  const strip = [..."ARCHIVO"].map((c, i) => ({ c, wght: 300 + 100 * i, wdth: 62 + 10.5 * i }));
+  for (const [from, to] of [[0, 3], [0, 4], [3, 5], [2, 7]]) {
+    const b = document.createElement("b");
+    for (const s of strip.slice(from, to)) { const e = document.createElement("span"); e.textContent = s.c; e.style.cssText = `font-weight:${s.wght};font-stretch:${s.wdth}%`; b.append(e); }
+    document.getElementById("words").append(b);
+  }
+  document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

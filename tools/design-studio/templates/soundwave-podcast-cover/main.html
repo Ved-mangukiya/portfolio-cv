@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1600x1066">
+<title>Quiet Builds</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400..600&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+html, body { margin: 0; width: 1600px; height: 1066px; overflow: hidden; background: #17181b; color: #ede9df; font-family: "DM Sans"; }
+#wall, #line { position: absolute; left: 0; top: 0; width: 1600px; height: 1066px; }
+.hung { position: absolute; box-shadow: 0 2px 4px rgba(0,0,0,.6), 0 16px 26px rgba(0,0,0,.45), 0 46px 80px rgba(0,0,0,.5); }
+.hung canvas { display: block; width: 100%; height: 100%; }
+.hung::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 1px 0 0 rgba(255,255,255,.07); }
+.cover { left: 56px; top: 127px; width: 800px; height: 800px; }
+.ep { top: 403px; width: 256px; height: 256px; }
+.ep p { position: absolute; margin: 0; z-index: 1; }
+.no { left: 16px; top: 13px; font: 500 13px/1 "IBM Plex Mono"; }
+.min { right: 16px; top: 12px; font: 500 13px/1.1 "DM Sans"; color: #c9c3b6; }
+.name { left: 16px; bottom: 14px; font: 700 20px/1.12 "Syne"; letter-spacing: -.01em; }
+.icon { left: 1492px; top: 501px; width: 64px; height: 64px; border-radius: 50%; box-shadow: none; }
+.icon canvas { border-radius: 50%; image-rendering: pixelated; }
+.icon::after { display: none; }
+.size { position: absolute; right: 44px; top: 584px; margin: 0; font: 500 12px/1.4 "IBM Plex Mono"; color: #c9c3b6; text-align: right; }
+.rule { position: absolute; left: 900px; bottom: 139px; width: 500px; margin: 0; font: 400 20px/1.46 "DM Sans"; color: #c9c3b6; }
+.rule b { font-weight: 600; color: #ede9df; }
+</style>
+</head>
+<body>
+<script>window.__ready = false;</script>
+<canvas id="wall" width="1600" height="1066"></canvas>
+<canvas id="line" width="3200" height="2132"></canvas>
+<div class="hung cover" id="cover"></div>
+<div class="hung ep" id="ep1" style="left:900px"><p class="no">EP 01</p><p class="min"></p><p class="name">One hinge,<br>forty drafts</p></div>
+<div class="hung ep" id="ep2" style="left:1200px"><p class="no">EP 02</p><p class="min"></p><p class="name">The kiln that<br>must stay shut</p></div>
+<div class="hung icon" id="icon"></div>
+<p class="size">Same cover,<br>64 px</p>
+<p class="rule">The show runs 32 minutes, so its waveform has <b>64 columns</b>, half a minute each. Copper is talk. Studs are pauses. Shrink it to 64 px and one column is one pixel.</p>
+<script src="rods.js"></script>
+<script src="metal.js"></script>
+<script>
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `../../photos/soundwave-podcast-cover/${src}.jpg`; });
+const el = (id) => document.getElementById(id);
+(async () => {
+  const [grille, pair] = await Promise.all([load("grille"), load("pair"), document.fonts.load('600 40px "Syne"')]);
+
+  // The cover: seven quiet rows, then a word whose letters each stand 1.27 times as tall as the last.
+  const loud = loudWord("BUILDS", 5, [11, 13, 17, 23, 29, 37], [0.34, 0.42, 0.53, 0.66, 0.82, 1]);
+  const small = quietWord("QUIET", 5, 14);
+  const gaps = (c) => c === 4 || c === loud.end || (c > 5 && c < loud.end);
+  const cover = panel({ n: 1600, photo: grille, crop: [272, 0, 1326], gain: 0.27, ring: 2.7, spill: 1.05, hush: [5, 14, 23, 7], rods: [...small, ...loud.rods, ...pauses(loud.taken, gaps)] });
+  const x = cover.getContext("2d"); x.scale(25, 25); x.fillStyle = "#ede9df"; x.font = '600 2.75px "Syne"'; x.letterSpacing = "-0.02px";
+  x.fillText("We leave", 5, 48.2); x.fillText("the pauses in.", 5, 51.2); x.setTransform(1, 0, 0, 1, 0, 0);
+  el("cover").append(cover);
+
+  const episode = (id, word, start, heights, heat, photo, crop, look) => {
+    const w = loudWord(word, start, heights, heat); const rest = pauses(w.taken);
+    el(id).prepend(panel({ n: 1024, photo, crop, rods: [...w.rods, ...rest], ...look }));
+    el(id).querySelector(".min").textContent = `32 min, ${rest.length / 2} silent`;
+  };
+  episode("ep1", "HINGE", 11, [9, 13, 21, 13, 9], [0.45, 0.6, 0.95, 0.6, 0.45], pair, [2150, 470, 930], { gain: 0.16, ring: 0.6, grain: 0.7 });
+  episode("ep2", "KILN", 16, [25, 19, 13, 9], [1, 0.78, 0.55, 0.36], pair, [690, 470, 1000], { gain: 0.42, ring: 3, grain: 0.7 });
+
+  const icon = shrink(cover, 64); el("icon").append(icon);
+
+  // Wall: painted plaster, one lamp high on the left.
+  const wall = el("wall").getContext("2d"); const img = wall.createImageData(1600, 1066);
+  for (let y = 0; y < 1066; y += 1) for (let xx = 0; xx < 1600; xx += 1) {
+    const i = (y * 1600 + xx) * 4; const U = xx / 1600; const V = y / 1066;
+    const l = 0.0052 + 0.030 * Math.exp(-(((U - 0.40) / 0.36) ** 2 + ((V - 0.10) / 0.60) ** 2));
+    const g = 1 + (hash(xx * 3.7 + y * 91.3) - 0.5) * 0.10 + (hash(Math.floor(xx / 3) * 1.9 + Math.floor(y / 2) * 33.1) - 0.5) * 0.045;
+    const dither = (hash(xx * 1.37 + y * 47.9) - 0.5) * 2.6; // breaks the banding an 8-bit dark wall would show
+    img.data[i] = encode(l * 0.98 * g) + dither; img.data[i + 1] = encode(l * g) + dither; img.data[i + 2] = encode(l * 1.07 * g) + dither; img.data[i + 3] = 255;
+  }
+  wall.putImageData(img, 0, 0);
+
+  // The pause runs on between the pictures, getting finer until one stud is one pixel.
+  const studs = []; const axis = 127 + 32.5 * 12.5;
+  const put = (cx, pitch) => studs.push({ x: cx * 2, y0: (axis - pitch * 0.44) * 2, y1: (axis + pitch * 0.44) * 2, r: pitch * 0.8, heat: 0, metal: "steel", left: null, right: null });
+  for (let p = 56 - 6.25; p > -8; p -= 12.5) put(p, 12.5);
+  const taper = (from, to, a, b) => {
+    const n = Math.max(2, Math.round((to - from) / ((a - b) / Math.log(a / b)))); const q = (b / a) ** (1 / n); let s = 0;
+    const w = Array.from({ length: n }, (_, i) => a * q ** (i + 0.5)); const k = (to - from) / w.reduce((t, v) => t + v, 0); s = from;
+    w.forEach((v) => { put(s + (v * k) / 2, v * k); s += v * k; });
+  };
+  taper(856, 900, 12.5, 4); for (let i = 0; i < 11; i += 1) put(1156 + 2 + i * 4, 4); taper(1456, 1492, 4, 1.4);
+  for (let p = 1557; p < 1600; p += 2) put(p, 1.4);
+  el("line").getContext("2d").drawImage(drawRods(3200, 2132, studs, { keyTop: 900, keyFall: 900 }), 0, 0);
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>

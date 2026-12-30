@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="board" content="1240x1754">
+<title>Helios Grid, sustainability report 2026: the year in short</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+  .page { background: var(--forest); color: #e9f0e6; }
+  h1 { left: 72px; top: 72px; width: 1120px; color: var(--sun); font-size: 78px; line-height: 80px; }
+  .overview { left: 72px; top: 322px; width: 366px; font-size: 24px; line-height: 35px; letter-spacing: -.014em; }
+  .overview p { margin: 0 0 22px; text-wrap: pretty; }
+  .huge { font-weight: 700; letter-spacing: -.04em; color: var(--sun); line-height: .9; white-space: nowrap; }
+  .huge small { font-size: .42em; font-weight: 600; letter-spacing: -.03em; margin-left: .12em; }
+  .cap { font-size: 20px; line-height: 27px; letter-spacing: -.012em; text-wrap: balance; }
+  .true { left: 72px; bottom: 74px; width: 330px; font-size: 17px; line-height: 24px; color: #b9cdbf; }
+</style>
+</head>
+<body>
+<div class="page">
+  <svg id="art" viewBox="0 0 1240 1754" xmlns="http://www.w3.org/2000/svg"></svg>
+  <h1>Our longest day was in June.<br>Our best month was March.</h1>
+
+  <div class="t overview">
+    <p>Surat had 4,433 hours of daylight in 2026. The longest day, 21 June, gave us 13 hours and 25 minutes of it. For our panels it was nothing special. By late June the monsoon clouds are over us.</p>
+    <p>The panels did their best work in March: 8.2 GWh, almost twice what they made in July. The sky was clear and the glass was still cool. Panels like light. They do not like heat.</p>
+    <p>We did not need June to be sunny. The clouds come with wind, and from June to August our turbines made more than our panels did.</p>
+    <p>Over the whole year, sun, batteries and wind covered 87.8% of what our customers used. We bought the other 19 GWh from the state grid.</p>
+  </div>
+
+  <p class="t huge" id="own" style="font-size:134px;left:0;top:542px;text-align:center">87.8<small>%</small></p>
+  <p class="t cap" id="ownsay" style="top:684px;text-align:center">of the power<br>we delivered<br>was our own</p>
+
+  <p class="t huge" style="font-size:96px;left:912px;top:1114px">155.6</p>
+  <p class="t cap" style="left:916px;top:1214px;width:256px">GWh delivered. One ray for each month, and the pale end is the part we had to buy.</p>
+
+  <p class="t huge" style="font-size:96px;left:498px;top:1590px">3.4<small>%</small></p>
+  <p class="t cap" style="left:708px;top:1598px;width:440px">of our own power was lost on the way, in warm cables and transformers. A hundred rays set out here. The short ones never got to a meter.</p>
+
+  <p class="t true">Helios Grid is invented, so its figures are illustrative. The daylight is not: it is worked out for 21.17° north, sunrise to sunset.</p>
+  <div class="sheet tooth"></div>
+  <div class="sheet right"></div>
+</div>
+<script>window.__ready = false;</script>
+<script type="module">
+import { energy, ray, polar, total, tooth, LATITUDE } from "./sun.js";
+document.querySelector(".tooth").style.backgroundImage = tooth(5, 80);
+const SUN = "#ffc60a", LEAF = "#3d6e57", PALE = "#a9c6b2";
+const out = [];
+
+// 1. A hundred rays, one for each unit in a hundred. 87.8 of them are lit.
+const own = { x: 838, y: 676, in: 196, out: 336 };
+const lit = 87.8;
+let on = "", off = "";
+for (let i = 0; i < 100; i++) {
+  const a = i * 3.6 + 1.8, part = Math.max(0, Math.min(1, lit - i));
+  const end = own.in + (own.out - own.in) * part;
+  if (part > 0) on += ray(a, own.in, end);
+  if (part < 1) off += ray(a, part > 0 ? end + 3 : own.in, part > 0 ? own.out : own.out);
+}
+out.push(`<g transform="translate(${own.x} ${own.y})" stroke-width="8.4"><path d="${off}" stroke="${LEAF}"/><path d="${on}" stroke="${SUN}"/></g>`);
+for (const id of ["own", "ownsay"]) Object.assign(document.getElementById(id).style, { left: `${own.x - 180}px`, width: "360px" });
+
+// 2. Twelve rays from zero, one a month: our own power, then what we bought.
+const year = { x: 696, y: 1229, unit: 11.6 };
+let mine = "", bought = "", letters = "";
+energy.forEach((e, i) => {
+  const a = i * 30 + 15, own = (e.sun + e.stored + e.wind) * year.unit, all = e.all * year.unit;
+  mine += ray(a, 0, own); bought += ray(a, own + 2.5, all);
+  const [x, y] = polar(a, 14.2 * year.unit + 21);
+  letters += `<text x="${x}" y="${y + 5.4}" text-anchor="middle">${e.month[0]}</text>`;
+});
+out.push(`<g transform="translate(${year.x} ${year.y})"><path d="${bought}" stroke="${PALE}" stroke-width="20"/><path d="${mine}" stroke="${SUN}" stroke-width="20"/><g font-family="Space Grotesk" font-weight="500" font-size="16" fill="#e9f0e6">${letters}</g></g>`);
+
+// 3. A hundred rays set off, 96.6 arrive. They lean the way our panels do.
+const wire = { x: 502, y: 1452, w: 666, h: 112 };
+const lean = Math.tan((LATITUDE * Math.PI) / 180) * wire.h;
+let arrive = "", lost = "";
+for (let i = 0; i < 100; i++) {
+  const x = wire.x + lean + (i + 0.5) * ((wire.w - lean) / 100), part = Math.max(0, Math.min(1, 96.6 - i));
+  if (part > 0) arrive += `M${x},${wire.y}l${-lean * (part === 1 ? 1 : part)},${wire.h * (part === 1 ? 1 : part)}`;
+  else lost += `M${x},${wire.y}l${-lean * 0.4},${wire.h * 0.4}`;
+}
+out.push(`<path d="${arrive}" stroke="${SUN}" stroke-width="3.3"/><path d="${lost}" stroke="${PALE}" stroke-width="3.3"/><path d="M${wire.x},${wire.y + wire.h + 4}H${wire.x + wire.w - lean + 1}" stroke="${SUN}" stroke-width="6"/>`);
+if (total("all") !== 155.6) throw new Error("the total moved");
+document.getElementById("art").innerHTML = out.join("");
+await document.fonts.ready;
+window.__ready = true;
+</script>
+</body>
+</html>

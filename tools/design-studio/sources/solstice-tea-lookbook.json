@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ridge",
+    "provider": "Wikimedia Commons",
+    "title": "UnderTheBlueSky MimDarjeeling.jpg",
+    "author": "Jghoshdastidar",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:UnderTheBlueSky_MimDarjeeling.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/UnderTheBlueSky_MimDarjeeling.jpg/3840px-UnderTheBlueSky_MimDarjeeling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2160",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/solstice-tea-lookbook/ridge.jpg",
+    "sha256": "0d58aa6966a36c7928c0066812b65a5c25336eb47ec77a857003301583c1fbc1"
+  },
+  {
+    "name": "tree",
+    "provider": "Wikimedia Commons",
+    "title": "Darjeeling tea plantation 2.jpg",
+    "author": "shankar s. from sharjah, united arab emirates",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling_tea_plantation_2.jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Darjeeling_tea_plantation_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "3264x2448",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/solstice-tea-lookbook/tree.jpg",
+    "sha256": "29bbc7fac6b8e3dfa7e040c7269002e2a37dc072aa7db602f97553e396df114b"
+  },
+  {
+    "name": "slope",
+    "provider": "Wikimedia Commons",
+    "title": "Tea plantation (7168700033).jpg",
+    "author": "shankar s. from Dubai, united arab emirates",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tea_plantation_(7168700033).jpg",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Tea_plantation_%287168700033%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "dimensions": "3264x2448",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/solstice-tea-lookbook/slope.jpg",
+    "sha256": "4bee26d539ad6e2be8f85a31f9bd6cd21535c68669cb27a3fe982a2c841333da"
+  },
+  {
+    "name": "leaf",
+    "provider": "Wikimedia Commons",
+    "title": "Darjeeling, India, Fermented tea leaves.jpg",
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Fermented_tea_leaves.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Darjeeling%2C_India%2C_Fermented_tea_leaves.jpg/3840px-Darjeeling%2C_India%2C_Fermented_tea_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/solstice-tea-lookbook/leaf.jpg",
+    "sha256": "0f9a0cadd508e5760e1c9b9cf69c4dd8629a820cb2040df76c3e74725923a5d6"
+  },
+  {
+    "name": "forest",
+    "provider": "Wikimedia Commons",
+    "title": "The view of misty hills from the terrace of Goodricke Teapot, Tung, Darjeeling, West Bengal.jpg",
+    "author": "Mr. Debapriya Hore",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:The_view_of_misty_hills_from_the_terrace_of_Goodricke_Teapot,_Tung,_Darjeeling,_West_Bengal.jpg",
+    "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_view_of_misty_hills_from_the_terrace_of_Goodricke_Teapot%2C_Tung%2C_Darjeeling%2C_West_Bengal.jpg/3840px-The_view_of_misty_hills_from_the_terrace_of_Goodricke_Teapot%2C_Tung%2C_Darjeeling%2C_West_Bengal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": "3840x2560",
+    "downloadedAt": "2026-12-30",
+    "localFile": "tools/design-studio/photos/solstice-tea-lookbook/forest.jpg",
+    "sha256": "f8689b6b1b25490ea95e98bc93df46143e1fa7df9547d1945196c482dfe791ad"
+  }
+]
