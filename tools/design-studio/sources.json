@@ -271,6 +271,26 @@
       "sha256": "64aceea682fc851c99c94e85cdb12936644d4af58bd1849edbdb27d1017fb4d3"
     }
   ],
+  "monolith-3d-poster": [
+    {
+      "name": "watch",
+      "provider": "Wikimedia Commons",
+      "title": "Chronoswiss MG 2636.jpg",
+      "author": "Rama",
+      "license": "CC BY-SA 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Chronoswiss_MG_2636.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chronoswiss_MG_2636.jpg",
+      "dimensions": "4368x2912",
+      "downloadedAt": "2026-12-30",
+      "localFile": "tools/design-studio/photos/monolith-3d-poster/watch.jpg",
+      "sha256": "0fc5ee2463f534c636dc0d1f0641f340ca621a70e6fbd3f9d48543cb2e261972",
+      "note": {
+        "en": "Cropped and recoloured here. The poster is shared under the same licence",
+        "gu": "અહીં ક્રોપ કરીને રંગ બદલ્યા છે. પોસ્ટર પણ એ જ લાઇસન્સ હેઠળ છે"
+      }
+    }
+  ],
   "monsoon-photo-zine": [
     {
       "name": "kl",
@@ -570,7 +590,7 @@
       "name": "knobs-b",
       "provider": "Wikimedia Commons",
       "title": "Korg MS-20 knobs details (2017-03-08 @pxhere 1046124).jpg",
-      "author": "Unknown author Unknown author",
+      "author": "Unknown author",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "pageUrl": "https://commons.wikimedia.org/wiki/File:Korg_MS-20_knobs_details_(2017-03-08_@pxhere_1046124).jpg",
@@ -642,7 +662,7 @@
       "name": "shoe",
       "provider": "Wikimedia Commons",
       "title": "Imani-bahati-unpaired-gray-nike-running-shoe.jpg",
-      "author": "Imani Bahati https://www.imani-bht.com/",
+      "author": "Imani Bahati",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "pageUrl": "https://commons.wikimedia.org/wiki/File:Imani-bahati-unpaired-gray-nike-running-shoe.jpg",

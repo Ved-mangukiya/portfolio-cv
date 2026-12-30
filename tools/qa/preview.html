@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Preview</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      const q = new URLSearchParams(location.search);
+      const lang = q.get("lang") === "gu" ? "gu" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./preview.jsx"></script>
+  </body>
+</html>

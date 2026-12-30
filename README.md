@@ -1,155 +1,91 @@
-# Ved Mangukiya — Portfolio & Print CV
+# Frame by Frame
 
-A mobile-first portfolio site and a one-click, two-page A4 print CV for **Ved Mangukiya** — e-commerce / back-office computer operator, programmatic video editor and social media designer based in Katargam, Surat.
+The portfolio of **Ved Mangukiya**: QA tester at Invica Infotech, FY BBA student under GTU, designer, editor and frontend builder in Surat.
 
-Built with **Vite + Tailwind CSS 4**, **GSAP ScrollTrigger**, **Lenis**, **Lucide** icons and a small vanilla-JS render layer. No framework, no trackers, no backend.
+Live: **https://portfolio-cv-ved-mangukiya.vercel.app**
 
----
+It plays like a three-minute film. A curtain opens on a dark room, a torch follows the pointer, and seven scenes move from lamplight to drafting paper to a screening room and back to one last desk lamp. Fifty designs hang in it: fifteen on the main page, all fifty in the vault. Any of them can be opened, zoomed to full size, and laid under tracing paper that draws the grid and proportions it was built on.
 
-## What's inside
+| Key | What it does | Key | What it does |
+| --- | --- | --- | --- |
+| `1`–`7` | go to a scene | `V` | open the 50-design vault |
+| `L` | torch, or room lights on | `G` | English / ગુજરાતી |
+| `S` | sound on or off | `P` | print the four-page CV |
+| `X` | draw the framework (inside a design) | `Z` | zoom (inside a design) |
 
-- **Hero + profile card** — availability badge, verified metrics (7+ years on a PC, ~70 WPM, 95.31 PR, 6 featured edits).
-- **Selected work** with two tabs:
-  - **6 edited videos** — posters generated from the real source files, durations and fps verified with ffprobe. Drive players open *inside* the card (`/preview`), one active stream at a time, plus a cinema modal and a direct Drive link.
-  - **6 brand posts / photos** — 2-column mobile, 3-column desktop grid with a swipeable, keyboard-accessible lightbox.
-- **Skills, Docs Formify case study, 6 real UI screenshots** (inside the Web Projects section), landing-page/automation card.
-- **Background** — BBA (SSASIT, GTU), HSC Commerce 95.31 PR, English-medium schooling, languages, working style.
-- **Contact** — WhatsApp, phone, email copy, LinkedIn, GitHub, Instagram, X, live sites, full Drive folder.
-- **Bilingual UI** — English default, natural spoken Surat Gujarati, persisted in `localStorage`. Gujarati typography is tuned so matras never clip.
-- **Print CV** — dedicated hidden `#print-cv` markup populated from the same data source. Clicking **Save PDF** preloads/decodes every thumbnail, calls `window.print()`, and produces exactly **2 A4 pages**: the core resume, then 6 clickable video links + 6 captioned post thumbnails with Drive links.
+## Run it
 
----
-
-## Project structure
-
-```
-.
-├─ index.html                  # static shell: sections, dialogs, mobile bar, print mount
-├─ src/
-│  ├─ main.js                  # renderers, i18n engine, video manager, lightbox, motion, print
-│  ├─ i18n.js                  # EN + Gujarati UI dictionary
-│  ├─ config/portfolioData.js  # single source of truth for all content
-│  └─ styles/main.css          # design tokens, layout, components, print stylesheet
-├─ public/
-│  ├─ favicon.svg
-│  ├─ og.png                   # 1200×630 social preview
-│  └─ portfolio/
-│     ├─ videos/               # 7 posters + compressed Docs Formify demo MP4
-│     ├─ posts/                # 12 WebP post images (1200 + 600)
-│     └─ design/               # 12 WebP Docs Formify screenshots (1400 + 700)
-├─ vite.config.js
-└─ package.json
-```
-
-Everything in `public/portfolio/` is real work, converted from the original HEIC/JPEG/MP4 files. Google Drive is used only for full-resolution originals and playback.
-
----
-
-## Run locally
-
-Requires Node.js 20+.
+Node.js 20 or newer.
 
 ```bash
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # static site in dist/
+npm run preview   # serve dist/ on http://localhost:4173
 ```
 
-Open the printed local URL (usually `http://localhost:5173`).
+React, Three.js and one icon set. No CSS framework, no animation library, no trackers, no backend. Scrolling is the browser's own.
 
-> The package scripts call Vite through `node ./node_modules/vite/bin/vite.js` instead of the bare `vite` shim. This keeps `npm run dev` working even when the project path contains an `&` (as this one does on Windows).
+## Where things are
 
-### Production build
+```
+src/App.jsx                    the running order of the scenes
+src/components/acts/           one component per scene
+src/components/stage/          curtains, torch, dust, lamp, ruler, stamp, pencil marks
+src/components/scene/          the 3D lens
+src/components/vault/, viewer/ the light table, the design viewer, zoom and framework overlay
+src/components/sections/PrintCV.jsx, src/styles/print.css   the printed CV
+src/config/portfolioData.js    every fact: job, study, films, tools, links, repos
+src/config/designs/            design data, generated; do not edit by hand
+src/utils/feedbackEngine.js    all sounds, synthesised in the browser; there are no audio files
+public/portfolio/              pictures
+
+tools/                         never shipped to visitors
+tools/design-studio/           the designs: templates, records, photo credits, renderer, checks
+tools/qa/, tools/perf/         checks of the finished site, speed tests
+tools/desk/, tools/numerals/   how the desk at the end and the five big numerals were made
+tools/fonts.sh, tools/lettering.py, tools/lens-drawing.mjs, tools/og.mjs
+                               how the fonts were cut, the name was set, the lens was drawn, the share picture was made
+```
+
+## Change something
+
+**A fact, a link, a film, a tool.** Edit `src/config/portfolioData.js`. The site and the printed CV both read it. Text shown to visitors has an `en` and a `gu` version, so change both.
+
+**A design.** Each one has its own record in `tools/design-studio/meta/<id>.json`, the Gujarati of its case study in `tools/design-studio/gu/<id>.json` and, for the concept pieces made here, its source in `tools/design-studio/templates/<id>/`. Then:
 
 ```bash
-npm run build
-npm run preview
+cd tools && npm install && cd ..                       # once
+node tools/design-studio/render.mjs <id> --final       # draw it again
+node tools/design-studio/verify.mjs <id>               # check pictures, copy and credits
+node tools/design-studio/build-data.mjs                # update the site's data
 ```
 
-The static output lands in `dist/`.
+`tools/design-studio/README.md` explains the studio, including how photos are found and credited. Six pieces are client work and are marked so. Everything else is a self-initiated concept, and the brands in it are invented.
 
----
+## Check it
 
-## Editing content
-
-All copy, links and media paths live in **`src/config/portfolioData.js`**:
-
-| Export        | What it controls                                              |
-| ------------- | ------------------------------------------------------------- |
-| `profile`     | name, age, location, email, phone, WhatsApp, availability     |
-| `links`       | LinkedIn, GitHub, Instagram, X, live projects, Drive folder   |
-| `videos`      | 6 edits: Drive id, title, client, category, summary, poster    |
-| `posts`       | 6 posts/photos: Drive id, title, category, summary, image paths |
-| `webScreens`  | 6 Docs Formify screenshots                                    |
-| `skills`      | capability cards shown on the site and in the PDF             |
-| `tools`       | tool chips                                                    |
-| `education`   | BBA + HSC entries                                             |
-
-Add a video or post to the array and it automatically appears on the site **and** in the print CV.
-
-UI strings for both languages are in **`src/i18n.js`**. Elements on the page use `data-i18n="key"` (text) or `data-en` / `data-gu` (inline bilingual content).
-
-### Replacing media
-
-- Posters: 720 px wide WebP, 9:16, saved to `public/portfolio/videos/`.
-- Post images: `*-600.webp` for grid/print, full `*.webp` for the lightbox.
-- Screenshots: `*-700.webp` for the grid, `*-1400.webp` for the lightbox.
-- Demo video: `public/portfolio/videos/docs-formify-demo.mp4` (H.264, muted autoplay not used; user-initiated with controls).
-
-Drive IDs can be full share links — `extractDriveId()` normalises them.
-
----
-
-## Deploy
-
-### Vercel
-
-1. Push the repo to GitHub.
-2. Import it in Vercel.
-3. Framework preset: **Vite**. Build command `npm run build`, output directory `dist`.
-4. Deploy. `vite.config.js` already uses `base: "./"`, so assets resolve on any host.
-
-### GitHub Pages
+Build and serve the site (`npm run build && npm run preview`), then in a second terminal:
 
 ```bash
-npm run build
+node tools/qa/flows.mjs                 # vault, viewer, links, keys, language, print, phone, reduced motion
+node tools/qa/print.mjs --lang en       # the CV as a PDF: page count, overflow, missing pictures
+node tools/perf/scroll-bench.mjs --url http://localhost:4173/
 ```
 
-Publish the `dist/` folder (for example with `gh-pages`, or by pushing `dist` to a `gh-pages` branch). Because `base` is relative, it works from `https://<user>.github.io/<repo>/` without changes.
+They use the Chrome installed on the computer. Run the scroll test with nothing else open, or the numbers mean little.
 
-### Custom domain / absolute OG URLs
+## Print the CV
 
-`og:image` is currently relative (`./og.png`). If you need rich previews on every platform, change it to the absolute deployed URL in `index.html`.
+Press `P`, or use the print button. Four A4 pages, English or Gujarati, whichever the site is set to. In the print window choose A4, margins **None** and background graphics **on**.
 
----
+## Publish it
 
-## Print CV notes
+Vercel builds the `main` branch: framework preset Vite, build command `npm run build`, output `dist`. `vercel.json` sets how long browsers keep the pictures and scripts. Paths are relative, so `dist/` also works on any static host. If the address changes, update `links.site` in `portfolioData.js`, the address in `index.html`, and the two QR codes in `src/components/print/qr.js`.
 
-- Use **Chrome / Edge → Print → Save as PDF**.
-- Paper: **A4**, margins **Default** (the print stylesheet sets an 11 mm page margin), **Background graphics ON**.
-- The site UI is hidden in print; only `#print-cv` is rendered.
-- Page 1 is the resume; page 2 is the portfolio proof sheet. Both pages contain live, clickable links.
-- Thumbnails are preloaded and decoded before `window.print()` runs, so images don't drop out of the PDF.
+## Credits and licences
 
----
-
-## QA performed
-
-Tested in headless Chrome against the production build at:
-
-`320×568`, `360×780`, `360×800`, `375×667`, `384×832`, `390×844`, `393×852`, `393×873`, `412×915`, `430×932`, `440×956`, `768×1024`, `1024×768`, `1366×768`, `1440×900`, `1920×1080`.
-
-Checks that passed:
-
-- `document.scrollWidth === window.innerWidth` at every viewport — no horizontal overflow.
-- No element extends past the viewport at 320 px, in English **or** Gujarati.
-- All interactive targets are at least 44×44 px.
-- One in-card video stream at a time; opening a second closes the first; cinema modal clears its iframe on close.
-- Lightbox opens, navigates with arrows/swipe and closes with Escape.
-- Language toggle switches copy, aria-labels, `<html lang>` and persists across reloads.
-- Print output is exactly **2 A4 pages** with all thumbnails loaded and links clickable.
-
----
-
-## Credits
-
-Design and content: **Ved Mangukiya**. Fonts: Plus Jakarta Sans, Noto Sans Gujarati, JetBrains Mono (Google Fonts). Icons: Lucide. Motion: GSAP + ScrollTrigger. Smooth scroll: Lenis (desktop fine-pointer only).
+- Photos in the concept pieces come from Unsplash, Wikimedia Commons, The Met and NASA. They are listed with author, licence and source page in `tools/design-studio/sources.json`, and beside the design in the viewer. Seven older concepts (Aurex, Vastu & Void, NexaGrid, Soléa, Kinetic Form, Terra & Roast, Aura) use photos from Pexels, whose photographers were not written down at the time.
+- Archivo, IBM Plex Mono and Noto Sans Gujarati are used under the SIL Open Font License 1.1 (`src/assets/fonts/OFL.txt`).
+- Company, university and product logos belong to their owners and appear only to name the place or tool.
+- The code is under the MIT licence (`LICENSE`). The designs, films, photos and texts are not part of it: they are Ved's own work, made for the clients named, or belong to the people credited. Please ask before reusing them. One exception: the Monolith 04 poster contains a photo under CC BY-SA 2.0 fr and is therefore shared under that licence.
