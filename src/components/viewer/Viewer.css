@@ -1,0 +1,416 @@
+.viewer {
+  --bg: #0b0a09;
+  --panel: clamp(340px, 29vw, 460px);
+}
+.viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel);
+  grid-template-rows: 64px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "stage bar"
+    "stage panel"
+    "dock panel";
+}
+
+/* ---------- Steps through the designs, and the way out ---------- */
+.viewer__bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+  padding-right: clamp(16px, 2.2vw, 32px);
+  background: var(--bg);
+  box-shadow: 0 8px 10px var(--bg);
+  font-size: 16px;
+}
+.viewer__bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.viewer__bar button:hover {
+  color: var(--accent);
+}
+.viewer__bar button[disabled] {
+  color: var(--ink);
+  opacity: 0.3;
+  cursor: default;
+}
+.viewer__bar > button:first-child {
+  margin-left: -11px;
+}
+.viewer__bar span {
+  min-width: 74px;
+  text-align: center;
+}
+.viewer__close {
+  gap: 8px;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ---------- The light box ---------- */
+.viewer__stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 2.4vw, 36px) clamp(18px, 3vw, 48px) 14px;
+  touch-action: pan-y pinch-zoom;
+}
+.viewer__art {
+  position: relative;
+  display: block;
+  background-size: 100% 100%;
+  box-shadow: 0 0 0 0.5px rgba(255, 246, 228, 0.16);
+  cursor: zoom-in;
+}
+.viewer__art img {
+  width: 100%;
+  height: 100%;
+}
+.viewer__art:focus-visible {
+  outline-offset: 6px;
+}
+
+.viewer__dock {
+  grid-area: dock;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  padding: 0 clamp(18px, 3vw, 48px) 14px;
+}
+.viewer__pages {
+  display: flex;
+  justify-content: safe center;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+}
+.viewer__pages button {
+  position: relative;
+  flex: none;
+  height: 58px;
+  box-shadow: 0 0 0 1px rgba(255, 246, 228, 0.2);
+  opacity: 0.6;
+  transition: opacity 0.16s, transform 0.2s var(--ease-paper);
+}
+.viewer__pages button:hover {
+  opacity: 1;
+}
+.viewer__pages button[aria-pressed="true"] {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.viewer__pages img {
+  width: 100%;
+  height: 100%;
+}
+.viewer__tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: 52px;
+}
+.viewer__tools > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 15px;
+  font-stretch: 94%;
+  white-space: nowrap;
+  color: #cfc7b7;
+}
+.viewer__tools > button:hover {
+  color: var(--ink);
+}
+.viewer__tools kbd {
+  width: 21px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font: 13px/19px var(--mono);
+  text-align: center;
+  color: var(--muted);
+}
+.viewer__tools .viewer__xray {
+  font-weight: 600;
+  color: var(--accent);
+}
+.viewer__tools .viewer__xray[aria-pressed="true"] {
+  display: none;
+}
+/* ---------- The panel ---------- */
+.viewer__panel {
+  grid-area: panel;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #4a4436 transparent;
+  /* room on the left for the lit bars and the focus ring */
+  margin-left: -14px;
+  padding: 18px clamp(16px, 2.2vw, 32px) 56px 14px;
+}
+.viewer__name {
+  display: block;
+  font-size: clamp(34px, 3.5vw, 58px);
+  font-weight: 560;
+  font-stretch: 82%;
+  line-height: 0.98;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.viewer__what {
+  display: block;
+  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: #cfc7b7;
+}
+html[data-lang="gu"] .viewer__name {
+  letter-spacing: 0;
+  line-height: 1.16;
+}
+.viewer__kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.viewer__kind b {
+  font-weight: 600;
+  color: var(--accent);
+}
+.viewer__summary {
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.viewer__png {
+  position: relative;
+  margin-top: 16px;
+  font-size: 16px;
+}
+/* A larger place to tap, without moving the line under the words. */
+.viewer__png::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.viewer__only {
+  margin-top: 24px;
+  color: #cfc7b7;
+}
+
+.notes {
+  margin-top: 30px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #d3ccbd;
+}
+.notes h3 {
+  margin: 34px 0 10px;
+  font-size: 18px;
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.notes h3.notes__name {
+  margin-top: 0;
+  font-size: 25px;
+  letter-spacing: -0.01em;
+}
+.notes .muted {
+  margin-top: 8px;
+}
+.notes__study div {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.notes__study :is(dt, dd) {
+  display: inline;
+}
+.notes__study dt {
+  margin-right: 0.45em;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.palette button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 14px 12px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: right;
+}
+.palette button:hover .palette__hex {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.palette button:focus-visible {
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+.palette__hex {
+  font: 600 14px/1.3 var(--mono);
+}
+
+.notes__credits li {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.notes__credits a {
+  display: block;
+  min-height: 24px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.notes__credits a:hover {
+  color: var(--accent);
+}
+.notes__credits span {
+  color: var(--muted);
+}
+
+/* Numbers that the layer on the artwork is drawn from are lit, the others wait. */
+.notes__figures {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.notes__figures div {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.notes__figures dd {
+  font: 400 14px/1.7 var(--mono);
+  text-align: right;
+  text-wrap: balance;
+}
+.notes__figures [data-lit] {
+  color: #f0d9ac;
+}
+.notes__figures [data-lit]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -13px;
+  width: 3px;
+  background: var(--accent);
+}
+.notes__flow button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  text-align: left;
+}
+.notes__flow b {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #ff5a43;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: center;
+  color: var(--ink);
+}
+.notes__flow button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.notes__flow button[aria-pressed="true"] b {
+  background: #ff5a43;
+  color: #1b0a05;
+}
+
+/* ---------- One column: the artwork first, then what there is to say about it ---------- */
+@media (max-width: 860px) {
+  .viewer[open] {
+    display: block;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .viewer__bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: 52px;
+    padding: 0 12px;
+    box-shadow: none;
+  }
+  .viewer__bar > button:first-child {
+    margin-left: -8px;
+  }
+  .viewer__stage {
+    height: min(100vw / var(--ratio), 62svh);
+    padding: 0 12px;
+  }
+  .viewer__dock {
+    padding: 10px 0 0;
+  }
+  .viewer__pages {
+    justify-content: flex-start;
+    padding-inline: 14px;
+  }
+  .viewer__pages button {
+    height: 64px;
+  }
+  .viewer__tools {
+    justify-content: space-between;
+    padding-inline: 14px;
+  }
+  .viewer__tools > .viewer__zoom {
+    justify-content: flex-end;
+  }
+  /* No room for both on a phone. A tap on the artwork still zooms. */
+  @media (max-width: 560px) {
+    .viewer__tools:has(.layers) > .viewer__zoom {
+      display: none;
+    }
+  }
+  .viewer__tools kbd {
+    display: none;
+  }
+  .viewer__panel {
+    overflow: visible;
+    margin: 0;
+    padding: 26px 16px 72px;
+  }
+  .notes__figures [data-lit]::before {
+    left: -16px;
+  }
+}
+/* A phone on its side. */
+@media (max-width: 860px) and (max-height: 560px) {
+  .viewer__stage {
+    height: min(100vw / var(--ratio), 100svh - 68px);
+  }
+}

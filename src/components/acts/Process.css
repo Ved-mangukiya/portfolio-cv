@@ -1,0 +1,126 @@
+.process > .slate {
+  margin-bottom: 0;
+}
+
+/* ---------- The desk: the drawing stays, the steps pass ---------- */
+.process__open h2 {
+  font-size: clamp(42px, 5.3vw, 84px);
+  font-weight: 560;
+  font-stretch: 82%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.process__open p {
+  max-width: 34ch;
+  margin-top: 26px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  color: var(--muted);
+}
+.process__words h3 {
+  font-size: clamp(32px, 3.5vw, 54px);
+  font-weight: 620;
+  font-stretch: 82%;
+  line-height: 1;
+  letter-spacing: -0.026em;
+}
+.process__words p {
+  max-width: 44ch;
+  margin-top: 16px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+  .process__table {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    column-gap: clamp(36px, 5vw, 80px);
+  }
+  .process__board {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
+    margin-left: calc(var(--gutter) * -0.7);
+  }
+  .process__numeral {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, calc((100svh - var(--nav-h)) * 790 / 857));
+    translate: -50% -50%;
+    visibility: hidden;
+  }
+  .process__numeral.is-now {
+    visibility: visible;
+  }
+  .process__open {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--nav-h));
+    padding-bottom: 6svh;
+  }
+  .process__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 74svh;
+  }
+  .process__step:last-child {
+    min-height: 100svh;
+  }
+  .process__words {
+    color: var(--muted);
+    /* The long lines of the drawing pass behind the words and stop short of the letters, as on a map. */
+    text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg), 0 0 7px var(--bg), 0 0 7px var(--bg);
+  }
+  .is-now > .process__words {
+    color: var(--ink);
+  }
+  .process__exit {
+    position: absolute;
+    inset: 66% 0 0;
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  /* A frame settling in the gate: three positions, no in-between. */
+  .process__numeral.is-now {
+    animation: process-gate 0.2s step-end;
+  }
+  @keyframes process-gate {
+    0% { transform: translateY(-9px); }
+    34% { transform: translateY(5px); }
+    67% { transform: translateY(-2px); }
+    100% { transform: none; }
+  }
+}
+
+@media (max-width: 899px) {
+  .process__open {
+    padding-top: 72px;
+  }
+  .process__step {
+    margin-top: 76px;
+  }
+  .process__step .numeral {
+    max-width: 540px;
+  }
+  .process__words {
+    margin-top: 22px;
+  }
+}
+
+html[data-lang="gu"] .process :is(.process__open h2, .process__words h3) {
+  letter-spacing: 0;
+  line-height: 1.24;
+}
+html[data-lang="gu"] .process__open h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+}
+html[data-lang="gu"] .process__words p {
+  line-height: 1.7;
+}

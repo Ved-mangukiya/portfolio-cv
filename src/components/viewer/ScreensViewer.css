@@ -1,0 +1,119 @@
+.screens {
+  --bg: #0e1114;
+}
+.screens[open] {
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr) auto;
+}
+.screens__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(14px, 2.2vw, 32px);
+}
+.screens__bar h2 {
+  font-size: 20px;
+  font-weight: 650;
+  font-stretch: 92%;
+}
+.screens__bar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.screens__bar button:hover {
+  color: var(--accent);
+}
+.screens__strip {
+  --w: min(1280px, 100vw - 40px, (100dvh - 200px) * 1.53);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 5vw, 84px);
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-inline: calc((100% - var(--w)) / 2);
+}
+.screens__strip li {
+  flex: none;
+  width: var(--w);
+  scroll-snap-align: center;
+  opacity: 0.32;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.screens__strip li[data-on] {
+  opacity: 1;
+  cursor: default;
+}
+.screens__strip img {
+  width: 100%;
+}
+.screens__strip p {
+  display: none;
+}
+.screens__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 14px 14px 26px;
+  text-align: center;
+}
+.screens__foot p {
+  min-width: min(340px, 62vw);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.screens__foot span {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+.screens__foot button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.screens__foot button:hover {
+  color: var(--accent);
+}
+.screens__foot button[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* On a phone, upright or on its side: one under the other, as large as they go. */
+@media (max-width: 760px), (max-height: 560px) {
+  .screens[open] {
+    grid-template-rows: 56px minmax(0, 1fr);
+  }
+  .screens__strip {
+    display: block;
+    overflow: hidden auto;
+    scroll-snap-type: none;
+    padding: 0 14px 40px;
+  }
+  .screens__strip li {
+    width: auto;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+    opacity: 1;
+    cursor: default;
+  }
+  .screens__strip p {
+    display: block;
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .screens__foot {
+    display: none;
+  }
+}

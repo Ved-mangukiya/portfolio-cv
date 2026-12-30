@@ -1,0 +1,98 @@
+.tape__window {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+}
+/* The walls of the drawer throw their shadow over both ends of the tape. */
+.tape__window::before,
+.tape__window::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 14px 0;
+  z-index: 1;
+  width: clamp(18px, 3.4vw, 40px);
+  background: linear-gradient(90deg, rgba(6, 8, 11, 0.92), transparent);
+  pointer-events: none;
+}
+.tape__window::after {
+  inset: 0 0 14px auto;
+  width: clamp(18px, 2.6vw, 34px);
+  background: linear-gradient(270deg, rgba(6, 8, 11, 0.84), transparent);
+}
+.tape {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8d6d36 transparent;
+  padding-bottom: 14px;
+}
+.tape__roll {
+  position: relative;
+}
+/* The shadow it throws on the floor of the drawer. */
+.tape__roll::before {
+  content: "";
+  position: absolute;
+  inset: auto 18px -9px 26px;
+  height: 18px;
+  background: linear-gradient(rgba(1, 2, 3, 0.9), transparent);
+}
+.tape__year {
+  position: absolute;
+  top: 0;
+  height: 1px;
+}
+.tape svg {
+  position: relative;
+  max-width: none;
+  cursor: crosshair;
+  background:
+    url("/textures/grain.png"),
+    linear-gradient(90deg, rgba(255, 244, 214, 0.24), rgba(70, 44, 8, 0.12) 22%, rgba(255, 244, 214, 0.16) 41%, rgba(70, 44, 8, 0.18) 73%, rgba(255, 244, 214, 0.24)) 0 0 / 1180px 100%,
+    linear-gradient(#f0d9a6, #dcbd82 5%, #d3b174 58%, #bb9551 94%, #8d6a30);
+  clip-path: polygon(22px 0, calc(100% - 7px) 0, calc(100% - 12px) 12%, calc(100% - 5px) 27%, calc(100% - 14px) 41%, calc(100% - 8px) 55%, calc(100% - 15px) 69%, calc(100% - 6px) 84%, calc(100% - 11px) 100%, 22px 100%, 0 50%);
+}
+.tape svg:focus-visible {
+  outline: none;
+}
+.tape__window:has(svg:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.tape text {
+  font: 400 13px/1 var(--mono);
+  fill: #3b290c;
+}
+.tape .tape__january {
+  font-weight: 600;
+  fill: #1f1505;
+}
+.tape__blank {
+  stroke: #6b4f20;
+  stroke-opacity: 0.5;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+.tape__hole,
+.tape__feed {
+  fill: #0a0d11;
+}
+.tape__rim {
+  fill: #fff0cb;
+  fill-opacity: 0.85;
+}
+.tape__ring {
+  fill: none;
+  stroke: #8f2318;
+  stroke-width: 1.8;
+}
+.tape__reader {
+  fill: none;
+  stroke: #8f2318;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+html[data-lang="gu"] .tape text {
+  font-size: 14px;
+}

@@ -19,7 +19,7 @@ export function useTorch(ref, { enabled, touch }) {
     let raf = 0;
     let last = 0;
     let box = act.getBoundingClientRect();
-    const r = pane.offsetWidth / 2;
+    let r = pane.offsetWidth / 2;
     const spot = { x: box.width * 0.5, y: box.height * 0.3 };
     const goal = { ...spot };
 
@@ -64,10 +64,12 @@ export function useTorch(ref, { enabled, touch }) {
     const onMove = (e) => {
       if (e.pointerType === "touch") return;
       box = act.getBoundingClientRect();
+      r = pane.offsetWidth / 2;
       go(e.clientX - box.left, e.clientY - box.top);
     };
     const onFocus = (e) => {
       box = act.getBoundingClientRect();
+      r = pane.offsetWidth / 2;
       const f = e.target.getBoundingClientRect();
       if (e.target.matches(":focus-visible")) go(f.left - box.left + f.width / 2, f.top - box.top + f.height / 2);
     };
@@ -75,7 +77,13 @@ export function useTorch(ref, { enabled, touch }) {
     act.addEventListener("focusin", onFocus);
 
     // A pinned opening never leaves the screen, but it is marked once the page has covered it.
-    const rest = new MutationObserver(() => walk?.forEach((a) => (act.hasAttribute("data-covered") ? a.pause() : a.play())));
+    // The drawing window and its light rest and walk on together.
+    const rest = new MutationObserver(() => {
+      if (!walk) return;
+      const way = act.hasAttribute("data-covered") ? "pause" : "play";
+      const light = act.querySelector(".torch__dark")?.getAnimations() ?? [];
+      for (const a of [...walk, ...light]) if (a.playState !== "finished") a[way]();
+    });
     rest.observe(act, { attributeFilter: ["data-covered"] });
     return () => {
       cancelAnimationFrame(raf);

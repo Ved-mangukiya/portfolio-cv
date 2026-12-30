@@ -1,0 +1,338 @@
+.opening {
+  --bg: var(--charcoal);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  padding-top: var(--nav-h);
+  background: var(--bg) url("/textures/grain.png");
+}
+.opening[data-covered] {
+  opacity: 0;
+}
+/* The lockup is a third as tall as it is wide, so the measure also gives way on short screens.
+   Tall screens get the headroom the lens needs to clear the menu bar. */
+.opening__measure {
+  --head: clamp(28px, 13.4svh - 26px, 130px);
+  --measure: min(100% - var(--gutter) * 2, 1800px, (100svh - var(--nav-h) - var(--head) - 276px) * 2.98);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--measure);
+  min-width: 720px;
+  min-height: calc(100svh - var(--nav-h));
+  margin-inline: auto;
+  padding-block: var(--head) 26px;
+}
+.opening__lockup {
+  position: relative;
+}
+.opening__name {
+  position: relative;
+  z-index: 4;
+  pointer-events: none; /* a click on the lens goes through the letters */
+  display: grid;
+  gap: 2.1cqw;
+}
+.opening__lockup {
+  container-type: inline-size;
+}
+.word {
+  display: block;
+  height: auto;
+  overflow: visible;
+  fill: var(--ink);
+}
+/* 1 : φ. The lens takes the rest. */
+.word--ved {
+  width: 61.803%;
+}
+.word--mangukiya {
+  width: 100%;
+}
+.opening__lens {
+  position: absolute;
+  z-index: 3;
+  top: 27%;
+  left: 82%;
+  width: 41%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.opening__words {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 61.803% 1fr;
+  align-items: start;
+  margin-top: clamp(28px, 6svh, 56px);
+}
+.opening__thesis {
+  max-width: 30em;
+  padding-right: 1.4em;
+  font-size: clamp(19px, 1.62vw, 24px);
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+.opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.opening__actions .link {
+  position: relative;
+  margin-left: 4px;
+  font-size: 16px;
+}
+/* A finger gets 44px, the eye sees a line of text. */
+.opening__actions .link::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* The billing block of a film poster: small roles, condensed names. */
+.opening__billing {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 27px;
+}
+.opening__billing ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0.62em;
+  max-width: 960px;
+}
+.opening__billing li {
+  font-weight: 500;
+  font-stretch: 62%;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.opening__billing small {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: none;
+}
+.opening__billing a {
+  padding-block: 1px;
+  color: inherit;
+  text-decoration: none;
+}
+.opening__billing a:is(:hover, :focus-visible) {
+  text-decoration: underline 1px var(--brass);
+  text-underline-offset: 0.16em;
+}
+.opening__marks {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: center;
+}
+.opening__marks figure {
+  margin: 0;
+}
+.opening__marks img {
+  display: block;
+  width: auto;
+  height: 46px;
+  transition: opacity 0.2s;
+}
+/* What stands behind the two names, printed over the logos while one of them is pointed at. */
+.opening__marks figcaption {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: right;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.opening__billing:has([data-credit="invica"]:is(:hover, :focus-visible)) [data-mark="invica"] figcaption,
+.opening__billing:has([data-credit="gtu"]:is(:hover, :focus-visible)) [data-mark="gtu"] figcaption,
+.opening__marks figure:hover figcaption {
+  visibility: visible;
+  opacity: 1;
+}
+.opening__billing:has([data-credit="invica"]:is(:hover, :focus-visible)) [data-mark="gtu"] img,
+.opening__billing:has([data-credit="gtu"]:is(:hover, :focus-visible)) [data-mark="invica"] img,
+.opening__marks:has(figure:hover) figure:not(:hover) img {
+  opacity: 0.25;
+}
+
+/* ---------- The drawing behind the wall ---------- */
+.blueprint {
+  --r: clamp(120px, 19vw, 285px);
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(circle closest-side, #000 74%, transparent);
+  will-change: transform;
+}
+.blueprint__sheet {
+  position: relative;
+  background-color: #1a1815;
+  background-image:
+    linear-gradient(rgba(212, 180, 131, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 180, 131, 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  will-change: transform;
+}
+.blueprint__word {
+  position: absolute;
+}
+.blueprint__word .word {
+  width: 100%;
+}
+.word__fill {
+  fill: rgba(212, 180, 131, 0.1);
+}
+.word__line,
+.word__handle {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.word__handle {
+  stroke: var(--crimson-lit);
+  stroke-width: 1px;
+}
+.word__off {
+  fill: var(--crimson-lit);
+}
+.word__on {
+  fill: #1a1815;
+  stroke: var(--ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+.blueprint__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.blueprint__lines path {
+  fill: none;
+  stroke-width: 1px;
+  shape-rendering: geometricPrecision;
+}
+.blueprint__lines text {
+  font: 400 12px/1 var(--mono);
+  fill: var(--ink);
+}
+.blueprint__guide path {
+  stroke: rgba(212, 180, 131, 0.32);
+}
+.blueprint__lens path {
+  stroke: rgba(212, 180, 131, 0.62);
+  vector-effect: non-scaling-stroke;
+}
+.blueprint__lens .blueprint__blades {
+  stroke: var(--ink);
+}
+.blueprint__lens .blueprint__hidden {
+  stroke: rgba(212, 180, 131, 0.42);
+  stroke-dasharray: 5 4;
+}
+.blueprint__mark path {
+  stroke: var(--crimson-lit);
+}
+.blueprint__golden {
+  stroke-dasharray: 10 5 2 5;
+}
+
+/* The dock covers the last 54px of the screen from here down. */
+@media (max-width: 1023px) {
+  .opening__measure {
+    --measure: calc(100% - var(--gutter) * 2);
+    min-width: 0;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+/* Upright screens: both words take the whole width, and the lens hangs above them. */
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .opening__measure {
+    --head: min(38vw, 32svh);
+  }
+  .opening__name {
+    gap: 3.2cqw;
+  }
+  .word--ved {
+    width: 100%;
+  }
+  .opening__lens {
+    top: -14%;
+    left: 74%;
+    width: 86%;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .opening__measure {
+    --head: min(32vw, 28svh);
+  }
+  .opening__lens {
+    top: -8%;
+    width: 76%;
+  }
+  .opening__words {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .opening__words {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .opening__thesis {
+    padding-right: 0;
+    font-size: 18px;
+  }
+  .opening__actions .btn {
+    flex: 1 1 auto;
+  }
+  /* Credits and logos share one wrapping line, so the logos fill the room the last credit leaves. */
+  .opening__billing {
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 3px 14px;
+    padding-top: 24px;
+    font-size: 21px;
+  }
+  .opening__billing ul {
+    display: contents;
+  }
+  .opening__billing small {
+    font-size: 14px;
+  }
+  .opening__marks {
+    align-self: flex-end;
+    margin-left: auto;
+  }
+  .opening__marks img {
+    height: 32px;
+  }
+  /* The folio, one tap away, says it all. */
+  .opening__marks figcaption {
+    display: none;
+  }
+}

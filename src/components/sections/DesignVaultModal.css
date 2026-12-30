@@ -1,0 +1,98 @@
+.vault {
+  --bg: #13110f;
+}
+.vault:not([data-lit]) {
+  opacity: 0;
+  pointer-events: none;
+}
+.vault[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.vault__pane {
+  position: relative;
+  margin-left: var(--page-gutter, 0);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #6d6352 #13110f;
+  background: #13110f;
+}
+.vault__ground {
+  position: relative;
+  min-height: 100%;
+  padding: clamp(20px, 2.6vw, 40px) clamp(10px, 2.2vw, 32px) 90px;
+  background-color: #ded6c3;
+  transition: background-color 0s 0.4s;
+}
+/* The lit glass. It goes dark when the prints move to the wall. */
+.vault__ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(74, 58, 28, 0.42), rgba(74, 58, 28, 0.12) 7%, #0000 24% 76%, rgba(74, 58, 28, 0.12) 93%, rgba(74, 58, 28, 0.42)),
+    linear-gradient(#fbf8f0, #efe9db 260px, #e6dfce 900px);
+  transition: opacity 0.4s;
+}
+.vault__pane[data-view="board"] .vault__ground {
+  background: radial-gradient(110% 1500px at 18% -200px, rgba(255, 224, 170, 0.13), #0000), #1d1a17 url("/textures/fibre.png");
+  transition-delay: 0s;
+}
+.vault__pane[data-view="board"] .vault__ground::before {
+  opacity: 0;
+}
+.vault__say {
+  position: relative;
+  margin-bottom: clamp(18px, 2.2vw, 34px);
+  font-size: clamp(27px, 3.1vw, 50px);
+  font-weight: 300;
+  font-stretch: 112%;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  color: #17120a;
+  text-wrap: balance;
+  transition: color 0.3s;
+}
+html[data-lang="gu"] .vault__say {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.vault__circled {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.3em 0 0.26em;
+}
+.vault__circle {
+  position: absolute;
+  inset: -0.12em -0.26em -0.16em;
+  width: calc(100% + 0.52em);
+  height: calc(100% + 0.28em);
+  --mark: #d6361f;
+}
+.vault__pane[data-view="board"] .vault__say {
+  color: #ece7dc;
+}
+/* Nothing found: a strip of blank film, or a pin that holds nothing. */
+.vault__none {
+  position: relative;
+  --ink: #17120a;
+  --bg: #f6f1e4;
+  --accent: #6b2a14;
+  height: 340px;
+}
+.vault__pane[data-view="board"] .vault__none {
+  --ink: #ece7dc;
+  --bg: #1d1a17;
+  --accent: var(--brass);
+}
+.vault__none .dpin {
+  top: 128px;
+  left: clamp(120px, 24vw, 360px);
+}
+.vault__none .film {
+  left: -40px;
+  right: -40px;
+  top: 90px;
+  height: 230px;
+  transform: rotate(-0.4deg);
+}

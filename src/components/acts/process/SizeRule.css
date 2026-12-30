@@ -1,0 +1,124 @@
+.kb {
+  --cursor: 44px;
+  display: grid;
+  gap: 12px;
+}
+.kb label {
+  font-size: 17px;
+  line-height: 1.35;
+}
+/* Full ink: the table edge is lit here, --muted would be too weak on it. */
+.kb__note {
+  font-size: 15px;
+}
+.kb output {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 1.5em;
+  font-size: 17px;
+}
+.kb output b {
+  font: 600 17px/1 var(--mono);
+  white-space: nowrap;
+  color: var(--accent);
+}
+/* Room for two lines, so the drawers under it stay where they are while a thumb drags. */
+@media (max-width: 479px) {
+  .kb output {
+    min-height: 3.1em;
+  }
+}
+
+.kb__rule {
+  position: relative;
+  height: 48px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f1ddb0, #d5b478 12%, #c6a264 60%, #a98246);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.8), inset 0 -1px 0 rgba(66, 42, 10, 0.6), 0 0 0 1px rgba(6, 8, 11, 0.7), 0 1px 0 1px rgba(236, 222, 190, 0.2);
+}
+.kb__scale {
+  position: absolute;
+  inset: 0 calc(var(--cursor) / 2);
+}
+.kb__scale svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.kb__scale path {
+  fill: none;
+  stroke: #24190a;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.kb__scale span {
+  position: absolute;
+  top: 6px;
+  translate: -50% 0;
+  font: 600 13px/1.2 var(--mono);
+  color: #24190a;
+}
+/* Where the form draws its line. Red, like the feet on a measuring tape. */
+.kb__scale .kb__limit {
+  color: #8f2318;
+  stroke: currentColor;
+  stroke-width: 2px;
+}
+
+/* The cursor of a slide rule: two steel shoes, a window, a hairline. */
+.kb input {
+  position: absolute;
+  inset: -9px 0;
+  width: 100%;
+  height: 66px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.kb input::-webkit-slider-runnable-track {
+  height: 66px;
+  background: none;
+}
+.kb input::-moz-range-track {
+  height: 66px;
+  background: none;
+}
+.kb input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--cursor);
+  height: 66px;
+  border: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(#8f2318, #8f2318) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(#7b848d, #353c44 40%, #20262c) 0 0 / 100% 11px no-repeat,
+    linear-gradient(#59626b, #272d33 40%, #14181c) 0 100% / 100% 11px no-repeat,
+    linear-gradient(115deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12) 40%, rgba(255, 255, 255, 0.28));
+  box-shadow: inset 0 0 0 1px rgba(18, 21, 25, 0.75), 5px 7px 10px rgba(0, 0, 0, 0.5);
+}
+.kb input::-moz-range-thumb {
+  width: var(--cursor);
+  height: 66px;
+  border: 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(#8f2318, #8f2318) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(#7b848d, #353c44 40%, #20262c) 0 0 / 100% 11px no-repeat,
+    linear-gradient(#59626b, #272d33 40%, #14181c) 0 100% / 100% 11px no-repeat,
+    linear-gradient(115deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12) 40%, rgba(255, 255, 255, 0.28));
+  box-shadow: inset 0 0 0 1px rgba(18, 21, 25, 0.75), 5px 7px 10px rgba(0, 0, 0, 0.5);
+}
+.kb input:focus-visible {
+  outline-offset: 0;
+}
+
+@media (max-width: 599px) {
+  .kb__five {
+    display: none;
+  }
+}

@@ -1,0 +1,119 @@
+.skip {
+  position: fixed;
+  z-index: 600;
+  top: 8px;
+  left: 8px;
+  padding: 12px 18px;
+  background: var(--brass);
+  color: #17130c;
+  font-weight: 650;
+  transform: translateY(-80px);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* The opening stays where it is and the first sheet of paper slides up over it.
+   Only where it fits on one screen, or its lower part could never be read. */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .opening {
+    position: sticky;
+    top: 0;
+  }
+  .over-opening {
+    position: relative;
+    z-index: 1;
+  }
+}
+/* Every act paints its own ground. This one is never seen: it tells Chrome that nothing shows through the sheet,
+   so what lies behind it is not drawn. */
+.over-opening {
+  background: var(--linen);
+}
+
+/* Room to scroll into while the acts after the opening are on their way. */
+.waiting {
+  height: 300vh;
+}
+/* A block that waits for its layout keeps about the room it will need. */
+[data-far] {
+  content-visibility: auto;
+  contain-intrinsic-height: 1000px;
+}
+.missing {
+  padding: 15vh var(--gutter);
+  background: var(--linen);
+  color: #171613;
+}
+
+.toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  bottom: 28px;
+  left: 50%;
+  padding: 13px 20px;
+  background: var(--linen);
+  color: #171613;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: transform 0.3s var(--ease-paper), opacity 0.18s;
+}
+.toast[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Shown only if a window takes noticeably long to arrive. */
+.fetching {
+  position: fixed;
+  z-index: var(--z-curtain);
+  inset: 0;
+  background: var(--umber);
+  opacity: 0;
+  animation: fetching 0.4s 0.25s forwards;
+}
+@keyframes fetching {
+  to {
+    opacity: 0.86;
+  }
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom));
+  }
+  .toast {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* On paper: only the CV, or, printed from the browser's own menu without it, a note that says where it is. */
+.print-cv,
+.print-note {
+  display: none;
+}
+@media print {
+  html,
+  body {
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  #root > :not(.print-cv, .print-note) {
+    display: none !important;
+  }
+  .print-note {
+    display: block;
+    padding: 30mm;
+    color: #171613;
+    font-size: 14pt;
+  }
+  .print-cv ~ .print-note {
+    display: none;
+  }
+}

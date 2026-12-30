@@ -1,0 +1,176 @@
+.ttop {
+  position: relative;
+  height: 67vw;
+  min-height: 720px;
+  margin-top: clamp(150px, 15vw, 250px);
+}
+/* One lamp somewhere above the table. */
+.ttop::before {
+  content: "";
+  position: absolute;
+  inset: -12vw 0 -4vw;
+  background: radial-gradient(56% 50% at 50% 48%, rgba(236, 231, 220, 0.085), rgba(236, 231, 220, 0.045) 45%, transparent);
+  pointer-events: none;
+}
+.ttop__spot {
+  position: absolute;
+}
+.ttop__print {
+  width: 100%;
+  rotate: var(--lie);
+  transition: rotate 0.6s var(--ease-paper), translate 0.6s var(--ease-paper);
+}
+.ttop__print > img {
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 1px 2px 2px rgba(0, 0, 0, 0.55), 7px 11px 16px -4px rgba(0, 0, 0, 0.62);
+}
+.ttop__print:is(:hover, :focus-visible) {
+  rotate: 0deg;
+  translate: 0 -6px;
+}
+.ttop__spot--1 {
+  --lie: -3deg;
+  top: 5vw;
+  left: 4.6vw;
+  width: 37vw;
+}
+.ttop__spot--2 {
+  --lie: 2.2deg;
+  top: 0;
+  left: 48.5vw;
+  width: 45vw;
+}
+.ttop__spot--3 {
+  --lie: -6deg;
+  top: 37.5vw;
+  left: 45vw;
+  width: 23vw;
+}
+.ttop__label {
+  margin-top: 44px;
+}
+.ttop__spot--1 .ttop__label {
+  margin-left: 15vw;
+}
+.ttop__spot--2 .ttop__label {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 18vw;
+  margin-top: 40px;
+}
+.ttop__spot--3 .ttop__label {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 3vw);
+  width: 300px;
+}
+.ttop__note {
+  position: absolute;
+}
+.ttop__spot--1 .ttop__note {
+  bottom: 0;
+  left: 1vw;
+  width: 11vw;
+  rotate: -7deg;
+}
+.ttop__spot--1 .ttop__note .scr-note__mark {
+  bottom: calc(100% + 6px);
+  left: 46%;
+  width: 40px;
+  height: 58px;
+}
+.ttop__spot--2 .ttop__note {
+  bottom: calc(100% + 32px);
+  left: 9%;
+  rotate: -4deg;
+}
+.ttop__spot--3 .ttop__note {
+  top: calc(100% + 3.6vw);
+  left: 6%;
+}
+.ttop__pencil {
+  position: absolute;
+  bottom: calc(-6px - 0.6vw);
+  left: calc(100% + 3px);
+  width: 26.5vw;
+  max-width: none;
+  overflow: visible;
+  rotate: -8deg;
+  transform-origin: 0 50%;
+  filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* No room for two labels side by side: the last one goes under its note. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ttop {
+    height: calc(60.5vw + 310px);
+    min-height: 0;
+  }
+  .ttop__spot--2 .ttop__label {
+    width: 23vw;
+    margin-top: 34px;
+  }
+  .ttop__spot--3 .ttop__label {
+    top: calc(100% + 3.6vw + 90px);
+    bottom: auto;
+    left: 6%;
+    margin-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  .ttop {
+    height: auto;
+    min-height: 0;
+    margin-top: 120px;
+  }
+  .ttop__spot,
+  .ttop__spot .ttop__label,
+  .ttop__spot .ttop__note {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .ttop__spot .ttop__label {
+    width: auto;
+    margin: 34px 0 0;
+  }
+  .ttop__spot .ttop__note {
+    margin: 26px 0 0;
+  }
+  .ttop__spot--1 {
+    width: 84vw;
+    margin-left: 5vw;
+  }
+  .ttop__spot--1 .ttop__label {
+    margin-left: 0;
+  }
+  .ttop__spot--1 .ttop__note {
+    width: 150px;
+    margin-left: 46%;
+  }
+  .ttop__spot--1 .ttop__note .scr-note__mark {
+    right: calc(100% + 6px);
+    bottom: 6px;
+    left: auto;
+    width: 60px;
+    height: 44px;
+    scale: -1 1;
+  }
+  .ttop__spot--2 {
+    width: 91vw;
+    margin: 84px 0 0 7vw;
+  }
+  .ttop__spot--2 .ttop__note {
+    margin-left: 10px;
+  }
+  .ttop__spot--3 {
+    width: 66vw;
+    margin: 84px 0 0 8vw;
+  }
+  .ttop__pencil {
+    bottom: calc(-6px - 1.2vw);
+    width: 54vw;
+  }
+}

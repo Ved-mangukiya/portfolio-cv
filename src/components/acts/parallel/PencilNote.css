@@ -1,0 +1,19 @@
+/* Graphite, not ink: a little lighter than the print around it. */
+.parallel-note {
+  display: block;
+  color: var(--muted);
+}
+.parallel-note svg {
+  width: auto;
+  height: 1.7em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.92;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.parallel-note--gu {
+  font-weight: 250;
+  font-size: 1.15em;
+}

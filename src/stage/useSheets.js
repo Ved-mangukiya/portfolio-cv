@@ -28,6 +28,7 @@ export function useSheets() {
 
   /** Lay a new sheet on top. */
   const open = useCallback((sheet) => {
+    if (now.current.at(-1)?.kind === sheet.kind) return; // the second half of a double click
     const next = [...now.current, sheet];
     history.pushState({ sheets: next, pushed: true }, "", toHash(sheet));
     setSheets(next);

@@ -1,57 +1,13 @@
 /**
- * Single source of truth for every portfolio item.
- * Add a new video/post here and it appears on the site + in the print PDF.
+ * The facts behind the site and the print CV: who, where, since when, which films, tools and repos.
+ * Change something here and both follow. Designs are the exception: each has its own file in
+ * tools/design-studio/meta/, see the note further down.
  *
- * Drive links use the file id only; embed/thumbnail URLs are derived below.
+ * Drive links use the file id only. Embed and thumbnail addresses are derived below.
  */
 
 const BASE = import.meta.env.BASE_URL;
 export const asset = (path) => `${BASE}${path.replace(/^\/+/, "")}`;
-
-const MASTER_PNGS = new Set([
-  "aura-campaign",
-  "aurex-brochure",
-  "aurex-brochure-p1",
-  "aurex-brochure-p2",
-  "aurex-brochure-p3",
-  "aurex-brochure-p4",
-  "aurex-brochure-p5",
-  "aurex-brochure-p6",
-  "certificate-design",
-  "marketing-poster",
-  "monolith-3d-poster",
-  "nexa-brochure",
-  "nexa-brochure-p1",
-  "nexa-brochure-p2",
-  "nexa-brochure-p3",
-  "nexa-brochure-p4",
-  "solea-editorial",
-  "solea-editorial-p2",
-  "solea-editorial-p3",
-  "swiss-poster",
-  "terra-packaging",
-  "vastu-brochure",
-  "vastu-brochure-p1",
-  "vastu-brochure-p2",
-  "vastu-brochure-p3",
-  "vastu-brochure-p4",
-  "veriflow-carousel",
-  "veriflow-s1",
-  "veriflow-s2",
-  "veriflow-s3",
-  "veriflow-s4",
-  "veriflow-s5",
-]);
-
-/** Resolves lightweight preview WebP paths to uncompressed lossless PNG masters on click/zoom. */
-export function masterAsset(path = "") {
-  const clean = path.replace(/^\/+/, "");
-  const m = clean.match(/^portfolio\/posts\/([^/]+)\.webp$/);
-  if (m && MASTER_PNGS.has(m[1])) {
-    return asset(`portfolio/masters/${m[1]}.png`);
-  }
-  return asset(clean);
-}
 
 export const profile = {
   name: "Ved Mangukiya",
@@ -71,7 +27,7 @@ export const profile = {
     en: "QA Tester @ Invica Infotech",
     gu: "QA ટેસ્ટર @ Invica Infotech",
   },
-  languages: { en: "English, Gujarati, Hindi", gu: "English, ગુજરાતી, હિન્દી" },
+  languages: { en: "English, Gujarati, Hindi", gu: "ઇંગ્લિશ, ગુજરાતી, હિન્દી" },
 };
 
 /** Inclusive day counter from YYYY-MM-DD in local calendar date (Dec 16 = Day 1). */
@@ -99,7 +55,7 @@ export const experience = [
     location: { en: "Uttran, Surat, Gujarat", gu: "ઉત્રાણ, સુરત, ગુજરાત" },
     address: "2058, Silver Business Point, VIP Circle, Green Rd, Uttran, Surat 394105",
     status: "current",
-    logo: "logos/invica-infotech.png",
+    logo: "logos/small/invica-infotech.webp",
     brandColor: "#206B3E",
     website: "https://invicainfotech.com",
     summary: {
@@ -110,7 +66,7 @@ export const experience = [
       { en: "Functional QA", gu: "ફંક્શનલ QA" },
       { en: "UI & Responsive Checks", gu: "UI / રિસ્પોન્સિવ ચેક" },
       { en: "Bug Reporting & Repro", gu: "બગ રિપોર્ટિંગ" },
-      { en: "Cross-Browser Testing", gu: "ક્રોસ-બ્રાઉઝર" },
+      { en: "Cross-Browser Testing", gu: "ક્રોસ-બ્રાઉઝર ટેસ્ટિંગ" },
       { en: "Regression Verification", gu: "રિગ્રેશન ચેક" },
     ],
   },
@@ -122,8 +78,10 @@ export const studioDriveFolder =
   "https://drive.google.com/drive/folders/1GeSIXFidZiU0eSkHajm3KBs0jsBjmNWO?usp=sharing";
 
 export const links = {
+  // The live address. The QR codes on the printed CV hold it too: see components/print/qr.js.
+  site: "https://portfolio-cv-ved-mangukiya.vercel.app",
   linkedin: "https://www.linkedin.com/in/ved-mangukiya/",
-  github: "https://github.com/ved-mangukiya",
+  github: "https://github.com/Ved-mangukiya",
   instagram: "https://www.instagram.com/ved_mangukiya08",
   x: "https://x.com/Mangukiya_Ved01",
   docsFormify: "https://docs-formify.vercel.app",
@@ -147,7 +105,9 @@ export function extractDriveId(input = "") {
 }
 
 /* ------------------------------------------------------------------ *
- * PART A — 6 edited videos (durations + fps verified from source files)
+ * Six edited films. Length and frame rate were read from the source files.
+ * Stills are 720x1080, cut from the lower part of the frame so that the
+ * college logo some of the films carry never appears on the site.
  * ------------------------------------------------------------------ */
 export const videos = [
   {
@@ -161,12 +121,12 @@ export const videos = [
     category: { en: "Programmatic 3D edit", gu: "પ્રોગ્રામેટિક 3D એડિટ" },
     summary: {
       en: "45-second 3D FPV admissions reel for 2027 — 4K smart labs, live market simulations and the executive boardroom, paced for Instagram.",
-      gu: "2027 એડમિશન માટે 45 સેકન્ડની 3D FPV રીલ — 4K સ્માર્ટ લેબ, લાઇવ માર્કેટ સિમ્યુલેશન અને એક્ઝિક્યુટિવ બોર્ડરૂમ, Instagram માટે ફાસ્ટ પેસમાં.",
+      gu: "2027 ના એડમિશન માટે 45 સેકન્ડની 3D FPV રીલ — 4K સ્માર્ટ લેબ, લાઇવ માર્કેટ સિમ્યુલેશન અને એક્ઝિક્યુટિવ બોર્ડરૂમ, Instagram માટે ફાસ્ટ પેસમાં.",
     },
     duration: "0:45",
     seconds: 45,
     fps: 60,
-    poster: "portfolio/videos/ssasit-mba-fpv-3d-45s-final.webp",
+    poster: "portfolio/videos/ssasit-mba-3d-still.webp",
   },
   {
     id: "mk-advisor",
@@ -178,13 +138,13 @@ export const videos = [
     client: "M & K Advisor",
     category: { en: "60fps commercial edit", gu: "60fps કોમર્શિયલ એડિટ" },
     summary: {
-      en: "107-second 60fps advisory commercial built on clean programmatic motion, crisp typography and a structured script-to-screen pace.",
-      gu: "M & K Advisor માટે 107 સેકન્ડનો 60fps કોમર્શિયલ — ક્લીન કોડ-બેઝ્ડ મોશન, ચોખ્ખી ટાઇપોગ્રાફી અને સ્ટ્રક્ચર્ડ પેસિંગ સાથે.",
+      en: "A 60fps advisory commercial of not quite two minutes: clean programmatic motion, crisp typography and a structured script-to-screen pace.",
+      gu: "M & K Advisor માટે બે મિનિટથી સહેજ ટૂંકો 60fps કોમર્શિયલ — ક્લીન કોડ-બેઝ્ડ મોશન, ચોખ્ખી ટાઇપોગ્રાફી અને સ્ટ્રક્ચર્ડ પેસિંગ સાથે.",
     },
     duration: "1:48",
     seconds: 108,
     fps: 60,
-    poster: "portfolio/videos/mk-advisor-peak-female-107s-60fps.webp",
+    poster: "portfolio/videos/mk-advisor-still.webp",
   },
   {
     id: "ssasit-cinematic",
@@ -196,13 +156,13 @@ export const videos = [
     client: "SSASIT MBA Department, Surat",
     category: { en: "3D motion & commercial", gu: "3D મોશન અને કોમર્શિયલ" },
     summary: {
-      en: "Extended 3D FPV walkthrough of the NAAC A+ campus — boardroom pitches, startup debates and practical business exposure.",
-      gu: "NAAC A+ કેમ્પસનો લાંબો સિનેમેટિક 3D FPV વોકથ્રુ — બોર્ડરૂમ પિચ, સ્ટાર્ટઅપ ડિબેટ અને પ્રૅક્ટિકલ બિઝનેસ એક્સપોઝર.",
+      en: "A 3D FPV flight through the campus — boardroom pitches, startup debates and practical business exposure.",
+      gu: "કેમ્પસની 3D FPV સફર — બોર્ડરૂમ પિચ, સ્ટાર્ટઅપ ડિબેટ અને પ્રેક્ટિકલ બિઝનેસ એક્સપોઝર.",
     },
     duration: "0:46",
     seconds: 46,
     fps: 60,
-    poster: "portfolio/videos/ssasit-mba-cinematic-fpv-3d.webp",
+    poster: "portfolio/videos/ssasit-cinematic-still.webp",
   },
   {
     id: "ssasit-helpdesk",
@@ -215,12 +175,12 @@ export const videos = [
     category: { en: "60fps campaign reel", gu: "60fps કેમ્પેન રીલ" },
     summary: {
       en: "Vintage-styled 60fps info reel for the free CMAT 2027 help desk — error-free form filling, portal doubt-solving and 1-on-1 MBA counselling.",
-      gu: "CMAT 2027 ફ્રી હેલ્પ ડેસ્ક માટે વિન્ટેજ સ્ટાઇલની 60fps ઇન્ફો રીલ — ફોર્મ ફિલિંગ, પોર્ટલ ડાઉટ અને 1-on-1 MBA કાઉન્સેલિંગ.",
+      gu: "CMAT 2027 ના ફ્રી હેલ્પ ડેસ્ક માટે વિન્ટેજ સ્ટાઇલની 60fps ઇન્ફો રીલ — ફોર્મ ફિલિંગ, પોર્ટલ ડાઉટ અને 1-on-1 MBA કાઉન્સેલિંગ.",
     },
     duration: "1:04",
     seconds: 64,
     fps: 60,
-    poster: "portfolio/videos/ssasit-cmat-2027-help-desk-master-vintage-60fps.webp",
+    poster: "portfolio/videos/ssasit-helpdesk-still.webp",
   },
   {
     id: "ssasit-campus",
@@ -230,7 +190,7 @@ export const videos = [
       gu: "SSASIT MBA — કેમ્પસ અને કરિયર પ્રોમો",
     },
     client: "SSASIT MBA Department, Surat",
-    category: { en: "Promotional reel", gu: "પ્રોમોશનલ રીલ" },
+    category: { en: "Promotional reel", gu: "પ્રમોશનલ રીલ" },
     summary: {
       en: "English-language campus reel: teamwork, faculty mentorship, live projects, cultural fests and job-ready placement support.",
       gu: "SSASIT MBA ની કેમ્પસ લાઇફ — ટીમવર્ક, ફેકલ્ટી મેન્ટરશિપ, લાઇવ પ્રોજેક્ટ, ફેસ્ટિવલ અને પ્લેસમેન્ટ સપોર્ટ બતાવતી ઇંગ્લિશ રીલ.",
@@ -238,7 +198,7 @@ export const videos = [
     duration: "1:09",
     seconds: 69,
     fps: 60,
-    poster: "portfolio/videos/ssasit-cmat-reel-ai.webp",
+    poster: "portfolio/videos/ssasit-campus-still.webp",
   },
   {
     id: "cmat-explainer",
@@ -256,499 +216,43 @@ export const videos = [
     duration: "0:52",
     seconds: 52,
     fps: 30,
-    poster: "portfolio/videos/cmat-reel-ai.webp",
+    poster: "portfolio/videos/cmat-explainer-still.webp",
   },
 ];
 
 /* ------------------------------------------------------------------ *
- * PART B — 15 portfolio designs: 9 Art-Directed Studio Concepts (including
- * 3 complete multi-page brochures, multi-slide carousels, posters, packaging)
- * + 6 real client works
+ * Designs. Records live in tools/design-studio/meta/*.json and are built into config/designs/.
+ * The 15 on the main stage load with the page. All 50, with case studies, credits and
+ * frameworks, load when a visitor opens the vault or a design.
  * ------------------------------------------------------------------ */
-export const posts = [
-  {
-    id: "aurex-brochure",
-    driveId: "1OwAoFmGRpSXa7ykI89_0sIHPz3ooH9o8",
-    codeBuilt: true,
-    filterGroup: "brochures",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "6 A4 Pages", gu: "6 A4 પેજ" },
-    method: { en: "HTML · CSS · SVG + 4K Photo Grading", gu: "HTML · CSS · SVG + 4K ફોટો" },
-    title: {
-      en: "Aurex Biopharma — 6-Page A4 Corporate Brochure",
-      gu: "Aurex Biopharma — 6-પેજ A4 કોર્પોરેટ બ્રોશર",
+export { designCounts, flagshipPosts } from "./designs/flagship";
+export const loadAllPosts = () => import("./designs/all").then((m) => m.posts);
+
+/** What a record says in English only, in Gujarati: { [id]: { caseStudy, framework, gallery } }. Null when it does not load. */
+export const loadGujaratiNotes = () => import("./designs/gu").then((m) => m.notes, () => null);
+
+/** A record with its case study, its page names and the words of its X-Ray in Gujarati. */
+export const inGujarati = (post, notes) => {
+  if (!notes) return post;
+  const { palette, ...study } = notes.caseStudy || {};
+  const { ratioLabel, guides, eyeFlow } = notes.framework;
+  return {
+    ...post,
+    notesIn: "gu",
+    gallery: post.gallery?.map((page, i) => ({ ...page, label: notes.gallery[i] })),
+    caseStudy: post.caseStudy && { ...study, palette: post.caseStudy.palette.map((c, i) => ({ ...c, role: palette[i] })) },
+    framework: {
+      ...post.framework,
+      ratioLabel,
+      guides: post.framework.guides?.map((g, i) => ({ ...g, label: guides[i] })),
+      eyeFlow: post.framework.eyeFlow.map((stop, i) => ({ ...stop, label: eyeFlow[i] })),
     },
-    category: { en: "Print & editorial · 6-page brochure", gu: "પ્રિન્ટ અને એડિટોરિયલ · 6-પેજ બ્રોશર" },
-    summary: {
-      en: "Complete 6-page A4 pharmaceutical concept publication (Cover, About & Vision, Formulations, QA Workflow, Packaging Matrix, Why Aurex & Back Cover) with perspective-mapped vial labeling.",
-      gu: "સંપૂર્ણ 6-પેજ A4 ફાર્મા કોન્સેપ્ટ બ્રોશર (કવર, અબાઉટ અને વિઝન, ફોર્મ્યુલેશન, QA વર્કફ્લો, પેકેજિંગ મેટ્રિક્સ, બેક કવર).",
-    },
-    image: "portfolio/posts/aurex-brochure.webp",
-    thumb: "portfolio/posts/aurex-brochure-600.webp",
-    ratio: "landscape",
-    fit: "contain",
-    gallery: [
-      { label: "Cover & Spread Mockup", image: "portfolio/posts/aurex-brochure.webp" },
-      { label: "Page 01 · Cover & Intro", image: "portfolio/posts/aurex-brochure-p1.webp" },
-      { label: "Page 02 · About & Vision", image: "portfolio/posts/aurex-brochure-p2.webp" },
-      { label: "Page 03 · Products & Ops", image: "portfolio/posts/aurex-brochure-p3.webp" },
-      { label: "Page 04 · QA Workflow", image: "portfolio/posts/aurex-brochure-p4.webp" },
-      { label: "Page 05 · Storage Matrix", image: "portfolio/posts/aurex-brochure-p5.webp" },
-      { label: "Page 06 · Why Us & Back", image: "portfolio/posts/aurex-brochure-p6.webp" },
-    ],
-    caseStudy: {
-      brief: "Design a 6-page A4 corporate brochure for a fictional regional pharmaceutical formulation company targeting hospital pharmacies and clinic stockists (concept work with zero invented medical approvals).",
-      objective: "Communicate cleanroom discipline, dosage clarity, and structured company credibility across 6 cohesive A4 pages.",
-      audience: "Hospital pharmacy managers, regional medical distributors, and clinic buyers.",
-      concept: "Swiss Clinical Monograph: strict 12-column grid pairing real laboratory vial/capsule photography (with curved 3D label mapping on Page 1) against structured About, Operations, Workflow, and Back Cover sections.",
-      typography: "Space Grotesk (700/500 display & headings) · IBM Plex Sans (400/600 editorial copy) · IBM Plex Mono (500/700 batch & data labels)",
-      palette: [
-        { hex: "#0A2239", role: "Primary · Deep Cobalt" },
-        { hex: "#0891B2", role: "Accent · Surgical Cyan" },
-        { hex: "#F4F7FA", role: "Background · Sterile Ice" },
-        { hex: "#D97706", role: "Secondary · Amber Accent" },
-        { hex: "#0F172A", role: "Text · Ink Black" },
-      ],
-      composition: "A4 portrait (210×297mm @ 1240×1754px), 16mm safe margins, 12-column modular grid, 3mm bleed awareness.",
-      techniques: "Curved glass vial perspective label mapping, structured 4-stage QA workflow diagram, deterministic QR catalog block.",
-      tools: "HTML5 · CSS3 · SVG · Chromium 2× Print Engine · Pexels 4K Pharma Photography",
-    },
-  },
-  {
-    id: "vastu-brochure",
-    driveId: "14_XT5j2P9-BYi3QdyAdUHAKgOH8u1dEh",
-    codeBuilt: true,
-    filterGroup: "brochures",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "4 A4 Pages", gu: "4 A4 પેજ" },
-    method: { en: "HTML · CSS + 4K Architecture", gu: "HTML · CSS + 4K આર્કિટેક્ચર" },
-    title: {
-      en: "Vastu & Void — 4-Page A4 Architecture Brochure",
-      gu: "Vastu & Void — 4-પેજ A4 આર્કિટેક્ચર બ્રોશર",
-    },
-    category: { en: "Print & editorial · architecture brochure", gu: "પ્રિન્ટ અને એડિટોરિયલ · આર્કિટેક્ચર બ્રોશર" },
-    summary: {
-      en: "Complete 4-page A4 architectural practice monograph (Cover Manifesto, About & Climate Philosophy, Spatial Services & Material Index, Execution Advantages & Contact) built with limestone warmth.",
-      gu: "સંપૂર્ણ 4-પેજ A4 આર્કિટેક્ચર સ્ટુડિયો બ્રોશર (કવર, સ્ટુડિયો ફિલોસોફી, સ્પેશિયલ સર્વિસિસ અને મટિરિયલ ઇન્ડેક્સ, કોન્ટેક્ટ).",
-    },
-    image: "portfolio/posts/vastu-brochure.webp",
-    thumb: "portfolio/posts/vastu-brochure-600.webp",
-    ratio: "landscape",
-    fit: "contain",
-    gallery: [
-      { label: "Cover & Spread Mockup", image: "portfolio/posts/vastu-brochure.webp" },
-      { label: "Page 01 · Cover Manifesto", image: "portfolio/posts/vastu-brochure-p1.webp" },
-      { label: "Page 02 · About & Vision", image: "portfolio/posts/vastu-brochure-p2.webp" },
-      { label: "Page 03 · Services & Stone", image: "portfolio/posts/vastu-brochure-p3.webp" },
-      { label: "Page 04 · Why Us & Contact", image: "portfolio/posts/vastu-brochure-p4.webp" },
-    ],
-    caseStudy: {
-      brief: "Create a 4-page A4 studio profile brochure for a fictional Surat architecture & interior practice focused on passive-cooled concrete and stone spaces.",
-      objective: "Present studio philosophy, leadership approach, architectural services, and material palette with serene editorial pacing.",
-      audience: "Private residential homeowners, boutique workspace founders, and hospitality developers.",
-      concept: "Light, Mass & Climate: contrast sunlit raw concrete photography with warm travertine paper tones, refined Cormorant Garamond serif headlines, and disciplined monospace specification tables.",
-      typography: "Cormorant Garamond (600/700 display & quotes) · Plus Jakarta Sans (400/600 body) · Space Mono (400/700 index metadata)",
-      palette: [
-        { hex: "#EAE6DF", role: "Background · Limestone" },
-        { hex: "#181715", role: "Primary · Basalt Ink" },
-        { hex: "#9E5A3C", role: "Accent · Terracotta Earth" },
-        { hex: "#6E6A63", role: "Secondary · Raw Concrete" },
-        { hex: "#F7F5F0", role: "Surface · Warm Plaster" },
-      ],
-      composition: "A4 editorial grid (1240×1754px), full-bleed cover photography with vertical scrim, balanced 50/50 studio spread.",
-      techniques: "Architectural tonal grading, multi-page consistent folio headers/footers, physical cover + spread presentation.",
-      tools: "HTML5 · CSS3 · Pexels 4K Concrete Interior Photography · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "nexa-brochure",
-    driveId: "1CFX0oZ8ytokdcdiVTWfRL9o1D4h2GyRI",
-    codeBuilt: true,
-    filterGroup: "brochures",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "4 A4 Pages", gu: "4 A4 પેજ" },
-    method: { en: "HTML · CSS + Enterprise IT Grid", gu: "HTML · CSS + IT કોર્પોરેટ ગ્રિડ" },
-    title: {
-      en: "NexaGrid Systems — 4-Page A4 Tech Brochure",
-      gu: "NexaGrid Systems — 4-પેજ A4 IT કોર્પોરેટ બ્રોશર",
-    },
-    category: { en: "Print & editorial · IT corporate brochure", gu: "પ્રિન્ટ અને એડિટોરિયલ · IT બ્રોશર" },
-    summary: {
-      en: "4-page B2B technology & UI QA engineering brochure covering company mission, automated testing & web engineering practices, industries served, and sprint delivery SLA.",
-      gu: "4-પેજ B2B ટેક્નોલોજી અને UI QA એન્જિનિયરિંગ બ્રોશર — કંપની મિશન, કોર સર્વિસિસ, ઇન્ડસ્ટ્રીઝ અને કોન્ટેક્ટ.",
-    },
-    image: "portfolio/posts/nexa-brochure.webp",
-    thumb: "portfolio/posts/nexa-brochure-600.webp",
-    ratio: "landscape",
-    fit: "contain",
-    gallery: [
-      { label: "Cover & Spread Mockup", image: "portfolio/posts/nexa-brochure.webp" },
-      { label: "Page 01 · Cover Profile", image: "portfolio/posts/nexa-brochure-p1.webp" },
-      { label: "Page 02 · About & Culture", image: "portfolio/posts/nexa-brochure-p2.webp" },
-      { label: "Page 03 · Core Practices", image: "portfolio/posts/nexa-brochure-p3.webp" },
-      { label: "Page 04 · Why Us & Back", image: "portfolio/posts/nexa-brochure-p4.webp" },
-    ],
-    caseStudy: {
-      brief: "Design a 4-page B2B corporate capabilities brochure for a fictional software engineering and automated UI QA firm.",
-      objective: "Present technical services (UI QA, React frontends, sheet/PDF automation, e-commerce catalog ops) clearly for non-technical founders and IT leads.",
-      audience: "SaaS founders, IT agency directors, and e-commerce operations heads.",
-      concept: "Precision Infrastructure: deep midnight slate covers paired with crisp ice-white interior specification sheets, engineering cobalt accents, and structured capability rows.",
-      typography: "Space Grotesk (700/500 headlines) · IBM Plex Sans (400/600 body) · JetBrains Mono (500/700 stack tags)",
-      palette: [
-        { hex: "#0B1120", role: "Primary · Midnight Slate" },
-        { hex: "#2563EB", role: "Accent · Engineering Cobalt" },
-        { hex: "#F8FAFC", role: "Background · Ice Surface" },
-        { hex: "#10B981", role: "Secondary · Uptime Mint" },
-        { hex: "#1E293B", role: "Text · Slate Ink" },
-      ],
-      composition: "Modular B2B dossier layout, strict hairline rules, 4-column sector matrix, structured back cover.",
-      techniques: "Dual-contrast cover/back framing around clean white interior technical spreads, QR dossier link.",
-      tools: "HTML5 · CSS3 · Pexels 4K Server Hardware Photography · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "solea-editorial",
-    driveId: "15VJeuBT4O-7HeDngEIShVKN1NyUxQriV",
-    codeBuilt: true,
-    filterGroup: "carousels",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "3 Looks", gu: "3 લુક્સ" },
-    method: { en: "HTML · CSS + 4K Portrait", gu: "HTML · CSS + 4K પોર્ટ્રેટ" },
-    title: {
-      en: "Soléa Atelier — SS ’26 Linen Lookbook (3 Looks)",
-      gu: "Soléa Atelier — SS ’26 લિનન લુકબુક (3 લુક્સ)",
-    },
-    category: { en: "Editorial & fashion lookbook", gu: "એડિટોરિયલ અને ફેશન લુકબુક" },
-    summary: {
-      en: "3-part coastal linen lookbook pairing sunlit portrait photography with monumental off-canvas Instrument Serif display typography, rotated vertical colophon, and earth-dye palette.",
-      gu: "3-પાર્ટ લિનન લુકબુક — રિયલ પોર્ટ્રેટ ફોટોગ્રાફી, ઓફ-કેનવાસ Instrument Serif ટાઇપોગ્રાફી અને અસિમેટ્રિક લેઆઉટ.",
-    },
-    image: "portfolio/posts/solea-editorial.webp",
-    thumb: "portfolio/posts/solea-editorial-600.webp",
-    ratio: "square",
-    fit: "contain",
-    gallery: [
-      { label: "Look 01 · Flax Wrap", image: "portfolio/posts/solea-editorial.webp" },
-      { label: "Look 02 · Studio Drapery", image: "portfolio/posts/solea-editorial-p2.webp" },
-      { label: "Look 03 · Menswear Resort", image: "portfolio/posts/solea-editorial-p3.webp" },
-    ],
-    caseStudy: {
-      brief: "Art-direct a 3-look seasonal lookbook series for an independent coastal linen label launching its Summer Resort 2026 drop.",
-      objective: "Evoke tactile warmth and understated luxury through negative space and extreme typographic scale contrast across 3 distinct editorial frames.",
-      audience: "Design-conscious apparel buyers and boutique fashion editors.",
-      concept: "Archival Paper & Sunlight: oversized editorial serif type bleeds past canvas margins, paired with crisp mono garment specs and earth-dye chips across three natural-light portraits.",
-      typography: "Instrument Serif (400 / 400 italic display) · Plus Jakarta Sans (500 editorial copy) · Space Mono (400/700 garment telemetry)",
-      palette: [
-        { hex: "#ECE5D8", role: "Background · Raw Travertine" },
-        { hex: "#1F1813", role: "Text · Espresso Ink" },
-        { hex: "#B45338", role: "Accent · Sunbaked Clay" },
-        { hex: "#5F6F52", role: "Secondary · Olive Dye" },
-        { hex: "#FAF7F2", role: "Surface · Bone Paper" },
-      ],
-      composition: "Asymmetric 35/65 editorial split, off-canvas headline crop, vertical rotated colophon, zero card borders.",
-      techniques: "Soft horizontal paper-fade mask blending photo edge seamlessly into archival backdrop, optical baseline alignment.",
-      tools: "HTML5 · CSS3 · Pexels 4K Editorial Photography · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "swiss-poster",
-    driveId: "1WxzX3zLghyZaZlxqGn6bW0L_c-xyTrvd",
-    codeBuilt: true,
-    filterGroup: "posters",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "A3 Poster", gu: "A3 પોસ્ટર" },
-    method: { en: "Swiss Grid · Experimental Type", gu: "સ્વિસ ગ્રિડ · એક્સપેરિમેન્ટલ ટાઇપ" },
-    title: {
-      en: "Kinetic Form ’26 — Experimental Swiss A3 Poster",
-      gu: "Kinetic Form ’26 — એક્સપેરિમેન્ટલ સ્વિસ A3 પોસ્ટર",
-    },
-    category: { en: "Experimental typography poster", gu: "એક્સપેરિમેન્ટલ ટાઇપોગ્રાફી પોસ્ટર" },
-    summary: {
-      en: "Brutalist A3 exhibition poster intersecting silver-gelatin concrete architecture with boundary-breaking Syne typography, multiply blend modes, and a diagonal vermilion slash.",
-      gu: "બ્રુટાલિસ્ટ કોંક્રિટ ફોટોગ્રાફી પર બાઉન્ડ્રી તોડતી Syne ટાઇપોગ્રાફી, મલ્ટિપ્લાય બ્લેન્ડ મોડ અને સ્વિસ ગ્રિડ.",
-    },
-    image: "portfolio/posts/swiss-poster.webp",
-    thumb: "portfolio/posts/swiss-poster-600.webp",
-    ratio: "square",
-    fit: "contain",
-    caseStudy: {
-      brief: "Design an A3 exhibition poster for a fictional architecture and graphic design symposium in Surat.",
-      objective: "Stop viewers immediately through raw structural tension, kinetic letterforms, and zero decorative gradients or drop shadows.",
-      audience: "Graphic designers, architects, and creative directors.",
-      concept: "Breaking the Fourth Wall: monumental 'KINETIC FORM' headlines bleed off the top and left boundaries and fuse with monochrome brutalist concrete via CSS mix-blend-mode: multiply, pierced by a single angled Signal Vermilion bar.",
-      typography: "Syne (800 ultra-bold headline) · Archivo Black (400 monumental numerals) · JetBrains Mono (500/700 grid index)",
-      palette: [
-        { hex: "#F1EFEA", role: "Background · Raw Newsprint" },
-        { hex: "#0B0B0C", role: "Primary · Carbon Black" },
-        { hex: "#E12D1B", role: "Accent · Signal Vermilion" },
-        { hex: "#8C8B88", role: "Secondary · Concrete Grey" },
-      ],
-      composition: "Strict 6-column visible Swiss hairline grid, diagonal dynamic shear, extreme scale contrast (290px vs 11.5px).",
-      techniques: "Monochrome silver-gelatin photo grading, CSS mix-blend-mode typography over architectural geometry.",
-      tools: "HTML5 · CSS3 · Pexels 4K Brutalist Photography · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "veriflow-carousel",
-    driveId: "1-l7Da-ce5_x83v0Mh8DLB-VHl4so9dtd",
-    codeBuilt: true,
-    filterGroup: "carousels",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "5 Slides", gu: "5 સ્લાઇડ્સ" },
-    method: { en: "HTML · CSS · 5-Slide System", gu: "HTML · CSS · 5-સ્લાઇડ સિસ્ટમ" },
-    title: {
-      en: "VeriFlow QA — 5-Slide Technical Carousel",
-      gu: "VeriFlow QA — 5-સ્લાઇડ ટેક્નિકલ કેરોસેલ",
-    },
-    category: { en: "Multi-slide Instagram carousel", gu: "મલ્ટિ-સ્લાઇડ Instagram કેરોસેલ" },
-    summary: {
-      en: "Complete 5-slide educational carousel built on a continuous horizontal datum line, Fibonacci breakpoint blocks, and live CSS layout-leak diagrams.",
-      gu: "સળંગ હોરિઝોન્ટલ ડેટમ લાઇન, બ્રેકપોઇન્ટ ડાયાગ્રામ અને UI QA કોડ સ્પેક સાથે 5-સ્લાઇડનું સંપૂર્ણ કેરોસેલ.",
-    },
-    image: "portfolio/posts/veriflow-carousel.webp",
-    thumb: "portfolio/posts/veriflow-carousel-600.webp",
-    ratio: "square",
-    gallery: [
-      { label: "Slide 01 · Hook (48% Bug Stat)", image: "portfolio/posts/veriflow-s1.webp" },
-      { label: "Slide 02 · The 3px Overflow Leak", image: "portfolio/posts/veriflow-s2.webp" },
-      { label: "Slide 03 · Proportional Viewports", image: "portfolio/posts/veriflow-s3.webp" },
-      { label: "Slide 04 · Code-Level Assertions", image: "portfolio/posts/veriflow-s4.webp" },
-      { label: "Slide 05 · Release Checklist", image: "portfolio/posts/veriflow-s5.webp" },
-    ],
-    caseStudy: {
-      brief: "Create a 5-slide LinkedIn/Instagram carousel explaining why automated responsive UI QA catches layout bugs missed in desktop reviews.",
-      objective: "Maintain unmistakable visual continuity across all 5 swipeable frames while giving each slide a distinct structural diagram.",
-      audience: "Software engineering leads, UI QA engineers, and IT agencies.",
-      concept: "Bauhaus Darkroom Blueprint: an industrial 80px grid and continuous 2px amber datum line lock all 5 slides into one unified visual narrative, progressing from bold hook statistic to side-by-side overflow proof, proportional device bars, code gate, and actionable checklist.",
-      typography: "Bricolage Grotesque (800 display & titles) · IBM Plex Mono (500/700 telemetry, code & footer indices)",
-      palette: [
-        { hex: "#0D0F12", role: "Background · Matte Obsidian" },
-        { hex: "#F5B700", role: "Accent · Industrial Amber" },
-        { hex: "#F4F4F0", role: "Text · Chalk White" },
-        { hex: "#1E242D", role: "Grid · Blueprint Hairline" },
-        { hex: "#22C55E", role: "Status · Pass Green" },
-      ],
-      composition: "Locked top datum header & bottom continuity rail across all 5 frames; progressive visual pacing from macro numeral to structured checklist.",
-      techniques: "Pure HTML/CSS structural overflow diagramming (literal 118% overflowing element inside Slide 02) with zero decorative illustrations.",
-      tools: "HTML5 · CSS3 · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "terra-packaging",
-    driveId: "1BbO07RM7pEy448NHIGWlkUKNmgRQROEx",
-    codeBuilt: true,
-    filterGroup: "branding",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "Front + Back", gu: "ફ્રન્ટ + બેક" },
-    method: { en: "Packaging · Brand System", gu: "પેકેજિંગ · બ્રાન્ડ સિસ્ટમ" },
-    title: {
-      en: "Terra & Roast — Brand Identity & Packaging",
-      gu: "Terra & Roast — બ્રાન્ડ આઇડેન્ટિટી અને પેકેજિંગ",
-    },
-    category: { en: "Brand identity & packaging", gu: "બ્રાન્ડ આઇડેન્ટિટી અને પેકેજિંગ" },
-    summary: {
-      en: "Tactile roastery identity system showing BOTH Front & Back kraft pouches (die-cut macro coffee bean window on front, brew guide & barcode on back), T&R monogram seal, stationery, and HEX tokens.",
-      gu: "ફ્રન્ટ અને બેક બંને ક્રાફ્ટ કોફી પાઉચ, મોનોગ્રામ સીલ, બિઝનેસ કાર્ડ અને કલર સિસ્ટમ.",
-    },
-    image: "portfolio/posts/terra-packaging.webp",
-    thumb: "portfolio/posts/terra-packaging-600.webp",
-    ratio: "landscape",
-    fit: "contain",
-    caseStudy: {
-      brief: "Develop a complete brand identity and front/back 250g retail pouch packaging system for a specialty single-estate Indian coffee roaster.",
-      objective: "Convey craft materiality, brewing guidance, and roast transparency on shelf without glossy plastic lamination.",
-      audience: "Specialty coffee drinkers and boutique cafe buyers.",
-      concept: "Honest Materiality: pair raw textured kraft board with a front die-cut oval window showing dark roasted beans inside, paired with a structured back-of-pack brew ratio guide, barcode, QR, serif monogram, and dark espresso stationery.",
-      typography: "Cormorant Garamond (700 / 600 italic brand wordmark) · Space Grotesk (500/700 headers) · IBM Plex Mono (500 estate & brew metadata)",
-      palette: [
-        { hex: "#C8A986", role: "Primary · Raw Kraft" },
-        { hex: "#231712", role: "Secondary · Roast Espresso" },
-        { hex: "#F7F2EA", role: "Surface · Parchment Cream" },
-        { hex: "#C84B31", role: "Accent · Terracotta Stamp" },
-        { hex: "#1A1918", role: "Text · Charcoal" },
-      ],
-      composition: "60/40 split presentation board pairing front + back physical pouches on left with identity seal, stationery card, and HEX tokens on right.",
-      techniques: "Procedural kraft paper grain, crimped heat-seal texture, recessed inset-shadow die-cut photo window.",
-      tools: "HTML5 · CSS3 · Pexels 4K Coffee Macro Photography · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "aura-campaign",
-    driveId: "1pO2TDADL7PWXXGwv993f3wN8y9er-0eW",
-    codeBuilt: true,
-    filterGroup: "posters",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "Label Map", gu: "લેબલ મેપ" },
-    method: { en: "3D Label Map + Campaign", gu: "3D લેબલ મેપ + કેમ્પેન" },
-    title: {
-      en: "Aura Botanicals — Label-Mapped Skincare Ad",
-      gu: "Aura Botanicals — લેબલ-મેપ્ડ સ્કિનકેર એડ",
-    },
-    category: { en: "Advertising & photo manipulation", gu: "એડવર્ટાઇઝિંગ અને ફોટો મેનિપ્યુલેશન" },
-    summary: {
-      en: "Apothecary ad where programmatic typography is 3D-perspective warped and multiply-blended directly inside a blank physical bottle label in studio sunlight photography.",
-      gu: "અસલી સ્ટુડિયો ફોટોમાં ખાલી બોટલ લેબલ પર CSS 3D પર્સ્પેક્ટિવથી બ્રાન્ડિંગ મેપ કરીને બનાવેલી સ્કિનકેર એડ.",
-    },
-    image: "portfolio/posts/aura-campaign.webp",
-    thumb: "portfolio/posts/aura-campaign-600.webp",
-    ratio: "square",
-    caseStudy: {
-      brief: "Art-direct a high-contrast botanical skincare launch ad using studio sunlit glass refraction photography.",
-      objective: "Avoid artificial floating UI badges and integrate custom product branding physically onto an unbranded studio bottle.",
-      audience: "D2C skincare buyers and clean-beauty retail platforms.",
-      concept: "Pure Refraction: split 54/46 square composition contrasting prismatic sunlit amber glass against deep forest typography, with 'AURA BOTANICALS / 20% Vit-C Ferulic' warped in 3D space onto the bottle's blank paper label so natural light and shadows fall over the ink.",
-      typography: "Playfair Display (600 / 600 italic editorial headline) · DM Sans (500/700 clinical data & CTA)",
-      palette: [
-        { hex: "#0D261F", role: "Background · Deep Forest" },
-        { hex: "#F5F0E4", role: "Text · Warm Ivory" },
-        { hex: "#D4A338", role: "Accent · Botanical Gold" },
-        { hex: "#111312", role: "Ink · Bottle Label" },
-      ],
-      composition: "Asymmetric vertical split dividing raw photographic energy on the left from disciplined clinical typography on the right.",
-      techniques: "CSS 3D perspective + rotateZ/rotateY transform + mix-blend-mode: multiply physical label compositing.",
-      tools: "HTML5 · CSS3 · Pexels 4K Studio Bottle Photo · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "monolith-3d-poster",
-    driveId: "1rMTMjjGWVkYcHV4Aqb_NX2-Q7ctVIJjI",
-    codeBuilt: true,
-    filterGroup: "posters",
-    projectType: { en: "Self-Initiated Concept", gu: "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ" },
-    badge: { en: "3D + Photo", gu: "3D + ફોટો" },
-    method: { en: "3D Extruded Type + 4K Macro", gu: "3D એક્સ્ટ્રુડેડ ટાઇપ + 4K મેક્રો" },
-    title: {
-      en: "Monolith 04 — 3D Extruded Horology Poster",
-      gu: "Monolith 04 — 3D એક્સ્ટ્રુડેડ હોરોલોજી પોસ્ટર",
-    },
-    category: { en: "3D typography & luxury ad", gu: "3D ટાઇપોગ્રાફી અને લક્ઝરી એડ" },
-    summary: {
-      en: "Experimental depth poster combining a 4K macro mechanical chronograph dial with perspective-extruded 3D brass '04' numerals and precision tachymeter telemetry.",
-      gu: "4K મેકેનિકલ વોચ મેક્રો ફોટોગ્રાફી સાથે 3D એક્સ્ટ્રુડેડ બ્રાસ '04' ન્યુમરલ્સ અને ટેક્નિકલ ટેલિમેટ્રી.",
-    },
-    image: "portfolio/posts/monolith-3d-poster.webp",
-    thumb: "portfolio/posts/monolith-3d-poster-600.webp",
-    ratio: "square",
-    fit: "contain",
-    caseStudy: {
-      brief: "Design an experimental luxury timepiece campaign poster demonstrating 3D typographic depth combined with macro product photography.",
-      objective: "Create physical depth layering where sculptural numerals interact with the bezel silhouette rather than sitting passively in a margin.",
-      audience: "Luxury retail brands, watch collectors, and creative agencies.",
-      concept: "Mechanical Precision: pair a heavily graded 4K guilloché chronograph macro shot with multi-layered perspective-extruded '04' brass numerals tucked behind the upper bezel rim and anchored by crisp foreground display type.",
-      typography: "Unbounded (900 extruded numerals, 700 headline) · IBM Plex Mono (500 horological telemetry)",
-      palette: [
-        { hex: "#090A0D", role: "Background · Studio Obsidian" },
-        { hex: "#D4D8DF", role: "Primary · Brushed Silver" },
-        { hex: "#C99A49", role: "Accent · Warm Brass" },
-        { hex: "#E63928", role: "Detail · Tachymeter Red" },
-      ],
-      composition: "Z-axis depth sandwich (background macro photo -> extruded 3D numeral plane -> foreground bezel & crisp bottom headline).",
-      techniques: "13-step directional CSS 3D text extrusion + perspective rotation + high-contrast radial vignette grading.",
-      tools: "HTML5 · CSS3 · Wikimedia 4K Chronograph Macro · Chromium 2× Renderer",
-    },
-  },
-  {
-    id: "marketing-poster",
-    driveId: "12Fu5BomHwlUIBd8pMmi7dAThBtK9_RhK",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: {
-      en: "Course campaign — Vogue Luxury Nails",
-      gu: "કોર્સ કેમ્પેન — Vogue Luxury Nails",
-    },
-    category: { en: "Instagram ad creative", gu: "Instagram એડ ક્રિએટિવ" },
-    summary: {
-      en: "“From Learner to Earner” promo with tiered course pricing, duration badges and a clear call-or-DM CTA.",
-      gu: "“From Learner to Earner” પ્રોમો — કોર્સની પ્રાઇસ, ડ્યુરેશન અને સીધું કૉલ-અથવા-DM CTA.",
-    },
-    image: "portfolio/posts/marketing-poster.webp",
-    thumb: "portfolio/posts/marketing-poster-600.webp",
-    ratio: "square",
-    fit: "contain",
-  },
-  {
-    id: "certificate",
-    driveId: "1i-zVdmj4tChGxf52TMfsRAmOLIYZfLKb",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: {
-      en: "Certificate of completion",
-      gu: "કોર્સ કમ્પ્લીશન સર્ટિફિકેટ",
-    },
-    category: { en: "Brand print design", gu: "બ્રાન્ડ પ્રિન્ટ ડિઝાઇન" },
-    summary: {
-      en: "Print-ready luxury certificate with gold-and-blush floral framing, refined type and dual signature blocks.",
-      gu: "પ્રિન્ટ-રેડી લક્ઝરી સર્ટિફિકેટ — ગોલ્ડ-બ્લશ ફ્લોરલ ફ્રેમિંગ, પ્રીમિયમ ટાઇપોગ્રાફી અને બે સિગ્નેચર બ્લોક.",
-    },
-    image: "portfolio/posts/certificate-design.webp",
-    thumb: "portfolio/posts/certificate-design-600.webp",
-    ratio: "landscape",
-    fit: "contain",
-  },
-  {
-    id: "nails-1",
-    driveId: "1leMjCfXSNN6H3wYnCBpxbrCIpxlmrKp4",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: { en: "Course comparison — Basic vs Full", gu: "કોર્સ સરખામણી — બેઝિક vs ફુલ" },
-    category: { en: "Instagram post design", gu: "Instagram પોસ્ટ ડિઝાઇન" },
-    summary: {
-      en: "Side-by-side course comparison post with a hand-cut question mark, syllabus callouts and a swipe CTA.",
-      gu: "બે કોર્સની સરખામણીની પોસ્ટ — કટ-આઉટ પ્રશ્નચિહ્ન, સિલેબસ પોઇન્ટ અને સ્વાઇપ CTA સાથે.",
-    },
-    image: "portfolio/posts/nails-post-1.webp",
-    thumb: "portfolio/posts/nails-post-1-600.webp",
-    ratio: "square",
-  },
-  {
-    id: "nails-2",
-    driveId: "12lRTl1SKuRHMBwpBuDy-iNXVYPZ4QsKI",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: { en: "Basic course — syllabus carousel #1", gu: "બેઝિક કોર્સ — સિલેબસ કેરોસેલ #1" },
-    category: { en: "Carousel & print layout", gu: "કેરોસેલ અને પ્રિન્ટ લેઆઉટ" },
-    summary: {
-      en: "Open-book carousel page listing the full basic-course syllabus with pricing, duration and schedule blocks.",
-      gu: "ઓપન-બુક સ્ટાઇલ કેરોસેલ પેજ — આખો બેઝિક કોર્સ સિલેબસ, ફી, ડ્યુરેશન અને શેડ્યૂલ સાથે.",
-    },
-    image: "portfolio/posts/nails-post-2.webp",
-    thumb: "portfolio/posts/nails-post-2-600.webp",
-    ratio: "square",
-  },
-  {
-    id: "nails-3",
-    driveId: "15g3DAcRgMvjxp2SvneLPxftJDb-nnORP",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: { en: "Full course — syllabus carousel #2", gu: "ફુલ કોર્સ — સિલેબસ કેરોસેલ #2" },
-    category: { en: "Carousel & print layout", gu: "કેરોસેલ અને પ્રિન્ટ લેઆઉટ" },
-    summary: {
-      en: "Second carousel page covering the advanced course list, certificate details and contact block.",
-      gu: "બીજું કેરોસેલ પેજ — એડવાન્સ કોર્સ લિસ્ટ, સર્ટિફિકેટ વિગતો અને કોન્ટેક્ટ બ્લોક સાથે.",
-    },
-    image: "portfolio/posts/nails-post-3.webp",
-    thumb: "portfolio/posts/nails-post-3-600.webp",
-    ratio: "square",
-  },
-  {
-    id: "nails-4",
-    driveId: "1Khcxza4IvkBXC2vXOHtSp7hdd3hbvlVK",
-    filterGroup: "client",
-    projectType: { en: "Client Work", gu: "ક્લાયન્ટ કામ" },
-    title: { en: "Course announcement — single post", gu: "કોર્સ એનાઉન્સમેન્ટ — સિંગલ પોસ્ટ" },
-    category: { en: "Instagram post design", gu: "Instagram પોસ્ટ ડિઝાઇન" },
-    summary: {
-      en: "Single-image announcement with a clean headline treatment, nail close-up and direct booking CTA.",
-      gu: "સિંગલ-ઇમેજ એનાઉન્સમેન્ટ — ચોખ્ખું હેડલાઇન, નેઇલ ક્લોઝ-અપ અને સીધું બુકિંગ CTA.",
-    },
-    image: "portfolio/posts/nails-post-4.webp",
-    thumb: "portfolio/posts/nails-post-4-600.webp",
-    ratio: "square",
-  },
-];
+  };
+};
 
 /* ------------------------------------------------------------------ *
- * Docs Formify — real interface screens extracted from the source zip
+ * Docs Formify — real interface screens, taken from the live site on 30 December 2026.
+ * All six have one shape: 1600 x 1046 px, the small ones 700 x 458 px.
  * ------------------------------------------------------------------ */
 export const webScreens = [1, 2, 3, 4, 5, 6].map((n) => {
   const pad = String(n).padStart(3, "0");
@@ -823,7 +327,7 @@ export const skills = [
     icon: "layers",
     title: {
       en: "E-Commerce & Social Media Management",
-      gu: "E-Commerce અને સોશ્યલ મીડિયા",
+      gu: "ઈ-કોમર્સ અને સોશિયલ મીડિયા",
     },
     items: [
       {
@@ -947,7 +451,7 @@ export const tools = [
   { name: "Canva", category: "Brand Design", slug: "canva", file: "canva.svg", brand: "#7d2ae7" },
   { name: "Amazon Seller", category: "Marketplace", slug: "amazon", file: "amazon.svg", brand: "#ff9900" },
   { name: "Flipkart", category: "Marketplace", slug: "flipkart", file: "flipkart.svg", brand: "#2874f0" },
-  { name: "Meesho", category: "Marketplace", slug: "meesho", file: "meesho.png", brand: "#9f2089" },
+  { name: "Meesho", category: "Marketplace", slug: "meesho", file: "small/meesho.webp", brand: "#9f2089" },
   { name: "ElevenLabs", category: "AI Voice", slug: "elevenlabs", file: "elevenlabs.svg", brand: "#1c1917" },
   { name: "Veo 3", category: "Google Flow", slug: "google-flow", file: "google-flow.webp", brand: "#4285f4" },
   { name: "HTML / CSS / JS", category: "Frontend", slug: "html5", file: "html5.svg", brand: "#e34c26" },
@@ -979,7 +483,7 @@ export const aiIdes = [
   { name: "Antigravity", company: "Google DeepMind", slug: "antigravity", brand: "#3186ff", fullColor: true },
   { name: "Claude Code", company: "Anthropic", slug: "claude", brand: "#d97757" },
   { name: "Cursor", company: "Anysphere", slug: "cursor", brand: "#0f172a" },
-  { name: "Windsurf", company: "Codeium", slug: "windsurf", brand: "#09b6a2" },
+  { name: "Windsurf", company: "Cognition", slug: "windsurf", brand: "#09b6a2" },
   { name: "VS Code", company: "Microsoft", slug: "vscode", brand: "#007acc" },
   { name: "Copilot", company: "GitHub", slug: "githubcopilot", brand: "#6e40c9" },
 ];
@@ -997,7 +501,7 @@ export const education = [
     university: "Gujarat Technological University (GTU)",
     universityShort: "GTU · Estd. 2007",
     universityLogo: "logos/gtu-logo.png",
-    universityLockup: "logos/gtu-lockup.png",
+    universityLockup: "logos/small/gtu-lockup.webp",
     universityUrl: "https://www.gtu.ac.in",
   },
   {
@@ -1011,9 +515,50 @@ export const education = [
   },
 ];
 
+/**
+ * AI & I, a course by The Times of India (TOI In Campus) with GenWise.
+ * Progress is a dated fact: change `asOf` whenever `weeksDone` changes.
+ */
+export const learning = {
+  id: "ai-and-i",
+  name: "AI & I",
+  title: { en: "20-week practical AI course", gu: "20 અઠવાડિયાનો પ્રેક્ટિકલ AI કોર્સ" },
+  by: "The Times of India (TOI In Campus) × GenWise",
+  track: { en: "Commerce & Management track", gu: "કોમર્સ અને મેનેજમેન્ટ ટ્રેક" },
+  url: "https://ai-and-i.genwise.in/",
+  campusUrl: "https://campus.timesofindia.com",
+  weeksTotal: 20,
+  weeksDone: 4,
+  asOf: { en: "29 Dec 2026", gu: "29 ડિસે 2026" },
+  parts: [
+    { weeks: [1, 12], title: { en: "AI foundations", gu: "AI નો પાયો" }, period: { en: "Nov 2026 – Feb 2027", gu: "નવે 2026 – ફેબ્રુ 2027" } },
+    { weeks: [13, 20], title: { en: "AI for your field and career", gu: "તમારા ફિલ્ડ અને કરિયર માટે AI" }, period: { en: "Mar – Apr 2027", gu: "માર્ચ – એપ્રિલ 2027" } },
+  ],
+  project: {
+    name: "CampusPulse",
+    detail: {
+      en: "A placement portal, built a piece at a time through the first 12 weeks",
+      gu: "પ્લેસમેન્ટ પોર્ટલ, શરૂઆતનાં 12 અઠવાડિયાંમાં થોડું થોડું કરીને બને છે",
+    },
+  },
+  quiz: {
+    name: "TOI InQUIZitive",
+    round: { en: "Round 2, 2 Dec 2026", gu: "રાઉન્ડ 2, 2 ડિસે 2026" },
+    correct: 19,
+    questions: 20,
+    seconds: 200,
+    points: 216.67,
+    ranks: [
+      { place: 2, of: { en: "in college", gu: "કોલેજમાં" } },
+      { place: 35, of: { en: "in Surat", gu: "સુરતમાં" } },
+      { place: 80, of: { en: "in India", gu: "ભારતમાં" } },
+    ],
+  },
+};
+
 /** Real public GitHub repositories for Ved-mangukiya (verified from GitHub API). */
 export const githubUsername = "Ved-mangukiya";
-export const githubRepoCount = 17;
+export const githubRepoCount = 19;
 
 export const githubRepos = [
   {
@@ -1027,7 +572,7 @@ export const githubRepos = [
     langColor: "#f1e05a",
     stars: 1,
     url: "https://github.com/Ved-mangukiya/TheTradingFLoor",
-    live: "https://ved-mangukiya.github.io/TheTradingFLoor/",
+    live: "", // its page is only the README with raw badge code
   },
   {
     name: "Apex-Tuition-ERP",
@@ -1066,6 +611,6 @@ export const githubRepos = [
     langColor: "#e34c26",
     stars: 0,
     url: "https://github.com/Ved-mangukiya/dentaverse-web",
-    live: "https://ved-mangukiya.github.io/dentaverse-web/",
+    live: "", // its page makes medical claims and quotes reviews. Link it once Ved has confirmed them
   },
 ];

@@ -1,0 +1,150 @@
+.ltable {
+  position: relative;
+  width: min(100% - 32px, 1720px);
+  margin-inline: auto;
+}
+/* A shallow aluminium tray with a sheet of lit opal in it. */
+.ltable__frame {
+  position: relative;
+  z-index: 1;
+  padding: clamp(70px, 7.4vw, 124px) clamp(20px, 6.2vw, 110px) clamp(64px, 6.6vw, 112px);
+  border: solid #2b2e33;
+  border-width: 9px 11px 15px;
+  border-color: #3a3e44 #2a2d32 #1c1e22 #30343a;
+  border-radius: 5px;
+  background: radial-gradient(115% 95% at 50% 46%, #fdfaf1 0, #f6f1e4 38%, #e6dfcd 78%, #cdc5b2 100%);
+  box-shadow: 0 30px 40px -18px rgba(0, 0, 0, 0.75), inset 0 0 0 1px #0c0d0f, inset 0 3px 10px rgba(40, 34, 20, 0.34);
+}
+/* The table is lit; what gets switched is the dark in front of it. */
+.ltable__glass {
+  position: absolute;
+  inset: 0;
+  background: #17191c;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A tube light coming on: two false starts, then steady. */
+  html.js .ltable__glass[data-reveal]:not([data-in]) {
+    opacity: 0.92;
+  }
+  html.js .ltable__glass[data-reveal][data-in] {
+    opacity: 0;
+    animation: ltable-strike 0.95s linear 0.15s backwards;
+  }
+}
+@keyframes ltable-strike {
+  0%, 9%, 24%, 31%, 46% { opacity: 0.92; }
+  12%, 20% { opacity: 0.28; }
+  34%, 38% { opacity: 0.5; }
+  52% { opacity: 0.14; }
+  60% { opacity: 0.3; }
+  100% { opacity: 0; }
+}
+
+/* ---------- The fan ---------- */
+.ltable__fan {
+  --sheet: 29.8%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 45.2;
+}
+.ltable__open {
+  position: absolute;
+  z-index: 0;
+  inset: -16px;
+}
+.ltable__sheet {
+  --k: calc(var(--i) - 2.5);
+  position: absolute;
+  z-index: calc(9 - var(--i));
+  top: 3%;
+  left: 0;
+  width: var(--sheet);
+  transform: translate(calc(var(--i) * 47.2%), calc(var(--k) * var(--k) * 0.86%)) rotate(calc(var(--k) * 1.85deg));
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-paper);
+}
+.ltable__sheet > img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 0.5px rgba(30, 26, 18, 0.28), 1px 2px 3px rgba(40, 32, 16, 0.22), 6px 12px 20px -6px rgba(40, 32, 16, 0.34);
+}
+.ltable__sheet[data-front] {
+  z-index: 20;
+  transform: translate(calc(var(--i) * 47.2% - 8%), -4.5%) rotate(calc(var(--k) * 0.35deg)) scale(1.1);
+}
+.ltable__tab {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  right: 5%;
+  min-width: 44px;
+  height: 32px;
+  padding: 2px 13px 0;
+  border-radius: 3px 3px 0 0;
+  background: #fff;
+  box-shadow: 0 -0.5px 0 0.5px rgba(30, 26, 18, 0.2);
+  font-size: 14px;
+  font-weight: 500;
+  font-stretch: 92%;
+  white-space: nowrap;
+  color: #171613;
+  pointer-events: auto;
+  transition: background-color 0.15s, color 0.15s;
+}
+.ltable__tab[aria-pressed="true"] {
+  background: #0b2038;
+  color: #fff;
+}
+
+.ltable__note {
+  position: absolute;
+  bottom: clamp(14px, 1.7vw, 30px);
+  left: 41%;
+}
+.ltable__note .scr-note__mark {
+  right: calc(100% + 10px);
+  bottom: 10px;
+  width: 78px;
+  height: 44px;
+  scale: -1 1;
+}
+.ltable__label {
+  margin: 26px clamp(20px, 6.4vw, 120px) 0 auto;
+}
+
+@media (max-width: 767px) {
+  .ltable {
+    width: calc(100% - 20px);
+  }
+  .ltable__frame {
+    padding: 62px 18px 96px;
+  }
+  /* On a phone the sheets stand like files in a drawer, every tab free to a thumb. */
+  .ltable__fan {
+    aspect-ratio: auto;
+    height: calc(5 * 46px + 74vw * 1.4145);
+  }
+  .ltable__sheet {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 74vw;
+    transform: translate(calc(var(--i) * 2.6%), calc(var(--i) * -46px));
+  }
+  .ltable__sheet[data-front] {
+    transform: translate(6%, 1%) rotate(1.4deg);
+  }
+  .ltable__tab {
+    right: auto;
+    left: calc(var(--i) * 13%);
+    height: 45px;
+  }
+  .ltable__label {
+    margin: 22px 10px 0;
+  }
+  .ltable__note {
+    left: 38%;
+    bottom: 22px;
+  }
+}

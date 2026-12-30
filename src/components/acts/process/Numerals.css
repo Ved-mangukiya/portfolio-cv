@@ -1,0 +1,341 @@
+/* The five numerals. They change the way animation is shot: nothing fades, things are there in the next frame. */
+
+.numeral {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 790 / 857;
+  container-type: inline-size;
+}
+.numeral__svg,
+.numeral__layer {
+  position: absolute;
+}
+.numeral__svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.numeral__layer {
+  max-width: none;
+}
+.numeral [data-cut] {
+  opacity: 0;
+}
+.numeral[data-on] [data-cut] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .numeral[data-on] [data-cut] {
+    transition: opacity 0s linear calc(var(--cut) * 84ms);
+  }
+}
+
+/* 2 — constructed */
+.draft {
+  --thin: 1.05px;
+}
+.draft path,
+.draft circle,
+.draft rect {
+  vector-effect: non-scaling-stroke;
+}
+.draft__grid {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.3;
+  stroke-width: 0.75px;
+}
+.draft__line,
+.draft__circle,
+.draft__axis,
+.draft__handle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--thin);
+}
+.draft__line {
+  stroke-opacity: 0.62;
+}
+.draft__circle {
+  stroke: var(--accent);
+  stroke-width: 1.3px;
+}
+.draft__axis {
+  stroke-opacity: 0.6;
+  stroke-dasharray: 18 5 3 5;
+}
+.draft__hatch {
+  stroke: var(--ink);
+  stroke-opacity: 0.42;
+  stroke-width: 0.8px;
+}
+.draft__glyph {
+  stroke: var(--ink);
+  stroke-width: 2.6px;
+}
+.draft__node {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+}
+.draft__off {
+  fill: var(--ink);
+}
+.draft__dim path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2px;
+}
+.draft__dim text {
+  font: 600 15px/1 var(--mono);
+  fill: var(--accent);
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.draft__dim--v text {
+  transform: translateX(24px);
+}
+.draft__dim--h text {
+  transform: translateY(15px);
+}
+/* The figures keep their size on screen; on a small drawing they move into their lines. */
+@container (max-width: 700px) {
+  .draft__dim text {
+    font-size: 20px;
+  }
+  .draft__dim--v text {
+    transform: translateX(28px);
+  }
+  .draft__dim--h text {
+    transform: translateY(18px);
+  }
+}
+@container (max-width: 480px) {
+  .draft__dim--minor {
+    display: none;
+  }
+  .draft__dim text {
+    font-size: 33px;
+    stroke-width: 12px;
+  }
+  .draft__dim--v text {
+    transform: rotate(-90deg);
+  }
+  .draft__dim--h text {
+    transform: none;
+  }
+}
+/* Beside the words the long lines may run on. Above them they stop with the drawing. */
+@media (max-width: 899px) {
+  .draft {
+    clip-path: inset(-2% -100vw);
+  }
+}
+
+/* 3 — inked */
+.ink__solid {
+  fill: var(--ink);
+}
+.ink__pull {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 250;
+  stroke-linecap: round;
+}
+.ink__contour {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.ink__paper {
+  fill: var(--bg);
+}
+
+/* 4 — inspected */
+.inspect {
+  position: absolute;
+  inset: 0;
+}
+.inspect__bar,
+.magnifier__bar {
+  transform: translateY(2px);
+}
+.inspect[data-fixed] :is(.inspect__bar, .magnifier__bar) {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inspect[data-fixed] :is(.inspect__bar, .magnifier__bar) {
+    transition: transform 0.26s steps(2, end);
+  }
+}
+.inspect__line {
+  position: absolute;
+  height: 1px;
+  margin-top: -1px;
+  background: var(--mark);
+}
+.inspect__circle {
+  position: absolute;
+}
+.inspect__leader {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.magnifier {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 9px 14px 24px rgba(23, 22, 19, 0.3), 2px 4px 5px rgba(23, 22, 19, 0.34);
+}
+.magnifier__view {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  border-radius: 50%;
+}
+.magnifier__ground {
+  fill: #f3f1eb;
+}
+.magnifier__bar {
+  fill: var(--ink);
+}
+.magnifier__grid {
+  fill: none;
+  stroke: #8d8878;
+  stroke-opacity: 0.42;
+  stroke-width: 0.045;
+}
+.magnifier__line {
+  fill: var(--mark);
+}
+.magnifier__gap {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 0.16;
+}
+.magnifier text {
+  font: 600 2.2px/1 var(--mono);
+  fill: var(--mark);
+}
+.magnifier__ok,
+.inspect[data-fixed] :is(.magnifier__off, .magnifier__gap) {
+  opacity: 0;
+}
+.inspect[data-fixed] .magnifier__ok {
+  opacity: 1;
+}
+.magnifier__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from -62deg, #1d1b19, #a49c8c 7%, #2a2825 15%, #12110f 42%, #4a463f 50%, #141311 60%, #0d0c0b 88%, #1d1b19);
+  mask: radial-gradient(closest-side, transparent 89.4%, #000 90.2%, #000 99%, transparent);
+}
+/* The lamp in the glass */
+.magnifier::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  opacity: 0.8;
+  mask: conic-gradient(from -78deg, transparent, #000 6%, #000 11%, transparent 17%, transparent);
+}
+.inspect__stamp {
+  position: absolute;
+  left: 9%;
+  top: 74.5%;
+}
+@container (max-width: 480px) {
+  .magnifier text {
+    font-size: 1.8px;
+  }
+  .inspect__stamp {
+    left: 0;
+    top: 76%;
+    transform: scale(0.7);
+    transform-origin: 0 0;
+  }
+}
+
+/* 5 — shipped */
+.ship {
+  position: absolute;
+  inset: 0;
+}
+.ship__row {
+  transform: translate(16px, 34px);
+}
+.ship__row--1 {
+  transform: translate(16px, 68px);
+}
+.ship__row--2 {
+  transform: translate(16px, 102px);
+}
+.ship__label path {
+  stroke: #171613;
+  stroke-opacity: 0.35;
+  stroke-width: 0.8;
+}
+.ship__label text {
+  font: 600 15.5px/1 var(--mono);
+  fill: #171613;
+}
+.ship__label .ship__key {
+  font-weight: 400;
+  fill: #57534b;
+}
+.ship__value {
+  transform: translateX(68px);
+}
+/* Small drawings carry fewer lines, set larger: print on a label has to be readable. */
+@container (max-width: 660px) {
+  .ship__row--2 {
+    display: none;
+  }
+  .ship__row {
+    transform: translate(18px, 52px);
+  }
+  .ship__row--1 {
+    transform: translate(18px, 96px);
+  }
+  .ship__label text {
+    font-size: 24px;
+  }
+  .ship__value {
+    transform: translateX(78px);
+  }
+}
+@container (max-width: 480px) {
+  .ship__row--1 {
+    display: none;
+  }
+  .ship__row {
+    transform: translate(26px, 74px);
+  }
+  .ship__label text {
+    font-size: 38px;
+  }
+  .ship__value {
+    transform: translateX(84px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ship {
+    transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .numeral[data-gone] .ship {
+    transition: transform 0.5s cubic-bezier(0.6, 0, 0.9, 0.42);
+  }
+}
+.numeral[data-gone] .ship {
+  transform: translate(-150%, 3%) rotate(-6deg);
+}

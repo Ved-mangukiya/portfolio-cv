@@ -1,0 +1,169 @@
+.craft-tools {
+  --row: 62px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  margin-top: clamp(88px, 10vw, 160px);
+  border-top: 2px solid var(--ink);
+}
+.craft-tools__group {
+  padding: 14px 0 0 clamp(16px, 1.7vw, 26px);
+  border-left: 1px solid var(--line);
+}
+.craft-tools__group:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.craft-tools__group:not(:last-child) {
+  padding-right: clamp(16px, 1.7vw, 26px);
+}
+.craft-tools__group--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  column-gap: clamp(32px, 3.4vw, 52px);
+}
+.craft-tools h3 {
+  grid-column: 1 / -1;
+  margin-bottom: 30px;
+}
+.craft-tools__list {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.craft-tools__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--row);
+  border-top: 1px solid var(--line);
+}
+.craft-tools__list b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  font-stretch: 94%;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.craft-tools__list small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.3;
+}
+.craft-tools__logos {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+.craft-tools__logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transform: scale(var(--scale, 1));
+}
+
+/* One brass mark per column. It slides to the row under the pointer. */
+.craft-tools__list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateY(calc(var(--at, 0) * var(--row)));
+  transition: transform 0.32s var(--ease-shutter), opacity 0.2s linear;
+}
+.craft-tools__list[data-at]::before {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .craft-tools__list b {
+    font-size: 17px;
+    font-stretch: 88%;
+  }
+  .craft-tools__logos {
+    gap: 6px;
+  }
+}
+@media (max-width: 1023px) {
+  .craft-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+  .craft-tools__group:nth-child(2) {
+    padding-right: 0;
+  }
+  .craft-tools__group--pair {
+    grid-column: 1 / -1;
+    margin-top: 56px;
+    padding-left: 0;
+    border-top: 2px solid var(--ink);
+    border-left: 0;
+  }
+}
+/* Two names to a row, so all twenty-six fit in about a screen and a half. */
+@media (max-width: 639px) {
+  .craft-tools {
+    --row: 58px;
+    grid-template-columns: 1fr;
+  }
+  .craft-tools__group,
+  .craft-tools__group:not(:last-child) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+  .craft-tools__group + .craft-tools__group {
+    margin-top: 44px;
+    border-top: 2px solid var(--ink);
+  }
+  .craft-tools__group--pair {
+    column-gap: 22px;
+  }
+  .craft-tools h3 {
+    margin-bottom: 16px;
+  }
+  .craft-tools__group:not(.craft-tools__group--pair) .craft-tools__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+  }
+  .craft-tools__list li {
+    gap: 6px;
+  }
+  .craft-tools__list b {
+    font-size: 16px;
+    font-stretch: 82%;
+    white-space: normal;
+  }
+  .craft-tools__list small {
+    font-size: 13px;
+    font-stretch: 94%;
+  }
+  .craft-tools__logos {
+    gap: 5px;
+  }
+  .craft-tools__logo {
+    width: 22px;
+    height: 22px;
+  }
+  .craft-tools__list::before {
+    display: none;
+  }
+}
+@media (max-width: 389px) {
+  .craft-tools__list b {
+    font-stretch: 76%;
+  }
+  .craft-tools__logos {
+    gap: 4px;
+  }
+  .craft-tools__logo {
+    width: 19px;
+    height: 19px;
+  }
+}

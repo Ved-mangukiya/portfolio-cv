@@ -1,0 +1,45 @@
+.optic {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%; /* only the lens itself answers to the pointer, not the corners of its square */
+  -webkit-tap-highlight-color: transparent;
+}
+.optic:focus-visible {
+  outline-offset: -4%;
+}
+.optic__still,
+.optic__live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.optic__iris {
+  position: absolute;
+}
+.optic__iris > i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Scrolling away closes the iris, step by step like the ring on a lens. A picture stays until the next one covers it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .optic__iris > i {
+      animation: optic-close linear backwards;
+      animation-timeline: scroll(root);
+      animation-range: calc(var(--gone, 60vh) * var(--k) / 8) calc(var(--gone, 60vh) * (var(--k) + 2.5) / 8);
+    }
+    .optic__iris > i:last-child {
+      animation-fill-mode: both;
+    }
+  }
+}
+@keyframes optic-close {
+  0% { opacity: 0; }
+  18%, 100% { opacity: 1; }
+}

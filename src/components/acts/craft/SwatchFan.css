@@ -1,0 +1,144 @@
+.craft-fan p {
+  margin-top: 6px;
+}
+/* The angle grows as the strips get shorter, so that no two labels ever meet. */
+.craft-fan__stack {
+  --wide: clamp(66px, 7.6vw, 118px);
+  --step: 12.5deg;
+  --pin: 42px;
+  --further: 1.2;
+  --spread: 1;
+  position: relative;
+  height: clamp(330px, 44vw, 690px);
+}
+.craft-fan__stack[data-open],
+.craft-fan__stack:focus-within {
+  --spread: var(--further);
+}
+@media (hover: hover) {
+  .craft-fan__stack:hover {
+    --spread: var(--further);
+  }
+}
+.craft-fan__strip {
+  position: absolute;
+  top: calc(50% - var(--wide) / 2);
+  left: 0;
+  z-index: calc(1 + var(--i));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 12px;
+  width: 100%;
+  height: var(--wide);
+  padding: clamp(9px, 1vw, 15px) clamp(14px, 1.5vw, 22px);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  border-radius: 3px 12px 12px 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    1px 2px 2px rgba(48, 40, 24, 0.32),
+    4px 9px 16px rgba(48, 40, 24, 0.18);
+  transform-origin: calc(100% - var(--pin)) 50%;
+  transform: rotate(calc((2 - var(--i)) * var(--step) * var(--spread)));
+}
+.craft-fan__strip[data-tone="dark"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    1px 2px 2px rgba(48, 40, 24, 0.4),
+    4px 9px 16px rgba(48, 40, 24, 0.24);
+}
+.craft-fan__strip[data-front] {
+  z-index: 7;
+}
+.craft-fan__label {
+  display: grid;
+  justify-items: start;
+}
+.craft-fan__label b {
+  font-size: clamp(19px, 1.7vw, 25px);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+.craft-fan__hex {
+  font-family: var(--mono);
+}
+.craft-fan__screw {
+  position: absolute;
+  z-index: 8;
+  top: calc(50% - 20px);
+  right: calc(var(--pin) - 20px);
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+html[data-lang="gu"] .craft-fan__label b {
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .craft-fan__strip {
+    transition: transform 1.05s var(--ease-paper);
+  }
+  html.js .craft-fan__stack[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  html.js .craft-fan__stack:not([data-in]) {
+    --spread: 0.05;
+  }
+}
+
+@media (max-width: 1279px) {
+  .craft-fan__stack {
+    --step: 15deg;
+    height: 47vw;
+  }
+}
+/* On a tablet the words stand beside the fan, so the strips stay short enough to open. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .craft-fan {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+  }
+  .craft-fan__stack {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    width: min(100%, 480px);
+    height: 56vw;
+  }
+}
+@media (max-width: 719px) {
+  .craft-fan__stack {
+    --wide: 64px;
+    --step: 18deg;
+    --pin: 36px;
+    --further: 1.1;
+    max-width: 400px;
+    height: min(117vw, 490px);
+    margin-left: auto;
+  }
+  .craft-fan__strip {
+    column-gap: 10px;
+    padding: 7px 10px;
+  }
+  .craft-fan__hex {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 389px) {
+  .craft-fan__label b {
+    font-size: 17px;
+  }
+}

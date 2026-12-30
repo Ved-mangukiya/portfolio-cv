@@ -5598,7 +5598,7 @@ export const posts = [
       "gu": "3D ટાઇપોગ્રાફી અને લક્ઝરી એડ"
     },
     "summary": {
-      "en": "Experimental depth poster combining a 4K macro mechanical chronograph dial with perspective-extruded 3D brass '04' numerals and precision tachymeter telemetry.",
+      "en": "Experimental depth poster combining a 4K macro mechanical chronograph dial with perspective-extruded 3D brass '04' numerals and fine technical lettering.",
       "gu": "ઘડિયાળનો 4K મેક્રો ફોટો, અને એની ઉપર પિત્તળ જેવો 3D ‘04’, ઘડિયાળના માપની ઝીણી વિગતો સાથે."
     },
     "marginNote": {
@@ -5614,7 +5614,7 @@ export const posts = [
       "objective": "Create physical depth layering where sculptural numerals interact with the bezel silhouette rather than sitting passively in a margin.",
       "audience": "Luxury retail brands, watch collectors, and creative agencies.",
       "concept": "Mechanical Precision: pair a heavily graded 4K chronograph macro shot with multi-layered perspective-extruded '04' brass numerals set over the upper bezel rim and anchored by crisp foreground display type.",
-      "typography": "Unbounded (900 extruded numerals, 700 headline) · IBM Plex Mono (500 horological telemetry)",
+      "typography": "Unbounded (900 extruded numerals, 700 headline) · IBM Plex Mono (500 technical lettering)",
       "palette": [
         {
           "hex": "#090A0D",
@@ -5630,7 +5630,7 @@ export const posts = [
         },
         {
           "hex": "#E63928",
-          "role": "Detail · Tachymeter Red"
+          "role": "Detail · Dial Red"
         }
       ],
       "composition": "Z-axis depth sandwich (background macro photo -> extruded 3D numeral plane -> crisp bottom headline).",

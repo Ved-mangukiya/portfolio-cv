@@ -1,773 +1,497 @@
-﻿/* Standalone A4 Print-Ready 4-Page CV Styles (extracted cleanly for zero runtime bloat) */
-.print-cv { display: none; }
-@media print {
-  .p-exp-row, .p-edu-row { display: flex; align-items: flex-start; gap: 2.2mm; }
-  .p-org-logo { flex: none; object-fit: contain; margin-top: 0.4mm; }
-}
-.print-cv {
-  display: none;
-}
-
+/* The CV on paper: four A4 sheets of 210 × 297 mm, white, ink and one brass accent.
+   Millimetres for space, points for type. Nothing here applies on screen. */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
-  }
-
-  html,
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
-    overflow: visible !important;
-    font-size: 9pt;
-  }
-
-  .bg-stage,
-  .site,
-  .mobile-bar,
-  .toast,
-  .skip-link,
-  dialog,
-  .modal-overlay,
-  .chapter-pill,
-  .scroll-ruler,
-  .glass-cursor,
-  .scroll-progress-bar,
-  .shader-backdrop {
-    display: none !important;
+    margin: 0;
   }
 
   .print-cv {
-    display: block !important;
-    width: 100%;
-    color: #0f172a;
-    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    --ink: #171613;
+    --muted: #57534b;
+    --line: rgba(23, 22, 19, 0.26);
+    --accent: #76551f;
+    display: block;
+    color: var(--ink);
+    font: 400 8.5pt/1.4 var(--font);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .print-cv * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .print-cv a {
-    color: #075985;
-    text-decoration: underline;
-    text-decoration-color: #cbd5e1;
-    text-underline-offset: 1pt;
-  }
-
-  .print-cv a:hover {
-    color: #075985;
-  }
-
-  .print-cv h1,
-  .print-cv h2,
-  .print-cv h3,
-  .print-cv h4 {
-    color: #0f172a;
-    margin: 0;
-    letter-spacing: -0.01em;
-    text-wrap: pretty;
-  }
-
-  .print-cv p,
-  .print-cv ul,
-  .print-cv ol,
-  .print-cv dl,
-  .print-cv dd,
-  .print-cv figure {
-    margin: 0;
-    padding: 0;
-  }
-
-  .print-cv ul,
-  .print-cv ol {
-    list-style: none;
-  }
-
-  .p-page--one {
-    break-after: page;
-  }
-
-  .p-page--two,
-  .p-page--three {
-    break-before: page;
-    break-after: page;
-  }
-
-  .p-page--four {
-    break-before: page;
-  }
-
-  .p-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 8mm;
-    padding-bottom: 2.6mm;
-    border-bottom: 1.4pt solid #0f172a;
-  }
-
-  .p-head__main h1 {
-    font-size: 22pt;
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-
-  .p-role {
-    max-width: 108mm;
-    margin-top: 1.8mm !important;
-    color: #334155;
-    font-size: 8.6pt;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .p-head__contact {
-    flex: none;
-    max-width: 80mm;
-    color: #334155;
-    font-size: 6.7pt;
-    line-height: 1.6;
-    text-align: right;
-  }
-  .p-head__contact a {
-    color: #075985;
-    text-decoration: underline;
-    text-decoration-color: #cbd5e1;
-  }
-
-  .p-grid {
-    display: grid;
-    grid-template-columns: 1.55fr 1fr;
-    gap: 7mm;
-    margin-top: 2.6mm;
-  }
-
-  .p-section {
-    margin-bottom: 2.4mm;
-    break-inside: avoid;
-  }
-
-  .p-section h2 {
-    margin-bottom: 1.7mm;
-    padding-bottom: 0.8mm;
-    border-bottom: 0.6pt solid #cbd5e1;
-    color: #0369a1;
-    font-size: 7.6pt;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .p-copy {
-    color: #1e293b;
-    font-size: 8.6pt;
-    line-height: 1.52;
-    text-align: justify;
-  }
-  .p-copy--tight {
-    font-size: 8.2pt;
-    text-align: left;
-  }
-
-  .p-skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.2mm 4mm;
-  }
-
-  .p-skill {
-    margin-bottom: 0;
-    break-inside: avoid;
-  }
-  .p-skill h3 {
-    font-size: 7.9pt;
-    font-weight: 700;
-  }
-  .p-skill ul {
-    margin-top: 0.3mm;
-  }
-  .p-skill li {
+  .cv-sheet {
     position: relative;
-    padding-left: 2.2mm;
-    color: #334155;
-    font-size: 7.15pt;
-    line-height: 1.28;
-  }
-  .p-skill li::before {
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #0284c7;
-    content: "â€¢";
-  }
-
-  .p-project {
-    margin-bottom: 1.6mm;
-    font-size: 7.7pt;
-    line-height: 1.42;
-    color: #334155;
-  }
-  .p-project strong {
-    display: block;
-    color: #0f172a;
-    font-size: 8.1pt;
-  }
-  .p-project a {
-    color: #0369a1;
-    word-break: break-all;
-  }
-
-  .p-repogrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.6mm;
-    margin-top: 1.2mm;
-  }
-  .p-repo {
-    padding: 1.3mm 1.6mm;
-    border: 0.5pt solid #cbd5e1;
-    border-radius: 1mm;
-    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    width: 210mm;
+    height: 296.8mm;
+    padding: 12mm 12mm 9mm;
+    background: #fff;
+    overflow: hidden;
+    break-after: page;
     break-inside: avoid;
   }
-  .p-repo__top {
+  .cv-sheet:last-child {
+    break-after: auto;
+  }
+
+  .print-cv img {
+    display: block;
+    max-width: none;
+  }
+  .print-cv a {
+    color: inherit;
+  }
+  .print-cv h3 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .cv-mono {
+    font: 400 6.9pt/1.45 var(--mono);
+    color: var(--muted);
+  }
+  .cv-quiet {
+    color: var(--muted);
+  }
+
+  /* ---------- The name, in the two widths of the opening ---------- */
+  .cv-name {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 1.5mm;
-  }
-  .p-repo__top strong {
-    font-size: 7.3pt;
-    color: #0f172a;
-  }
-  .p-repo__top span {
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 5.8pt;
-    color: #0369a1;
-  }
-  .p-repo p {
-    margin-top: 0.3mm;
-    font-size: 6.7pt;
-    line-height: 1.32;
-    color: #334155;
-  }
-  .p-repo a {
-    display: inline-block;
-    margin-top: 0.3mm;
-    color: #0369a1;
-    font-size: 6pt;
-    word-break: break-all;
-  }
-
-  .p-edu {
-    margin-bottom: 1.8mm;
-  }
-  .p-edu strong {
-    display: block;
-    font-size: 8.4pt;
-    line-height: 1.4;
-  }
-  .p-edu span {
-    display: block;
-    margin-top: 0.4mm;
-    color: #475569;
-    font-size: 7.8pt;
-    line-height: 1.45;
-  }
-
-  .p-details div {
-    display: flex;
-    justify-content: space-between;
-    gap: 2mm;
-    padding: 1mm 0;
-    border-bottom: 0.5pt dotted #cbd5e1;
-    font-size: 8pt;
-    line-height: 1.45;
-  }
-  .p-details dt {
-    flex: none;
-    color: #64748b;
-  }
-  .p-details dd {
-    text-align: right;
-    font-weight: 600;
-  }
-
-  .p-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5mm;
-    overflow: hidden;
-    border: 0.6pt solid #e2e8f0;
-    background: #e2e8f0;
-    border-radius: 1mm;
-  }
-  .p-metrics div {
-    padding: 1.5mm;
-    background: #f8fafc;
-  }
-  .p-metrics strong {
-    display: block;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 12pt;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .p-metrics span {
-    display: block;
-    margin-top: 0.6mm;
-    color: #64748b;
-    font-size: 6.4pt;
-    letter-spacing: 0.05em;
+    font-size: 26.1mm;
+    line-height: 0.72;
     text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cv-name span:first-child {
+    font-weight: 900;
+    font-stretch: 125%;
+    letter-spacing: -0.035em;
+    margin-left: -0.045em;
+  }
+  .cv-name span:last-child {
+    font-weight: 800;
+    font-stretch: 62%;
+    letter-spacing: -0.008em;
+  }
+  .cv-name--small {
+    display: block;
+    font-size: 11pt;
+    line-height: 1;
+  }
+  .cv-name--small span:first-child {
+    letter-spacing: -0.02em;
+    margin-left: 0;
   }
 
-  .p-linklist li {
-    margin-bottom: 1mm;
+  /* ---------- Sheet 1 ---------- */
+  .cv-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5mm 8mm;
+    align-items: end;
+    padding-bottom: 4mm;
+  }
+  .cv-head .cv-name {
+    grid-column: 1 / -1;
+    padding-top: 1mm;
+  }
+  .cv-role {
+    max-width: 82mm;
+    font-size: 13pt;
+    font-weight: 300;
+    font-stretch: 112%;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .cv-contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 7mm;
     font-size: 7.9pt;
-  }
-  .p-linklist a {
-    color: #0369a1;
-    text-decoration: underline;
-    text-decoration-color: #cbd5e1;
-    text-underline-offset: 1pt;
-    word-break: break-word;
-  }
-
-  .p-ailist {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1mm 3.2mm;
-    color: #334155;
-    font-size: 7.6pt;
     line-height: 1.5;
   }
-  .p-ailist li {
-    display: flex;
-    align-items: center;
-    gap: 0.9mm;
+  .cv-contact :is(a, span) {
+    display: block;
   }
-  .p-ailist img {
-    width: 2.5mm;
-    height: 2.5mm;
+
+  .cv-body {
+    display: grid;
+    grid-template-columns: 1fr 40mm;
+    gap: 7mm;
+  }
+  .cv-row {
+    display: grid;
+    grid-template-columns: 32mm 1fr;
+    gap: 5mm;
+    padding: 2.2mm 0 3mm;
+    border-top: 0.5pt solid var(--ink);
+  }
+  .cv-row h2,
+  .cv-body aside h2 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .cv-row .cv-mono {
+    margin-top: 0.6mm;
+  }
+  .cv-lead {
+    font-size: 9.4pt;
+    line-height: 1.42;
+  }
+  .cv-row h3 {
+    font-size: 9.5pt;
+  }
+  .cv-row h3 + p,
+  .cv-row .cv-quiet + p {
+    margin-top: 0.5mm;
+  }
+  .cv-org {
+    display: grid;
+    grid-template-columns: 1fr 14mm;
+    gap: 5mm;
+    align-items: start;
+  }
+  .cv-org + h3 {
+    margin-top: 1.8mm;
+  }
+  .cv-org img {
+    width: 14mm;
+    height: 17mm;
+    object-fit: contain;
+    object-position: top right;
+  }
+  /* The Invica file carries wide empty margins. */
+  .cv-org img[src*="invica"] {
+    width: 24mm;
+    height: 24mm;
+    margin: -4mm -5mm -4mm -5mm;
+  }
+  .cv-built {
+    display: grid;
+    gap: 0.6mm;
+  }
+  .cv-built li {
+    display: grid;
+    grid-template-columns: 29mm 1fr;
+  }
+  .cv-built a {
+    font-weight: 700;
+  }
+
+  .cv-body aside {
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    padding-top: 2.2mm;
+    border-top: 0.5pt solid var(--ink);
+  }
+  .cv-numbers {
+    display: grid;
+    gap: 2.6mm;
+  }
+  .cv-numbers dt {
+    font-size: 25pt;
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cv-numbers dd {
+    font-size: 7.6pt;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .cv-qr {
+    display: block;
+    width: 24mm;
+    height: 24mm;
+    fill: var(--ink);
+  }
+  .cv-scan {
+    margin-top: auto;
+    padding-bottom: 3mm;
+  }
+  .cv-scan p {
+    margin-top: 2mm;
+    font-size: 7.6pt;
+    line-height: 1.38;
+    color: var(--muted);
+  }
+
+  .cv-skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm 5mm;
+    padding: 2.6mm 0 3.2mm;
+    border-top: 0.5pt solid var(--ink);
+    font-size: 7.7pt;
+    line-height: 1.38;
+  }
+  .cv-skills h3 {
+    margin-bottom: 0.5mm;
+    font-size: 8.6pt;
+  }
+  /* Seven groups in four columns: the first, testing, is the job and takes two. */
+  .cv-skills div:first-child {
+    grid-column: span 2;
+  }
+  .cv-skills div:first-child p {
+    font-size: 8.5pt;
+  }
+  .cv-kit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.3mm 4mm;
+    margin-bottom: auto;
+    padding-top: 2.4mm;
+    border-top: 0.25pt solid var(--line);
+    font-size: 7.4pt;
+    line-height: 1.3;
+  }
+  .cv-kit li {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1mm;
+  }
+  .cv-kit img {
+    width: 3mm;
+    height: 3mm;
     object-fit: contain;
   }
 
-  .p-style li {
-    position: relative;
-    margin-bottom: 1.1mm;
-    padding-left: 2.8mm;
-    color: #334155;
-    font-size: 7.9pt;
-    line-height: 1.45;
-  }
-  .p-style li::before {
-    position: absolute;
-    left: 0;
-    color: #0284c7;
-    content: "â€”";
-  }
-
-  .p-foot {
+  .cv-foot {
     display: flex;
     justify-content: space-between;
     gap: 4mm;
-    margin-top: 1.4mm;
-    padding-top: 1mm;
-    border-top: 0.6pt solid #cbd5e1;
-    color: #64748b;
-    font-size: 6.3pt;
+    margin-top: auto;
+    padding-top: 1.8mm;
+    border-top: 0.25pt solid var(--line);
+    font: 400 6.4pt/1.4 var(--mono);
+    color: var(--muted);
+  }
+  .cv-foot b {
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  /* ---------- Page 2 ---------- */
-  .p-pagehead {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 6mm;
-    padding-bottom: 2.2mm;
-    border-bottom: 1.4pt solid #0f172a;
-  }
-  .p-kicker {
-    color: #0369a1;
-    font-size: 6.6pt;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .p-pagehead h2 {
-    margin-top: 1mm;
-    font-size: 15pt;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-  }
-  .p-pagehead p {
-    flex: none;
-    color: #475569;
-    font-size: 6.9pt;
-    line-height: 1.5;
-    text-align: right;
-  }
-
-  .p-sec {
-    margin-top: 3.2mm;
-  }
-  .p-h3 {
-    display: flex;
-    justify-content: space-between;
-    gap: 4mm;
-    padding-bottom: 0.9mm;
-    border-bottom: 0.6pt solid #cbd5e1;
-    color: #0369a1;
-    font-size: 8pt;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .p-h3 span {
-    color: #94a3b8;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 7pt;
-  }
-
-  .p-videos {
-    margin-top: 1mm;
-  }
-  .p-video {
+  /* ---------- Sheets 2 to 4 ---------- */
+  .cv-top {
     display: grid;
-    grid-template-columns: 5.5mm 1fr;
-    gap: 1.8mm;
-    padding: 1mm 0;
-    border-bottom: 0.5pt solid #e2e8f0;
-    break-inside: avoid;
+    grid-template-columns: auto minmax(0, 76mm);
+    justify-content: space-between;
+    gap: 0 8mm;
+    align-items: end;
+    margin-bottom: 5mm;
+    padding-bottom: 3.6mm;
+    border-bottom: 0.5pt solid var(--ink);
   }
-  .p-video:last-child {
-    border-bottom: 0;
+  .cv-top .cv-name {
+    grid-column: 1 / -1;
+    margin-bottom: 5mm;
   }
-  .p-video__num {
-    padding-top: 0.4mm;
-    color: #94a3b8;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 6.8pt;
+  .cv-top h2 {
+    font-size: 37pt;
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 0.82;
+    letter-spacing: -0.012em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .p-video__body strong {
-    display: block;
-    font-size: 7.8pt;
-    line-height: 1.3;
-  }
-  .p-video__meta {
-    display: block;
-    margin-top: 0.2mm;
-    color: #64748b;
-    font-size: 6.6pt;
-    line-height: 1.35;
-  }
-  .p-video__body a {
-    display: block;
-    margin-top: 0.2mm;
-    color: #0369a1;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 5.6pt;
-    line-height: 1.35;
-    word-break: break-all;
-  }
-
-  .p-folder {
-    margin-top: 1.2mm !important;
-    color: #475569;
-    font-size: 6.8pt;
+  .cv-top p:last-child {
     line-height: 1.4;
   }
-  .p-folder a {
-    color: #0369a1;
-    word-break: break-all;
+  .cv-site {
+    white-space: nowrap;
   }
 
-  .p-postgrid {
+  .cv-films {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2.6mm;
-    margin-top: 1.8mm;
+    gap: 5.4mm 5mm;
   }
-  .p-post {
-    overflow: hidden;
-    border: 0.6pt solid #cbd5e1;
-    border-radius: 1mm;
-    background: #fff;
-    break-inside: avoid;
-  }
-  .p-post__frame {
+  .cv-films li {
     display: grid;
-    place-items: center;
-    height: 52mm;
-    padding: 1.4mm;
-    border-bottom: 0.6pt solid #e2e8f0;
-    background: #f8fafc;
-  }
-  .p-post .print-portfolio-img {
-    display: block !important;
-    width: 100% !important;
-    height: 48mm !important;
-    max-height: none !important;
-    margin: 0 auto !important;
-    padding: 4px !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 6px !important;
-    background: #f8fafc !important;
-    object-fit: contain !important;
-    object-position: center !important;
-  }
-  .p-post figcaption {
-    padding: 1.3mm;
-  }
-  .p-post figcaption strong {
-    display: block;
-    font-size: 6.6pt;
-    line-height: 1.3;
-  }
-  .p-post figcaption span {
-    display: block;
-    margin-top: 0.3mm;
-    color: #64748b;
-    font-size: 5.8pt;
-    line-height: 1.3;
-  }
-  .p-post figcaption a {
-    display: inline-block;
-    margin-top: 0.7mm;
-    color: #0369a1;
-    font-size: 6pt;
-    text-decoration: underline;
-    text-decoration-color: #cbd5e1;
-  }
-
-  /* ---------- Pages 3 & 4 : Multi-Page Systems & Art-Directed Case Studies ---------- */
-  .p-cs-block {
-    margin-top: 2mm;
-    padding: 1.5mm 1.8mm;
-    border: 0.6pt solid #cbd5e1;
-    border-radius: 1.2mm;
-    background: #fff;
-    break-inside: avoid;
-  }
-
-  .p-cs-block--brochure {
-    margin-top: 2mm;
-    padding: 1.5mm 1.8mm;
-  }
-
-  .p-cs-block--tight {
-    margin-top: 1.8mm;
-    padding: 1.3mm 1.7mm;
-  }
-
-  .p-cs-split {
-    display: grid;
-    grid-template-columns: 50mm 1fr;
+    grid-template-columns: 27mm 1fr;
     gap: 2.8mm;
-    align-items: center;
+    font-size: 7.1pt;
+    line-height: 1.34;
   }
-
-  .p-cs-split--bro {
-    grid-template-columns: 44mm 1fr;
-    gap: 2.5mm;
+  .cv-films img {
+    width: 27mm;
+    height: 40.5mm;
+    object-fit: cover;
   }
-
-  .p-cs-split--compact {
-    grid-template-columns: 44mm 1fr;
-  }
-
-  .p-cs-heroimg {
-    display: block !important;
-    width: 100% !important;
-    height: 34mm !important;
-    object-fit: contain !important;
-    background: #f1f5f9 !important;
-    border: 0.5pt solid #e2e8f0 !important;
-    border-radius: 1mm !important;
-    padding: 0.6mm !important;
-  }
-
-  .p-cs-heroimg--bro {
-    height: 30mm !important;
-  }
-
-  .p-cs-heroimg--xs {
-    height: 28mm !important;
-  }
-
-  .p-cs-tag {
-    display: inline-block;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 5.5pt;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #0369a1;
-  }
-
-  .p-cs-info h3,
-  .p-cs-rowhead h3 {
+  .cv-films h3 {
     font-size: 8pt;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 0.3mm 0 0.5mm;
+    line-height: 1.2;
+  }
+  .cv-films .cv-mono {
+    margin: 0.7mm 0;
+    font-size: 6.5pt;
+  }
+  .cv-films .cv-quiet + p {
+    margin-top: 0.7mm;
+  }
+  .cv-drive {
+    margin: 3mm 0 6mm;
+    font-size: 7.6pt;
+  }
+  .cv-drive a {
+    text-decoration: underline;
+    text-underline-offset: 1.5pt;
   }
 
-  .p-cs-info p,
-  .p-cs-line {
-    font-size: 6.1pt;
+  /* A shelf: pictures of any shape side by side at one height. */
+  .cv-shelf {
+    display: flex;
+    gap: 4mm;
+    margin-bottom: 5mm;
+  }
+  .cv-work {
+    flex-basis: 0;
+  }
+  .cv-shelf--last {
+    margin-bottom: 0;
+  }
+  .cv-work img {
+    width: 100%;
+    height: auto;
+  }
+  .cv-work figcaption,
+  .cv-work__text {
+    margin-top: 1.3mm;
+    font-size: 7.1pt;
     line-height: 1.32;
-    color: #334155;
+    color: var(--muted);
   }
-
-  .p-cs-meta {
-    margin-top: 0.6mm !important;
-    font-size: 5.8pt !important;
-    color: #475569 !important;
-  }
-
-  .p-cs-swatches {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.2mm;
-    margin-top: 0.8mm;
-  }
-
-  .p-cs-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7mm;
-    padding: 0.3mm 1mm;
-    border: 0.4pt solid #cbd5e1;
-    border-radius: 0.7mm;
-    background: #f8fafc;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 5.2pt;
+  .cv-work b,
+  .cv-work__text b {
+    display: block;
+    font-size: 7.8pt;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--ink);
   }
 
-  .p-cs-chip i {
-    display: inline-block;
-    width: 2mm;
-    height: 2mm;
-    border-radius: 0.4mm;
-    border: 0.3pt solid rgba(15, 23, 42, 0.25);
-  }
-
-  .p-cs-rowhead {
+  .cv-swatches {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 3mm;
+  }
+  .cv-swatches i {
+    width: 5mm;
+    height: 5mm;
+    outline: 0.25pt solid var(--line);
   }
 
-  .p-strip-6 {
+  /* Brochures: the cover large, the inside pages beside it. */
+  .cv-brochure {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1.4mm;
+    gap: 0 4mm;
+    align-items: start;
+    margin-bottom: 9mm;
+  }
+  .cv-brochure:last-of-type {
+    margin-bottom: 0;
+  }
+  .cv-brochure img {
+    width: 100%;
+    height: auto;
+    outline: 0.25pt solid var(--line);
+  }
+  .cv-brochure h3 {
+    font-size: 12pt;
+    font-stretch: 88%;
+    line-height: 1.1;
+  }
+  .cv-brochure__text > * + * {
     margin-top: 1.3mm;
   }
-
-  .p-strip-4 {
+  .cv-brochure__text {
+    font-size: 7.5pt;
+    line-height: 1.38;
+  }
+  .cv-faces {
+    color: var(--muted);
+  }
+  /* 71.3 mm makes the cover exactly as tall as two rows of inside pages. */
+  .cv-brochure--6 {
+    grid-template-columns: 71.3mm repeat(3, 1fr);
+  }
+  .cv-brochure--6 .cv-brochure__cover {
+    grid-row: 1 / 3;
+  }
+  .cv-brochure--6 .cv-brochure__pages {
+    display: contents;
+  }
+  .cv-brochure--6 .cv-brochure__text {
+    order: 2;
+  }
+  .cv-brochure--6 .cv-brochure__pages img {
+    order: 1;
+    margin-bottom: 4mm;
+  }
+  .cv-brochure--6 .cv-brochure__pages img:nth-child(n + 4) {
+    order: 3;
+    margin-bottom: 0;
+  }
+  .cv-brochure--4 {
+    grid-template-columns: 33mm 38mm 1fr;
+  }
+  .cv-brochure--4 .cv-brochure__pages {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.8mm;
-    margin-top: 1.3mm;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
   }
 
-  .p-strip-5 {
+  .cv-strip div {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1.5mm;
-    margin-top: 1.1mm;
+    gap: 1.4mm;
   }
-
-  .p-mini {
-    border: 0.4pt solid #e2e8f0;
-    border-radius: 0.8mm;
-    background: #f8fafc;
-    overflow: hidden;
+  .cv-strip img {
+    width: 100%;
+    height: auto;
   }
-
-  .p-mini .print-portfolio-img {
-    display: block !important;
-    width: 100% !important;
-    height: 32mm !important;
-    object-fit: contain !important;
-    background: #f1f5f9 !important;
+  .cv-vault {
+    margin: auto 0;
+    padding-top: 3mm;
+    border-top: 0.5pt solid var(--ink);
   }
-
-  .p-mini--bro .print-portfolio-img {
-    height: 31mm !important;
+  .cv-vault > img {
+    width: 100%;
+    height: auto;
   }
-
-  .p-mini--sq .print-portfolio-img {
-    height: 22mm !important;
-  }
-
-  .p-mini figcaption {
-    padding: 0.5mm 0.7mm;
-    font-family: "JetBrains Mono", Consolas, monospace;
-    font-size: 4.5pt;
-    color: #475569;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .p-casegrid {
+  .cv-vault > div {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2mm;
-    margin-top: 1.8mm;
+    grid-template-columns: 24mm 1fr;
+    gap: 6mm;
+    align-items: center;
+    margin-top: 4mm;
+  }
+  .cv-vault h3 {
+    font-size: 22pt;
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .cv-vault p {
+    max-width: 118mm;
+    margin-top: 1.2mm;
   }
 
-  .p-casecard {
-    border: 0.6pt solid #cbd5e1;
-    border-radius: 1.2mm;
-    background: #fff;
-    overflow: hidden;
-    break-inside: avoid;
+  .print-cv[lang="gu"] {
+    font-size: 8.7pt;
+    line-height: 1.55;
   }
-
-  .p-casecard__frame {
-    display: grid;
-    place-items: center;
-    height: 38mm;
-    padding: 0.9mm;
-    background: #f1f5f9;
-    border-bottom: 0.5pt solid #e2e8f0;
+  .print-cv[lang="gu"] :is(.cv-role, .cv-top h2, .cv-vault h3, .cv-brochure h3) {
+    letter-spacing: 0;
+    text-transform: none;
   }
-
-  .p-casecard .print-portfolio-img {
-    display: block !important;
-    width: 100% !important;
-    height: 36mm !important;
-    object-fit: contain !important;
-  }
-
-  .p-casecard figcaption {
-    padding: 1.2mm 1.8mm;
-  }
-
-  .p-casecard figcaption strong {
-    display: block;
-    font-size: 6.9pt;
-    color: #0f172a;
-    margin: 0.2mm 0 0.4mm;
-  }
-
-  .p-casecard figcaption p {
-    font-size: 5.5pt;
-    line-height: 1.26;
-    color: #334155;
+  .print-cv[lang="gu"] .cv-top h2 {
+    font-size: 27pt;
+    line-height: 1.1;
   }
 }

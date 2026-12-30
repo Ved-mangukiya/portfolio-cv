@@ -1,0 +1,211 @@
+.screening {
+  --bg: #000;
+  /* as wide as the words need, or a little wider than an upright film gets on a tall screen */
+  --aisle: max(470px, (100dvh - 160px) * 0.5625 + 32px);
+}
+.screening[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.screening__close {
+  position: absolute;
+  top: 10px;
+  right: clamp(14px, 2.2vw, 32px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.screening__close:hover {
+  color: var(--accent);
+}
+.screening__house {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  margin: clamp(16px, 3.2vh, 34px) clamp(14px, 3vw, 48px) 0;
+}
+.screening__screen {
+  position: relative;
+  width: min(100cqw, 100cqh * 9 / 16);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(227, 171, 98, 0.2);
+}
+.screening[data-wide] .screening__screen {
+  width: min(100cqw, 100cqh * 16 / 9, 1180px);
+  aspect-ratio: 16 / 9;
+}
+.screening__screen :is(img, iframe, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.screening__screen img {
+  object-fit: contain;
+}
+/* Drive says it is there while its player is still an empty grey box, so the still stands a moment longer. */
+.screening__screen iframe {
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 0.35s 0.9s;
+}
+.screening__screen iframe[data-ready] {
+  opacity: 1;
+}
+.screening__wait {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  place-items: center;
+  height: 7.8%;
+  padding: 0 10px;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  color: #b9b1a1;
+}
+/* The cloth masking beside a screen draws back to the shape of the film. */
+.screening__mask {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.screening__mask + .screening__mask {
+  inset: 0 0 0 50%;
+  transform-origin: 100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screening__mask {
+    animation: masking 0.44s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+  @keyframes masking {
+    from {
+      transform: none;
+    }
+  }
+}
+.screening__aisle {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: min(var(--aisle), 100vw - 28px);
+  padding: 14px 0 clamp(10px, 2vh, 20px);
+  text-align: center;
+}
+.screening__aisle h2 {
+  font-size: 19px;
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.25;
+}
+.screening__aisle h2 span {
+  margin-left: 0.5em;
+  font-weight: 400;
+  color: #cfc7b7;
+}
+.screening__aisle p {
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.screening__aisle span + span {
+  margin-left: 14px;
+}
+.screening__steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 6px;
+}
+.screening__steps button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.screening__steps button:hover {
+  color: var(--accent);
+}
+.screening__steps .link {
+  position: relative;
+  min-height: 32px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.screening__steps .link::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.seats {
+  --tall: min(260px, 23.3dvh);
+  position: absolute;
+  bottom: calc(var(--tall) * -0.09);
+  width: calc(var(--tall) * 3.62);
+  max-width: none;
+  height: var(--tall);
+}
+/* A wide film reaches over the seats, so they sit lower. */
+.screening[data-wide] .seats {
+  bottom: calc(var(--tall) * -0.24);
+}
+.seats[data-side="left"] {
+  right: calc(50% + var(--aisle) / 2 + 12px);
+}
+.seats[data-side="right"] {
+  left: calc(50% + var(--aisle) / 2 + 12px);
+}
+@media (max-width: 760px) {
+  .screening__house {
+    margin-top: 56px;
+  }
+  .seats {
+    display: none;
+  }
+}
+/* A phone on its side: the film takes the full height and the words move next to it. */
+@media (max-height: 560px) {
+  .screening[open] {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(180px, 27vw, 300px);
+  }
+  .screening__house {
+    margin: 12px 0 12px 14px;
+  }
+  .screening__aisle {
+    align-self: center;
+    width: auto;
+    padding: 60px 14px 14px 20px;
+    text-align: left;
+  }
+  .screening__aisle h2 span,
+  .screening__aisle p span {
+    display: block;
+    margin-left: 0;
+  }
+  .screening__steps {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px 10px;
+    margin-left: -12px;
+  }
+  .screening__steps .link {
+    order: 1;
+    margin-left: 12px;
+  }
+  .seats {
+    display: none;
+  }
+}

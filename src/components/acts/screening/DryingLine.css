@@ -1,0 +1,176 @@
+.dry {
+  --drop: clamp(150px, 15.3vw, 240px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 34% 34% 32%;
+  align-items: start;
+  margin-top: clamp(170px, 18vw, 300px);
+}
+.dry__wire {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--drop);
+  pointer-events: none;
+}
+.dry__wire path,
+.dry__span path {
+  fill: none;
+  stroke: #8e9096;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.dry__wire path:first-child {
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 2px;
+  transform: translate(3px, 7px);
+}
+.dry__span {
+  display: none;
+}
+
+/* Clip points on the wire: 19%, 51% and 82.5% across, at the height the path has there. */
+.dry__spot {
+  position: relative;
+}
+.dry__spot--1 {
+  --at: 0.545;
+  --w: 24.6vw;
+  padding-left: calc(19vw - var(--w) / 2);
+}
+.dry__spot--2 {
+  --at: 0.809;
+  --w: 33vw;
+  padding-left: calc(17vw - var(--w) / 2);
+}
+.dry__spot--3 {
+  --at: 0.436;
+  --w: 20.6vw;
+  padding-left: calc(14.5vw - var(--w) / 2);
+}
+.dry__print {
+  --rest: 0;
+  position: relative;
+  z-index: 1;
+  width: var(--w);
+  margin-top: calc(var(--drop) * var(--at) + 16px);
+  rotate: calc(var(--rest) * 1deg);
+  transform-origin: 50% -16px;
+}
+.dry__spot--1 .dry__print {
+  --rest: -1.1;
+}
+.dry__spot--2 .dry__print {
+  --rest: 0.8;
+}
+.dry__spot--3 .dry__print {
+  --rest: 1.6;
+}
+/* Somebody has only just let go of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .dry__print[data-in] {
+    animation: dry-hang 3s linear var(--delay) backwards;
+  }
+}
+@keyframes dry-hang {
+  0% { rotate: calc(var(--rest) * 1deg + 5.2deg); animation-timing-function: ease-in-out; }
+  17% { rotate: calc(var(--rest) * 1deg - 3.4deg); animation-timing-function: ease-in-out; }
+  34% { rotate: calc(var(--rest) * 1deg + 2.2deg); animation-timing-function: ease-in-out; }
+  51% { rotate: calc(var(--rest) * 1deg - 1.3deg); animation-timing-function: ease-in-out; }
+  68% { rotate: calc(var(--rest) * 1deg + 0.7deg); animation-timing-function: ease-in-out; }
+  85% { rotate: calc(var(--rest) * 1deg - 0.3deg); animation-timing-function: ease-in-out; }
+  100% { rotate: calc(var(--rest) * 1deg); }
+}
+.dry__print .scr-piece {
+  width: 100%;
+}
+.dry__print img {
+  box-shadow: 0 0 0 0.5px rgba(236, 231, 220, 0.12), 16px 26px 30px -12px rgba(0, 0, 0, 0.72);
+}
+.dry__peg {
+  position: absolute;
+  z-index: 2;
+  top: -38px;
+  left: calc(50% - 11px);
+  width: 22px;
+  height: 57px;
+  overflow: visible;
+  pointer-events: none;
+}
+.dry__foot {
+  display: grid;
+  gap: 26px;
+  width: min(var(--w), 270px);
+  margin-top: 38px;
+}
+.dry__spot--2 .dry__foot {
+  margin-left: calc(var(--w) - 270px);
+}
+.dry__spot--2 .scr-note {
+  margin-left: 14px;
+}
+.dry__spot--3 .scr-note {
+  justify-self: end;
+}
+
+@media (max-width: 767px) {
+  .dry {
+    display: block;
+    margin-top: 130px;
+  }
+  .dry__wire {
+    display: none;
+  }
+  /* One wire, wound across the page: it leaves on one side and comes back lower down. */
+  .dry__span {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    pointer-events: none;
+  }
+  .dry__spot {
+    margin-bottom: 96px;
+  }
+  .dry__spot--1,
+  .dry__spot--2,
+  .dry__spot--3 {
+    --at: 0.4;
+    padding: 0;
+  }
+  .dry__spot--1 {
+    --w: 74vw;
+  }
+  .dry__spot--2 {
+    --w: 84vw;
+  }
+  .dry__spot--3 {
+    --w: 62vw;
+  }
+  .dry__print {
+    margin: 0 0 0 calc(var(--x) - var(--w) / 2);
+    top: 64px;
+  }
+  .dry__spot--1 .dry__print {
+    --x: 44vw;
+  }
+  .dry__spot--2 .dry__print {
+    --x: 54vw;
+  }
+  .dry__spot--3 .dry__print {
+    --x: 46vw;
+  }
+  .dry__foot,
+  .dry__spot--2 .dry__foot {
+    width: auto;
+    margin: 96px var(--gutter) 0;
+  }
+  .dry__spot--3 .dry__foot {
+    margin-left: 30vw;
+  }
+}

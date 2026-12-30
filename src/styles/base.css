@@ -68,6 +68,9 @@ button {
   outline: 2px solid var(--accent, var(--brass));
   outline-offset: 4px;
 }
+main [tabindex="-1"]:focus {
+  outline: 0;
+}
 ::selection {
   background: var(--brass);
   color: #17130c;

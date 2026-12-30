@@ -1,0 +1,86 @@
+.reels__film {
+  flex: none;
+  width: calc(var(--perf) * 4);
+  scroll-snap-align: start;
+}
+.reels__frame {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  padding-inline: calc(var(--mm) * 1.5);
+  background: #0c0a09;
+}
+.reels__frame:focus-visible {
+  outline-offset: -3px;
+}
+.reels__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #2a2622;
+  opacity: var(--lit, 1);
+  transition: opacity 0.2s;
+}
+.reels__label {
+  padding: 22px 0 0 calc(var(--mm) * 1.5);
+}
+.reels__label h3 {
+  font-size: 17px;
+  font-stretch: 94%;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.reels__label h3 b {
+  display: block;
+  margin-top: 1px;
+  font-size: clamp(19px, 1.45vw, 23px);
+  font-weight: 650;
+  font-stretch: 90%;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.reels__label p {
+  margin-top: 9px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.reels__label p > span {
+  display: block;
+}
+.reels__label .reels__run {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+.reels__label .reels__run span {
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+/* The lamp is in the middle of the room: a frame is brightest while it is over it. */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-running] .reels__frame img {
+      animation: film-lamp linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+.reels__frame:is(:hover, :focus-visible) img {
+  opacity: 1;
+  animation: none;
+}
+@keyframes film-lamp {
+  0%, 100% { opacity: 0.42; }
+  38%, 66% { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .reels__label h3 {
+    font-size: 16px;
+  }
+}

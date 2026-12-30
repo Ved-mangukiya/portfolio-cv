@@ -1,0 +1,56 @@
+.ep {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--bg);
+}
+/* The picture first, its title across the foot of it. */
+.ep__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ep__frame > * {
+  grid-column: 1;
+}
+.ep__frame .desk {
+  grid-row: 1;
+}
+/* The line fills the measure from the stem of the R to the full stop: at this width it is 8.65 times as long as
+   the type is high. Its first letter stands 0.076em inside its own box. */
+.ep__line {
+  position: relative;
+  z-index: 1;
+  grid-row: 2;
+  margin-top: -0.62em;
+  margin-left: -0.076em;
+  padding-inline: var(--gutter);
+  font-size: calc((100vw - 2 * var(--gutter)) / 8.64);
+  font-weight: 380;
+  font-stretch: 84%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-lang="gu"] .ep__line {
+  margin-left: -0.02em;
+  font-size: calc((100vw - 2 * var(--gutter)) / 8.74);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+@media (max-width: 1023px) {
+  .ep__line {
+    margin-top: 0.06em;
+  }
+}
+@media (max-width: 767px) {
+  .ep__line {
+    font-size: calc((100vw - 2 * var(--gutter)) / 4.58);
+    line-height: 0.94;
+    white-space: normal;
+  }
+  html[data-lang="gu"] .ep__line {
+    font-size: calc((100vw - 2 * var(--gutter)) / 4.88);
+    line-height: 1.24;
+  }
+}

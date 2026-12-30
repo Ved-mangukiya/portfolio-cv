@@ -94,6 +94,7 @@
   font-family: "Gujarati Label", "Noto Sans Gujarati", sans-serif;
 }
 .nav__cv {
+  position: relative;
   padding-inline: 14px;
   min-height: 32px;
   margin-left: 6px;
@@ -101,6 +102,11 @@
   border-radius: 2px;
   color: var(--ink);
   font-weight: 600;
+}
+.nav__cv::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
 }
 .nav__cv:hover {
   border-color: var(--ink);

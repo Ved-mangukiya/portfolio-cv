@@ -1,0 +1,49 @@
+/* Act III: a page of rag paper. One sentence, then rules and figures. */
+.craft {
+  overflow-x: clip;
+  /* The shared fibre at half strength, so it reads as paper and not as a pattern. */
+  background-image: linear-gradient(rgba(228, 224, 214, 0.5), rgba(228, 224, 214, 0.5)), url("/textures/fibre.png");
+}
+/* A sheet of rag paper has no cut edge. This one lies over the table of the act before. */
+.craft::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: 15px;
+  background: url("./craft/deckle.svg") 0 100% / 920px 15px repeat-x;
+}
+.craft > .slate {
+  margin-bottom: calc(var(--act-pad) * 0.62);
+}
+.craft h3 {
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 650;
+  font-stretch: 92%;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+}
+.craft__spread {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(40px, 6vw, 96px);
+  margin-top: clamp(96px, 11vw, 176px);
+}
+html[data-lang="gu"] .craft h3 {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1024px) {
+  /* The fan is an object: it may lie over the edge of the text. */
+  .craft-fan {
+    margin-right: calc(var(--gutter) * -0.55);
+  }
+}
+@media (max-width: 1023px) {
+  .craft__spread {
+    grid-template-columns: 1fr;
+    gap: 72px;
+  }
+}

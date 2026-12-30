@@ -3,45 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ved Mangukiya — QA Tester, Designer &amp; Builder · Surat</title>
+    <title>Ved Mangukiya, QA tester and designer in Surat</title>
     <meta
       name="description"
-      content="Cinematic interactive portfolio of Ved Mangukiya — QA Tester at Invica Infotech (since 16 Dec 2026), FY BBA student at SSASIT (GTU), visual designer, 60fps editor, and frontend builder in Surat, Gujarat."
+      content="Ved Mangukiya tests software at Invica Infotech in Surat and studies business under GTU. Fifty designs, six films, browser tools and a CV, looked at frame by frame."
     />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#111110" />
+    <meta name="theme-color" content="#0d0c0b" />
+    <link rel="canonical" href="https://portfolio-cv-ved-mangukiya.vercel.app/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ved Mangukiya — QA Tester, Designer &amp; Builder" />
-    <meta
-      property="og:description"
-      content="QA Tester at Invica Infotech (Surat) and FY BBA student under GTU. Editorial case studies, 60fps film reels, and shipped browser utilities."
-    />
-    <meta property="og:image" content="./og.png" />
+    <meta property="og:url" content="https://portfolio-cv-ved-mangukiya.vercel.app/" />
+    <meta property="og:title" content="Ved Mangukiya, frame by frame" />
+    <meta property="og:description" content="QA tester at Invica Infotech. BBA student under GTU. Fifty designs, six films, and whatever broke along the way." />
+    <meta property="og:image" content="https://portfolio-cv-ved-mangukiya.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ved Mangukiya",
+        "url": "https://portfolio-cv-ved-mangukiya.vercel.app/",
+        "jobTitle": "QA Tester",
+        "worksFor": { "@type": "Organization", "name": "Invica Infotech", "url": "https://invicainfotech.com" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Gujarat Technological University", "url": "https://www.gtu.ac.in" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "addressCountry": "IN" },
+        "knowsLanguage": ["en", "gu", "hi"],
+        "sameAs": [
+          "https://www.linkedin.com/in/ved-mangukiya/",
+          "https://github.com/Ved-mangukiya",
+          "https://www.instagram.com/ved_mangukiya08",
+          "https://x.com/Mangukiya_Ved01"
+        ]
+      }
+    </script>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://drive.google.com" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preload" href="/src/assets/fonts/archivo-core.woff2" as="font" type="font/woff2" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/portfolio/stage/lens-600.webp"
+      imagesrcset="/portfolio/stage/lens-600.webp 600w, /portfolio/stage/lens.webp 1400w"
+      imagesizes="(max-width: 767px) 80vw, min(40vw, 640px)"
+      fetchpriority="high"
     />
 
     <script>
       try {
-        var savedLang = localStorage.getItem("vm-lang");
-        if (savedLang === "gu") {
+        if (localStorage.getItem("vm-lang") === "gu") {
           document.documentElement.lang = "gu";
           document.documentElement.dataset.lang = "gu";
         }
       } catch (e) {}
       document.documentElement.classList.add("js");
     </script>
+    <style>
+      /* Before the stylesheet arrives: a dark house, not a white flash. */
+      html {
+        background: #0d0c0b;
+      }
+    </style>
+    <noscript>
+      <style>
+        .no-js {
+          max-width: 36em;
+          margin: 20vh auto;
+          padding: 0 24px;
+          color: #ece7dc;
+          font: 18px/1.6 system-ui, sans-serif;
+        }
+        .no-js a {
+          color: #d4b483;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
     <div id="root"></div>
+    <noscript>
+      <p class="no-js">
+        Ved Mangukiya. QA tester at Invica Infotech, Surat. First-year BBA student under GTU. Designer, film editor and
+        builder.<br />
+        This site needs JavaScript to run. You can write to
+        <a href="mailto:vedmangukiya05@gmail.com">vedmangukiya05@gmail.com</a>, call
+        <a href="tel:+919825881172">+91 98258 81172</a> or see the code on
+        <a href="https://github.com/Ved-mangukiya">GitHub</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,0 +1,135 @@
+.pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50% 25%;
+  justify-content: space-between;
+  align-items: end;
+  width: min(100% - var(--gutter) * 2, 1480px);
+  margin: clamp(170px, 19vw, 310px) auto 0;
+}
+
+/* ---------- The comic: a cover on a spine ---------- */
+.comic {
+  position: relative;
+}
+.comic__book {
+  width: 86%;
+  perspective: 2200px;
+  rotate: -1.6deg;
+}
+.comic__page,
+.comic__cover {
+  display: block;
+}
+.comic__page > img,
+.comic__cover > img {
+  width: 100%;
+  height: auto;
+}
+.comic__page {
+  position: absolute;
+  inset: 0;
+  translate: 5px 3px;
+  background: #ddd2b8;
+  box-shadow: 10px 18px 34px -10px rgba(0, 0, 0, 0.85);
+}
+.comic__cover {
+  position: relative;
+  transform-origin: 0 50%;
+  transition: transform 0.8s var(--ease-paper);
+}
+@media (hover: hover) {
+  .comic__book:is(:hover, :focus-visible) .comic__cover {
+    transform: rotateY(-31deg);
+  }
+}
+.comic__label {
+  position: absolute;
+  bottom: 0;
+  left: calc(86% + 34px);
+  width: 210px;
+}
+.comic__note {
+  position: absolute;
+  top: 17%;
+  left: calc(86% + 46px);
+  rotate: 3deg;
+}
+.comic__note .scr-note__mark {
+  top: calc(100% + 6px);
+  left: -26px;
+  width: 70px;
+  height: 52px;
+  scale: -1 -1;
+}
+
+/* ---------- The look: a print and a piece of tape ---------- */
+.look {
+  position: relative;
+  margin-bottom: 21%;
+}
+.look__print {
+  width: 100%;
+  rotate: 1.3deg;
+  transition: rotate 0.6s var(--ease-paper);
+}
+.look__print:is(:hover, :focus-visible) {
+  rotate: 0deg;
+}
+.look__print > img {
+  box-shadow: 0 0 0 0.5px rgba(236, 231, 220, 0.12), 3px 5px 7px rgba(0, 0, 0, 0.45), 14px 20px 26px -12px rgba(0, 0, 0, 0.7);
+}
+.look__label {
+  margin-bottom: 44px;
+}
+.look__note {
+  margin: 26px 0 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .comic__label {
+    position: relative;
+    left: auto;
+    margin-top: 34px;
+    width: auto;
+  }
+  .comic__note {
+    top: 8%;
+  }
+}
+@media (max-width: 767px) {
+  .pair {
+    display: block;
+    margin-top: 150px;
+  }
+  /* The note goes right under the comic, so that its arrow still points at the monster and not at the label. */
+  .comic {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .comic__book {
+    width: 92%;
+  }
+  .comic__note {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 32px 0 0 40%;
+  }
+  .comic__note .scr-note__mark {
+    top: -12px;
+    left: -64px;
+    width: 54px;
+    height: 44px;
+    scale: -1 1;
+  }
+  .comic__label {
+    order: 1;
+    margin-top: 28px;
+  }
+  .look {
+    width: 66%;
+    margin: 120px 0 0 auto;
+  }
+}

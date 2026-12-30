@@ -1,0 +1,76 @@
+.stick {
+  position: relative;
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  align-items: end;
+  margin-top: clamp(190px, 21vw, 340px);
+  padding-bottom: 5vw;
+}
+.stick__sheet {
+  grid-area: 1 / 2;
+  width: 78vw;
+  max-width: 1500px;
+  transform: rotate(7.5deg);
+  transform-origin: 30% 60%;
+  transition: transform 0.75s var(--ease-paper);
+}
+.stick__sheet > img {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 2px 4px 5px rgba(0, 0, 0, 0.5), 18px 28px 36px -10px rgba(0, 0, 0, 0.62);
+}
+.stick__sheet:is(:hover, :focus-visible) {
+  transform: translateX(-13%) rotate(3.4deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .stick__sheet > img[data-reveal] {
+    transition: transform 1.15s var(--ease-paper);
+  }
+  html.js .stick__sheet > img[data-reveal]:not([data-in]) {
+    transform: translate(34%, -7%) rotate(10deg);
+  }
+}
+.stick__label {
+  grid-area: 1 / 1;
+  margin: 0 0 4vw var(--gutter);
+  max-width: 270px;
+}
+.stick__note {
+  position: absolute;
+  top: 8%;
+  left: var(--gutter);
+  rotate: -7deg;
+}
+
+/* The corner of the mat reaches into the label's column here. */
+@media (max-width: 1199px) {
+  .stick__label {
+    max-width: calc(24vw - var(--gutter));
+  }
+}
+@media (max-width: 899px) {
+  .stick {
+    display: block;
+    margin-top: 170px;
+    padding-bottom: 0;
+  }
+  .stick__sheet {
+    width: 128vw;
+    margin-left: 9vw;
+    transform: rotate(-8deg);
+    transform-origin: 20% 50%;
+  }
+  .stick__sheet:is(:hover, :focus-visible) {
+    transform: translateX(-9%) rotate(-5deg);
+  }
+  .stick__label {
+    max-width: 300px;
+    margin: 0 var(--gutter);
+    padding-top: 44px;
+  }
+  .stick__note {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 30px 30px 0 auto;
+  }
+}

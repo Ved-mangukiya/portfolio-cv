@@ -1,0 +1,77 @@
+.sleeve {
+  position: relative;
+  margin-top: clamp(150px, 17vw, 280px);
+}
+/* The wall repeats the blacks of the picture's left edge, measured from the file, so the picture has no edge there. */
+.sleeve__shelf {
+  position: relative;
+  background: linear-gradient(#050505 7%, #060606 9% 27%, #070707 31% 70.4%, #030303 70.6%);
+}
+.sleeve__shelf::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: clamp(90px, 11vw, 180px);
+  background: linear-gradient(transparent, #050505);
+  pointer-events: none;
+}
+/* The front edge of the shelf. It catches the brass where the record is. */
+.sleeve__shelf::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: clamp(16px, 1.9vw, 30px);
+  background:
+    linear-gradient(90deg, transparent 22%, rgba(255, 205, 130, 0.5) 62%, rgba(255, 190, 110, 0.75) 76%, transparent 97%) 0 0 / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent 30%, rgba(212, 150, 80, 0.13) 74%, transparent 96%),
+    linear-gradient(#0c0b0b, #060606 60%, #0b0b0c);
+  box-shadow: 0 22px 26px -10px rgba(0, 0, 0, 0.6);
+}
+.sleeve__record {
+  width: 82vw;
+  margin-left: auto;
+}
+.sleeve__note {
+  position: absolute;
+  bottom: 38%;
+  left: var(--gutter);
+  max-width: 150px;
+  rotate: -6deg;
+}
+.sleeve__note .scr-note__mark {
+  bottom: calc(100% + 8px);
+  left: 58%;
+  width: 84px;
+  height: 58px;
+}
+.sleeve__label {
+  margin: calc(clamp(16px, 1.9vw, 30px) + 30px) 9vw 0 auto;
+}
+
+@media (max-width: 767px) {
+  .sleeve__record {
+    width: 100%;
+  }
+  .sleeve__note {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: 0 0 -10px var(--gutter);
+    padding: 0 0 26px;
+  }
+  /* Ends just under the record. */
+  .sleeve__note .scr-note__mark {
+    bottom: 52%;
+    left: calc(100% + 2px);
+    width: 78px;
+    height: 44px;
+  }
+  .sleeve__label {
+    margin: 48px var(--gutter) 0;
+  }
+}

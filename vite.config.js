@@ -12,21 +12,9 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            {
-              name: "react-vendor",
-              test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
-              priority: 25,
-            },
-            {
-              name: "motion-vendor",
-              test: /[\\/]node_modules[\\/](motion|framer-motion)[\\/]/,
-              priority: 20,
-            },
-            {
-              name: "three-vendor",
-              test: /[\\/]node_modules[\\/]three[\\/]/,
-              priority: 15,
-            },
+            { name: "react-vendor", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 25 },
+            // Fetched only when the lens or the reel is about to be seen on a machine that can draw it.
+            { name: "three-vendor", test: /[\\/]node_modules[\\/]three[\\/]/, priority: 15 },
           ],
         },
       },

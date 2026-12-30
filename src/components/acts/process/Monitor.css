@@ -1,0 +1,107 @@
+/* Everything is measured in cqw, hundredths of the monitor's own width. */
+.monitor {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 860px;
+  margin: 0;
+}
+.monitor::after {
+  content: "";
+  display: block;
+  height: 9cqw;
+}
+/* The shadow on the wall. It stays where it is: a second moving layer would cost more than anyone sees. */
+.monitor__cast {
+  position: absolute;
+  inset: 5% -13% 5% 14%;
+  background: radial-gradient(closest-side, rgba(4, 6, 10, 0.82) 52%, rgba(4, 6, 10, 0.4) 78%, transparent);
+}
+.monitor__stand {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  overflow: visible;
+}
+.monitor__panel {
+  position: relative;
+}
+.monitor__front {
+  padding: 1.5cqw;
+  border-radius: 0.45cqw;
+  background: linear-gradient(128deg, #f0e8d6, #c9c3b7 16%, #a6a39c 46%, #82827f 78%, #6b6c6c);
+  box-shadow: inset 1px 1px 0 rgba(255, 252, 240, 0.85), inset -1px -1px 0 rgba(20, 22, 26, 0.55);
+}
+.monitor__screen {
+  border: 0.95cqw solid #07080a;
+  border-radius: 0.35cqw;
+  background: #07080a;
+  box-shadow: 0 0 0 1px rgba(20, 22, 26, 0.7), 1px 1px 0 1.5px rgba(255, 252, 240, 0.5);
+}
+.monitor__screen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 523;
+}
+
+/* ---------- With a graphics chip: four planes in space ---------- */
+.monitor--moves {
+  perspective: clamp(600px, 104vw, 1500px);
+  perspective-origin: -22% -96%;
+}
+.monitor--moves .monitor__panel {
+  --t: 3.9cqw;
+  transform-style: preserve-3d;
+  transform-origin: 50% 84%;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .monitor--moves .monitor__panel {
+      animation: monitor-rise linear both;
+      animation-timeline: view();
+      animation-range: cover 6% cover 46%;
+    }
+    @keyframes monitor-rise {
+      from {
+        transform: rotateX(58deg) rotateZ(-3deg);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+}
+/* The three edges that can be seen meet in this corner, so it has to be sharp. */
+.monitor--moves .monitor__front {
+  border-top-left-radius: 0;
+}
+.monitor__side {
+  position: absolute;
+}
+.monitor__side--top,
+.monitor__side--bottom {
+  left: 0;
+  right: 0.25cqw;
+  height: var(--t);
+}
+.monitor__side--top {
+  top: 0;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background: linear-gradient(90deg, #fffaec, #e4dac6 34%, #a8a397 78%, #8b8881);
+}
+.monitor__side--bottom {
+  bottom: 0;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  background: linear-gradient(90deg, #57585a, #2a2c30);
+}
+.monitor__side--left {
+  top: 0;
+  bottom: 0.25cqw;
+  left: 0;
+  width: var(--t);
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: linear-gradient(#f3e8d0, #b1a896 60%, #7f7b73);
+}

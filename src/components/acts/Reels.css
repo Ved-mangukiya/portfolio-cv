@@ -1,0 +1,198 @@
+/* One millimetre of film is the unit. The picture is 24mm high, the strip 35mm. */
+.reels {
+  --h: clamp(280px, 46svh, 620px);
+  --mm: calc(var(--h) / 24);
+  --film-h: calc(var(--mm) * 5.5);
+  --strip: calc(var(--mm) * 35);
+  --perf: calc(var(--mm) * 4.75);
+  --d: calc(var(--strip) * 1.26);
+  overflow-x: clip;
+  timeline-scope: --film;
+}
+.reels > .slate {
+  margin-bottom: calc(var(--d) - var(--strip) * 1.02 + 16px);
+}
+.reels__table {
+  position: relative;
+  isolation: isolate;
+}
+/* The strip lies on two slits of light, just behind the perforations: behind the pictures it would shine through the
+   joints. The light stays where it is while the film moves over it. */
+.reels__strip {
+  --light: linear-gradient(90deg, #4a3820, #a98650 18%, #f1dcb0 44%, #f6e6c4 52%, #c39f66 78%, #5b4526);
+  --slit: 100% calc(var(--mm) * 3.7);
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter) calc(var(--d) / 2 + 12px);
+  scrollbar-width: none;
+  scroll-timeline: --film inline;
+  cursor: grab;
+  background:
+    var(--light) 0 calc(var(--mm) * 1.5) / var(--slit) no-repeat,
+    var(--light) 0 calc(var(--strip) - var(--mm) * 5.2) / var(--slit) no-repeat;
+}
+.reels__strip::-webkit-scrollbar {
+  display: none;
+}
+.reels__strip[data-pulling] {
+  cursor: grabbing;
+  user-select: none;
+}
+.reels__films {
+  display: flex;
+}
+.reels__title,
+.reels__tail {
+  flex: none;
+  width: calc(var(--perf) * 6);
+}
+
+/* ---------- The title card ---------- */
+.reels__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(14px, 1.5vw, 24px);
+  height: var(--h);
+  padding: 0 calc(var(--mm) * 1.5) calc(var(--mm) * 1.2) var(--gutter);
+  background: #0c0a09;
+}
+.reels__card h2 {
+  font-size: clamp(32px, 3.35vw, 60px);
+  font-weight: 300;
+  font-stretch: 112%;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.reels__card p {
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.reels__tail > div:nth-child(2) {
+  height: var(--h);
+  background: #0c0a09;
+}
+html[data-lang="gu"] .reels__card h2 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+html[data-lang="gu"] .reels__card p {
+  line-height: 1.6;
+}
+
+/* ---------- The reel ---------- */
+.reels__spool {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--strip) * 1.02 - var(--d));
+  left: calc(100% - var(--d) / 2);
+  width: var(--d);
+  height: var(--d);
+}
+
+/* ---------- Two brass keys ---------- */
+.reels__keys {
+  display: flex;
+  gap: 10px;
+  margin: clamp(26px, 2.6vw, 44px) var(--gutter) 0;
+}
+/* Turned brass, brushed along its length, the arrow cut into it. */
+.reels__key {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 52px;
+  border-radius: 3px;
+  background:
+    linear-gradient(rgba(255, 246, 220, 0.5), transparent 16%, transparent 78%, rgba(50, 32, 8, 0.42)),
+    repeating-linear-gradient(transparent 0 2px, rgba(80, 54, 18, 0.09) 2px 3px),
+    linear-gradient(97deg, #a8824a, #d9ba88 22%, #c29c63 48%, #dcc093 71%, #a07a43);
+  box-shadow: inset 0 0 0 1px rgba(62, 41, 12, 0.6), 0 3px 0 #46310f, 0 8px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.08s;
+}
+.reels__key svg {
+  width: 17px;
+  height: 19px;
+  fill: #2a1c07;
+  filter: drop-shadow(0 1px 0 rgba(255, 240, 205, 0.6));
+}
+.reels__key:hover svg {
+  fill: #6b1f14;
+}
+.reels__key:active {
+  transform: translateY(2px);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reels__spool .reel__spin {
+      rotate: calc(var(--turn) * var(--part, 0));
+    }
+    .reels__table[data-running] .reel__spin {
+      animation: reels-unwind linear both;
+      animation-timeline: --film;
+    }
+  }
+  /* A key goes dull when there is no more film that way. */
+  .reels__key {
+    animation: reels-end linear both;
+    animation-timeline: --film;
+  }
+  .reels__key:first-child {
+    animation-direction: reverse;
+  }
+}
+@keyframes reels-unwind {
+  from { rotate: 0rad; }
+  to { rotate: var(--turn); }
+}
+@keyframes reels-end {
+  0%, 99% { opacity: 1; }
+  100% { opacity: 0.45; }
+}
+/* Somebody has just threaded it: a hand's length of film runs off the reel, once. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reels__table .reels__strip {
+    transform: translate3d(14vw, 0, 0);
+    transition: transform 1.5s var(--ease-velvet) 0.1s;
+  }
+  html.js .reels__table[data-in] .reels__strip {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .reels {
+    --h: min(54svh, 84vw, 460px);
+    --d: calc(var(--strip) * 0.52);
+  }
+  .reels__strip {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+  }
+  .reels__title {
+    width: calc(var(--perf) * 5);
+  }
+  .reels__card h2 {
+    font-size: max(32px, 5vw);
+  }
+  .reels__tail {
+    width: calc(var(--perf) * 1);
+  }
+  .reels > .slate {
+    margin-bottom: 0;
+  }
+  .reels__table {
+    margin-top: calc(var(--d) * 0.56 + 18px);
+  }
+  .reels__spool {
+    z-index: -1;
+    top: calc(var(--d) * -0.56);
+    left: calc(100% - var(--d) * 0.8);
+  }
+}

@@ -1,0 +1,167 @@
+/* The workshop at night: one lamp, up on the left and out of sight. */
+.lab {
+  isolation: isolate; /* so the room is painted straight after its walls, in the same layer */
+  overflow-x: clip;
+  padding-bottom: 0;
+}
+.lab__light {
+  --lamp: 5% -190px;
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(1700px, 100%);
+  background:
+    url("/textures/grain.png"),
+    conic-gradient(from 90deg at var(--lamp), transparent 21deg, rgba(255, 222, 165, 0.05) 25deg, rgba(255, 222, 165, 0.36) 36deg, rgba(255, 222, 165, 0.46) 56deg, rgba(255, 222, 165, 0.36) 92deg, transparent 128deg);
+  -webkit-mask-image: radial-gradient(circle 1500px at var(--lamp), #000 14%, rgba(0, 0, 0, 0.52) 34%, rgba(0, 0, 0, 0.26) 58%, transparent);
+  mask-image: radial-gradient(circle 1500px at var(--lamp), #000 14%, rgba(0, 0, 0, 0.52) 34%, rgba(0, 0, 0, 0.26) 58%, transparent);
+}
+/* The floor the chest stands on. */
+.lab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 128px;
+  background: radial-gradient(56% 74px at 50% 58px, rgba(2, 3, 5, 0.92) 60%, transparent), linear-gradient(#0f1318, var(--bg));
+  box-shadow: 0 -1px 0 rgba(255, 238, 200, 0.07);
+}
+.lab__room {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 64px;
+}
+.lab__title {
+  font-size: clamp(35px, 4.5vw, 70px);
+  font-weight: 660;
+  font-stretch: 125%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.lab__title > span {
+  display: block;
+}
+.lab__bench {
+  --table: clamp(84px, 11.5vw, 172px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 860px);
+  justify-content: space-between;
+  gap: clamp(36px, 5vw, 72px);
+  margin-top: clamp(40px, 5vw, 76px);
+  padding-bottom: 26px;
+}
+.lab__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.lab__copy p + p {
+  color: var(--muted);
+}
+.lab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+/* The top of the chest, seen from a little above. The lamp and the screen both lie on it. */
+.lab__table {
+  position: absolute;
+  inset: auto -16px 0;
+  height: var(--table);
+  background:
+    url("/textures/grain.png"),
+    linear-gradient(rgba(3, 5, 8, 0.75), transparent 7px),
+    radial-gradient(34% 62% at 66% 40%, rgba(226, 232, 238, 0.2), transparent),
+    radial-gradient(52% 150% at 14% 22%, rgba(255, 226, 172, 0.42), rgba(255, 226, 172, 0.12) 60%, transparent),
+    linear-gradient(90deg, #30373e, #262d35 50%, #1b2128);
+  clip-path: polygon(3.6% 0, 96.4% 0, 100% 100%, 0 100%);
+}
+.lab__inside {
+  padding: 34px 26px 22px;
+}
+.lab__face {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 26px 28px 32px;
+}
+.lab__face p {
+  font-size: 17px;
+  color: var(--muted);
+}
+.lab__face .plate__card {
+  font-size: 20px;
+  font-weight: 640;
+  font-stretch: 92%;
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  /* The words are on the wall, so they end above the table. */
+  .lab__copy {
+    padding-bottom: calc(var(--table) + 12px);
+  }
+  .lab__bench .monitor {
+    align-self: end;
+  }
+  .lab .kb {
+    grid-template-columns: minmax(0, 316px) minmax(0, 860px);
+    justify-content: space-between;
+    column-gap: clamp(36px, 5vw, 72px);
+  }
+  .lab .kb :is(.kb__rule, output) {
+    grid-column: 2;
+  }
+  .lab .kb label {
+    align-self: center;
+  }
+  .lab .kb :is(.kb__note, output) {
+    grid-row: 2;
+  }
+}
+@media (max-width: 899px) {
+  .lab__title {
+    font-size: clamp(35px, 6.5vw, 58px);
+  }
+  .lab__bench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(48px, 9vw, 72px);
+  }
+  .lab__copy {
+    max-width: 580px;
+  }
+  .lab__table {
+    inset-inline: -10px;
+  }
+  .chest__edge {
+    margin-inline: -10px;
+    padding: 20px 20px 16px;
+  }
+  .lab__inside {
+    padding: 28px 14px 14px;
+  }
+  .lab__face {
+    padding: 26px 20px 32px;
+  }
+}
+
+html[data-lang="gu"] .lab__title {
+  font-size: clamp(48px, 5.3vw, 82px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+html[data-lang="gu"] .lab__copy {
+  line-height: 1.7;
+}
+@media (max-width: 899px) {
+  html[data-lang="gu"] .lab__title {
+    font-size: clamp(32px, 10vw, 66px);
+  }
+}

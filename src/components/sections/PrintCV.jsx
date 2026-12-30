@@ -1,3 +1,4 @@
+import { use, useEffect, useRef } from "react";
 import {
   aiIdes,
   aiTools,
@@ -8,581 +9,468 @@ import {
   experience,
   githubRepoCount,
   githubRepos,
-  githubUsername,
+  learning,
   links,
-  posts,
+  loadAllPosts,
   profile,
-  skills,
   tools,
   videos,
 } from "../../config/portfolioData";
-import contribSnapshot from "../../config/githubContribSnapshot.json";
-import { t } from "../../i18n";
-import { VedSignature } from "../brand/VedSignature";
+import { QR } from "../print/qr";
+import "../../styles/print.css";
 
-const cleanUrl = (url = "") => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+/**
+ * The CV on paper: exactly four A4 sheets. Mounted only while printing (see `print` in App.jsx),
+ * hidden on screen, laid out by styles/print.css.
+ *
+ *   1  the résumé        2  client work        3  three brochures        4  concepts and the vault
+ *
+ * Pictures come from public/portfolio/print/, made by tools/design-studio/build-data.mjs.
+ */
+const designs = loadAllPosts();
+const plain = (url) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+const SITE = plain(links.site);
 
-/** Resolve one or more official brand marks for a print list item. */
-const logoFiles = (item = {}) => {
-  if (Array.isArray(item.dual) && item.dual.length) return item.dual;
-  if (item.file) return [item.file];
-  if (item.slug) return [`${item.slug}.svg`];
-  return [];
-};
+/** "portfolio/posts/name.webp" on the web is "portfolio/print/name.jpg" on paper. */
+const onPaper = (src) => asset(src.replace(/^.*\/(.+)\.webp$/, "portfolio/print/$1.jpg"));
 
-export function PrintCV({ lang = "en" }) {
-  const contribData = contribSnapshot;
+const Qr = ({ code, label }) => (
+  <svg className="cv-qr" viewBox={`0 0 ${QR[code].size} ${QR[code].size}`} role="img" aria-label={label} shapeRendering="crispEdges">
+    <path d={QR[code].d} />
+  </svg>
+);
 
-  const totalCommits = Object.values(contribData?.total || {}).reduce(
-    (sum, n) => sum + Number(n || 0),
-    0
+const Pic = ({ src, alt = "", className }) => <img className={className} src={onPaper(src)} alt={alt} />;
+
+const Swatches = ({ colours }) => (
+  <p className="cv-swatches" aria-hidden="true">
+    {colours.map((c) => (
+      <i key={c.hex} style={{ background: c.hex }} />
+    ))}
+  </p>
+);
+
+/** Typeface names only: "Archivo (700 display) · Space Mono (400 data)" becomes "Archivo, Space Mono". */
+const faces = (text = "") =>
+  text
+    .split("·")
+    .map((part) => part.replace(/\(.*?\)/g, "").trim())
+    .filter(Boolean)
+    .join(", ");
+
+export function PrintCV({ lang = "en", onReady }) {
+  const posts = use(designs);
+  const root = useRef(null);
+  const announced = useRef(false);
+  const t = (en, gu) => (lang === "gu" ? gu : en);
+  const pick = (value) => value?.[lang] || value?.en || value || "";
+  const post = (id) => posts.find((p) => p.id === id);
+  // Titles are "Name — what it is". On paper the two halves sit on two lines.
+  const halves = (p) => pick(p.title).split(/\s+—\s+/);
+  const shortTitle = (p) => halves(p)[0];
+  const kind = (p) => halves(p)[1] || pick(p.category);
+
+  useEffect(() => {
+    if (announced.current) return;
+    announced.current = true;
+    onReady?.(root.current);
+  }, [onReady]);
+
+  const job = experience[0];
+  const [bba, hsc] = education;
+  const today = new Date().toLocaleDateString(lang === "gu" ? "gu-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const clients = posts.filter((p) => p.projectType.en === "Client Work").sort((a, b) => a.number - b.number);
+  const wideClients = clients.filter((p) => p.size[0] / p.size[1] > 1.2);
+  const clientRow = [...clients.filter((p) => !wideClients.includes(p)), ...wideClients];
+  const vaultCount = posts.filter((p) => p.archiveTier === "vault").length;
+
+  const sheet = (no, title, note, body) => (
+    <article className="cv-sheet" key={no}>
+      {title && (
+        <header className="cv-top">
+          <p className="cv-name cv-name--small">
+            <span>Ved</span> <span>Mangukiya</span>
+          </p>
+          <h2>{title}</h2>
+          <p>{note}</p>
+        </header>
+      )}
+      {body}
+      <footer className="cv-foot">
+        <span>{profile.name}</span>
+        <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={links.site}>{SITE}</a>
+        <span>{today}</span>
+        <b>{t(`Sheet ${no} of 4`, `પેજ ${no} / 4`)}</b>
+      </footer>
+    </article>
   );
 
-  const mergedStack = [];
-  const seen = new Set();
-  for (const item of [...aiTools, ...aiIdes, ...tools]) {
-    if (!item?.name || seen.has(item.name)) continue;
-    seen.add(item.name);
-    mergedStack.push(item);
-  }
-
-  const locationText =
-    typeof profile.location === "string"
-      ? profile.location
-      : profile.location?.[lang] || profile.location?.en || "Surat, Gujarat";
-  const availabilityText = profile.availability?.[lang] || profile.availability?.en || "";
-  const languagesText = profile.languages?.[lang] || profile.languages?.en || "";
-  const isGu = lang === "gu";
-
-  const generatedLabel = new Date().toLocaleDateString(isGu ? "gu-IN" : "en-IN", {
-    month: "short",
-    year: "numeric",
-  });
-
-  const metricItems = [
-    {
-      value: "7+",
-      label: t("metric.years", lang),
-    },
-    {
-      value: "~70",
-      label: t("metric.wpm", lang),
-    },
-    {
-      value: "95.31",
-      label: t("metric.commerce", lang),
-    },
-    {
-      value: `${githubRepoCount} · ${totalCommits}+`,
-      label: isGu ? "GitHub રિપો · કમિટ્સ" : "GitHub Repos · Commits",
-    },
+  const skills = [
+    [
+      t("QA and testing", "QA અને ટેસ્ટિંગ"),
+      t(
+        "Functional testing, edge cases, regression checks. Layouts on phone, laptop and desktop, in several browsers. Bug reports with steps, expected and actual result, and a screenshot.",
+        "ફંક્શનલ ટેસ્ટિંગ, એજ-કેસ, રિગ્રેશન ચેક. ફોન, લેપટોપ અને ડેસ્કટોપ પર અલગ અલગ બ્રાઉઝરમાં લેઆઉટ. બગ રિપોર્ટમાં ચોક્કસ સ્ટેપ, શું થવું જોઈતું હતું, શું થયું, અને સ્ક્રીનશોટ."
+      ),
+    ],
+    [
+      t("Office and data", "ઓફિસ અને ડેટા"),
+      t(
+        "Excel and Google Sheets: formulas, VLOOKUP, filters, reports. Word, PowerPoint, invoices and forms. Data entry at about 70 words a minute.",
+        "Excel અને Google Sheets: ફોર્મ્યુલા, VLOOKUP, ફિલ્ટર, રિપોર્ટ. Word, PowerPoint, બિલ અને ફોર્મ. મિનિટના આશરે 70 શબ્દોની ઝડપે ડેટા એન્ટ્રી."
+      ),
+    ],
+    [
+      t("Shops and social", "ઓનલાઇન સેલિંગ અને સોશિયલ"),
+      t(
+        "Product listings on Amazon, Flipkart and Meesho. Orders, stock and dispatch sheets. Posts, captions and scheduling for Instagram and Facebook.",
+        "Amazon, Flipkart અને Meesho પર પ્રોડક્ટ લિસ્ટિંગ. ઓર્ડર, સ્ટોક અને ડિસ્પેચ શીટ. Instagram અને Facebook માટે પોસ્ટ, કેપ્શન અને શેડ્યૂલિંગ."
+      ),
+    ],
+    [
+      t("Design", "ડિઝાઇન"),
+      t(
+        "Brochures, posters, packaging, carousels, social posts and certificates. Built in HTML, CSS and SVG or in Canva. Product photo clean-up.",
+        "બ્રોશર, પોસ્ટર, પેકેજિંગ, કેરોસેલ, સોશિયલ પોસ્ટ અને સર્ટિફિકેટ. HTML, CSS અને SVG માં કે Canva માં. પ્રોડક્ટ ફોટો ક્લીન-અપ."
+      ),
+    ],
+    [
+      t("Film", "ફિલ્મ"),
+      t(
+        "Promo reels up to 60 frames a second, moving type, cuts on the beat. Voiceovers with ElevenLabs, shots with Veo 3 and Flow.",
+        "60 fps સુધીની પ્રોમો રીલ્સ, મોશન ટાઇપોગ્રાફી, બીટ પર કટ. ElevenLabs થી વોઇસઓવર, Veo 3 અને Flow થી શોટ્સ."
+      ),
+    ],
+    [
+      t("Web", "વેબ"),
+      t(
+        "HTML, CSS, JavaScript and React. Small tools that run in the browser, interfaces in English and Gujarati, live on Vercel and Firebase.",
+        "HTML, CSS, JavaScript અને React. બ્રાઉઝરમાં ચાલતાં નાનાં ટૂલ્સ, ઇંગ્લિશ અને ગુજરાતી ઇન્ટરફેસ, Vercel અને Firebase પર લાઇવ."
+      ),
+    ],
+    [
+      t("AI at work", "કામમાં AI"),
+      t(
+        "Claude Code, Cursor and Antigravity for code. ChatGPT and Gemini for research. Sheet and PDF chores automated, every result checked by hand.",
+        "કોડ માટે Claude Code, Cursor અને Antigravity. રિસર્ચ માટે ChatGPT અને Gemini. શીટ અને PDF નાં કામ ઓટોમેટિક, દરેક પરિણામ હાથે ચેક."
+      ),
+    ],
   ];
 
-  const codePosts = posts.filter((p) => p.codeBuilt);
-  const clientPosts = posts.filter((p) => !p.codeBuilt);
+  const repo = (name) => {
+    const found = githubRepos.find((r) => r.name === name);
+    return found?.live || found?.url || links.github;
+  };
+  const built = [
+    ["Docs Formify", links.docsFormify, t("resizes photos and signatures, shrinks PDFs", "ફોટો-સહી રિસાઇઝ, PDF નાની કરે")],
+    ["TheTradingFLoor", repo("TheTradingFLoor"), t("a stock market contest over a local network", "લોકલ નેટવર્ક પર સ્ટોક માર્કેટ સ્પર્ધા")],
+    ["Apex-Tuition-ERP", repo("Apex-Tuition-ERP"), t("result cards for coaching classes, Excel to PDF", "કોચિંગ ક્લાસ માટે રિઝલ્ટ કાર્ડ, Excel થી PDF")],
+    ["ProjectUnifyX", repo("ProjectUnifyX"), t("browser tools for students and offices", "સ્ટુડન્ટ્સ અને ઓફિસ માટે બ્રાઉઝર ટૂલ્સ")],
+    ["dentaverse-web", repo("dentaverse-web"), t("page for VR therapy at the dentist", "ડેન્ટલ VR થેરાપી માટે વેબ પેજ")],
+  ];
+
+  const numbers = [
+    ["7+", t("years on a computer, daily", "વર્ષથી રોજ કમ્પ્યુટર પર")],
+    ["~70", t("words a minute", "શબ્દો એક મિનિટમાં")],
+    ["95.31", t("percentile, 12th Commerce", "પર્સેન્ટાઇલ, 12મું કોમર્સ")],
+    [String(githubRepoCount), t("public repositories", "પબ્લિક રિપોઝિટરી")],
+  ];
+
+  const seen = new Set();
+  const kit = [...aiTools, ...aiIdes, ...tools].filter((x) => !seen.has(x.name) && seen.add(x.name));
+
+  const row = (title, when, body) => (
+    <section className="cv-row">
+      <div>
+        <h2>{title}</h2>
+        {when && <p className="cv-mono">{when}</p>}
+      </div>
+      <div>{body}</div>
+    </section>
+  );
+
+  const brochure = (id, pages) => {
+    const p = post(id);
+    if (!p) return null;
+    const files = Array.from({ length: pages }, (_, i) => `portfolio/posts/${id}-p${i + 1}.webp`);
+    return (
+      <section className={`cv-brochure cv-brochure--${pages}`} key={id}>
+        <Pic className="cv-brochure__cover" src={files[0]} alt={`${shortTitle(p)}, ${t("cover", "કવર")}`} />
+        <div className="cv-brochure__text">
+          <h3>{shortTitle(p)}</h3>
+          <p className="cv-mono">{t(`A4, ${pages} pages`, `A4, ${pages} પેજ`)}</p>
+          <p>{pick(p.summary)}</p>
+          <p className="cv-faces">{faces(p.caseStudy?.typography)}</p>
+          <Swatches colours={p.caseStudy?.palette || []} />
+        </div>
+        <div className="cv-brochure__pages">
+          {files.slice(1).map((src, i) => (
+            <Pic key={src} src={src} alt={t(`page ${i + 2}`, `પેજ ${i + 2}`)} />
+          ))}
+        </div>
+      </section>
+    );
+  };
+
+  const work = (id) => {
+    const p = post(id);
+    if (!p) return null;
+    return (
+      <figure key={id} style={{ flexGrow: p.size[0] / p.size[1] }} className="cv-work">
+        <Pic src={p.image} alt={pick(p.title)} />
+        <figcaption>
+          <b>{shortTitle(p)}</b>
+          {kind(p)}
+        </figcaption>
+      </figure>
+    );
+  };
 
   return (
-    <div id="print-cv" className="print-cv" aria-hidden="true">
-      {/* ==================== PAGE 1 : A4 RÉSUMÉ ==================== */}
-      <article className="p-page p-page--one">
-        <header className="p-head">
-          <div className="p-head__main">
-            <h1>{profile.name}</h1>
-            <p className="p-role">{t("hero.role", lang)}</p>
-          </div>
-          <div className="p-head__contact">
-            <p>{locationText}</p>
-            <p>
-              <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
-              <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
+    <div className="print-cv" id="print-cv" ref={root} lang={lang}>
+      {sheet(
+        1,
+        null,
+        null,
+        <>
+          <header className="cv-head">
+            <h1 className="cv-name">
+              <span>Ved</span> <span>Mangukiya</span>
+            </h1>
+            <p className="cv-role">
+              {t("QA tester. First-year BBA student. Designer, film editor and builder.", "QA ટેસ્ટર. FY BBA સ્ટુડન્ટ. ડિઝાઇનર, ફિલ્મ એડિટર અને વેબ ડેવલપર.")}
             </p>
-            <p>
-              <a href={links.linkedin}>{cleanUrl(links.linkedin)}</a> ·{" "}
-              <a href={links.github}>{cleanUrl(links.github)}</a>
-            </p>
-            <p>
-              <a href={links.instagram}>{cleanUrl(links.instagram)}</a> ·{" "}
-              <a href={links.x}>{cleanUrl(links.x)}</a>
-            </p>
-          </div>
-        </header>
-
-        <div className="p-grid">
-          <div className="p-col--main">
-            <section className="p-section">
-              <h2>{isGu ? "પ્રોફાઇલ" : "Profile"}</h2>
-              <p className="p-copy">{t("hero.lead", lang)}</p>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("background.exp", lang)}</h2>
-              {experience.map((exp) => (
-                <div key={exp.id} className="p-edu p-exp-row">
-                  <img
-                    className="p-org-logo"
-                    src={asset(exp.logo)}
-                    alt={`${exp.company} logo`}
-                    width="22"
-                    height="22"
-                    loading="eager"
-                  />
-                  <div>
-                    <strong>
-                      {exp.role?.[lang] || exp.role?.en} — {exp.company} ({exp.period?.[lang] || exp.period?.en})
-                    </strong>
-                    <span>
-                      {exp.location?.[lang] || exp.location?.en} · {exp.summary?.[lang] || exp.summary?.en}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </section>
-
-            <section className="p-section">
-              <h2>{isGu ? "મુખ્ય સ્કિલ્સ" : "Core Skills"}</h2>
-              <div className="p-skills-grid">
-                {skills.map((skill) => (
-                  <div key={skill.id} className="p-skill">
-                    <h3>{skill.title?.[lang] || skill.title?.en}</h3>
-                    <ul>
-                      {skill.items.slice(0, 3).map((item, idx) => (
-                        <li key={idx}>{item?.[lang] || item?.en}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("projects.eyebrow", lang)} — {t("projects.title", lang)}</h2>
-              <div className="p-project">
-                <strong>Docs Formify — {t("projects.docs.role", lang)}</strong>
-                <span>
-                  {t("projects.docs.desc", lang)}{" "}
-                  <a href={links.docsFormify}>{cleanUrl(links.docsFormify)}</a>
-                </span>
-              </div>
-
-              <div className="p-repogrid">
-                {githubRepos.map((repo) => (
-                  <div key={repo.name} className="p-repo">
-                    <div className="p-repo__top">
-                      <strong>{repo.name}</strong>
-                      <span>{repo.tag?.[lang] || repo.tag?.en}</span>
-                    </div>
-                    <p>{repo.description?.[lang] || repo.description?.en}</p>
-                    <a href={repo.live || repo.url}>{cleanUrl(repo.live || repo.url)}</a>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("background.edu", lang)}</h2>
-              {education.map((edu) => (
-                <div key={edu.id} className="p-edu p-edu-row">
-                  {edu.universityLogo ? (
-                    <img
-                      className="p-org-logo"
-                      src={asset(edu.universityLogo)}
-                      alt="Gujarat Technological University logo"
-                      width="20"
-                      height="24"
-                      loading="eager"
-                    />
-                  ) : null}
-                  <div>
-                    <strong>
-                      {edu.degree?.[lang] || edu.degree?.en} ({edu.detail?.[lang] || edu.detail?.en})
-                    </strong>
-                    <span>{edu.school?.[lang] || edu.school?.en}</span>
-                  </div>
-                </div>
-              ))}
-            </section>
-          </div>
-
-          <aside className="p-col--side">
-            <section className="p-section">
-              <h2>{isGu ? "વ્યક્તિગત વિગતો" : "Personal Details"}</h2>
-              <dl className="p-details">
-                <div>
-                  <dt>{t("idcard.based", lang)}</dt>
-                  <dd>{locationText}</dd>
-                </div>
-                <div>
-                  <dt>{t("idcard.age", lang)}</dt>
-                  <dd>
-                    {profile.age} {t("idcard.years", lang)}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{t("idcard.languages", lang)}</dt>
-                  <dd>{languagesText}</dd>
-                </div>
-                <div>
-                  <dt>{t("idcard.availability", lang)}</dt>
-                  <dd>{availabilityText}</dd>
-                </div>
-              </dl>
-            </section>
-
-            <section className="p-section">
-              <h2>{isGu ? "મુખ્ય આંકડા" : "Key Numbers"}</h2>
-              <div className="p-metrics">
-                {metricItems.map((m) => (
-                  <div key={m.label}>
-                    <strong>{m.value}</strong>
-                    <span>{m.label}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("ai.label", lang)}</h2>
-              <ul className="p-ailist">
-                {mergedStack.map((item) => (
-                  <li key={item.name}>
-                    {logoFiles(item).map((file) => (
-                      <img
-                        key={file}
-                        src={asset(`logos/${file}`)}
-                        alt=""
-                        width="10"
-                        height="10"
-                        loading="eager"
-                        decoding="async"
-                      />
-                    ))}
-                    <span>{item.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("background.style", lang)}</h2>
-              <ul className="p-style">
-                <li>{t("background.style1", lang)}</li>
-                <li>{t("background.style2", lang)}</li>
-                <li>{t("background.style3", lang)}</li>
-              </ul>
-            </section>
-
-            <section className="p-section">
-              <h2>{t("contact.social", lang)}</h2>
-              <ul className="p-linklist">
-                <li>
-                  <a href={links.drive}>{t("contact.drive", lang)}</a>
-                </li>
-                <li>
-                  <a href={links.docsFormify}>Docs Formify — {cleanUrl(links.docsFormify)}</a>
-                </li>
-                <li>
-                  <a href={links.github}>GitHub — github.com/{githubUsername}</a>
-                </li>
-                <li>
-                  <a href={links.projectHub}>Project Hub — {cleanUrl(links.projectHub)}</a>
-                </li>
-              </ul>
-            </section>
-          </aside>
-        </div>
-
-        <footer className="p-foot">
-          <span className="p-foot__sig">
-            <VedSignature compact />
-            <span>
-              {profile.name} · <a href={profile.phoneHref}>{profile.phoneDisplay}</a> ·{" "}
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </span>
-          </span>
-          <span>
-            {locationText} · {generatedLabel}
-          </span>
-        </footer>
-      </article>
-
-      {/* ==================== PAGE 2 : CLIENT WORK SAMPLES ==================== */}
-      <article className="p-page p-page--two">
-        <header className="p-pagehead">
-          <div>
-            <p className="p-kicker">{t("work.eyebrow", lang)} — {profile.name}</p>
-            <h2>
-              {t("work.title", lang)} ({videos.length}{" "}
-              {isGu ? "વિડિયો" : "Videos"} · {posts.length} {isGu ? "ડિઝાઇન્સ" : "Designs"})
-            </h2>
-          </div>
-          <p>
-            {profile.name} · <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
-            <br />
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </p>
-        </header>
-
-        <section className="p-sec">
-          <h3 className="p-h3">
-            {t("nav.videos", lang)} <span>{String(videos.length).padStart(2, "0")}</span>
-          </h3>
-          <ol className="p-videos">
-            {videos.map((v, i) => {
-              const title = v.title?.[lang] || v.title?.en;
-              const category = v.category?.[lang] || v.category?.en;
-              const summary = v.summary?.[lang] || v.summary?.en;
-              return (
-                <li key={v.id} className="p-video">
-                  <span className="p-video__num">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="p-video__body">
-                    <strong>{title}</strong>
-                    <span className="p-video__meta">
-                      {v.client} · {category} · {v.duration} ({v.fps}fps) — {summary}
-                    </span>
-                    <a href={driveView(v.driveId)}>{driveView(v.driveId)}</a>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="p-folder">
-            {t("contact.drive", lang)}:{" "}
-            <a href={driveFolder}>{cleanUrl(driveFolder)}</a>
-          </p>
-        </section>
-
-        <section className="p-sec">
-          <h3 className="p-h3">
-            {isGu ? "ક્લાયન્ટ પોસ્ટ્સ અને સર્ટિફિકેટ" : "Client Posts & Certificate"}{" "}
-            <span>{String(clientPosts.length).padStart(2, "0")}</span>
-          </h3>
-          <div className="p-postgrid">
-            {clientPosts.map((p) => {
-              const title = p.title?.[lang] || p.title?.en;
-              const category = p.category?.[lang] || p.category?.en;
-              return (
-                <figure key={p.id} className="p-post">
-                  <div className="p-post__frame">
-                    <img
-                      className="print-portfolio-img"
-                      src={asset(p.thumb || p.image)}
-                      alt={title}
-                      loading="eager"
-                    />
-                  </div>
-                  <figcaption>
-                    <strong>{title}</strong>
-                    <span>{category}</span>
-                    {p.driveId ? (
-                      <a href={driveView(p.driveId)}>
-                        {isGu ? "Drive માં જુઓ" : "View in Drive"}
-                      </a>
-                    ) : null}
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-        </section>
-
-        <footer className="p-foot">
-          <span className="p-foot__sig">
-            <VedSignature compact />
-            <span>
-              {t("contact.drive", lang)}:{" "}
-              <a href={links.drive}>{cleanUrl(links.drive)}</a>
-            </span>
-          </span>
-          <span>
-            {profile.name} · {locationText}
-          </span>
-        </footer>
-      </article>
-
-      {/* ==================== PAGE 3 : MULTI-PAGE INDUSTRY BROCHURES (6P + 4P + 4P) ==================== */}
-      {codePosts.length > 0 ? (
-        <article className="p-page p-page--three">
-          <header className="p-pagehead">
-            <div>
-              <p className="p-kicker">
-                {isGu
-                  ? "02 / મલ્ટિ-પેજ A4 કોર્પોરેટ બ્રોશર્સ · સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ્સ"
-                  : "02 / MULTI-PAGE A4 BROCHURE SYSTEMS · SELF-INITIATED CONCEPTS"}
-              </p>
-              <h2>
-                {isGu
-                  ? "ફાર્મા (6p), આર્કિટેક્ચર (4p) અને IT કોર્પોરેટ (4p) બ્રોશર્સ"
-                  : "Pharma (6p), Architecture (4p) & IT Corporate (4p) Brochures"}
-              </h2>
-            </div>
-            <p>
-              Complete Multi-Page Publications (Cover, About, Operations &amp; Contact)
-              <br />
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </p>
+            <ul className="cv-contact">
+              <li>
+                <a href={profile.phoneHref}>{profile.phoneDisplay}</a>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                <span>{t(profile.location, "કતારગામ, સુરત, ગુજરાત")}</span>
+              </li>
+              <li>
+                <a href={links.linkedin}>{plain(links.linkedin)}</a>
+                <a href={links.github}>{plain(links.github)}</a>
+                <a href={links.site}>{SITE}</a>
+              </li>
+            </ul>
           </header>
 
-          {["aurex-brochure", "vastu-brochure", "nexa-brochure"]
-            .map((id) => codePosts.find((p) => p.id === id))
-            .filter(Boolean)
-            .map((bro) => {
-              const cs = bro.caseStudy;
-              const pages = bro.gallery.slice(1);
-              return (
-                <section key={bro.id} className="p-cs-block p-cs-block--brochure">
-                  <div className="p-cs-split p-cs-split--bro">
-                    <img
-                      className="print-portfolio-img p-cs-heroimg p-cs-heroimg--bro"
-                      src={asset(bro.image)}
-                      alt={bro.title.en}
-                      loading="eager"
-                    />
-                    <div className="p-cs-info">
-                      <span className="p-cs-tag">{bro.projectType.en} · {bro.badge.en}</span>
-                      <h3>{bro.title[lang] || bro.title.en}</h3>
-                      <p>{cs.concept}</p>
-                      <p className="p-cs-meta"><strong>Fonts:</strong> {cs.typography}</p>
-                      <div className="p-cs-swatches">
-                        {cs.palette.map((c) => (
-                          <span key={c.hex} className="p-cs-chip">
-                            <i style={{ background: c.hex }} />
-                            {c.hex}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className={pages.length === 6 ? "p-strip-6" : "p-strip-4"}>
-                    {pages.map((g) => (
-                      <figure key={g.image} className="p-mini p-mini--bro">
-                        <img className="print-portfolio-img" src={asset(g.image)} alt={g.label} loading="eager" />
-                        <figcaption>{g.label}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
-
-          <footer className="p-foot">
-            <span className="p-foot__sig">
-              <VedSignature compact />
-              <span>All 14 A4 brochure pages coded deterministically in HTML/CSS/SVG + 4K stock photo compositing</span>
-            </span>
-            <span>{profile.name} · Page 3 of 4</span>
-          </footer>
-        </article>
-      ) : null}
-
-      {/* ==================== PAGE 4 : CAROUSEL, PACKAGING, EDITORIAL & POSTERS ==================== */}
-      {codePosts.length > 0 ? (
-        <article className="p-page p-page--four">
-          <header className="p-pagehead">
+          <div className="cv-body">
             <div>
-              <p className="p-kicker">03 / CAROUSELS, PACKAGING &amp; ART DIRECTION · SELF-INITIATED CONCEPTS</p>
-              <h2>
-                {isGu
-                  ? "5-સ્લાઇડ કેરોસેલ, પેકેજિંગ, એડિટોરિયલ અને 3D પોસ્ટર્સ"
-                  : "5-Slide Carousel, Front/Back Packaging, Editorial & Posters"}
-              </h2>
-            </div>
-            <p>
-              Distinct Typography, HEX Tokens &amp; Grid Rationale
-              <br />
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </p>
-          </header>
-
-          {(() => {
-            const vf = codePosts.find((p) => p.id === "veriflow-carousel");
-            if (!vf) return null;
-            const cs = vf.caseStudy;
-            return (
-              <section className="p-cs-block p-cs-block--tight">
-                <div className="p-cs-rowhead">
+              {row(
+                t("Profile", "પરિચય"),
+                null,
+                <p className="cv-lead">
+                  {t(
+                    "I test web and mobile software at Invica Infotech and study business under GTU at the same time. Outside that I design, cut films and build small tools for the browser. I pick up new software quickly, and I look at my work twice before anyone else sees it once.",
+                    "Invica Infotech માં વેબ અને મોબાઇલ સોફ્ટવેર ટેસ્ટ કરું છું અને સાથે GTU હેઠળ BBA ભણું છું. એ સિવાય ડિઝાઇન કરું છું, ફિલ્મ એડિટ કરું છું અને બ્રાઉઝર માટે નાનાં ટૂલ્સ બનાવું છું. નવું સોફ્ટવેર ઝડપથી શીખી લઉં છું, અને કોઈ એક વાર જુએ એ પહેલાં મારું કામ હું બે વાર જોઈ લઉં છું."
+                  )}
+                </p>
+              )}
+              {row(
+                t("Experience", "અનુભવ"),
+                pick(job.period),
+                <div className="cv-org">
                   <div>
-                    <span className="p-cs-tag">{vf.projectType.en} · {vf.badge.en}</span>
-                    <h3>{vf.title[lang] || vf.title.en}</h3>
+                    <h3>
+                      {pick(job.role)}, {job.company}
+                    </h3>
+                    <p className="cv-quiet">{pick(job.location)}</p>
+                    <p>
+                      {t(
+                        "Software, web and mobile app company. I run functional checks before release, inspect layouts across screen sizes and browsers, write bug reports that can be repeated step by step, and test again after the fix.",
+                        "સોફ્ટવેર, વેબ અને મોબાઇલ એપ કંપની. રિલીઝ પહેલાં ફંક્શનલ ચેક કરું છું, અલગ અલગ સ્ક્રીન અને બ્રાઉઝરમાં લેઆઉટ તપાસું છું, સ્ટેપ-બાય-સ્ટેપ ફરી કરી શકાય એવા બગ રિપોર્ટ લખું છું અને ફિક્સ પછી ફરી ટેસ્ટ કરું છું."
+                      )}
+                    </p>
                   </div>
-                  <div className="p-cs-swatches">
-                    {cs.palette.map((c) => (
-                      <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
-                    ))}
-                  </div>
+                  <img src={asset(job.logo)} alt="Invica Infotech" />
                 </div>
-                <p className="p-cs-line"><strong>Type &amp; Grid:</strong> {cs.typography} — {cs.concept}</p>
-                <div className="p-strip-5">
-                  {vf.gallery.map((g) => (
-                    <figure key={g.image} className="p-mini p-mini--sq">
-                      <img className="print-portfolio-img" src={asset(g.image)} alt={g.label} loading="eager" />
-                      <figcaption>{g.label}</figcaption>
-                    </figure>
+              )}
+              {row(
+                t("Education", "અભ્યાસ"),
+                "2026 – 2030",
+                <>
+                  <div className="cv-org">
+                    <div>
+                      <h3>{pick(bba.degree)}</h3>
+                      <p>
+                        {t(
+                          "First year, alongside the job. SSASIT, Surat, affiliated with Gujarat Technological University (GTU).",
+                          "પહેલું વર્ષ, જોબની સાથે. SSASIT, સુરત. ગુજરાત ટેક્નોલોજીકલ યુનિવર્સિટી (GTU) સંલગ્ન."
+                        )}
+                      </p>
+                    </div>
+                    <img src={asset(bba.universityLogo)} alt="Gujarat Technological University" />
+                  </div>
+                  <h3>{pick(hsc.degree)}</h3>
+                  <p>{t("GSEB, 95.31 percentile rank. Whole schooling in English medium.", "GSEB, 95.31 પર્સેન્ટાઇલ રેન્ક. આખું સ્કૂલિંગ ઇંગ્લિશ મીડિયમમાં.")}</p>
+                </>
+              )}
+              {row(
+                t("Course", "કોર્સ"),
+                t("Nov 2026 – Apr 2027", "નવે 2026 – એપ્રિલ 2027"),
+                <>
+                  <h3>
+                    {learning.name}, {pick(learning.title)}
+                  </h3>
+                  <p className="cv-quiet">{learning.by}</p>
+                  <p>
+                    {t(
+                      `Weeks 1 to ${learning.weeksDone} finished on ${pick(learning.asOf)}. I am building ${learning.project.name}, a placement portal, through the first twelve weeks. In round 2 of ${learning.quiz.name}: ${learning.quiz.correct} of ${learning.quiz.questions} right in ${learning.quiz.seconds} seconds, 2nd in college, 35th in Surat, 80th in India.`,
+                      `${pick(learning.asOf)} સુધીમાં પહેલાં ${learning.weeksDone} અઠવાડિયાં પૂરાં. શરૂઆતનાં બાર અઠવાડિયાંમાં ${learning.project.name} નામનું પ્લેસમેન્ટ પોર્ટલ બનાવું છું. ${learning.quiz.name} રાઉન્ડ 2: ${learning.quiz.seconds} સેકન્ડમાં ${learning.quiz.questions} માંથી ${learning.quiz.correct} સાચા, કોલેજમાં 2જો, સુરતમાં 35મો, ભારતમાં 80મો.`
+                    )}
+                  </p>
+                </>
+              )}
+              {row(
+                t("Built", "બનાવેલું"),
+                t("live or open source", "લાઇવ કે ઓપન સોર્સ"),
+                <ul className="cv-built">
+                  {built.map(([name, url, text]) => (
+                    <li key={name}>
+                      <a href={url}>{name}</a>
+                      {text}
+                    </li>
                   ))}
-                </div>
-              </section>
-            );
-          })()}
+                </ul>
+              )}
+            </div>
 
-          {(() => {
-            const terra = codePosts.find((p) => p.id === "terra-packaging");
-            if (!terra) return null;
-            const cs = terra.caseStudy;
-            return (
-              <section className="p-cs-block p-cs-block--tight">
-                <div className="p-cs-split p-cs-split--compact">
-                  <img className="print-portfolio-img p-cs-heroimg p-cs-heroimg--xs" src={asset(terra.image)} alt={terra.title.en} loading="eager" />
-                  <div className="p-cs-info">
-                    <span className="p-cs-tag">{terra.projectType.en} · {terra.badge.en}</span>
-                    <h3>{terra.title[lang] || terra.title.en}</h3>
-                    <p>{cs.concept}</p>
-                    <p className="p-cs-meta"><strong>Fonts:</strong> {cs.typography}</p>
-                    <div className="p-cs-swatches">
-                      {cs.palette.map((c) => (
-                        <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
-                      ))}
-                    </div>
+            <aside>
+              <dl className="cv-numbers">
+                {numbers.map(([n, label]) => (
+                  <div key={label}>
+                    <dt>{n}</dt>
+                    <dd>{label}</dd>
                   </div>
-                </div>
+                ))}
+              </dl>
+              <section>
+                <h2>{t("Details", "વિગતો")}</h2>
+                <p>
+                  {t("Age", "ઉંમર")} {profile.age}
+                  <br />
+                  {t("English, Gujarati, Hindi", "ઇંગ્લિશ, ગુજરાતી, હિન્દી")}
+                </p>
               </section>
-            );
-          })()}
-
-          <div className="p-casegrid p-casegrid--compact">
-            {["solea-editorial", "swiss-poster", "aura-campaign", "monolith-3d-poster"]
-              .map((id) => codePosts.find((p) => p.id === id))
-              .filter(Boolean)
-              .map((p) => {
-                const cs = p.caseStudy;
-                return (
-                  <figure key={p.id} className="p-casecard p-casecard--compact">
-                    <div className="p-casecard__frame">
-                      <img className="print-portfolio-img" src={asset(p.thumb || p.image)} alt={p.title.en} loading="eager" />
-                    </div>
-                    <figcaption>
-                      <span className="p-cs-tag">{p.projectType.en} · {p.badge.en}</span>
-                      <strong>{p.title[lang] || p.title.en}</strong>
-                      <p>{cs.concept}</p>
-                      <div className="p-cs-meta"><strong>Type:</strong> {cs.typography}</div>
-                      <div className="p-cs-swatches">
-                        {cs.palette.map((c) => (
-                          <span key={c.hex} className="p-cs-chip"><i style={{ background: c.hex }} />{c.hex}</span>
-                        ))}
-                      </div>
-                    </figcaption>
-                  </figure>
-                );
-              })}
+              <section className="cv-scan">
+                <Qr code="site" label={SITE} />
+                <p>{t("Everything on these four sheets, moving: films, zoom, 50 designs.", "આ ચાર પેજનું બધું જ, હલતું-ચાલતું: ફિલ્મો, ઝૂમ, 50 ડિઝાઇન.")}</p>
+              </section>
+            </aside>
           </div>
 
-          <footer className="p-foot">
-            <span className="p-foot__sig">
-              <VedSignature compact />
-              <span>Interactive multi-page brochures, 3-look lookbook &amp; full case studies available on the portfolio website</span>
-            </span>
-            <span>{profile.name} · Page 4 of 4</span>
-          </footer>
-        </article>
-      ) : null}
+          <section className="cv-skills">
+            {skills.map(([title, text]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </section>
+          <ul className="cv-kit" aria-label={t("Tools", "ટૂલ્સ")}>
+            {kit.map((x) => (
+              <li key={x.name}>
+                {(x.dual || [x.file || `${x.slug}.svg`]).map((file) => (
+                  <img key={file} src={asset(`logos/${file}`)} alt="" />
+                ))}
+                {x.name}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {sheet(
+        2,
+        t("Client work", "ક્લાયન્ટનું કામ"),
+        t("Six films and six designs, made for and delivered to clients. The films play on the site and on Drive.", "ક્લાયન્ટ માટે બનાવેલી અને આપેલી છ ફિલ્મો અને છ ડિઝાઇન. ફિલ્મો સાઇટ પર અને Drive માં જોઈ શકાય."),
+        <>
+          <ol className="cv-films">
+            {videos.map((v) => (
+              <li key={v.id}>
+                <Pic src={v.poster} alt="" />
+                <div>
+                  <h3>
+                    <a href={driveView(v.driveId)}>
+                      {halves(v)[0]}
+                      <br />
+                      {halves(v)[1]}
+                    </a>
+                  </h3>
+                  <p className="cv-mono">
+                    {v.duration} · {v.fps} fps
+                  </p>
+                  <p className="cv-quiet">{v.client}</p>
+                  <p>{pick(v.summary)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="cv-drive">
+            {t("Every finished file:", "બધી ફાઇનલ ફાઇલ્સ:")} <a href={driveFolder}>{t("Google Drive folder", "Google Drive ફોલ્ડર")}</a>
+          </p>
+          <div className="cv-shelf">{clientRow.slice(0, 3).map((p) => work(p.id))}</div>
+          <div className="cv-shelf cv-shelf--last">{clientRow.slice(3).map((p) => work(p.id))}</div>
+        </>
+      )}
+
+      {sheet(
+        3,
+        t("Three brochures", "ત્રણ બ્રોશર"),
+        t(
+          "Self-initiated concepts. The companies are invented. All 14 pages were laid out in HTML, CSS and SVG and rendered at print size.",
+          "સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ. કંપનીઓ કાલ્પનિક છે. બધાં 14 પેજ HTML, CSS અને SVG માં લેઆઉટ કરીને પ્રિન્ટ સાઇઝમાં રેન્ડર કરેલાં છે."
+        ),
+        <>
+          {brochure("aurex-brochure", 6)}
+          {brochure("vastu-brochure", 4)}
+          {brochure("nexa-brochure", 4)}
+        </>
+      )}
+
+      {sheet(
+        4,
+        t("Posters, packs, covers", "પોસ્ટર, પેક, કવર"),
+        t("Self-initiated concepts for invented brands, each in a style of its own.", "કાલ્પનિક બ્રાન્ડ્સ માટે સેલ્ફ-ઇનિશિએટેડ કોન્સેપ્ટ, દરેક પોતાની અલગ સ્ટાઇલમાં."),
+        <>
+          <div className="cv-shelf">{["ignis-cinema-poster", "swiss-poster", "monolith-3d-poster", "midnight-comic-issue", "solea-editorial"].map((id) => work(id))}</div>
+          <div className="cv-shelf">{["nocturne-vinyl-sleeve", "terra-packaging", "aura-campaign", "surat-sticker-sheet"].map((id) => work(id))}</div>
+          {post("veriflow-carousel") && (
+            <figure className="cv-strip">
+              <div>
+                {["carousel", "s2", "s3", "s4", "s5"].map((slide) => (
+                  <Pic key={slide} src={`portfolio/posts/veriflow-${slide}.webp`} alt="" />
+                ))}
+              </div>
+              <figcaption className="cv-work__text">
+                <b>{shortTitle(post("veriflow-carousel"))}</b>
+                {kind(post("veriflow-carousel"))}
+              </figcaption>
+            </figure>
+          )}
+          <section className="cv-vault">
+            <Pic src="portfolio/posts/vault.webp" alt="" />
+            <div>
+              <Qr code="vault" label={`${SITE}/#vault`} />
+              <div>
+                <h3>{t(`${vaultCount} more in the vault`, `વોલ્ટમાં બીજી ${vaultCount}`)}</h3>
+                <p>
+                  {t(
+                    `All ${posts.length} designs are on the site, each with its grid, its colours, its type and where its photos come from. Scan, or type `,
+                    `બધી ${posts.length} ડિઝાઇન સાઇટ પર છે, દરેક સાથે એની ગ્રિડ, રંગો, ફોન્ટ અને ફોટા ક્યાંથી આવ્યા એ. સ્કેન કરો, અથવા `
+                  )}
+                  <span className="cv-site">{SITE}</span>
+                  {t(" and press V.", " ખોલીને V દબાવો.")}
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }
+
+export default PrintCV;

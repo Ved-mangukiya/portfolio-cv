@@ -13,7 +13,6 @@ import { createContext, useContext } from "react";
  *   openPost(id)        lightbox for one of the 50 designs
  *   openVault(filter)   "all" | "flagship" | "vault" | "client" | a discipline
  *   openReel(id)        screening modal for a video
- *   openDemo()          Docs Formify walkthrough
  *   openScreens(index)  Docs Formify interface screens
  *   copyEmail() print() goTo("#work")
  */

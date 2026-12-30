@@ -1,83 +1,54 @@
-import { createContext, createElement, useContext, useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const readCapabilities = () => {
-  if (typeof window === "undefined") {
-    return {
-      tier: "balanced",
-      isTouch: false,
-      isMobile: false,
-      reduceMotion: false,
-      isChromiumDesktop: false,
-      enableCursor: false,
-      enableFullShaders: false,
-    };
-  }
+const POINTER = "(hover: hover) and (pointer: fine)";
+const CALM = "(prefers-reduced-motion: reduce)";
 
-  const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isMobile = window.innerWidth < 768;
-  const isTouch = !fineHover;
-  const ua = navigator.userAgent || "";
-  const isChromium = /Chrome|Chromium|Edg/i.test(ua) && !/OPR|SamsungBrowser/i.test(ua);
+const read = () => ({
+  isTouch: !window.matchMedia(POINTER).matches,
+  isMobile: window.innerWidth < 768,
+  reduceMotion: window.matchMedia(CALM).matches,
+});
 
-  return {
-    tier: reduceMotion || isMobile ? "balanced" : "high",
-    isTouch,
-    isMobile,
-    reduceMotion,
-    isChromiumDesktop: isChromium && fineHover && !isMobile && !reduceMotion,
-    enableCursor: fineHover && !isMobile && !reduceMotion,
-    enableFullShaders: !reduceMotion && !isMobile && !isTouch,
-  };
-};
-
-const TierContext = createContext(null);
+/** Without a usable graphics chip the browser paints everything on the processor, and refuses this kind of canvas. */
+function askGpu() {
+  const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return gl ? "hardware" : "software";
+}
 
 /**
- * Single root-level capability provider.
- * Ignores mobile URL-bar height-only resizes so scrolling never triggers 45x re-renders.
+ * What this machine is and what its owner asked for: { isTouch, isMobile, reduceMotion, gpu }. `gpu` is null until it is known.
+ * The same object comes back until one of the answers changes, so a phone's address bar sliding in and out renders nothing.
  */
-export function PerformanceTierProvider({ children }) {
-  const [caps, setCaps] = useState(readCapabilities);
+export function usePerformanceTier() {
+  const [caps, setCaps] = useState(read);
+  const [gpu, setGpu] = useState(null);
 
   useEffect(() => {
-    const mqHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lastWidth = window.innerWidth;
-
-    const sync = () => {
-      const next = readCapabilities();
-      setCaps((prev) =>
-        prev.isMobile === next.isMobile &&
-        prev.isTouch === next.isTouch &&
-        prev.reduceMotion === next.reduceMotion &&
-        prev.isChromiumDesktop === next.isChromiumDesktop &&
-        prev.enableCursor === next.enableCursor &&
-        prev.enableFullShaders === next.enableFullShaders
-          ? prev
-          : next
-      );
-    };
-
-    const onResize = () => {
-      if (window.innerWidth === lastWidth) return;
-      lastWidth = window.innerWidth;
-      sync();
-    };
-
-    mqHover.addEventListener("change", sync);
-    mqMotion.addEventListener("change", sync);
-    window.addEventListener("resize", onResize, { passive: true });
+    const sync = () =>
+      setCaps((old) => {
+        const next = read();
+        return Object.keys(next).every((key) => next[key] === old[key]) ? old : next;
+      });
+    const media = [POINTER, CALM].map((q) => window.matchMedia(q));
+    media.forEach((m) => m.addEventListener("change", sync));
+    window.addEventListener("resize", sync, { passive: true });
     return () => {
-      mqHover.removeEventListener("change", sync);
-      mqMotion.removeEventListener("change", sync);
-      window.removeEventListener("resize", onResize);
+      media.forEach((m) => m.removeEventListener("change", sync));
+      window.removeEventListener("resize", sync);
     };
   }, []);
 
-  return createElement(TierContext.Provider, { value: caps }, children);
-}
+  // The question costs a few milliseconds, so it waits until the first screen is painted.
+  useEffect(() => {
+    const [ask, forget] = window.requestIdleCallback ? [requestIdleCallback, cancelIdleCallback] : [(run) => setTimeout(run, 200), clearTimeout];
+    const id = ask(() => {
+      const found = askGpu();
+      document.documentElement.dataset.gpu = found; // for styles that leave out a costly layer: html[data-gpu="software"]
+      setGpu(found);
+    });
+    return () => forget(id);
+  }, []);
 
-export function usePerformanceTier() {
-  return useContext(TierContext) || readCapabilities();
+  return useMemo(() => ({ ...caps, gpu }), [caps, gpu]);
 }

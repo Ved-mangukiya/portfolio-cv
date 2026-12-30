@@ -1,0 +1,220 @@
+.gh {
+  min-width: 0;
+}
+.gh > .drawer {
+  margin-top: 3px;
+}
+
+/* ---------- The open drawer ---------- */
+.gh__inside {
+  padding: 20px 14px 10px 24px;
+}
+.gh__years {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding-left: clamp(6px, 3vw, 44px);
+}
+.gh__years button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 clamp(11px, 3vw, 18px);
+  white-space: nowrap;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#a3987e, #7b725d);
+  color: #14110b;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 222, 0.6), 2px 0 5px rgba(1, 2, 3, 0.6);
+  transition: transform 0.22s var(--ease-shutter);
+  transform: translateY(6px);
+}
+.gh__years b {
+  font-weight: 650;
+}
+.gh__years span {
+  margin-left: 6px;
+  font: 400 14px/1 var(--mono);
+}
+.gh__years button:hover {
+  transform: translateY(2px);
+}
+.gh__years button[aria-pressed="true"] {
+  background: linear-gradient(#f3ebd8, #ddd2b8);
+  transform: none;
+}
+.gh__face {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 40px;
+  padding: 30px 28px 34px;
+}
+.gh h3 .plate__card {
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 640;
+  font-stretch: 92%;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+}
+/* Takes all the room that is left, so nothing beside it moves while the tape plays. */
+.gh__day {
+  flex: 1 1 380px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gh__day b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.gh__say {
+  display: flex;
+  flex: 1 1 560px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+}
+.gh__say .btn {
+  min-width: 138px;
+}
+/* From here on it stands beside the plate; before that it lies under it. */
+@media (min-width: 1280px) {
+  .gh__day {
+    text-align: right;
+  }
+}
+
+/* ---------- The closed ones: the lower, the less light ---------- */
+.gh__repos {
+  position: relative;
+}
+.gh__repos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(transparent 20%, rgba(4, 6, 9, 0.3));
+  pointer-events: none;
+}
+.gh__repo .drawer__face {
+  display: grid;
+  grid-template-columns: clamp(240px, 26vw, 340px) minmax(0, 1fr) 116px;
+  align-items: center;
+  gap: 16px clamp(24px, 4vw, 64px);
+  min-height: 108px;
+  padding: 16px 28px 22px;
+  transition: transform 0.28s var(--ease-paper);
+}
+.gh__repo .drawer__face::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 20px;
+  background: linear-gradient(rgba(1, 2, 3, 0.8), transparent);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.gh__repo:is(:hover, :focus-within) {
+  z-index: 1;
+}
+.gh__repo:is(:hover, :focus-within) .drawer__face {
+  transform: translateY(3px) scale(1.008);
+}
+.gh__repo:is(:hover, :focus-within) .drawer__face::before {
+  opacity: 1;
+}
+/* Where the processor draws the page, gliding would cost a new layer for every row that passes under the pointer. */
+html[data-gpu="software"] .gh__repo .drawer__face,
+html[data-gpu="software"] .gh__repo .drawer__face::before {
+  transition: none;
+}
+.gh__repo h4 {
+  justify-self: start;
+}
+.gh__repo h4 .plate__card {
+  min-width: 190px;
+  font-size: 20px;
+  font-weight: 640;
+  font-stretch: 92%;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.gh__repo p {
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.gh .gh__links {
+  display: flex;
+  gap: 24px;
+}
+.gh__rest .drawer__face {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 0 28px;
+}
+.gh__rest .drawer__face:hover .link {
+  color: var(--accent);
+  background-size: 34% 1px;
+}
+
+@media (max-width: 899px) {
+  .gh__inside {
+    padding: 18px 13px 8px 14px;
+  }
+  .gh__face {
+    padding: 30px 20px 30px;
+  }
+  .gh__repo .drawer__face,
+  .gh__rest .drawer__face {
+    padding-inline: 20px;
+  }
+  .gh__repo .drawer__face {
+    grid-template-columns: 240px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .gh__repo h4 {
+    grid-row: 1 / 3;
+  }
+  .gh .gh__links {
+    grid-column: 2;
+  }
+  /* A finger gets more room than the underline shows. */
+  .gh .gh__links {
+    margin-block: 8px;
+  }
+  .gh .gh__links .link {
+    position: relative;
+  }
+  .gh .gh__links .link::after {
+    content: "";
+    position: absolute;
+    inset: -9px -10px;
+  }
+}
+@media (max-width: 639px) {
+  .gh__day b {
+    display: block;
+  }
+  .gh__repo .drawer__face {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 20px 16px;
+  }
+  .gh__repo h4 {
+    grid-row: auto;
+  }
+  .gh .gh__links {
+    grid-column: auto;
+  }
+}
+html[data-lang="gu"] .gh h3 .plate__card {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+html[data-lang="gu"] .gh__repo p {
+  line-height: 1.65;
+}

@@ -1,0 +1,231 @@
+.rail {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: auto minmax(180px, 460px) 1fr auto;
+  align-items: center;
+  column-gap: clamp(16px, 2.4vw, 40px);
+  padding: 0 clamp(14px, 2.2vw, 32px);
+  background: #13110f linear-gradient(rgba(255, 246, 228, 0.045), #0000 40%);
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(255, 243, 214, 0.5), 0 3px 12px rgba(40, 28, 8, 0.5);
+}
+.rail__title {
+  font-size: 26px;
+  font-weight: 700;
+  font-stretch: 74%;
+  line-height: 60px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  outline: 0;
+}
+html[data-lang="gu"] .rail__title {
+  letter-spacing: 0;
+}
+.rail__search {
+  position: relative;
+}
+.rail__search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  outline: 0;
+  appearance: none;
+  transition: border-color 0.18s;
+}
+.rail__search input::-webkit-search-cancel-button {
+  display: none;
+}
+.rail__search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.rail__search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+}
+.rail__search kbd {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  width: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font: 13px/20px var(--mono);
+  text-align: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+.rail__clear {
+  position: absolute;
+  top: 2px;
+  right: -10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.rail__views {
+  justify-self: end;
+  display: flex;
+  gap: 22px;
+}
+.rail__views button {
+  position: relative;
+  min-height: 44px;
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: color 0.18s;
+}
+.rail__views button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 0.28s var(--ease-shutter);
+}
+.rail__views button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.rail__views button[aria-pressed="true"]::after {
+  transform: none;
+}
+.rail__close {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.rail__close:hover {
+  color: var(--accent);
+}
+.rail__chips {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin: 0 calc(clamp(14px, 2.2vw, 32px) * -1) 0 -12px;
+  padding: 2px 0 10px;
+}
+.rail__chips > i {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 10px;
+  background: var(--line-strong);
+}
+.rail__chip {
+  position: relative;
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-stretch: 94%;
+  white-space: nowrap;
+  color: #cbc4b6;
+  border-radius: 1px;
+}
+.rail__chip:hover {
+  color: var(--ink);
+}
+.rail__chip:focus-visible {
+  outline-offset: -3px;
+}
+.rail__count {
+  margin-left: 3px;
+  font: 400 13px/1 var(--mono);
+  color: #dc9440;
+}
+/* The filter that is on is lit from below, like everything else on this table. */
+.rail__chip[aria-pressed="true"] {
+  background: #e9e0cc;
+  color: #171309;
+}
+.rail__chip[aria-pressed="true"] .rail__count {
+  color: #7a4708;
+}
+.rail__short {
+  display: none;
+}
+
+@media (max-width: 1360px) {
+  .rail__chip {
+    padding: 0 10px;
+  }
+  .rail__chips {
+    margin-left: -10px;
+  }
+  .rail__chips > i {
+    margin: 0 6px;
+  }
+}
+/* A finger pushes the row sideways. A mouse cannot, so there it takes a second line. */
+@media (min-width: 761px) and (max-width: 1272px) and (hover: hover) {
+  .rail__chips {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .rail {
+    grid-template-columns: 1fr auto auto;
+    column-gap: 14px;
+  }
+  .rail__title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .rail__search {
+    padding: 8px 0 4px;
+  }
+  .rail__search input:placeholder-shown {
+    padding-right: 0;
+  }
+  .rail__search kbd {
+    display: none;
+  }
+  .rail__clear {
+    top: 10px;
+  }
+  .rail__views {
+    gap: 16px;
+  }
+  .rail__long {
+    display: none;
+  }
+  .rail__close span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rail__short {
+    display: inline;
+  }
+  .rail__close {
+    justify-content: center;
+    width: 44px;
+    margin-right: -10px;
+  }
+  .rail__chips {
+    padding: 2px 0 8px;
+  }
+  .rail__chip {
+    min-height: 44px;
+  }
+}

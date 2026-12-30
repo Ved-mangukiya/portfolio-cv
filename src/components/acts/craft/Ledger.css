@@ -1,0 +1,125 @@
+.craft-ledger h3 {
+  margin-bottom: 20px;
+}
+.craft-ledger table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 6px double var(--ink);
+}
+.craft-ledger thead th {
+  padding: 9px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+}
+.craft-ledger tbody tr {
+  border-top: 1px solid var(--line-strong);
+}
+.craft-ledger tbody th {
+  padding: 14px 20px 14px 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+  text-align: left;
+  text-wrap: balance;
+  vertical-align: bottom;
+}
+.craft-ledger small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 24px;
+}
+.craft-ledger small a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.craft-ledger small a:hover {
+  color: var(--accent);
+}
+.craft-ledger td,
+.craft-ledger thead th + th {
+  width: 55%;
+  padding-left: 18px;
+  border-left: 3px double var(--line-strong);
+}
+.craft-ledger td {
+  padding-block: 18px 14px;
+  font-size: clamp(64px, 7.2vw, 112px);
+  font-weight: 300;
+  font-stretch: 118%;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+/* Two digits and the sign before them; the units of every row end on one line. */
+.craft-ledger__whole {
+  display: inline-block;
+  width: 1.92em;
+  text-align: right;
+}
+.craft-ledger__sum {
+  margin-left: 0.13em;
+}
+
+.craft-ledger__foot {
+  position: relative;
+  width: fit-content;
+  margin: 14px 0 0 auto;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.craft-ledger__foot s {
+  text-decoration: none;
+}
+.craft-ledger__strike {
+  position: absolute;
+  inset: 26% -6px 30% -8px;
+  width: calc(100% + 14px);
+  height: 44%;
+}
+
+@media (max-width: 639px) {
+  .craft-ledger tbody th {
+    padding: 13px 8px 12px 0;
+    font-size: 16px;
+  }
+  .craft-ledger small {
+    font-size: 14px;
+    font-stretch: 92%;
+    line-height: 1.35;
+  }
+  .craft-ledger small a {
+    padding-block: 3px;
+  }
+  .craft-ledger td,
+  .craft-ledger thead th + th {
+    width: 46%;
+    padding-left: 0;
+  }
+  .craft-ledger thead th + th {
+    padding-left: 10px;
+  }
+  .craft-ledger td {
+    padding-block: 16px 13px;
+    font-size: 12.8vw;
+    font-stretch: 100%;
+  }
+  .craft-ledger__whole {
+    width: 1.76em;
+  }
+  .craft-ledger__sum {
+    margin-left: 0.07em;
+  }
+}

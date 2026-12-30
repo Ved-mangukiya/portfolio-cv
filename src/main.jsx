@@ -1,17 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./styles/cinema.css";
-import "./styles/print.css";
-import { PerformanceTierProvider } from "./hooks/usePerformanceTier";
+import "./styles/tokens.css";
+import "./styles/base.css";
 import App from "./App";
 
-const rootEl = document.getElementById("root");
-if (rootEl) {
-  createRoot(rootEl).render(
-    <StrictMode>
-      <PerformanceTierProvider>
-        <App />
-      </PerformanceTierProvider>
-    </StrictMode>
-  );
-}
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);

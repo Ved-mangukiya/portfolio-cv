@@ -1,0 +1,9 @@
+.scr {
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--bg) url("/textures/grain.png");
+}
+.scr > .slate {
+  z-index: 3;
+  margin-bottom: clamp(56px, 6.4vw, 110px);
+}

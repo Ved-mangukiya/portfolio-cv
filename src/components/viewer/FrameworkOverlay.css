@@ -1,0 +1,147 @@
+/* A sheet of smoked tracing film. Only its transform moves. */
+.tracing {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tracing__paper {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 12, 7, var(--dim, 0.4));
+  transform: translate3d(0, -103%, 0);
+  transition: transform 0.3s var(--ease-shutter);
+}
+.tracing__paper::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 26px;
+  background: linear-gradient(#0000, rgba(255, 240, 210, 0.16) 92%, rgba(255, 240, 210, 0.7) 97%, rgba(255, 240, 210, 0.2));
+  opacity: 1;
+  transition: opacity 0.3s 0.2s;
+}
+.tracing[data-on] .tracing__paper {
+  transform: none;
+  transition: transform 0.42s var(--ease-paper);
+}
+.tracing[data-on] .tracing__paper::after {
+  opacity: 0;
+}
+
+.fw {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  --brass-line: #e5c996;
+  --signal-line: #ff5a43;
+}
+.fw__line,
+.fw__casing,
+.fw__reveal {
+  fill: none;
+  stroke-width: calc(var(--w, 1) * var(--u) * 1px);
+}
+.fw__casing {
+  stroke: rgba(18, 12, 6, 0.5);
+  stroke-width: calc((var(--w, 1) + 2.4) * var(--u) * 1px);
+}
+.fw__line--brass {
+  stroke: var(--brass-line);
+  stroke-width: calc(var(--w, 1) * var(--u) * 1.2px);
+}
+.fw__line--faint {
+  stroke: rgba(229, 201, 150, 0.62);
+}
+.fw__line--signal {
+  stroke: var(--signal-line);
+  stroke-width: calc(var(--w, 1) * var(--u) * 1.4px);
+}
+.fw__line[data-fill] {
+  fill: rgba(229, 201, 150, 0.13);
+}
+.fw__line[data-dash],
+.fw__casing[data-dash] {
+  stroke-dasharray: calc(var(--u) * 7px) calc(var(--u) * 5px);
+}
+.fw__reveal {
+  stroke: #fff;
+  stroke-width: calc(var(--u) * 12px);
+}
+
+.fw__node circle {
+  fill: #17100b;
+  stroke: var(--signal-line);
+  stroke-width: 2;
+  transition: fill 0.12s;
+}
+.fw__node .fw__dot {
+  fill: var(--signal-line);
+  stroke: none;
+}
+.fw__node text {
+  font: 600 13px var(--font);
+  fill: #fff2da;
+}
+.fw__node[data-lit] circle {
+  fill: var(--signal-line);
+}
+.fw__node[data-lit] text {
+  fill: #1b0a05;
+}
+.fw__label rect {
+  fill: rgba(17, 11, 6, 0.86);
+}
+.fw__label text {
+  font: 600 13px var(--font);
+  fill: #f6e9cf;
+}
+.fw__label[data-data] text {
+  font: 400 13px var(--mono);
+}
+.fw__label[data-tone="signal"] text {
+  fill: #ffab9c;
+}
+.fw__label[data-plain] text {
+  fill: rgba(240, 217, 172, 0.92);
+}
+.fw__label[data-lit] rect {
+  fill: var(--signal-line);
+}
+.fw__label[data-lit] text {
+  fill: #1b0a05;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fw__line:not([data-dash]),
+  .fw__casing:not([data-dash]),
+  .fw__reveal {
+    stroke-dasharray: 1 1;
+    animation: fw-draw 0.39s cubic-bezier(0.3, 0, 0.2, 1) var(--d, 0s) backwards;
+  }
+  .fw__line[data-dash]:not(path),
+  .fw__casing[data-dash],
+  .fw__line[data-fill] {
+    animation: fw-ink 0.35s linear var(--d, 0s) backwards;
+  }
+  .fw__line[data-fill] {
+    stroke-dasharray: none;
+  }
+  .fw__node,
+  .fw__label {
+    animation: fw-ink 0.2s linear 0.45s backwards;
+  }
+  @keyframes fw-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes fw-ink {
+    from {
+      opacity: 0;
+    }
+  }
+}

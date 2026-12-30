@@ -1,0 +1,77 @@
+/* 35mm film at true proportions: 38mm from frame to frame, a picture of 36 by 24. */
+.strip {
+  --film-h: 30px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.strip li {
+  position: relative;
+}
+.strip__frame {
+  display: block;
+  position: relative;
+  padding: 0 2.63%;
+  background: #0b0908;
+}
+.strip__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: top;
+}
+/* Film in a dark drawer shows little. Pointing at a frame holds it up to the light. */
+.strip__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0 2.63%;
+  background: linear-gradient(160deg, rgba(64, 46, 20, 0.24), rgba(13, 15, 20, 0.5));
+  transition: opacity 0.18s linear;
+}
+.strip li:is(:hover, :focus-within) .strip__frame::after {
+  opacity: 0;
+}
+html[data-gpu="software"] .strip__frame::after {
+  transition: none; /* one layer less for every frame the pointer passes */
+}
+.strip__caption {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 2.63% 6px;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--muted);
+  transition: color 0.18s linear;
+}
+.strip__caption::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.strip li:is(:hover, :focus-within) .strip__caption {
+  color: var(--ink);
+}
+.strip__caption:focus-visible {
+  outline: none;
+}
+.strip__caption:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* On a phone the strip is cut into three pieces of two. */
+@media (max-width: 767px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+}

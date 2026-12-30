@@ -1,0 +1,133 @@
+.fold {
+  position: relative;
+  display: grid;
+  grid-template-columns: 62% 1fr;
+  gap: clamp(40px, 6.4vw, 120px);
+  align-items: end;
+  width: min(100% - var(--gutter) * 2, 1560px);
+  margin: 0 auto;
+  padding-top: clamp(80px, 9vw, 150px);
+}
+.fold__wall {
+  position: relative;
+}
+/* What a picture lamp does to a dark wall: a cone as wide as the tube at the top, weaker with distance. */
+.fold__wall::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -30px -30% -30%;
+  background: radial-gradient(48% 84% at 50% -6.4%, rgba(246, 218, 168, 0.62), rgba(230, 198, 146, 0.3) 20%, rgba(214, 182, 132, 0.12) 52%, transparent);
+  -webkit-mask: conic-gradient(at 50% -6.4%, transparent 108deg, #000 132deg 228deg, transparent 252deg);
+  mask: conic-gradient(at 50% -6.4%, transparent 108deg, #000 132deg 228deg, transparent 252deg);
+  pointer-events: none;
+}
+.fold__lamp {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 30px);
+  left: 50%;
+  width: 26%;
+  height: 15px;
+  translate: -50% 0;
+  border-radius: 8px / 7px;
+  background: linear-gradient(#5d451f, #e6c993 24%, #b48f54 46%, #5a421d 78%, #a5814a 96%);
+  box-shadow: 0 9px 12px -3px rgba(255, 226, 170, 0.26);
+}
+.fold__lamp::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 60%;
+  z-index: -1;
+  width: 9px;
+  height: 36px;
+  translate: -50% 0;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #6d5226, #dfc08a 36%, #73572a);
+}
+.fold__piece {
+  width: 100%;
+  perspective: 2400px;
+}
+.fold__sheet {
+  display: block;
+  position: relative;
+  aspect-ratio: 2480 / 1754;
+  transition: transform 1.05s cubic-bezier(0.5, 0.02, 0.18, 1);
+}
+.fold__sheet[data-near] {
+  transform-style: preserve-3d;
+}
+.fold__sheet[data-near] .fold__side {
+  backface-visibility: hidden;
+}
+.fold__sheet[data-inside] {
+  transform: rotateY(-180deg);
+}
+.fold__side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  box-shadow: 0 0 0 0.5px rgba(236, 231, 220, 0.14), 14px 22px 30px -12px rgba(0, 0, 0, 0.8);
+}
+.fold__side--in {
+  background: #efeae1;
+  transform: rotateY(180deg);
+}
+.fold__side > img {
+  width: 50%;
+  height: 100%;
+}
+/* The fold: a line of light on the raised side, a line of shade beside it. */
+.fold__side::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0.5) 50%);
+}
+.fold__words {
+  position: relative;
+  padding-bottom: 6px;
+}
+.fold__turn {
+  margin-top: 16px;
+  min-height: 32px;
+  font-size: 16px;
+}
+.fold__note {
+  margin: 0 0 clamp(90px, 14vw, 220px) 26px;
+  rotate: 2deg;
+}
+.fold__words {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+@media (max-width: 1023px) {
+  .fold {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .fold__words {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  .fold__note {
+    margin: 0 0 20px;
+    max-width: 130px;
+  }
+}
+@media (max-width: 767px) {
+  .fold {
+    width: calc(100% - 24px);
+  }
+  .fold__words {
+    gap: 42px;
+    padding-left: 8px;
+  }
+}

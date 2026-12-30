@@ -1,0 +1,610 @@
+/* Everything on the desk is measured in millimetres; --mm says how large one is on this screen.
+   The camera (26 degrees, 380 mm away) is the one the desk top was rendered with. */
+.desk {
+  position: relative;
+  height: clamp(560px, min(50vw, 100svh - 236px), 1100px);
+  overflow: clip;
+  container-type: size;
+  background: var(--bg);
+}
+.desk__wood {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.desk__set {
+  --mm: clamp(3.5px, min(0.66cqh, 0.34cqw), 7.2px);
+  position: absolute;
+  inset: 0;
+  perspective: calc(380 * var(--mm));
+  perspective-origin: 50% 38%;
+}
+.desk__top {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(26deg);
+  transform-style: preserve-3d;
+}
+.desk__dark,
+.desk__still,
+.desk__off,
+.desk__end {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.desk__dark {
+  transition: opacity 0.7s linear;
+}
+.desk[data-lamp="full"] .desk__dark {
+  opacity: 0.56;
+}
+.desk__end {
+  top: 86%;
+  height: 14%;
+  background: linear-gradient(transparent, var(--bg) 96%);
+}
+/* The desk as one picture, for computers where the processor draws the page (still.js). The scene behind it keeps its
+   buttons, and comes back as soon as somebody touches it. */
+.desk__still {
+  opacity: 0;
+  transition: opacity 0.18s linear;
+}
+.desk[data-still] .desk__still {
+  opacity: 1;
+  transition-duration: 0.08s;
+}
+.desk[data-still] .desk__set {
+  opacity: 0;
+  transition: opacity 0s 0.08s;
+}
+.desk[data-still] :is(.desk__wood, .desk__dark) {
+  visibility: hidden;
+  transition: visibility 0s 0.08s;
+}
+.desk__off {
+  background: var(--bg);
+  opacity: 0;
+}
+.desk__switch {
+  position: absolute;
+  top: 38%;
+  width: 1px;
+  height: 1px;
+}
+.desk__note {
+  position: absolute;
+  bottom: 21%;
+  left: var(--gutter);
+  width: 14em;
+  font-size: clamp(15px, 0.98vw, 18px);
+  line-height: 1.45;
+  color: var(--muted);
+}
+.desk__note span:first-child {
+  display: block;
+}
+.desk[data-lamp="full"] .desk__note {
+  color: var(--ink);
+}
+
+/* ---------- The card ---------- */
+.card,
+.env {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.desk__top img,
+.env__flap {
+  pointer-events: none;
+}
+.card__shadow,
+.env__shadow {
+  position: absolute;
+  top: -12.9%;
+  left: -9%;
+  width: 118%;
+  max-width: none;
+  height: 125.8%;
+}
+.card {
+  --w: calc(88 * var(--mm));
+  --h: calc(52 * var(--mm));
+  --thick: calc(2.5 * var(--mm));
+  top: 37%;
+  left: 41.2%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: translateZ(calc(var(--thick) / 2 + 9px)) rotateZ(-6deg);
+  color: #211b15;
+}
+.card__shadow {
+  translate: calc(1.9 * var(--mm)) calc(2.5 * var(--mm)) calc(var(--thick) / -2 - 1px);
+}
+.card__tilt,
+.card__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.card__tilt {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card[data-back] .card__body {
+  transform: rotateX(180deg);
+}
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background-color: #e9dabd;
+  backface-visibility: hidden;
+}
+/* A face that nobody can see is not there: it would cost as much as the one in front. */
+.card:not([data-back]) .card__back,
+.card[data-back] .card__front,
+.env:not([data-open]) :is(.env__inside, .env__sheet, .env__flapinside),
+.env:not([data-broken]) :is(.env__seal--pocket, .env__seal--flap),
+.env[data-broken] .env__seal--whole {
+  visibility: hidden;
+}
+.card__front {
+  transform: translateZ(calc(var(--thick) / 2));
+}
+.card__back {
+  transform: rotateX(180deg) translateZ(calc(var(--thick) / 2));
+}
+.card__face > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.card__lit {
+  opacity: 0.12;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* The ink sits at the bottom of the impression: a dark lip above each letter, a lit one below. */
+.card__print {
+  position: absolute;
+  inset: calc(6.4 * var(--mm)) calc(7 * var(--mm)) calc(6 * var(--mm)) calc(9 * var(--mm));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: max(13px, calc(3.25 * var(--mm)));
+  font-weight: 500;
+  line-height: 1.36;
+  text-shadow: 0 1px 0 rgba(255, 252, 240, 0.85), 0 -0.6px 0 rgba(70, 48, 24, 0.55);
+}
+.card__print b {
+  margin-bottom: calc(0.9 * var(--mm));
+  font-size: calc(7.4 * var(--mm));
+  font-weight: 640;
+  font-stretch: 87.5%;
+  line-height: 1;
+  letter-spacing: -0.022em;
+}
+.card__foot {
+  display: grid;
+  margin-top: auto;
+}
+.card__edge {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.card__edge--near,
+.card__edge--far {
+  left: 0;
+  width: 100%;
+  height: var(--thick);
+  top: calc(50% - var(--thick) / 2);
+  background: linear-gradient(#b5463a, #8f2f25 55%, #6d2119);
+}
+.card__edge--left,
+.card__edge--right {
+  top: 0;
+  width: var(--thick);
+  height: 100%;
+  left: calc(50% - var(--thick) / 2);
+}
+.card__edge--near {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+.card__edge--far {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+.card__edge--left {
+  background: #c04f42;
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+.card__edge--right {
+  background: #7d291f;
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.card__sign {
+  position: absolute;
+  inset: 0;
+  color: #1b2233;
+}
+.card__sign svg {
+  position: absolute;
+  top: 7%;
+  left: 12%;
+  width: 74%;
+  height: auto;
+  overflow: visible;
+}
+.card__sign span,
+.card__turn {
+  position: absolute;
+  bottom: calc(3.4 * var(--mm));
+  font-size: max(13px, calc(3.1 * var(--mm)));
+  font-weight: 500;
+  line-height: 28px;
+  color: #5a4c3b;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.card__sign span {
+  left: calc(6 * var(--mm));
+}
+.card__turn {
+  right: calc(6 * var(--mm));
+}
+.card__sign:hover span,
+.card__turn:hover {
+  color: #8f2f25;
+}
+.card :focus-visible,
+.env :focus-visible {
+  outline-color: #8f2f25;
+  outline-offset: -5px;
+}
+
+/* ---------- The envelope ---------- */
+.env {
+  --w: calc(112 * var(--mm));
+  --h: calc(81 * var(--mm));
+  top: 56%;
+  left: 74.6%;
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: rotateZ(4deg);
+}
+.env__shadow {
+  translate: calc(2.2 * var(--mm)) calc(3 * var(--mm));
+}
+.env__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.env__body > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+.env__body > .env__button {
+  height: 100%;
+  transform: translateZ(7px);
+}
+/* With the letter out, the envelope can be pressed around the letter's links but not through them. */
+.env[data-open] .env__button:not(:focus-visible) {
+  transform: translateZ(1.5px);
+}
+.env__sheet {
+  pointer-events: none;
+}
+.env__sheet :is(a, button) {
+  pointer-events: auto;
+}
+.env__inside {
+  transform: translateZ(1px);
+}
+.env__pocket {
+  transform: translateZ(3px);
+}
+.env__flapshadow {
+  transform: translateZ(3.4px);
+}
+.env__body > .env__flap {
+  height: calc(55 * var(--mm));
+  transform: translateZ(4px);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env__flap > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+.env__flap > .env__flapinside {
+  transform: rotateX(180deg);
+}
+.env__seal.env__seal {
+  top: calc(33.6 * var(--mm));
+  left: calc(41 * var(--mm));
+  width: calc(30 * var(--mm));
+  height: calc(30 * var(--mm));
+}
+.env__seal--whole {
+  transform: translateZ(5px);
+}
+.env__seal--pocket {
+  transform: translateZ(4.4px);
+}
+.env__flap > .env__seal--flap {
+  transform: translateZ(0.6px);
+}
+.env[data-open] .env__flap {
+  transform: translateZ(0.4px) rotateX(180deg);
+}
+.env[data-open] .env__flapshadow {
+  opacity: 0;
+}
+.env__body > .env__sheet {
+  left: calc(13 * var(--mm));
+  top: calc(3.5 * var(--mm));
+  width: calc(86 * var(--mm));
+  height: calc(72 * var(--mm));
+  padding: calc(5.6 * var(--mm)) calc(6 * var(--mm)) 0;
+  color: #211b15;
+  background: #eee2c8;
+  box-shadow: 0 2px 10px rgba(30, 14, 6, 0.4);
+  transform: translateZ(2px);
+}
+.env__paper {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0.5;
+}
+.env[data-open] .env__sheet {
+  transform: translate3d(0, calc(-41 * var(--mm)), 2px);
+}
+@media (hover: hover) {
+  .desk:not([data-still], [data-posing]) .env:not([data-open]):hover .env__body {
+    transform: translateZ(calc(3 * var(--mm)));
+  }
+  .desk:not([data-still], [data-posing]) .env:not([data-open]):hover .env__shadow {
+    transform: translate(calc(1.2 * var(--mm)), calc(1.6 * var(--mm)));
+  }
+}
+.env[data-open] .env__body {
+  transform: translateY(calc(9 * var(--mm)));
+}
+.env[data-open] .env__shadow {
+  transform: translateY(calc(9 * var(--mm)));
+}
+.env__email {
+  display: block;
+  font-size: calc(6.1 * var(--mm));
+  font-weight: 620;
+  font-stretch: 87.5%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.env__sheet p {
+  margin-top: calc(0.8 * var(--mm));
+  font-size: max(13px, calc(3.3 * var(--mm)));
+  color: #5a4c3b;
+}
+.env__actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(5 * var(--mm));
+  margin-top: calc(3.2 * var(--mm));
+}
+.env__actions button {
+  min-height: 32px;
+  font-size: max(14px, calc(3.4 * var(--mm)));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.env__actions button:hover,
+.env__email:hover {
+  color: #8f2f25;
+}
+
+/* ---------- The hair ---------- */
+.hair {
+  position: absolute;
+  top: 6.2%;
+  right: calc(var(--gutter) + 118px);
+  width: 60px;
+  height: 60px;
+}
+.hair__strand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: url("#hair-ink");
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.hair__soft {
+  stroke-width: 4;
+  stroke-opacity: 0.32;
+}
+.hair[data-clean] .hair__strand {
+  opacity: 0;
+}
+.hair__ring {
+  position: absolute;
+  inset: -6px -10px -10px -8px;
+}
+.hair__button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 202px;
+  min-height: 60px;
+  padding-left: 76px;
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+}
+.hair__button span {
+  display: block;
+}
+
+/* Just wide enough: the edge of the light would run through his name. */
+@media (max-width: 1199px) {
+  .card {
+    left: 43%;
+  }
+}
+
+/* ---------- Narrow screens ----------
+   An opening flap needs free desk above it, so the envelope moves up and the card comes to the front.
+   The note stands in the dark under the light. */
+@media (max-width: 1023px) {
+  .desk {
+    height: 680px;
+  }
+  .desk__set {
+    --mm: min(100cqw / 134, 100cqh / 178);
+    perspective-origin: 50% 62%;
+  }
+  .desk__end {
+    top: 88%;
+    height: 12%;
+    background: linear-gradient(transparent, var(--bg) 84%);
+  }
+  .desk__note {
+    right: var(--gutter);
+    bottom: 10px;
+    width: auto;
+    text-wrap: balance;
+  }
+  .desk__note span:first-child {
+    display: inline;
+  }
+  .env {
+    top: 46%;
+    left: 62%;
+  }
+  .hair {
+    right: calc(var(--gutter) + 4px);
+  }
+  .hair__button {
+    right: 0;
+    left: auto;
+    padding: 0 74px 0 0;
+    text-align: right;
+  }
+  .desk[data-letter] .hair__button span {
+    opacity: 0;
+  }
+  .card {
+    --thick: calc(3 * var(--mm));
+    top: 70%;
+    left: 32%;
+  }
+  .card__edge--near,
+  .card__edge--far {
+    background: linear-gradient(#c9574a, #a63a2e);
+  }
+}
+@media (max-width: 767px) {
+  .desk {
+    height: clamp(560px, 136vw + 56px, 680px);
+  }
+  .env {
+    top: 39%;
+    left: 50%;
+  }
+  .card {
+    top: 71%;
+    left: 46%;
+  }
+  .hair {
+    top: 2.6%;
+  }
+}
+
+/* A finger does not hover, so there the light moves over the card while the desk goes by. */
+@supports (animation-timeline: view()) {
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .desk {
+      view-timeline: --desk;
+    }
+    .card__lit {
+      animation: card-lit linear both;
+      animation-timeline: --desk;
+    }
+    @keyframes card-lit {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .desk:not([data-ready]) .desk__off,
+  html.js .desk__switch:not([data-in]) ~ .desk__off {
+    opacity: 1;
+  }
+  .desk__off {
+    transition: opacity 1.7s cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  .env__flap {
+    transition: transform 0.72s cubic-bezier(0.5, 0.05, 0.2, 1) 0.42s;
+  }
+  .env__flapshadow {
+    transition: opacity 0.24s linear 0.9s;
+  }
+  .env__body,
+  .env__shadow {
+    transition: transform 0.95s var(--ease-paper);
+  }
+  /* The flap has to land first, or it would cut through the letter. */
+  .env[data-open] .env__flap {
+    transition: transform 0.66s cubic-bezier(0.5, 0.04, 0.62, 0.92) 0.16s;
+  }
+  .env[data-open] .env__flapshadow {
+    transition: opacity 0.4s linear 0.16s;
+  }
+  .env[data-open] .env__sheet {
+    transition: transform 0.95s var(--ease-paper) 0.82s;
+  }
+  /* What is inside can be seen until the flap is down again. */
+  .env:not([data-open]) .env__sheet {
+    transition: transform 0.62s cubic-bezier(0.5, 0, 0.3, 1), visibility 0s 1.16s;
+  }
+  .env:not([data-open]) :is(.env__inside, .env__flapinside) {
+    transition: visibility 0s 1.16s;
+  }
+  .card:not([data-back]) .card__back,
+  .card[data-back] .card__front {
+    transition: visibility 0s 0.94s;
+  }
+}

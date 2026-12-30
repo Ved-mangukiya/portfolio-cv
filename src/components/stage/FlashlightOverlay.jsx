@@ -259,12 +259,12 @@ export function FlashlightOverlay({ enabled = true, intensity = "soft", revealLa
       if (key === painted.current) return;
       callOff();
       callOff = whenIdle(function* () {
-        painted.current = key;
         const colour = look.colour || rgb(cssVar(root.current, "--bg", "#161513"));
         dark.current.style.setProperty("--size", `${size}px`);
         dark.current.style.setProperty("--veil", `rgba(${colour.join(",")},${look.veil})`);
         const picture = hardware ? canvas.current : sheet(pixels, pixels);
         yield* paintDark(picture, look, { pixels, scale: size / pixels, reach, radius: r, colour });
+        painted.current = key;
         if (hardware) return;
         // Stretched here, once, so that no frame has to do it again.
         const print = canvas.current;
@@ -275,7 +275,8 @@ export function FlashlightOverlay({ enabled = true, intensity = "soft", revealLa
     ro.observe(stage.current);
     const io = new IntersectionObserver(([entry]) => {
       root.current?.toggleAttribute("data-asleep", !entry.isIntersecting);
-      walk.current?.[entry.isIntersecting ? "play" : "pause"]();
+      // In the opening the light walks with the drawing window, which looks after both.
+      if (!host.current?.querySelector("[data-torch-window]")) walk.current?.[entry.isIntersecting ? "play" : "pause"]();
     });
     io.observe(root.current);
     return () => {

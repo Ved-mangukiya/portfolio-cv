@@ -1,0 +1,185 @@
+.hand {
+  --s: clamp(320px, 30vw, 520px);
+  --left: 23vw;
+  --head: calc(var(--s) * 0.3);
+  position: relative;
+  height: calc(var(--s) * 1.32 + 240px);
+  margin-top: clamp(180px, 19vw, 320px);
+  timeline-scope: --slides;
+}
+/* The phone, in two layers: its dark screen under the strip, its rim over it. */
+.hand__body,
+.hand__bezel {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--s);
+  height: 100%;
+  border-radius: calc(var(--s) * 0.115);
+}
+.hand__body {
+  z-index: 0;
+  background: #0a0b0d;
+  box-shadow: 0 40px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.hand__bezel {
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(236, 231, 220, 0.1),
+    0 0 0 calc(var(--s) * 0.021) #0d0e10,
+    0 0 0 calc(var(--s) * 0.021 + 2px) #5c6068,
+    0 0 0 calc(var(--s) * 0.021 + 4px) #23262b;
+}
+.hand__bezel::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--s) * 0.034);
+  left: 50%;
+  width: 27%;
+  height: calc(var(--s) * 0.07);
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #000;
+}
+.hand__bezel::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--s) * 0.028);
+  left: 50%;
+  width: 36%;
+  height: 5px;
+  translate: -50% 0;
+  border-radius: 9px;
+  background: rgba(236, 231, 220, 0.72);
+}
+.hand__strip {
+  position: absolute;
+  z-index: 1;
+  top: var(--head);
+  left: 0;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--left);
+  scrollbar-width: none;
+  scroll-timeline: --slides inline;
+}
+.hand__strip::-webkit-scrollbar {
+  display: none;
+}
+.hand__slides {
+  display: flex;
+  width: max-content;
+  padding-inline: var(--left) calc(100vw - var(--left) - var(--s));
+}
+.hand__slides > img {
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  scroll-snap-align: start;
+}
+.hand__post {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--head) + var(--s));
+  left: calc(var(--left) + var(--s) * 0.055);
+  width: calc(var(--s) * 0.89);
+}
+.hand__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  margin-inline: -10px;
+}
+.hand__bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+}
+.hand__bar button:hover {
+  color: var(--accent);
+}
+.hand__dots {
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+.hand__dots i,
+.hand__dots b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(236, 231, 220, 0.3);
+}
+.hand__dots b {
+  position: absolute;
+  left: 0;
+  background: var(--accent);
+}
+@supports (animation-timeline: scroll()) {
+  .hand__dots b {
+    animation: hand-dot linear both;
+    animation-timeline: --slides;
+  }
+}
+@keyframes hand-dot {
+  to { transform: translateX(60px); }
+}
+.hand__label {
+  max-width: 34ch;
+  margin-top: 6px;
+}
+.hand__note {
+  position: absolute;
+  bottom: 17%;
+  left: calc(var(--left) + var(--s) + 90px);
+}
+.hand__note .scr-note__mark {
+  right: calc(100% + 8px);
+  bottom: 14px;
+  width: 58px;
+  height: 60px;
+  scale: -1 1;
+}
+
+@media (max-width: 767px) {
+  .hand {
+    --s: 86vw;
+    --left: 20px;
+    --head: 0px;
+    height: auto;
+    margin-top: 130px;
+  }
+  .hand__body,
+  .hand__bezel {
+    display: none;
+  }
+  .hand__strip,
+  .hand__post {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+  .hand__slides {
+    padding-inline-end: calc(100vw - var(--left) - var(--s));
+  }
+  .hand__post {
+    width: auto;
+    margin-inline: 20px;
+  }
+  .hand__note {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: 48px 0 0 42%;
+  }
+  .hand__note .scr-note__mark {
+    height: 42px;
+  }
+}
