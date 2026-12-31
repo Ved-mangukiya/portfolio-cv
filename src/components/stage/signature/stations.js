@@ -76,14 +76,14 @@ export function layStations(vw, vh) {
     put({ from: run * 0.92, to: run * 1.05, x: vw - 116 * k, y: [vh * 0.34, vh * 0.3], size: 112 * k, yaw: [-30, 14], pitch: 8, roll: [-172, -180], direct: true, calm: 0.4 });
   } else leave(0, vh * 0.3);
 
-  // The day count: it passes over the number and makes it larger.
+  // The day count: it passes over the number and makes it larger. The handle lies level, clear of the list below.
   const day = ink(".parallel-folio__day b");
   if (day && !phone) {
     const mid = day.y + day.h / 2;
     put({
       from: mid - vh * 0.68, to: mid - vh * 0.36, page: true, hand: 0,
       x: [day.x + day.w * 0.92, day.x + day.w * 0.44], y: [day.y + day.h * 0.3, day.y + day.h * 0.64],
-      size: 236 * k, yaw: [18, -14], pitch: [9, 3], roll: [-66, -40], calm: 0.4, read: day.el, ground: "#f7f3ea", power: 1.42,
+      size: 236 * k, yaw: [18, -14], pitch: [9, 3], roll: [-66, -88], calm: 0.4, read: day.el, ground: "#f7f3ea", power: 1.42,
     });
     leave(mid + vh * 0.02, mid + vh * 0.1, 0.32);
   }
