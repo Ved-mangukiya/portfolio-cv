@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { ACTS, useStage } from "../../stage/StageContext";
-import { place } from "../../stage/place";
+import { backToPlace, place } from "../../stage/place";
 import { SceneCurtain } from "../stage/SceneCurtain";
 import { Theatre } from "../stage/Theatre";
 import { whenIdle } from "../stage/craft";
@@ -28,7 +28,7 @@ export default function Programme() {
   // Somebody who starts at the top sees the first act next. The others get their layout in idle moments, block by block.
   // So the opening never waits for the whole film, and all of it is in place before anyone can scroll there.
   useLayoutEffect(() => {
-    if (location.hash || place.y > 40) return undefined;
+    if (location.hash || place.y > 40) return void backToPlace();
     const acts = [before.current.lastElementChild];
     for (let el = before.current.nextElementSibling; el; el = el.nextElementSibling) acts.push(el);
     const far = acts.flatMap((act) => [...act.children]);

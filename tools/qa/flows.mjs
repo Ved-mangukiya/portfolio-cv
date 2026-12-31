@@ -94,7 +94,7 @@ const groups = {
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
     await page.goto("about:blank");
     await page.goto(`${URL_}/`, { waitUntil: "load" });
-    await page.waitForSelector("#contact", { state: "attached" });
+    await page.waitForSelector("#contact", { state: "attached", timeout: 20000 });
     const waiting = await page.evaluate(() => document.querySelectorAll("[data-far]").length);
     await page.keyboard.press("6");
     await page.waitForFunction(() => !document.querySelector("[data-far]"), null, { timeout: 20000 });
@@ -241,6 +241,8 @@ const groups = {
     await page.keyboard.press("g");
     await settle(page, 700);
     check("G switches to Gujarati", (await page.evaluate(() => document.documentElement.lang)) === "gu");
+    // Blocks that have no layout yet have no innerText.
+    await page.waitForFunction(() => !document.querySelector("[data-far]"), null, { timeout: 15000 }).catch(() => {});
     const text = await page.evaluate(() => document.body.innerText);
     check("no Devanagari letters", !/[\u0900-\u0963\u0966-\u097F]/.test(text), (text.match(/.{0,20}[\u0900-\u0963\u0966-\u097F].{0,20}/) || [""])[0]);
     const guShare = (text.match(/[\u0A80-\u0AFF]/g) || []).length;

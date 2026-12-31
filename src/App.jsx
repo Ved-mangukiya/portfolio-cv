@@ -94,6 +94,7 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [curtain, setCurtain] = useState(() => (caps.reduceMotion || location.hash || place.y > 40 ? "gone" : "closed"));
   const { sheets, open, turn, close } = useSheets();
+  const partCurtain = useRef(null);
   const toastTimer = useRef(0);
   const trip = useRef(null);
   useReveals();
@@ -252,7 +253,12 @@ export default function App() {
   useEffect(() => {
     if (curtain !== "closed") return undefined;
     let live = true;
-    leaderDone.then(() => requestAnimationFrame(() => requestAnimationFrame(() => live && setCurtain("opening"))));
+    const open = () => {
+      if (!live) return;
+      partCurtain.current?.();
+      setCurtain("opening");
+    };
+    leaderDone.then(() => requestAnimationFrame(() => requestAnimationFrame(open)));
     return () => {
       live = false;
     };
@@ -302,7 +308,7 @@ export default function App() {
       {/* The velvet is decoration. If it ever fails, the page opens without it. */}
       {curtain !== "gone" && (
         <Guard fallback={null} onFail={() => setCurtain("gone")}>
-          <CurtainStage mode="opening" isOpen={curtain === "opening"} onComplete={() => setCurtain("gone")} />
+          <CurtainStage mode="opening" isOpen={curtain === "opening"} start={partCurtain} onComplete={() => setCurtain("gone")} />
         </Guard>
       )}
       <Nav setLang={setLang} printing={printing} />

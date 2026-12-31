@@ -274,9 +274,10 @@ export function hangVelvet(canvas, { swags = true, rail = false } = {}) {
   const warm = new Float32Array(ROWS);
   const edges = [new Float32Array(ROWS), new Float32Array(ROWS)];
 
-  function size(width, height) {
+  /** `share` below 1 is a coarser weave for a slow computer. */
+  function size(width, height, share = 1) {
     // Sharper than this nobody sees on velvet, and every pixel costs time.
-    q = clamp(1040 / width, 0.5, Math.min(2, window.devicePixelRatio || 1));
+    q = Math.min(clamp(1040 / width, 0.5, Math.min(2, window.devicePixelRatio || 1)), Math.sqrt(7e5 / Math.max(1, width * height))) * share;
     W = canvas.width = Math.round(width * q);
     H = canvas.height = Math.round(height * q);
     mid = W / 2;

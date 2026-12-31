@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { playCurtainPart } from "../../utils/feedbackEngine";
 import { clamp, reducedMotion, smooth } from "./craft";
 import { hangVelvet, pendulum } from "./velvet";
@@ -42,6 +42,8 @@ function drape(root, canvas, { swags, rail }) {
   let beat = 0;
   let trail = 0;
   let frame = 0;
+  let slow = 0;
+  let weave = 1;
 
   const paint = () => {
     const { dark } = pose;
@@ -59,9 +61,16 @@ function drape(root, canvas, { swags, rail }) {
   };
   const tick = (now) => {
     // A page that is still loading drops frames. The cloth then goes on nearly where it was, so it does not jump. Once it is
-    // a second behind it takes longer steps: nobody should have to wait for it.
+    // a second behind it keeps time with the clock: nobody should have to wait for it.
+    const passed = last ? (now - last) / 1000 : 0.016;
     const behind = motion ? (now - motion.began) / 1000 - motion.t * motion.seconds : 0;
-    const seconds = last ? Math.min(behind > 1 ? 0.3 : 0.1, (now - last) / 1000) : 0.016;
+    const seconds = behind > 1 ? passed : Math.min(0.1, passed);
+    // Three slow frames in a row: the same cloth with fewer threads.
+    slow = motion && last && passed > 0.08 ? slow + 1 : 0;
+    if (slow === 3 && weave === 1) {
+      weave = 0.6;
+      velvet.size(root.clientWidth, root.clientHeight, weave);
+    }
     last = now;
     beat += seconds * 3.4;
     push.f += (want - push.f) * (1 - Math.exp(-seconds * 8));
@@ -89,7 +98,7 @@ function drape(root, canvas, { swags, rail }) {
   };
 
   const fit = () => {
-    velvet.size(root.clientWidth, root.clientHeight);
+    velvet.size(root.clientWidth, root.clientHeight, weave);
     paint();
   };
   const hand = (e) => {
@@ -141,13 +150,16 @@ function drape(root, canvas, { swags, rail }) {
  *        "close"    the same without the top layer: draws together over the page, calls onComplete, waits for isOpen
  *        "scene"    the same cloth inside a positioned parent: closed while isOpen is false, open while it is true
  *   durationMs      of the parting (opening, scene) or of the closing (vault, close)
+ *   start           a ref that gets a function: it parts the cloth at once, also while React is still busy with the scenes below.
+ *                   Turn isOpen true as well, so that the rest of the page knows
  *
  * It gives way under the pointer but never takes a click. With reduced motion there is no curtain and onComplete is called at once.
  */
-export function CurtainStage({ mode = "opening", isOpen = mode === "opening", onComplete, durationMs = { vault: 450, close: 900 }[mode] ?? 2300 }) {
+export function CurtainStage({ mode = "opening", isOpen = mode === "opening", start, onComplete, durationMs = { vault: 450, close: 900 }[mode] ?? 2300 }) {
   const root = useRef(null);
   const canvas = useRef(null);
   const cloth = useRef(null);
+  const early = useRef(null);
   const done = useRef(onComplete);
   const [phase, setPhase] = useState(() => {
     if (reducedMotion()) return "skipped";
@@ -158,6 +170,8 @@ export function CurtainStage({ mode = "opening", isOpen = mode === "opening", on
   useLayoutEffect(() => {
     done.current = onComplete;
   });
+
+  useImperativeHandle(start, () => () => (early.current ??= cloth.current?.move(parting, durationMs / 1000)), [durationMs]);
 
   // What the parent asks for.
   useEffect(() => {
@@ -195,7 +209,9 @@ export function CurtainStage({ mode = "opening", isOpen = mode === "opening", on
     const together = mode === "vault" || mode === "close";
     if (navigator.userActivation?.hasBeenActive && mode !== "opening") playCurtainPart();
     const seconds = (opens && together ? { vault: 1050, close: 1500 }[mode] : durationMs) / 1000;
-    cloth.current.move(opens ? parting : closing, seconds).then(() => {
+    const moving = (opens && early.current) || cloth.current.move(opens ? parting : closing, seconds);
+    early.current = null;
+    moving.then(() => {
       if (!live) return;
       setPhase(opens ? "gone" : "closed");
       if (!together || !opens) done.current?.();
