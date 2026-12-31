@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStage } from "../../../stage/StageContext";
 import { playProjectorClick } from "../../../utils/feedbackEngine";
 import { GreasePencil } from "../../stage/GreasePencil";
+import { takeOff } from "../../viewer/flight";
 import { LINES, nameOf } from "./works";
 import "./parts.css";
 
@@ -15,8 +16,9 @@ export function Open({ post, className = "", style, children, ...rest }) {
       className={`scr-piece ${className}`}
       style={style}
       aria-label={t(`Open ${title}`, `${title} ખોલો`)}
-      onClick={() => {
+      onClick={(e) => {
         playProjectorClick();
+        takeOff(e.currentTarget, post.id);
         openPost(post.id);
       }}
       {...rest}

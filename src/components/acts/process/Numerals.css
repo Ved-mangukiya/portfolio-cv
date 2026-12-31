@@ -285,6 +285,9 @@
   stroke-opacity: 0.35;
   stroke-width: 0.8;
 }
+.ship__paper {
+  fill: #efebe1;
+}
 .ship__label text {
   font: 600 15.5px/1 var(--mono);
   fill: #171613;
@@ -328,14 +331,18 @@
     transform: translateX(84px);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ship {
-    transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1);
-  }
-  .numeral[data-gone] .ship {
-    transition: transform 0.5s cubic-bezier(0.6, 0, 0.9, 0.42);
+
+/* "મોકલનાર" is longer than "From". */
+html[data-lang="gu"] .ship__value {
+  transform: translateX(92px);
+}
+@container (max-width: 660px) {
+  html[data-lang="gu"] .ship__value {
+    transform: translateX(124px);
   }
 }
-.numeral[data-gone] .ship {
-  transform: translate(-150%, 3%) rotate(-6deg);
+@container (max-width: 480px) {
+  html[data-lang="gu"] .ship__value {
+    transform: translateX(96px);
+  }
 }

@@ -48,6 +48,36 @@
     }
   }
 }
+/* The two halves of the sentence come in from their own sides and meet at the fold. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallel__title {
+      view-timeline: --parallel-title block;
+    }
+    .parallel__title > span {
+      --side: -1;
+      animation: parallel-meet linear both;
+      animation-timeline: --parallel-title;
+      animation-range: entry 0% cover 40%;
+    }
+    .parallel__title > span:last-of-type {
+      --side: 1;
+      animation-range: entry 10% cover 46%;
+    }
+  }
+}
+@keyframes parallel-meet {
+  from {
+    transform: perspective(1200px) translateX(calc(var(--side) * 17vw)) rotateY(calc(var(--side) * -26deg));
+    opacity: 0.12;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1200px);
+  }
+}
 @keyframes parallel-thread {
   from {
     transform: var(--from, scaleY(0));

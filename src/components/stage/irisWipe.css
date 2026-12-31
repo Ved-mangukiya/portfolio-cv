@@ -1,0 +1,9 @@
+/* Lies over everything while the blades are closed, and takes no clicks. */
+.iris-wipe {
+  position: fixed;
+  z-index: 440; /* over sheets, under the velvet and the toast */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

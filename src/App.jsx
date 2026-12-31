@@ -1,15 +1,17 @@
 import { Suspense, lazy, startTransition, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { experience, flagshipPosts, getDaysSinceStart, inGujarati, links, loadAllPosts, loadGujaratiNotes, profile, videos } from "./config/portfolioData";
+import { experience, getDaysSinceStart, homePosts, inGujarati, links, loadAllPosts, loadGujaratiNotes, profile, videos } from "./config/portfolioData";
 import { usePerformanceTier } from "./hooks/usePerformanceTier";
 import { useReveals } from "./hooks/useReveals";
 import { ACTS, StageContext } from "./stage/StageContext";
 import { place } from "./stage/place";
+import { arrived, leaderDone } from "./stage/leader";
 import { topOf } from "./stage/useRunningOrder";
 import { useSheets } from "./stage/useSheets";
 import { isSfxEnabled, playLampClick, playPaperSlide, playSuccess, playSwitch, playTap, primeAudioOnGesture, setSfxEnabled } from "./utils/feedbackEngine";
 import { Nav } from "./components/shell/Nav";
 import { CaliperRuler } from "./components/stage/CaliperRuler";
 import { CurtainStage } from "./components/stage/CurtainStage";
+import { Signature } from "./components/stage/Signature";
 import { Guard } from "./components/shell/Guard";
 import Opening from "./components/acts/Opening";
 import "./App.css";
@@ -23,10 +25,11 @@ const loadLetters = (lang) =>
 
 // The opening frame is painted from the first file. The rest of the film is asked for at the same moment. A font that
 // arrives lays the whole page out again, so the film waits for its letters, unless they take too long.
-const programme = Promise.all([
-  import("./components/acts/Programme"),
-  Promise.race([loadLetters(document.documentElement.dataset.lang).catch(() => {}), new Promise((go) => setTimeout(go, 2500))]),
-]).then(([film]) => film.default);
+const letters = loadLetters(document.documentElement.dataset.lang)
+  .catch(() => {})
+  .then(() => arrived("letters"));
+const programme = Promise.all([import("./components/acts/Programme"), Promise.race([letters, new Promise((go) => setTimeout(go, 2500))])]).then(([film]) => film.default);
+programme.catch(() => {}).then(() => arrived("film"));
 
 /** Waits until every act is on the page and laid out, so that a place in it can be measured. False if they never came. */
 async function allActs() {
@@ -49,6 +52,7 @@ const Viewer = lazy(loadViewer);
 const ReelScreening = lazy(() => import("./components/viewer/ReelScreening"));
 const ScreensViewer = lazy(() => import("./components/viewer/ScreensViewer"));
 const PrintCV = lazy(loadPrint);
+const Experience = lazy(() => import("./components/shell/Experience"));
 
 let designs;
 /** A download that failed is forgotten, so the next try asks again. */
@@ -60,7 +64,7 @@ const allDesigns = () =>
 let notes;
 /** Case studies and labels in the visitor's language. English is part of the record itself. */
 const allNotes = (lang) => (lang === "gu" ? (notes ??= loadGujaratiNotes()) : null);
-const stageOrder = flagshipPosts.map((p) => p.id);
+const stageOrder = homePosts.map((p) => p.id);
 
 function VaultSheet({ sheet, onClose, onSelectPost }) {
   return <DesignVaultModal initialFilter={sheet.id} posts={use(allDesigns())} onClose={onClose} onSelectPost={onSelectPost} />;
@@ -87,6 +91,7 @@ export default function App() {
   const [toast, setToast] = useState("");
   const [Programme, setProgramme] = useState(null);
   const [printing, setPrinting] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [curtain, setCurtain] = useState(() => (caps.reduceMotion || location.hash || place.y > 40 ? "gone" : "closed"));
   const { sheets, open, turn, close } = useSheets();
   const toastTimer = useRef(0);
@@ -195,6 +200,9 @@ export default function App() {
     window.print();
   }, []);
 
+  const playExperience = useCallback(() => setPlaying(true), []);
+  const endExperience = useCallback(() => setPlaying(false), []);
+
   const toggleLamp = useCallback(() => {
     playLampClick();
     setLamp((l) => (l === "full" ? "beam" : "full"));
@@ -220,8 +228,10 @@ export default function App() {
       copyEmail,
       print,
       goTo,
+      playing,
+      playExperience,
     }),
-    [lang, t, lamp, toggleLamp, caps, open, copyEmail, print, goTo]
+    [lang, t, lamp, toggleLamp, caps, open, copyEmail, print, goTo, playing, playExperience]
   );
 
   useEffect(() => {
@@ -236,11 +246,16 @@ export default function App() {
 
   useEffect(() => primeAudioOnGesture(), []);
 
-  // Let the first frame paint, then draw the curtain.
+  useEffect(() => arrived("stage"), []);
+
+  // Let the leader run out and the first frame paint, then draw the curtain.
   useEffect(() => {
     if (curtain !== "closed") return undefined;
-    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setCurtain("opening")));
-    return () => cancelAnimationFrame(raf);
+    let live = true;
+    leaderDone.then(() => requestAnimationFrame(() => requestAnimationFrame(() => live && setCurtain("opening"))));
+    return () => {
+      live = false;
+    };
   }, [curtain]);
 
   // Once the page is quiet, fetch the code of the vault and the viewer (no pictures) so both open at once.
@@ -266,6 +281,7 @@ export default function App() {
         g: () => [playSwitch(), setLang((l) => (l === "gu" ? "en" : "gu"))],
         s: () => setSfxEnabled(!isSfxEnabled()),
         p: print,
+        m: playExperience,
       };
       if (act) {
         playTap();
@@ -276,16 +292,22 @@ export default function App() {
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [covered, goTo, print, stage, toggleLamp]);
+  }, [covered, goTo, playExperience, print, stage, toggleLamp]);
 
   return (
     <StageContext.Provider value={stage}>
       <a className="skip" href="#main">
         {t("Skip to the content", "સીધા કન્ટેન્ટ પર જાઓ")}
       </a>
-      {curtain !== "gone" && <CurtainStage mode="opening" isOpen={curtain === "opening"} onComplete={() => setCurtain("gone")} />}
+      {/* The velvet is decoration. If it ever fails, the page opens without it. */}
+      {curtain !== "gone" && (
+        <Guard fallback={null} onFail={() => setCurtain("gone")}>
+          <CurtainStage mode="opening" isOpen={curtain === "opening"} onComplete={() => setCurtain("gone")} />
+        </Guard>
+      )}
       <Nav setLang={setLang} printing={printing} />
       <CaliperRuler />
+      <Signature />
 
       <main id="main">
         <Opening />
@@ -302,6 +324,14 @@ export default function App() {
           {Programme ? <Programme /> : <div className="over-opening waiting" style={{ height: place.tall || undefined }} />}
         </Guard>
       </main>
+
+      {playing && (
+        <Guard fallback={null} onFail={endExperience}>
+          <Suspense fallback={null}>
+            <Experience ready={allActs} covered={covered} curtain={curtain} onCurtain={setCurtain} onExit={endExperience} />
+          </Suspense>
+        </Guard>
+      )}
 
       {sheets.map((sheet, i) => (
         <Guard key={`${i}-${sheet.kind}`} fallback={null} onFail={onSheetFail}>

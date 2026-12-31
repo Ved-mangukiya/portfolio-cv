@@ -3,6 +3,7 @@ export const designCounts = {
   "total": 50,
   "flagship": 15,
   "vault": 35,
+  "home": 12,
   "client": 6,
   "byDiscipline": {
     "branding": 5,

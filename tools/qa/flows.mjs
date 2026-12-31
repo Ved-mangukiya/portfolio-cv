@@ -4,7 +4,7 @@
  *
  *   node tools/qa/flows.mjs [--url http://localhost:4173] [--only vault,links]
  *
- * Groups: load, arrive, vault, viewer, links, keys, language, print, films, phone, calm
+ * Groups: load, arrive, vault, viewer, links, keys, language, print, films, cards, movie, scenes, phone, calm
  * They are independent and run three at a time, each in its own browser window.
  */
 import { chromium } from "playwright-core";
@@ -119,8 +119,9 @@ const groups = {
     check("V opens the vault with all 50", (await page.locator("dialog[open] li[data-id]").count()) === 50, String(await page.locator("dialog[open] li[data-id]").count()));
     check("the address says #vault", (await hash(page)) === "#vault", await hash(page));
     const ids = await page.evaluate(() => [...document.querySelectorAll("dialog[open] li[data-id]")].map((li) => li.dataset.id));
-    const early = ids.slice(15).filter((id) => before.some((url) => new RegExp(`/posts/${id}[-.]`).test(url)));
-    check("not one picture of works 16 to 50 was fetched before it opened", ids.length === 50 && !early.length, early.join(" "));
+    const hung = await page.evaluate(() => [...document.querySelectorAll("article[id^='work-']")].map((el) => el.id.slice(5)));
+    const early = ids.filter((id) => !hung.includes(id) && before.some((url) => new RegExp(`/posts/${id}[-.]`).test(url)));
+    check("not one picture of the works that are only in the vault was fetched before it opened", ids.length === 50 && hung.length > 5 && !early.length, early.join(" "));
     await page.keyboard.press("/");
     await page.keyboard.type("comic");
     await settle(page, 700);
@@ -277,6 +278,118 @@ const groups = {
     await visit("/#screens/2");
     await page.waitForSelector("dialog[open]", { timeout: 9000 });
     check("the Docs Formify screens open by link", (await openSheets(page)) === 1);
+  },
+
+  async cards({ page, context, check, visit }) {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(URL_).origin });
+    await visit("/#contact");
+    await settle(page, 1500);
+    const board = () => page.evaluate(() => navigator.clipboard.readText());
+    const state = () => page.evaluate(() => `${document.querySelector(".env").dataset.open ?? "shut"}, ${document.querySelector(".card").dataset.back ?? "front"}`);
+    await page.evaluate(() => navigator.clipboard.writeText("untouched"));
+    const first = await state();
+    await page.locator(".env__button").click();
+    await settle(page, 1400);
+    const opened = await state();
+    check("clicking the envelope opens it", opened !== first, `${first}, then ${opened}`);
+    check("and copies nothing", (await board()) === "untouched", await board());
+    await page.locator(".card__front").click();
+    await settle(page, 1100);
+    const turned = await state();
+    check("clicking the card turns it over and copies nothing", turned !== opened && (await board()) === "untouched", `${turned}, ${await board()}`);
+    const tabs = page.locator(".tab__button");
+    check("both cards have a copy button of their own", (await tabs.count()) === 2, String(await tabs.count()));
+    for (let i = 0; i < (await tabs.count()); i += 1) {
+      await page.evaluate(() => navigator.clipboard.writeText("untouched"));
+      await tabs.nth(i).click();
+      await settle(page, 500);
+      check(`copy button ${i + 1} copies the address and moves neither card`, /@/.test(await board()) && (await state()) === turned, `${await state()}, ${await board()}`);
+    }
+  },
+
+  async movie({ page, check, visit }) {
+    await visit("/");
+    await settle(page, 3200);
+    await page.keyboard.press("m");
+    await page.waitForSelector("[data-movie]", { timeout: 6000 });
+    const y = () => page.evaluate(() => Math.round(scrollY));
+    /** The film holds on its best frames, so look for a while. */
+    const moves = async (looks = 12) => {
+      for (const from = await y(); looks; looks -= 1) {
+        await settle(page, 600);
+        if ((await y()) !== from) return true;
+      }
+      return false;
+    };
+    check("M plays the film", await moves());
+    await page.keyboard.press("Space");
+    await settle(page, 700);
+    check("Space holds it", !(await moves(3)));
+    await page.keyboard.press("Space");
+    check("Space again lets it run on", await moves());
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("[data-movie]"), null, { timeout: 4000 }).catch(() => {});
+    check("Esc gives the page back", (await page.locator("[data-movie]").count()) === 0 && !(await moves(2)));
+    const left = await y();
+    await page.mouse.move(700, 400);
+    await page.mouse.wheel(0, 300);
+    await settle(page, 800);
+    check("and it scrolls as before", (await y()) !== left);
+  },
+
+  /** A pinned scene is a function of the scroll: coming from below, it must look exactly as it did coming from above. */
+  async scenes({ page, check, visit }) {
+    await visit("/#journey");
+    await settle(page, 1500);
+    /** What can be seen of a scene: the inline styles of everything that is not hidden, and a small print of every canvas. */
+    const looks = (scene) =>
+      page.evaluate((s) => {
+        const small = document.createElement("canvas");
+        const [w, h] = [(small.width = 48), (small.height = 30)];
+        const c = small.getContext("2d", { willReadFrequently: true });
+        return [...document.querySelectorAll(`${s}, ${s} [style], ${s} canvas`)]
+          .filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
+          .map((e) => {
+            let print = "";
+            if (e.matches("canvas") && e.width > 1) {
+              c.clearRect(0, 0, w, h);
+              c.drawImage(e, 0, 0, w, h);
+              print = c.getImageData(0, 0, w, h).data.reduce((sum, v) => (sum * 31 + (v >> 4)) | 0, 7);
+            }
+            return `${e.className} | ${e.getAttribute("style") || ""} | ${print}`;
+          })
+          .join("\n");
+      }, scene);
+    /** Scenes follow the scroll with a little weight: goes there and looks once everything has come to rest. */
+    const lookAt = async (scene, y) => {
+      await page.evaluate((v) => scrollTo({ top: v, behavior: "instant" }), y);
+      await settle(page, 900);
+      let last = await looks(scene);
+      for (let tries = 0; tries < 12; tries += 1) {
+        await settle(page, 350);
+        const now = await looks(scene);
+        if (now === last) break;
+        last = now;
+      }
+      return last;
+    };
+    for (const scene of [".mount", ".tfall", ".theatre", ".shipin"]) {
+      const middle = await page.evaluate((s) => {
+        const el = document.querySelector(s);
+        return el && Math.round(el.getBoundingClientRect().top + scrollY + (el.offsetHeight - innerHeight) * 0.45);
+      }, scene);
+      if (middle === null) {
+        check(`${scene} is on the page`, false);
+        continue;
+      }
+      await lookAt(scene, middle - 500);
+      const down = await lookAt(scene, middle);
+      const beyond = await lookAt(scene, middle + 500);
+      const up = await lookAt(scene, middle);
+      const [a, b] = [down.split("\n"), up.split("\n")];
+      const odd = a.findIndex((line, i) => line !== b[i]);
+      check(`${scene} moves with the scroll and comes back exactly`, down === up && beyond !== down, down === up ? "it did not move" : `it came back different: ${a[odd]?.slice(0, 160)} / ${b[odd]?.slice(0, 160)}`);
+    }
   },
 
   async phone({ context, check, visit, page }) {

@@ -39,6 +39,7 @@ export function Credits() {
   const keys = [
     ["1–7", t("acts", "એક્ટ")],
     ["V", t("vault", "વોલ્ટ")],
+    ["M", t("movie mode", "ફિલ્મ મોડ")],
     ["L", t("lamp", "લેમ્પ")],
     ["G", t("language", "ભાષા")],
     ["S", t("sound", "અવાજ")],

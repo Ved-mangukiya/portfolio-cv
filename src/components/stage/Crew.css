@@ -1,0 +1,113 @@
+/* The crew has no size of its own: everyone hangs from the corner of the section and is told where the edges are. */
+.crew {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+/* On the crooked sign they stand as crooked as the sign does. */
+.crew--entrance {
+  rotate: var(--tilt);
+  transform-origin: 0.03em 0;
+}
+/* The sign stands up from the wall as it comes in, and they stand up with it: the same turn, on the same hinge. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .crew--entrance {
+      animation: crew-rise linear both;
+      animation-timeline: --entrance;
+      animation-range: entry 22% entry 100%;
+    }
+  }
+}
+@keyframes crew-rise {
+  from {
+    transform: perspective(120cqi) translateY(calc(var(--sign, 0px) * 0.6)) rotateX(-64deg);
+  }
+  to {
+    transform: perspective(120cqi);
+  }
+}
+.crew__man {
+  position: absolute;
+  display: block;
+}
+.crew__man[hidden] {
+  display: none;
+}
+.crew__sheet {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.crew[data-here] .crew__sheet {
+  opacity: 1;
+}
+.crew[data-out] .crew__sheet {
+  opacity: 0;
+}
+.crew .crew__line {
+  transition: opacity 0.3s;
+}
+.crew[data-loose] .crew__line {
+  opacity: 0;
+}
+/* A hand can only reach the man himself, never the page around him. */
+.crew__reach {
+  position: absolute;
+  inset: 22% 26% 8%;
+  pointer-events: auto;
+}
+/* It hangs in a box without a size, and "no wider than its box" would be nothing at all. */
+.crew__string {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.crew[data-here] .crew__string {
+  opacity: 1;
+}
+.crew__line {
+  fill: none;
+  stroke: #b8362a;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+.crew--entrance .crew__line {
+  stroke: #cdb07c;
+  stroke-width: 1.9px;
+}
+.crew__knot circle {
+  fill: #e2be82;
+  stroke: #7a5826;
+  stroke-width: 0.8px;
+}
+.crew__post {
+  fill: none;
+  stroke: #a17a3d;
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+}
+.crew__spark {
+  stroke: #e08a1e;
+  stroke-width: 1.4px;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.crew__knot[data-live=""] .crew__spark {
+  opacity: 1;
+}
+@media print {
+  .crew {
+    display: none;
+  }
+}

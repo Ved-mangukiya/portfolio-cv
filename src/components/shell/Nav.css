@@ -66,6 +66,44 @@
 .nav__tools {
   gap: 4px;
 }
+/* The way into movie mode: the one filled thing in the bar. */
+.nav__play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  margin-right: calc(-0.5 * clamp(20px, 3vw, 48px));
+  padding-inline: 13px 14px;
+  border-radius: 2px;
+  background: var(--brass);
+  color: #17130c;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background 0.16s;
+}
+.nav__play::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+.nav__play:hover {
+  background: var(--ink);
+}
+.nav__play svg {
+  flex: none;
+}
+@media (max-width: 1379px) {
+  .nav__play {
+    justify-content: center;
+    min-width: 40px;
+    padding-inline: 10px;
+  }
+  .nav__play span {
+    display: none;
+  }
+}
 .nav__tool {
   display: inline-flex;
   align-items: center;
@@ -177,8 +215,12 @@
   .nav__tool--lamp {
     display: none;
   }
-  .nav__tools {
+  .nav__play {
     margin-left: auto;
+    margin-right: -12px;
+  }
+  .nav__play span {
+    display: inline;
   }
   /* The bar scrolls away, the timeline stays above the dock. Containment would tie the two together. */
   .nav {
@@ -215,6 +257,31 @@
   }
   .dock .nav__vault {
     color: var(--brass);
+  }
+}
+/* On a phone the bar is full to the last pixel, so the sign has to say it. */
+@media (max-width: 767px) {
+  .nav {
+    gap: 6px;
+  }
+  .nav__play {
+    min-width: 32px;
+    margin-right: -5px;
+    padding-inline: 0;
+  }
+  .nav__play span {
+    display: none;
+  }
+}
+/* No room in the bar of a small phone. The same button stands under the name, on the first screen. */
+@media (max-width: 389px) {
+  .nav__play {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .nav__name span {
+    display: none;
   }
 }
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {

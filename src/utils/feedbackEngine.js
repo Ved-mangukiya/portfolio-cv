@@ -130,6 +130,7 @@ export function setSfxEnabled(next) {
     localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
   } catch {}
   if (enabled) playSwitch();
+  else stopProjector();
   listeners.forEach((cb) => cb(enabled));
 }
 
@@ -463,3 +464,172 @@ export const playLoupeFocus = sound(() => {
 export const playReelSpin = sound(() => {
   [0, 0.038, 0.083].forEach((at, i) => strike({ at, modes: PLASTIC, pitch: 1500 - i * 90, ring: 0.013, gain: 0.038 - i * 0.006, knock: 1.5, knockAt: 2500, knockFor: 0.0018 }));
 });
+
+/* ------------------------------------------------------------------ *
+ * The bigger machinery: the torch and its cable, the lens, the camera that travels, wax, paper, stone and the projector.
+ * The scroll may ask for these too. It is quiet until the visitor has clicked once, like everything else.
+ * ------------------------------------------------------------------ */
+
+/** A torch on a cable comes down: the cable runs out, the barrel hits the boards, bounces once and rolls. */
+export const playTorchFall = sound(() => {
+  drag({ duration: 0.42, type: "highpass", from: 1500, to: 2600, q: 0.4, gain: 0.014, swell: [0, 0.5, 1, 0.9, 0], flutter: [0.8, 30], dry: true });
+  strike({ at: 0.36, modes: WOOD, pitch: 96, ring: 0.16, gain: 0.13, knock: 0.5, knockAt: 260, knockFor: 0.018 });
+  strike({ at: 0.362, modes: BRASS, pitch: 940, ring: 0.14, gain: 0.045, knock: 1, knockAt: 2100, knockFor: 0.003 });
+  strike({ at: 0.61, modes: WOOD, pitch: 118, ring: 0.09, gain: 0.06, knock: 0.4, knockAt: 320, knockFor: 0.012 });
+  strike({ at: 0.612, modes: BRASS, pitch: 1010, ring: 0.09, gain: 0.02, knock: 0.8, knockFor: 0.002 });
+  drag({ at: 0.68, duration: 0.5, type: "lowpass", from: 420, to: 240, q: 0.4, gain: 0.06, swell: [0, 1, 0.7, 0.4, 0.15, 0], flutter: [0.9, 18] });
+}, { alone: 900 });
+
+/** A brass plug goes home: the pins scrape in, the shoulder lands on the plate. */
+export const playPlugIn = sound(() => {
+  drag({ duration: 0.09, from: 2400, to: 1500, q: 0.9, gain: 0.045, swell: [0, 0.6, 1, 0.3, 0], flutter: [0.6, 70], dry: true });
+  strike({ at: 0.085, modes: BRASS, pitch: 1480, ring: 0.05, gain: 0.075, knock: 1.1, knockAt: 2600, knockFor: 0.0025 });
+  strike({ at: 0.088, modes: WOOD, pitch: 170, ring: 0.06, gain: 0.09, knock: 0.3, knockAt: 480, knockFor: 0.01 });
+}, { buzz: 14, alone: 300 });
+
+/** Current: a handful of dry cracks and the mains hum coming up under them. Never loud. */
+export const playSpark = sound(() => {
+  let at = 0;
+  for (let i = 0; i < 7; i += 1) {
+    drag({ at, duration: vary(0.022, 0.5), type: "highpass", from: vary(3800, 0.3), to: vary(6200, 0.2), q: 0.5, gain: vary(0.04 * (1 - i * 0.1), 0.4), swell: [1, 0.5, 0], flutter: [0.4, 160], dry: true });
+    at += vary(0.04 + i * 0.012, 0.7);
+  }
+  playTone({ type: "sawtooth", freqStart: 100, freqEnd: 100, duration: 0.7, gain: 0.012 });
+  playTone({ type: "sine", freqStart: 200, freqEnd: 200, duration: 0.8, gain: 0.022 });
+}, { alone: 500 });
+
+/** The slide switch of a torch, and the filament that answers. */
+export const playTorchOn = sound(() => {
+  strike({ modes: PLASTIC, pitch: 1240, ring: 0.02, gain: 0.07, knock: 1.4, knockAt: 3000, knockFor: 0.002 });
+  strike({ at: 0.045, modes: WOOD, pitch: 320, ring: 0.03, gain: 0.05, knock: 0.6, knockAt: 900, knockFor: 0.004 });
+  strike({ at: 0.09, modes: BRASS, pitch: 5200, ring: 0.18, gain: 0.006, knock: 0 });
+}, { buzz: 10, alone: 250 });
+
+/** A focus ring with click stops, damped by grease. */
+export const playRingTurn = sound(() => {
+  drag({ duration: 0.2, from: 900, to: 1300, q: 1.1, gain: 0.026, swell: [0, 1, 0.8, 0.5, 0], flutter: [0.5, 40] });
+  [0, 0.055, 0.115].forEach((at, i) => strike({ at, modes: BRASS, pitch: 3100 + i * 120, ring: 0.012, gain: 0.02, knock: 0.9, knockAt: 3800, knockFor: 0.001 }));
+}, { alone: 130 });
+
+/** Eleven blades slide over each other. Opening runs up, closing runs down and ends on the stop. */
+const blades = (open) => () => {
+  drag({ duration: 0.34, type: "highpass", from: open ? 2200 : 4200, to: open ? 4600 : 2000, q: 0.5, gain: 0.026, swell: open ? [0, 1, 0.7, 0.35, 0] : [0, 0.35, 0.7, 1, 0], flutter: [0.55, 60], dry: true });
+  for (let i = 0; i < 6; i += 1) strike({ at: 0.03 + i * 0.045, modes: BRASS, pitch: (open ? 2600 : 3600) + (open ? 1 : -1) * i * 170, ring: 0.02, gain: 0.012, knock: 0.7, knockFor: 0.001 });
+  strike({ at: open ? 0.31 : 0.33, modes: BRASS, pitch: open ? 1900 : 1500, ring: 0.05, gain: 0.03, knock: 0.9, knockAt: 2400, knockFor: 0.002 });
+};
+export const playIrisOpen = sound(blades(true), { alone: 250 });
+export const playIrisClose = sound(blades(false), { alone: 250 });
+
+/** Mirror up, curtain, curtain, mirror down. */
+export const playShutter = sound(() => {
+  strike({ modes: PLASTIC, pitch: 420, ring: 0.03, gain: 0.08, knock: 1.5, knockAt: 1500, knockFor: 0.004 });
+  drag({ at: 0.012, duration: 0.045, from: 2600, to: 1700, q: 0.7, gain: 0.05, swell: [0, 1, 0.4, 0], flutter: [0.4, 120], dry: true });
+  strike({ at: 0.066, modes: BRASS, pitch: 1900, ring: 0.02, gain: 0.035, knock: 1.2, knockAt: 2900, knockFor: 0.0018 });
+  strike({ at: 0.105, modes: WOOD, pitch: 210, ring: 0.05, gain: 0.07, knock: 0.7, knockAt: 760, knockFor: 0.006 });
+}, { buzz: 14, alone: 200 });
+
+/** Air: the camera travels towards something, or back from it. */
+export const playZoomIn = sound(() => {
+  drag({ duration: 0.62, type: "bandpass", from: 260, to: 1100, q: 0.6, gain: 0.085, swell: [0, 0.3, 0.8, 1, 0.35, 0], flutter: [0.3, 11] });
+  playTone({ type: "sine", freqStart: 62, freqEnd: 118, duration: 0.5, gain: 0.05 });
+}, { alone: 350 });
+export const playZoomOut = sound(() => {
+  drag({ duration: 0.5, type: "bandpass", from: 1000, to: 240, q: 0.6, gain: 0.075, swell: [0, 0.9, 0.8, 0.4, 0], flutter: [0.3, 11] });
+  playTone({ type: "sine", freqStart: 110, freqEnd: 54, duration: 0.4, gain: 0.05 });
+}, { alone: 350 });
+
+/** A wax seal gives way: one dry crack and the crumbs. */
+export const playWaxBreak = sound(() => {
+  strike({ modes: WOOD, pitch: 780, ring: 0.012, gain: 0.09, knock: 2, knockAt: 2300, knockFor: 0.003 });
+  strike({ at: 0.028, modes: WOOD, pitch: 1150, ring: 0.008, gain: 0.05, knock: 1.6, knockAt: 3400, knockFor: 0.002 });
+  [0.09, 0.13, 0.2].forEach((at, i) => strike({ at: vary(at, 0.2), modes: WOOD, pitch: 2100 + i * 300, ring: 0.005, gain: 0.014, knock: 1.2, knockAt: 4200, knockFor: 0.001 }));
+}, { buzz: [10, 14, 6], alone: 200 });
+
+/** Heavy envelope paper: the flap is pushed up, the letter slides out. */
+export const playEnvelopeOpen = sound(() => {
+  drag({ duration: 0.2, from: 1100, to: 2200, q: 0.6, gain: 0.06, swell: [0, 1, 0.6, 0.2, 0], flutter: [0.7, 60], dry: true });
+  drag({ at: 0.24, duration: 0.34, from: 1700, to: 3300, q: 0.7, gain: 0.045, swell: [0, 0.6, 1, 0.8, 0.3, 0], flutter: [0.6, 80], dry: true });
+}, { buzz: 8, alone: 200 });
+export const playEnvelopeClose = sound(() => {
+  drag({ duration: 0.26, from: 3100, to: 1500, q: 0.7, gain: 0.04, swell: [0, 1, 0.8, 0.3, 0], flutter: [0.6, 80], dry: true });
+  drag({ at: 0.27, duration: 0.12, from: 1500, to: 700, q: 0.6, gain: 0.05, swell: [0, 1, 0.3, 0], flutter: [0.6, 60] });
+  strike({ at: 0.36, modes: WOOD, pitch: 260, ring: 0.02, gain: 0.03, knock: 1.1, knockAt: 1200, knockFor: 0.005 });
+}, { alone: 200 });
+
+/** A stiff card turned over and put down. */
+export const playCardFlip = sound(() => {
+  drag({ duration: 0.13, from: 1500, to: 3000, q: 0.7, gain: 0.05, swell: [0, 1, 0.5, 0], flutter: [0.5, 70], dry: true });
+  strike({ at: 0.3, modes: WOOD, pitch: 420, ring: 0.014, gain: 0.04, knock: 1.4, knockAt: 1900, knockFor: 0.004 });
+}, { buzz: 8, alone: 150 });
+
+/** Kraft paper and string: the knot runs, the wrapping falls open. */
+export const playUnwrap = sound(() => {
+  drag({ duration: 0.16, from: 2600, to: 4200, q: 0.9, gain: 0.03, swell: [0, 1, 0.7, 0], flutter: [0.8, 120], dry: true });
+  drag({ at: 0.16, duration: 0.6, from: 900, to: 2400, q: 0.5, gain: 0.07, swell: [0, 0.7, 1, 0.5, 0.8, 0.3, 0], flutter: [0.85, 45], dry: true });
+}, { alone: 700 });
+
+/** Steel on limestone, and the chips that fall. */
+export const playChisel = sound(() => {
+  strike({ modes: BRASS, pitch: vary(3300, 0.1), ring: 0.05, gain: 0.035, knock: 1.6, knockAt: 3900, knockFor: 0.0018 });
+  strike({ at: 0.003, modes: WOOD, pitch: vary(520, 0.1), ring: 0.025, gain: 0.05, knock: 0.6, knockAt: 1400, knockFor: 0.004 });
+  [0.07, 0.11, 0.17].forEach((at) => strike({ at: vary(at, 0.3), modes: WOOD, pitch: vary(1900, 0.3), ring: 0.006, gain: 0.012, knock: 1, knockAt: 3000, knockFor: 0.001 }));
+}, { alone: 90 });
+
+/** A slab lets go far away. */
+export const playStoneFall = sound(() => {
+  drag({ duration: 1.1, type: "lowpass", from: 210, to: 90, q: 0.5, gain: 0.2, swell: [0, 0.8, 1, 0.6, 0.35, 0.15, 0], flutter: [0.8, 13] });
+  drag({ at: 0.05, duration: 0.7, from: 900, to: 420, q: 0.5, gain: 0.035, swell: [0, 1, 0.6, 0.3, 0], flutter: [0.9, 38] });
+}, { alone: 900 });
+
+/** The beep two seconds before the picture, on every film leader. Turned well down. */
+export const playTwoPop = sound(() => playTone({ type: "sine", freqStart: 1000, freqEnd: 1000, duration: 0.09, gain: 0.05 }), { alone: 400 });
+
+let projector = null;
+/** The projector in the booth: its motor, and the claw pulling the film down. It fades in, and `stopProjector` fades it out. */
+export function startProjector() {
+  if (projector || !mayPlay()) return;
+  const begin = () => {
+    const bus = getBus();
+    if (!bus || projector) return;
+    const { ctx: c, dest } = bus;
+    const length = c.sampleRate;
+    const loop = c.createBuffer(1, length, c.sampleRate);
+    const data = loop.getChannelData(0);
+    // Twenty-four small claws a second, no two alike, over the breath of a fan.
+    let air = 0;
+    for (let i = 0; i < length; i += 1) {
+      air = 0.97 * air + 0.03 * (Math.random() * 2 - 1);
+      data[i] = air * 0.5;
+    }
+    for (let k = 0; k < 24; k += 1) {
+      const from = Math.floor(((k + Math.random() * 0.06) / 24) * length);
+      const loud = 0.16 + Math.random() * 0.1;
+      for (let i = 0; i < 520 && from + i < length; i += 1) data[from + i] += (Math.random() * 2 - 1) * loud * Math.exp(-i / 90);
+    }
+    const src = c.createBufferSource();
+    const tone = c.createBiquadFilter();
+    const amp = c.createGain();
+    src.buffer = loop;
+    src.loop = true;
+    tone.type = "lowpass";
+    tone.frequency.value = 2100;
+    amp.gain.setValueAtTime(0.0001, c.currentTime);
+    amp.gain.exponentialRampToValueAtTime(0.05, c.currentTime + 1.2);
+    src.connect(tone).connect(amp).connect(dest);
+    src.start();
+    projector = { src, amp };
+  };
+  if (running()) begin();
+  else {
+    waiting = { make: begin, since: performance.now() };
+    wake();
+  }
+}
+export function stopProjector() {
+  if (!projector) return;
+  const { src, amp } = projector;
+  projector = null;
+  amp.gain.cancelScheduledValues(ctx.currentTime);
+  amp.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.18);
+  src.stop(ctx.currentTime + 1);
+}

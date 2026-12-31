@@ -5,7 +5,8 @@
  *   node tools/design-studio/build-data.mjs [folder with meta files, default ./meta]
  *
  * Writes, split by when a visitor needs them:
- *   src/config/designs/flagship.js   the 15 on the main stage, light fields only (first load)
+ *   src/config/designs/home.js       what hangs on the main page, light fields only (first load)
+ *   src/config/designs/flagship.js   the counts, and the 15 of the first tier: printed large in the CV, circled in the vault
  *   src/config/designs/all.js        all 50 with case studies, credits and frameworks (loaded on demand)
  *   src/config/designs/gu.js         the case studies and X-Ray words of gu/*.json (only for readers of Gujarati)
  *   public/portfolio/archive-peek.webp   one small blurred sheet of the vault for the archive gate,
@@ -154,7 +155,17 @@ const bySlot = [...full].filter((p) => p.archiveTier === "flagship").sort((a, b)
 const vault = wall.filter((p) => p.archiveTier === "vault");
 const numbered = new Map([...bySlot, ...vault].map((p, i) => [p.id, i + 1]));
 
-const light = bySlot.map((p) => ({
+/**
+ * The hanging order of the main page: the strongest work, whatever its tier. A tier is about the vault and the printed CV,
+ * and neither changes when something else is hung out here.
+ */
+const HOME = [
+  "helios-solar-report", "ignis-cinema-poster", "surat-sticker-sheet",
+  "midnight-comic-issue", "orbit-nasa-poster", "vortex-sneaker-drop", "kaveri-spice-tins", "saurashtra-coast-express",
+  "ledger-fintech-carousel", "nocturne-vinyl-sleeve", "surat-diamond-monograph", "kite-uttarayan-poster",
+];
+
+const lightOf = (p) => ({
   id: p.id,
   number: numbered.get(p.id),
   featuredSlot: p.featuredSlot,
@@ -177,12 +188,15 @@ const light = bySlot.map((p) => ({
   pages: p.gallery?.length || 1,
   typography: p.caseStudy?.typography,
   palette: p.caseStudy?.palette,
-}));
+});
+const light = bySlot.map(lightOf);
+const home = HOME.map((id) => lightOf(full.find((p) => p.id === id)));
 
 const counts = {
   total: full.length,
   flagship: bySlot.length,
   vault: vault.length,
+  home: home.length,
   client: full.filter((p) => p.projectType.en === "Client Work").length,
   byDiscipline: Object.fromEntries(
     [...new Set(full.map((p) => p.discipline))].sort().map((d) => [d, full.filter((p) => p.discipline === d).length])
@@ -195,9 +209,10 @@ writeFileSync(
   join(OUT, "flagship.js"),
   `${note}export const designCounts = ${JSON.stringify(counts, null, 2)};\n\nexport const flagshipPosts = ${JSON.stringify(light, null, 2)};\n`
 );
+writeFileSync(join(OUT, "home.js"), `${note}export const homePosts = ${JSON.stringify(home, null, 2)};\n`);
 writeFileSync(
   join(OUT, "all.js"),
-  `${note}export const posts = ${JSON.stringify(wall.map((p, i) => ({ ...strip(p), number: numbered.get(p.id), wallIndex: i })), null, 2)};\n`
+  `${note}export const posts = ${JSON.stringify(wall.map((p, i) => ({ ...strip(p), number: numbered.get(p.id), wallIndex: i, onPage: HOME.includes(p.id) || undefined })), null, 2)};\n`
 );
 
 const translated = {};

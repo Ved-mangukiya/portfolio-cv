@@ -36,6 +36,53 @@
   width: 82vw;
   margin-left: auto;
 }
+/* Cut along the right edge of the sleeve, 61.65% across. */
+.sleeve__part {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sleeve__shelf {
+      view-timeline: --sleeve block;
+    }
+    .sleeve__record > img {
+      background: none !important;
+    }
+    .sleeve__part {
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+    .sleeve__cover {
+      position: relative;
+      clip-path: inset(0 38.32% 0 0);
+    }
+    .sleeve__part--light {
+      clip-path: inset(0 0 0 61.6%);
+      animation: sleeve-light linear both;
+      animation-timeline: --sleeve;
+      animation-range: cover 47% cover 58%;
+    }
+    .sleeve__part--disc {
+      clip-path: ellipse(23.5% 39% at 61.65% 45.2%);
+      animation: sleeve-disc cubic-bezier(0.3, 0, 0.3, 1) both;
+      animation-timeline: --sleeve;
+      animation-range: cover 24% cover 48%;
+    }
+  }
+}
+@keyframes sleeve-disc {
+  from {
+    translate: -21.5% 0;
+    opacity: 0.5;
+  }
+}
+@keyframes sleeve-light {
+  from {
+    opacity: 0;
+  }
+}
+
 .sleeve__note {
   position: absolute;
   bottom: 38%;

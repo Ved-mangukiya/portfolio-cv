@@ -1,9 +1,11 @@
 .hand {
   --s: clamp(320px, 30vw, 520px);
   --left: 23vw;
-  --head: calc(var(--s) * 0.3);
+  --head: calc(var(--s) * 0.16);
+  /* All parts of the phone turn around its middle, so they turn as one thing. */
+  --mid: calc((var(--s) * 1.43 + 236px) / 2);
   position: relative;
-  height: calc(var(--s) * 1.32 + 240px);
+  height: calc(var(--s) * 1.43 + 236px);
   margin-top: clamp(180px, 19vw, 320px);
   timeline-scope: --slides;
 }
@@ -78,13 +80,13 @@
 .hand__slides > img {
   flex: none;
   width: var(--s);
-  height: var(--s);
+  height: calc(var(--s) * 1.25);
   scroll-snap-align: start;
 }
 .hand__post {
   position: absolute;
   z-index: 3;
-  top: calc(var(--head) + var(--s));
+  top: calc(var(--head) + var(--s) * 1.25);
   left: calc(var(--left) + var(--s) * 0.055);
   width: calc(var(--s) * 0.89);
 }
@@ -148,6 +150,44 @@
   scale: -1 1;
 }
 
+/* It comes in edge first and turns its face to you. The strip of slides goes with it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hand {
+      view-timeline: --hand block;
+    }
+    .hand__body,
+    .hand__bezel,
+    .hand__strip,
+    .hand__post {
+      animation: hand-turn linear both;
+      animation-timeline: --hand;
+      animation-range: entry 18% cover 50%;
+    }
+    .hand__body,
+    .hand__bezel {
+      transform-origin: 50% var(--mid);
+    }
+    .hand__strip {
+      transform-origin: calc(var(--left) + var(--s) / 2) calc(var(--mid) - var(--head));
+    }
+    .hand__post {
+      transform-origin: calc(var(--s) * 0.445) calc(var(--mid) - var(--head) - var(--s) * 1.25);
+    }
+  }
+}
+@keyframes hand-turn {
+  from {
+    transform: perspective(1900px) rotateY(-42deg) rotateX(12deg) scale(0.82);
+  }
+  60% {
+    transform: perspective(1900px) rotateY(-13deg) rotateX(3.4deg) scale(0.95);
+  }
+  to {
+    transform: perspective(1900px);
+  }
+}
+
 @media (max-width: 767px) {
   .hand {
     --s: 86vw;
@@ -166,6 +206,12 @@
     top: auto;
     left: auto;
   }
+  .hand__strip {
+    animation-name: hand-tilt;
+  }
+  .hand__post {
+    animation: none;
+  }
   .hand__slides {
     padding-inline-end: calc(100vw - var(--left) - var(--s));
   }
@@ -181,5 +227,13 @@
   }
   .hand__note .scr-note__mark {
     height: 42px;
+  }
+}
+@keyframes hand-tilt {
+  from {
+    transform: perspective(1100px) rotateX(16deg) scale(0.9);
+  }
+  to {
+    transform: perspective(1100px);
   }
 }

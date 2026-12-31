@@ -12,7 +12,11 @@ export function useRun(table, strip) {
 
   const hold = useCallback(() => {
     const el = strip.current;
-    for (const still of el.querySelectorAll("img")) still.style.setProperty("--lit", getComputedStyle(still).opacity);
+    for (const still of el.querySelectorAll("img")) {
+      const { opacity, scale } = getComputedStyle(still);
+      still.style.setProperty("--lit", opacity);
+      still.style.setProperty("--near", scale === "none" ? 1 : scale);
+    }
     table.current.style.setProperty("--part", el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
     delete table.current.dataset.running;
   }, [table, strip]);

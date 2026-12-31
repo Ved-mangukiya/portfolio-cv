@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { videos } from "../../config/portfolioData";
 import { Slate, useStage } from "../../stage/StageContext";
+import { mix, span, useScrub } from "../../stage/scrub";
 import { playReelSpin } from "../../utils/feedbackEngine";
 import { FilmEdge } from "../stage/FilmEdge";
 import { ReelSpool } from "../stage/ReelSpool";
@@ -18,7 +19,9 @@ const FRAMES = (Math.round(videos.reduce((sum, v) => sum + v.seconds * v.fps, 0)
  */
 export default function Reels() {
   const { t, tier } = useStage();
+  const act = useRef(null);
   const table = useRef(null);
+  const beam = useRef(null);
   const strip = useRef(null);
   const spool = useRef(null);
   const aim = useRef({ left: 0, until: 0 });
@@ -35,6 +38,24 @@ export default function Reels() {
     ro.observe(strip.current);
     return () => ro.disconnect();
   }, [run]);
+
+  // The table comes up out of the dark, still tilted, while the last hand's length of film runs off the reel. Then it lies
+  // flat and holds still, because now it belongs to whoever wants to pull the strip. The beam goes on across the room.
+  useScrub(
+    act,
+    (at) => {
+      const flat = span(at, 0.1, 0.42);
+      const feed = innerWidth * 0.16 * (1 - flat);
+      table.current.style.transform =
+        flat === 1 ? "" : `perspective(1500px) translate3d(0, ${mix(110, 0, flat).toFixed(1)}px, 0) rotateX(${mix(30, 0, flat).toFixed(2)}deg) rotateY(${mix(-10, 0, flat).toFixed(2)}deg) scale(${mix(0.92, 1, flat).toFixed(4)})`;
+      strip.current.style.transform = flat === 1 ? "" : `translate3d(${feed.toFixed(1)}px, 0, 0)`;
+      spool.current.style.setProperty("--feed", `${(feed / (spool.current.offsetWidth * 0.4)).toFixed(4)}rad`);
+      const seen = span(at, 0.06, 0.24) * (1 - span(at, 0.62, 0.94));
+      beam.current.style.opacity = (seen * 0.9).toFixed(3);
+      beam.current.style.transform = `rotate(${mix(17, -15, at).toFixed(2)}deg)`;
+    },
+    { range: "pass", weight: 120 }
+  );
 
   const step = (dir) => {
     const el = strip.current;
@@ -58,7 +79,8 @@ export default function Reels() {
   };
 
   return (
-    <section id="reels" className="act reels" data-tone="dark" style={{ "--bg": "var(--projector)" }}>
+    <section ref={act} id="reels" className="act reels" data-tone="dark" style={{ "--bg": "var(--projector)" }}>
+      <i ref={beam} className="reels__beam" aria-hidden="true" />
       <Slate id="reels" />
       <div ref={table} className="reels__table" data-reveal="film">
         <div ref={strip} className="reels__strip" onPointerDown={run} onScroll={run} onFocus={uncover}>

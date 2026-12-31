@@ -34,7 +34,8 @@ function useNear(ref) {
   return near;
 }
 
-export default function GithubLog() {
+/** `feed` receives a function that runs the tape into its drawer: 0 is on its way in, 1 is where it rests. */
+export default function GithubLog({ feed }) {
   const { t, lang } = useStage();
   const root = useRef(null);
   const log = useContributions(useNear(root));
@@ -103,6 +104,7 @@ export default function GithubLog() {
             ))}
           </div>
           <PunchedTape
+            feed={feed}
             log={log}
             picked={picked}
             onPick={onPick}

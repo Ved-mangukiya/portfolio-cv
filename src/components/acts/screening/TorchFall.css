@@ -1,0 +1,70 @@
+/* The wall is dark and empty, the torch comes down, plugs itself in and shows what is written on it.
+   The track is tall, its stage stands still. Pictures of the act stay at z-index 1, so the title below is always in front. */
+.tfall {
+  position: relative;
+  z-index: 1;
+  height: 320svh;
+  margin-top: calc(clamp(56px, 6.4vw, 110px) * -1);
+  pointer-events: none;
+}
+.tfall__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  pointer-events: auto;
+}
+.tfall__stage > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  pointer-events: none;
+}
+/* Nothing is shown before it has been put in its place, and only the socket is on the wall from the start.
+   A picture that never arrives takes everything that belongs to it along: then there is just the light on the wall. */
+.tfall__stage > :not([style]),
+.tfall__stage[data-waits] > :not(.tfall__socket),
+.tfall__stage:not([data-torch]) > :not(.tfall__light, .tfall__socket),
+.tfall__stage:not([data-parts]) > :is(.tfall__cable, .tfall__plug, .tfall__socket, .tfall__jewel, .tfall__spark) {
+  visibility: hidden;
+}
+.tfall__line,
+.tfall__lineshade {
+  transform-origin: 50% 100%;
+}
+.tfall__lineshade {
+  background: linear-gradient(90deg, transparent, rgba(4, 4, 5, 0.42) 50%, transparent);
+}
+.tfall__light {
+  opacity: 0;
+}
+/* The pilot lamp behind its jewel, and the little it throws on the bakelite. */
+.tfall__jewel {
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #fff0cf 0, #ffb45c 2.6%, rgba(255, 120, 40, 0.92) 5.6%, rgba(240, 96, 30, 0.34) 8%, rgba(236, 110, 44, 0.12) 20%, transparent 50%);
+}
+/* Seen from the side a lit lens is a bright edge with a flare in front of it. */
+.tfall__glow {
+  opacity: 0;
+  background:
+    radial-gradient(4% 19% at 50.5% 50%, #fffdf4 0 34%, rgba(255, 233, 184, 0.72) 58%, transparent),
+    radial-gradient(17% 26% at 52% 50%, rgba(255, 220, 158, 0.5), rgba(246, 196, 122, 0.14) 55%, transparent),
+    radial-gradient(50% 50% at 50% 50%, rgba(240, 190, 118, 0.16), transparent);
+}
+
+@media (max-width: 1049px) and (orientation: portrait), (max-width: 767px) {
+  .tfall {
+    height: 220svh;
+  }
+}
+/* One still picture: plugged in, lit, and the plan can be read. */
+@media (prefers-reduced-motion: reduce) {
+  .tfall {
+    height: auto;
+  }
+  .tfall__stage {
+    position: relative;
+    height: min(100svh, 860px);
+  }
+}

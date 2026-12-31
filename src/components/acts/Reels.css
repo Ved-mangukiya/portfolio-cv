@@ -15,6 +15,22 @@
 .reels__table {
   position: relative;
   isolation: isolate;
+  transform-origin: 50% 100%;
+}
+/* The light of the projector on its way across the room. It hangs from the booth above and swings with the scroll. */
+.reels__beam {
+  position: absolute;
+  z-index: 3;
+  top: -72svh;
+  left: calc(50% - 42vw);
+  width: 84vw;
+  height: 176svh;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  background: conic-gradient(from 180deg at 50% 0, rgba(255, 236, 200, 0.2), rgba(255, 232, 192, 0.12) 5deg, rgba(255, 226, 180, 0.045) 9deg, transparent 13deg 347deg, rgba(255, 226, 180, 0.045) 351deg, rgba(255, 232, 192, 0.12) 355deg, rgba(255, 236, 200, 0.2));
+  -webkit-mask: linear-gradient(#000 40%, transparent 92%);
+  mask: linear-gradient(#000 40%, transparent 92%);
 }
 /* The strip lies on two slits of light, just behind the perforations: behind the pictures it would shine through the
    joints. The light stays where it is while the film moves over it. */
@@ -131,7 +147,7 @@ html[data-lang="gu"] .reels__card p {
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .reels__spool .reel__spin {
-      rotate: calc(var(--turn) * var(--part, 0));
+      rotate: calc(var(--turn) * var(--part, 0) + var(--feed, 0rad));
     }
     .reels__table[data-running] .reel__spin {
       animation: reels-unwind linear both;
@@ -155,14 +171,9 @@ html[data-lang="gu"] .reels__card p {
   0%, 99% { opacity: 1; }
   100% { opacity: 0.45; }
 }
-/* Somebody has just threaded it: a hand's length of film runs off the reel, once. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .reels__table .reels__strip {
-    transform: translate3d(14vw, 0, 0);
-    transition: transform 1.5s var(--ease-velvet) 0.1s;
-  }
-  html.js .reels__table[data-in] .reels__strip {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .reels__beam {
+    display: none;
   }
 }
 

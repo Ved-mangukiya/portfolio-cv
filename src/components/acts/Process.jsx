@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Slate, useStage } from "../../stage/StageContext";
+import { Crew } from "../stage/Crew";
 import { Numeral } from "./process/Numeral";
+import { ShipScene } from "./process/ShipScene";
 import { Skills } from "./process/Skills";
 import { useMedia, useSteps } from "./process/useSteps";
 import "./Process.css";
@@ -44,9 +46,10 @@ const STEPS = [
 ];
 
 export default function Process() {
-  const { t } = useStage();
+  const { t, tier } = useStage();
   const wide = useMedia("(min-width: 900px)");
-  const [root, { step, seen, checked, gone }] = useSteps();
+  const [root, { step, seen, checked }] = useSteps();
+  const board = useRef(null);
   const [stamped, setStamped] = useState(false);
 
   // First the bar goes back to its line, then the stamp comes down.
@@ -63,9 +66,9 @@ export default function Process() {
       <Slate id="process" />
       <div className="wrap process__table" ref={root}>
         {wide && (
-          <div className="process__board">
+          <div ref={board} className="process__board">
             {STEPS.map((_, i) => (
-              <Numeral key={i} step={i} on={i <= seen} className={`process__numeral${i === step ? " is-now" : ""}`} gone={i === 4 && gone} {...inspection} />
+              <Numeral key={i} step={i} on={i <= seen} className={`process__numeral process__numeral--${i + 1}${i === step ? " is-now" : ""}`} {...inspection} />
             ))}
           </div>
         )}
@@ -74,22 +77,24 @@ export default function Process() {
           <header className="process__open">
             <h2>{t("Nothing leaves my desk after one look.", "એક જ વાર જોઈને કંઈ પણ મારા ડેસ્ક પરથી જતું નથી.")}</h2>
             <p>{t("Five steps, always in this order. The fourth is also my day job.", "પાંચ સ્ટેપ, હંમેશાં આ જ ક્રમમાં. ચોથું સ્ટેપ મારી રોજની જોબ પણ છે.")}</p>
+            <Crew at="process" />
           </header>
 
           <ol>
             {STEPS.map(({ title, body }, i) => (
-              <li key={title[0]} className={`process__step${i === step ? " is-now" : ""}`} data-step={i}>
-                {!wide && <Numeral step={i} on={i <= seen} {...inspection} />}
+              <li key={title[0]} className={`process__step process__step--${i + 1}${i === step ? " is-now" : ""}`} data-step={i}>
+                {/* On a small screen the parcel is waiting right below its words. */}
+                {!wide && (i < 4 || tier.reduceMotion) && <Numeral step={i} on={i <= seen} {...inspection} />}
                 <div className="process__words" data-cue={i === 3 ? "check" : undefined}>
                   <h3>{t(...title)}</h3>
                   <p>{t(...body)}</p>
                 </div>
-                {i === 4 && <span className="process__exit" data-cue="gone" />}
               </li>
             ))}
           </ol>
         </div>
       </div>
+      <ShipScene board={board} wide={wide} />
       <Skills />
     </section>
   );

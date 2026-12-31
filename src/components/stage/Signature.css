@@ -1,0 +1,90 @@
+/* The loupe is one small canvas. It lies above the page, or moves into a slot under the letters of an act. */
+.sig {
+  position: fixed;
+  z-index: 55; /* above the acts, under the ruler, the menu and the dock */
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+/* Its corner is the middle of the glass, so every turn and every step in size happens around the glass. */
+.sig__thing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.sig__thing[hidden],
+.sig__glass[hidden] {
+  display: none;
+}
+.sig__view,
+.sig__cast {
+  position: absolute;
+  top: -101.4px;
+  left: -150px;
+  width: 300px;
+  max-width: none;
+  height: 330px;
+  transform-origin: 150px 101.4px;
+}
+.sig__cast {
+  opacity: 0.34;
+}
+/* What it enlarges. The rim of the loupe lies over the edge of it. */
+.sig__glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  will-change: transform;
+}
+.sig__glass > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* The slots. An act that has one paints its own ground first, then the loupe, then everything else. */
+#about,
+#work,
+#lab {
+  isolation: isolate;
+}
+.sig-slot {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.sig-slot__pane {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+/* Over the glass of the hero lens and under the name. */
+.sig-slot--name {
+  z-index: 3;
+  overflow: visible;
+}
+/* On the desk, under the last line. */
+.sig-slot--desk {
+  position: relative;
+  z-index: 0;
+  inset: auto;
+  grid-row: 1 / 3;
+  overflow: visible;
+}
+
+@media print {
+  .sig,
+  .sig-slot {
+    display: none;
+  }
+}

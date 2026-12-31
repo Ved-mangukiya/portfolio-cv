@@ -44,10 +44,12 @@
 
 /* ---------- The fan ---------- */
 .ltable__fan {
-  --sheet: 29.8%;
+  --sheet: 32%;
   position: relative;
   width: 100%;
-  aspect-ratio: 100 / 45.2;
+  aspect-ratio: 100 / 48.6;
+  perspective: 1900px;
+  perspective-origin: 50% 20%;
 }
 .ltable__open {
   position: absolute;
@@ -55,13 +57,13 @@
   inset: -16px;
 }
 .ltable__sheet {
-  --k: calc(var(--i) - 2.5);
+  --k: calc(var(--i) - 1.5);
   position: absolute;
   z-index: calc(9 - var(--i));
   top: 3%;
   left: 0;
   width: var(--sheet);
-  transform: translate(calc(var(--i) * 47.2%), calc(var(--k) * var(--k) * 0.86%)) rotate(calc(var(--k) * 1.85deg));
+  transform: translate(calc(var(--i) * 70.8%), calc(var(--k) * var(--k) * 1.5%)) rotate(calc(var(--k) * 2.3deg));
   pointer-events: none;
   transition: transform 0.5s var(--ease-paper);
 }
@@ -72,7 +74,7 @@
 }
 .ltable__sheet[data-front] {
   z-index: 20;
-  transform: translate(calc(var(--i) * 47.2% - 8%), -4.5%) rotate(calc(var(--k) * 0.35deg)) scale(1.1);
+  transform: translate(calc(var(--i) * 70.8% - 6%), -3.5%) rotate(calc(var(--k) * 0.35deg)) scale(1.08);
 }
 .ltable__tab {
   position: absolute;
@@ -93,24 +95,50 @@
   transition: background-color 0.15s, color 0.15s;
 }
 .ltable__tab[aria-pressed="true"] {
-  background: #0b2038;
+  background: #123a2b;
   color: #fff;
 }
 
+/* The sun it means is pressed into the last page. */
 .ltable__note {
   position: absolute;
   bottom: clamp(14px, 1.7vw, 30px);
-  left: 41%;
+  left: 61%;
 }
 .ltable__note .scr-note__mark {
-  right: calc(100% + 10px);
-  bottom: 10px;
+  bottom: 14px;
+  left: calc(100% + 10px);
   width: 78px;
-  height: 44px;
-  scale: -1 1;
+  height: 50px;
 }
 .ltable__label {
   margin: 26px clamp(20px, 6.4vw, 120px) 0 auto;
+}
+
+/* They arrive as one pile, lying further back on the table, and the scroll spreads them out towards you. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ltable__frame {
+      view-timeline: --ltable block;
+    }
+    .ltable__sheet {
+      animation: ltable-fan linear both;
+      animation-timeline: --ltable;
+      animation-range: entry 38% cover 47%;
+    }
+  }
+}
+@keyframes ltable-fan {
+  from {
+    translate: calc(var(--k) * -66%) 26%;
+    rotate: 1 0 0 46deg;
+    scale: 0.86;
+  }
+  45% {
+    translate: calc(var(--k) * -52%) 9%;
+    rotate: 1 0 0 20deg;
+    scale: 0.94;
+  }
 }
 
 @media (max-width: 767px) {
@@ -123,28 +151,38 @@
   /* On a phone the sheets stand like files in a drawer, every tab free to a thumb. */
   .ltable__fan {
     aspect-ratio: auto;
-    height: calc(5 * 46px + 74vw * 1.4145);
+    height: calc(3 * 46px + 74vw * 1.4143);
   }
   .ltable__sheet {
     top: auto;
     bottom: 0;
     left: 0;
     width: 74vw;
-    transform: translate(calc(var(--i) * 2.6%), calc(var(--i) * -46px));
+    transform: translate(calc(var(--i) * 4%), calc(var(--i) * -46px));
   }
   .ltable__sheet[data-front] {
     transform: translate(6%, 1%) rotate(1.4deg);
   }
   .ltable__tab {
     right: auto;
-    left: calc(var(--i) * 13%);
+    left: calc(var(--i) * 19%);
     height: 45px;
+  }
+  /* And close up as you come, one behind the other. */
+  .ltable__sheet {
+    animation-name: ltable-files;
   }
   .ltable__label {
     margin: 22px 10px 0;
   }
   .ltable__note {
-    left: 38%;
+    left: 12%;
     bottom: 22px;
+  }
+}
+@keyframes ltable-files {
+  from {
+    translate: 0 calc(var(--i) * 40px + 8%);
+    rotate: 1 0 0 -24deg;
   }
 }

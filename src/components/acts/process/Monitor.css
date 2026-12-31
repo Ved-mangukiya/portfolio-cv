@@ -26,6 +26,17 @@
 .monitor__panel {
   position: relative;
 }
+.monitor:not(.monitor--moves) {
+  perspective: 1500px;
+  perspective-origin: 44% 24%;
+}
+.monitor__turn {
+  position: relative;
+  transform-origin: 49.6% 90%;
+}
+.monitor--moves .monitor__turn {
+  transform-style: preserve-3d;
+}
 .monitor__front {
   padding: 1.5cqw;
   border-radius: 0.45cqw;

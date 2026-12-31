@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { ACTS, useStage } from "../../stage/StageContext";
 import { place } from "../../stage/place";
 import { SceneCurtain } from "../stage/SceneCurtain";
+import { Theatre } from "../stage/Theatre";
 import { whenIdle } from "../stage/craft";
 import Parallel from "./Parallel";
 import Craft from "./Craft";
@@ -51,6 +52,7 @@ export default function Programme() {
         {t("Lights, please.", "લાઇટ બંધ કરજો.")}
       </SceneCurtain>
       <Screening />
+      <Theatre />
       <Reels />
       <SceneCurtain kind="sheet" from="var(--projector)" to="var(--linen)" />
       <Process />

@@ -18,6 +18,7 @@ function Iris({ children, vars, tone }) {
             <div>{children}</div>
           </div>
         )}
+        <i className="scurtain__dusk" aria-hidden="true" />
         <div className="scurtain__iris" aria-hidden="true">
           {turns.map((a) => (
             <i key={a} className="scurtain__blade" style={{ "--a": `${a}deg`, "--tone": `color-mix(in srgb, var(--to), #fff ${(3.4 + 3 * facing(a)).toFixed(1)}%)` }} />
@@ -107,6 +108,7 @@ function HouseLights() {
   const middle = (ACTS.length - 1) / 2;
   return (
     <div className="scurtain__lamps">
+      <span className="scurtain__room" />
       {ACTS.map(({ id }, i) => (
         <i
           key={id}
@@ -114,6 +116,7 @@ function HouseLights() {
           data-stays={i === middle || undefined}
         >
           <b />
+          <u />
         </i>
       ))}
     </div>
@@ -149,6 +152,9 @@ export function SceneCurtain({ kind = "sheet", from = "var(--charcoal)", to = "v
   }
   return (
     <div aria-hidden="true" className="scurtain scurtain--sheet" style={vars}>
+      <div className="scurtain__paper scurtain__paper--far">
+        <Deckle seed={2} />
+      </div>
       <div className="scurtain__paper scurtain__paper--under">
         <Deckle seed={4} />
       </div>

@@ -4,19 +4,22 @@ import { useStage } from "../../stage/StageContext";
 import { playPaperSlide, playSwitch } from "../../utils/feedbackEngine";
 import StudioSculpture3D from "../scene/StudioSculpture3D";
 import { FlashlightOverlay } from "../stage/FlashlightOverlay";
+import { irisWipe } from "../stage/irisWipe";
 import { ActionIcon } from "../icons/TechIcons";
 import { Billing } from "./opening/Billing";
 import { Blueprint } from "./opening/Blueprint";
 import { Word } from "./opening/Word";
+import { landOn } from "./opening/landOn";
 import { useTorch } from "./opening/useTorch";
 import "./Opening.css";
 
 /**
  * Act I. The wall carries the name and the lens. Behind the wall lies the drawing they were made from,
- * the same size and in the same place, and the torch is a window through to it.
+ * the same size and in the same place, and the torch is a window through to it. When the page moves on, the camera
+ * goes towards the glass, and the way to the work leads through it.
  */
 export default function Opening() {
-  const { t, lang, lamp, tier, goTo, openVault, copyEmail } = useStage();
+  const { t, lang, lamp, tier, openVault, copyEmail, playExperience } = useStage();
   const act = useRef(null);
   const torch = lamp !== "full" && !tier.reduceMotion;
   useTorch(act, { enabled: torch, touch: tier.isTouch });
@@ -29,7 +32,7 @@ export default function Opening() {
 
         <div className="opening__measure">
           <div className="opening__lockup">
-            {/* index.html preloads the photograph with the same sizes. Phones keep the photograph. */}
+            {/* index.html preloads the photograph with the same sizes. */}
             <StudioSculpture3D className="opening__lens" active={!tier.isTouch} sizes="(max-width: 767px) 80vw, min(40vw, 640px)" />
             <h1 className="opening__name">
               <span className="sr-only">Ved Mangukiya</span>
@@ -52,7 +55,7 @@ export default function Opening() {
                 data-measure="button"
                 onClick={() => {
                   playSwitch();
-                  goTo("#work");
+                  irisWipe({ go: () => landOn("#work .entrance", "#work") });
                 }}
               >
                 {t("See the work", "કામ જુઓ")}
@@ -67,10 +70,18 @@ export default function Opening() {
               >
                 {t(`Open all ${designCounts.total} designs`, `બધી ${designCounts.total} ડિઝાઇન ખોલો`)}
               </button>
-              <button type="button" className="link" onClick={copyEmail}>
-                <ActionIcon name="copy" size={16} />
-                {t("Copy my email", "મારો ઈમેલ કોપી કરો")}
-              </button>
+              <span className="opening__links">
+                <button type="button" className="link" onClick={playExperience}>
+                  <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true">
+                    <path fill="currentColor" d="M.5.6 10.6 6.5.5 12.4Z" />
+                  </svg>
+                  {t("Play Experience", "ફિલ્મ ચલાવો")}
+                </button>
+                <button type="button" className="link" onClick={copyEmail}>
+                  <ActionIcon name="copy" size={16} />
+                  {t("Copy my email", "મારો ઈમેલ કોપી કરો")}
+                </button>
+              </span>
             </div>
           </div>
 

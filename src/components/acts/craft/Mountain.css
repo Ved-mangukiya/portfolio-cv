@@ -1,0 +1,130 @@
+/* A mountain grows out of the bottom of the page. The sky in the pictures is the paper itself, so there is no edge. */
+.mount {
+  position: relative;
+  height: 420svh;
+  margin-top: clamp(24px, 6vh, 90px);
+  margin-bottom: calc(var(--act-pad) * -0.6);
+}
+.mount__stage {
+  --px: 0;
+  --py: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.mount__view {
+  position: absolute;
+  inset: -1.2%;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -9px), 0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+  /* The last steps go into daylight, and the daylight is the page itself, so no edge leaves with the stage. */
+  opacity: calc((1 - var(--at, 0)) * 25);
+}
+.mount__film,
+.mount__chips {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mount__film {
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+.mount__film[data-ready] {
+  opacity: 1;
+}
+/* Where the picture begins, the paper of the page still lies over it. */
+.mount__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24%;
+  background: linear-gradient(var(--rag) 6%, transparent);
+  /* There is no sky inside the hall. */
+  opacity: calc((0.86 - var(--at, 0)) * 12);
+  pointer-events: none;
+}
+/* Morning mist in the valley. It thins out before the work starts. */
+.mount__mist {
+  position: absolute;
+  inset: 46% -20% -6%;
+  background:
+    radial-gradient(42% 46% at 24% 66%, rgba(236, 232, 222, 0.92), transparent),
+    radial-gradient(46% 40% at 70% 78%, rgba(236, 232, 222, 0.88), transparent),
+    radial-gradient(60% 34% at 50% 96%, rgba(236, 232, 222, 0.95), transparent);
+  opacity: var(--mist, 1);
+  transform: translate3d(calc(var(--at, 0) * -34% + var(--px) * 22px), calc(var(--at, 0) * 22%), 0);
+  pointer-events: none;
+}
+
+/* What the mason says, on a slip of the same paper. */
+.mount__words {
+  position: absolute;
+  bottom: clamp(26px, 7vh, 76px);
+  left: var(--gutter);
+  display: grid;
+  max-width: min(31ch, 74vw);
+  font-size: clamp(20px, 1.85vw, 29px);
+  font-weight: 600;
+  font-stretch: 94%;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.mount__words p {
+  grid-area: 1 / 1;
+  place-self: end start;
+  padding: 13px 18px 15px;
+  background: var(--rag);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(48, 40, 24, 0.3), 5px 12px 22px -6px rgba(48, 40, 24, 0.42);
+  text-wrap: balance;
+}
+.mount__words p:not(:first-child) {
+  opacity: 0;
+}
+html[data-lang="gu"] .mount__words {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.mount-still {
+  margin: clamp(48px, 9vh, 120px) 0 0;
+}
+.mount-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92vh;
+  object-fit: cover;
+}
+.mount-still figcaption {
+  max-width: 62ch;
+  padding: 18px var(--gutter) 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .mount {
+    height: 340svh;
+  }
+  /* Never so tall that the sides are cut off: the whole inscription has to fit. What is left at the top is mist. */
+  .mount__view {
+    top: auto;
+    height: min(102.4%, 160vw);
+    mask-image: linear-gradient(transparent, #000 17%);
+  }
+}
+@media (max-width: 1023px) {
+  /* The dock stands at the bottom of a phone. */
+  .mount__words {
+    bottom: calc(clamp(26px, 6vh, 60px) + 72px);
+  }
+}
+@media (max-width: 639px) {
+  .mount {
+    height: 290svh;
+  }
+}

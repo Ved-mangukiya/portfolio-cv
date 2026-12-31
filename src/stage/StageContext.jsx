@@ -15,6 +15,7 @@ import { createContext, useContext } from "react";
  *   openReel(id)        screening modal for a video
  *   openScreens(index)  Docs Formify interface screens
  *   copyEmail() print() goTo("#work")
+ *   playExperience()    movie mode: the site plays itself. `playing` is true while it does.
  */
 export const StageContext = createContext(null);
 
@@ -27,11 +28,11 @@ export function useStage() {
 /** The film's running order. Times come from the storyboard; the ruler and the slates both read them. */
 export const ACTS = [
   { id: "top", act: "Act I", title: { en: "The opening frame", gu: "પહેલી ફ્રેમ" }, start: 8, tone: "dark" },
-  { id: "journey", act: "Act II", title: { en: "Two parallel worlds", gu: "સાથે ચાલતી બે દુનિયા" }, start: 28, tone: "paper" },
-  { id: "about", act: "Act III", title: { en: "The craft and its instruments", gu: "હુન્નર અને એનાં સાધનો" }, start: 54, tone: "paper" },
-  { id: "work", act: "Act IV", title: { en: "The screening room", gu: "સ્ક્રીનિંગ રૂમ" }, start: 78, tone: "dark" },
+  { id: "journey", act: "Act II", title: { en: "Two parallel worlds", gu: "સાથે ચાલતી બે દુનિયા" }, start: 24, tone: "paper" },
+  { id: "about", act: "Act III", title: { en: "The craft and its instruments", gu: "હુન્નર અને એનાં સાધનો" }, start: 40, tone: "paper" },
+  { id: "work", act: "Act IV", title: { en: "The screening room", gu: "સ્ક્રીનિંગ રૂમ" }, start: 70, tone: "dark" },
   { id: "reels", act: "Act V", title: { en: "Film reel theatre", gu: "ફિલ્મ રીલ થિયેટર" }, start: 122, tone: "dark" },
-  { id: "process", act: "Act VI", title: { en: "Process, QA and the lab", gu: "પ્રોસેસ, QA અને લેબ" }, start: 140, tone: "paper" },
+  { id: "process", act: "Act VI", title: { en: "Process, QA and the lab", gu: "પ્રોસેસ, QA અને લેબ" }, start: 136, tone: "paper" },
   { id: "contact", act: "Epilogue", title: { en: "The last light", gu: "છેલ્લી લાઇટ" }, start: 168, tone: "dark" },
 ];
 export const RUNNING_TIME = 180;

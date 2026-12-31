@@ -32,6 +32,14 @@
   white-space: nowrap;
   pointer-events: none;
 }
+.ep__line {
+  perspective: 5em;
+  perspective-origin: 50% 40%;
+}
+.ep__word {
+  display: inline-block;
+  transform-origin: 50% 82%;
+}
 html[data-lang="gu"] .ep__line {
   margin-left: -0.02em;
   font-size: calc((100vw - 2 * var(--gutter)) / 8.74);

@@ -4,15 +4,15 @@ import { playCarouselSnap } from "../../../utils/feedbackEngine";
 import { ActionIcon } from "../../icons/TechIcons";
 import { Plate } from "../../Plate";
 import { Label, Note, Open } from "./parts";
-import { anchorOf, slideOf } from "./works";
+import { anchorOf, pageOf } from "./works";
 import "./Handset.css";
 
 const SLIDES = [
-  ["the hook", "હૂક"],
-  ["the 3 px leak", "3 px નું લીક"],
-  ["three viewports", "ત્રણ સ્ક્રીન"],
-  ["the check in code", "કોડમાં ચેક"],
-  ["the checklist", "ચેકલિસ્ટ"],
+  ["every swipe doubles your money", "દરેક સ્વાઇપે પૈસા ડબલ"],
+  ["72 divided by the rate is the years to double", "72 ભાગ્યા દર એટલે ડબલ થવાનાં વર્ષ"],
+  ["interest earns interest", "વ્યાજનું વ્યાજ"],
+  ["the next slide pays more than all four", "આગળની સ્લાઇડ ચારેય કરતાં વધારે આપે"],
+  ["start late and you lose this slide", "મોડા શરૂ કરો તો આ સ્લાઇડ ગઈ"],
 ];
 
 /** A carousel lives in a hand. The five slides are one strip, and the phone is where you stop it. */
@@ -29,7 +29,7 @@ export function Handset({ post }) {
       <div ref={strip} className="hand__strip" tabIndex={0} role="group" aria-label={t("Five slides, scroll sideways", "પાંચ સ્લાઇડ, બાજુમાં સ્ક્રોલ કરો")}>
         <Open post={post} className="hand__slides">
           {SLIDES.map(([en, gu], i) => (
-            <Plate key={en} post={post} page={slideOf(i + 1, `${t("slide", "સ્લાઇડ")} ${i + 1}, ${t(en, gu)}`)} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 42vw, 86vw" />
+            <Plate key={en} post={post} page={pageOf(post, i + 1, `${t("slide", "સ્લાઇડ")} ${i + 1}, ${t(en, gu)}`, [1400, 1750])} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 42vw, 86vw" />
           ))}
         </Open>
       </div>

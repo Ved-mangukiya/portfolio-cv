@@ -18,7 +18,7 @@ const LINKS = [
 
 /** The top bar, the film's timeline under it, the lamp chain and, on phones, the dock. */
 export function Nav({ setLang, printing }) {
-  const { t, lang, lamp, toggleLamp, goTo, openVault, print } = useStage();
+  const { t, lang, lamp, toggleLamp, goTo, openVault, print, playExperience } = useStage();
   const { stops, current } = useRunningOrder();
   const [sound, setSound] = useState(isSfxEnabled);
   useEffect(() => subscribeSfx(setSound), []);
@@ -63,6 +63,12 @@ export function Nav({ setLang, printing }) {
           {LINKS.map(link)}
           {vault}
         </nav>
+        <button type="button" className="nav__play" title={t("Play Experience (M)", "ફિલ્મ ચલાવો (M)")} aria-label={t("Play Experience", "ફિલ્મ ચલાવો")} onPointerEnter={playHover} onClick={playExperience}>
+          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+            <path d="M1.2 1.1v11.8L11 7z" fill="currentColor" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+          </svg>
+          <span>{t("Play Experience", "ફિલ્મ ચલાવો")}</span>
+        </button>
         <div className="nav__tools">
           <button
             type="button"

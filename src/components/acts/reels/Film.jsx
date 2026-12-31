@@ -19,7 +19,9 @@ export function Film({ film, n }) {
         aria-label={t(`Play ${who}, ${what}. ${film.duration}`, `${who}, ${what} ચલાવો. ${film.duration}`)}
         onClick={() => openReel(film.id)}
       >
-        <img src={asset(film.poster)} width={720} height={1080} alt="" loading="lazy" decoding="async" draggable="false" />
+        <span className="reels__still">
+          <img src={asset(film.poster)} width={720} height={1080} alt="" loading="lazy" decoding="async" draggable="false" />
+        </span>
       </button>
       <FilmEdge frames={[film.duration, ""]} text="" side="bottom" />
       <div className="reels__label">

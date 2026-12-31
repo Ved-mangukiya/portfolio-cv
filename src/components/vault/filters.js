@@ -4,8 +4,8 @@ export const isClient = (p) => p.projectType.en === "Client Work";
 
 export const TIERS = [
   { id: "all", label: { en: "All", gu: "બધી" }, test: () => true },
-  { id: "flagship", label: { en: "On stage", gu: "સ્ટેજ પર" }, test: (p) => p.archiveTier === "flagship" },
-  { id: "vault", label: { en: "Vault", gu: "વોલ્ટ" }, test: (p) => p.archiveTier === "vault" },
+  { id: "flagship", label: { en: "On stage", gu: "સ્ટેજ પર" }, test: (p) => p.onPage },
+  { id: "vault", label: { en: "Vault", gu: "વોલ્ટ" }, test: (p) => !p.onPage },
   { id: "client", label: { en: "Client", gu: "ક્લાયન્ટ" }, test: isClient },
 ];
 
@@ -72,7 +72,7 @@ const list = (names, and) => (names.length > 1 ? `${names.slice(0, -1).join(", "
  */
 export function sentence(shown, filter, query, lang) {
   const n = shown.length;
-  const circled = shown.filter((p) => p.archiveTier === "flagship").length;
+  const circled = shown.filter((p) => p.onPage).length;
   const q = query.trim();
   const { tier, disciplines } = filter;
 

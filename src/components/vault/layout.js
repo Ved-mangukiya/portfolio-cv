@@ -142,7 +142,7 @@ export function board(posts, width) {
     const [a, b, c] = [chance(post.id, 1), chance(post.id, 2), chance(post.id, 3)];
     sinceBig += 1;
     let at = 0;
-    let big = cols > 3 && posts.length > cols && sinceBig > 5 && post.archiveTier === "flagship";
+    let big = cols > 3 && posts.length > cols && sinceBig > 5 && post.onPage;
     if (big) {
       const step = (i) => Math.abs(ends[i] - ends[i + 1]);
       const cost = (i) => Math.max(ends[i], ends[i + 1]) + step(i);

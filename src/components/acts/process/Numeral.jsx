@@ -8,10 +8,10 @@ import "./Numerals.css";
 const STAGES = [Sketched, Drafted, Inked, Inspected, Shipped];
 
 /** One numeral at its stage of the work. `on` starts it; it is only ever a picture, the words are beside it. */
-export function Numeral({ step, on, gone, className = "", ...state }) {
+export function Numeral({ step, on, className = "", ...state }) {
   const Stage = STAGES[step];
   return (
-    <div className={`numeral ${className}`} data-on={on || undefined} data-gone={gone || undefined} aria-hidden="true">
+    <div className={`numeral ${className}`} data-on={on || undefined} aria-hidden="true">
       <Stage on={on} {...state} />
     </div>
   );

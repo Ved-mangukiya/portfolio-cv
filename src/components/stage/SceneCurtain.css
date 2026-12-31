@@ -23,7 +23,8 @@
 .scurtain__line > * {
   max-width: 20ch;
 }
-.scurtain__iris {
+.scurtain__iris,
+.scurtain__dusk {
   display: none;
 }
 /* The page above is rag paper with its fibres at half strength (Craft.css). The blades close over the same sheet. */
@@ -44,6 +45,22 @@
 /* The next act is the same sheet, so its fibres run on from the bottom edge without a join. */
 .scurtain__paper:last-child {
   background: url("/textures/fibre.png") 0 calc(100% - 1px), var(--to);
+}
+/* Each sheet lets its shadow fall on the one behind it, and the first one on the dark. */
+.scurtain__paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: 92px;
+  background: linear-gradient(to top, rgba(8, 6, 4, 0.62), rgba(8, 6, 4, 0.26) 30%, rgba(8, 6, 4, 0.08) 62%, transparent);
+}
+.scurtain__paper--far {
+  top: calc(42% - 30px);
+  background: color-mix(in srgb, var(--to) 74%, #4a3f2e);
+  color: color-mix(in srgb, var(--to) 74%, #4a3f2e);
 }
 .scurtain__paper--under {
   top: calc(42% - 11px);
@@ -102,6 +119,23 @@
 .scurtain__lamps > i:not([data-stays]) b {
   opacity: 0;
 }
+/* A filament that has lost its current is still red for a moment. */
+.scurtain__lamps u {
+  position: absolute;
+  bottom: -8px;
+  left: -4px;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  background: radial-gradient(3.6px 4.8px at 50% 50%, #ff8a3c 0 40%, rgba(226, 74, 24, 0.75) 80%, transparent), radial-gradient(closest-side, rgba(230, 90, 32, 0.34), transparent);
+}
+/* What all of them together throw on the wall. */
+.scurtain__room {
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -1);
+  opacity: 0;
+  background: radial-gradient(70% 78% at 50% 34%, rgba(214, 150, 84, 0.24), rgba(170, 104, 52, 0.09) 52%, transparent);
+}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -130,6 +164,27 @@
     }
     .scurtain__iris {
       display: block;
+      position: absolute;
+      inset: 0;
+      animation: scurtain-turn linear both;
+      animation-timeline: --iris;
+      animation-range: contain 0% contain 95%;
+    }
+    /* The room goes dark before the blades meet. Only as large as the opening is by then. */
+    .scurtain__dusk {
+      display: block;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(calc(var(--rest) * 1.9) calc(var(--rest) * 1.9) at 50% 50%, rgba(20, 13, 7, 0.16), rgba(20, 13, 7, 0.72));
+      animation: scurtain-dusk linear both;
+      animation-timeline: --iris;
+      animation-range: contain 24% contain 92%;
+    }
+    .scurtain__line > div {
+      animation: scurtain-near linear both;
+      animation-timeline: --iris;
+      animation-range: contain 0% contain 90%;
     }
     .scurtain__iris > * {
       position: absolute;
@@ -145,7 +200,9 @@
     }
     .scurtain__blade {
       height: calc(var(--d) * 0.74);
-      background: var(--tone);
+      /* Blued steel: brightest along the edge that slides over the next blade, then the brushed face, then dark. */
+      background:
+        linear-gradient(color-mix(in srgb, var(--tone), #f2e2c2 24%), color-mix(in srgb, var(--tone), #f2e2c2 7%) 2.4%, var(--tone) 9%, color-mix(in srgb, var(--tone), #000 34%) 60%, color-mix(in srgb, var(--tone), #000 46%));
       animation-name: scurtain-blade;
     }
     /* The shadow a blade lets fall on whatever is beneath it: the next blade, and the paper in the opening.
@@ -174,13 +231,25 @@
     .scurtain--sheet {
       view-timeline: --sheet block;
     }
+    /* They come up from below still leaning back, and lie down flat one after the other. */
+    .scurtain--sheet {
+      height: clamp(240px, 46vh, 520px);
+      perspective: 900px;
+      perspective-origin: 50% 20%;
+    }
     .scurtain__paper {
+      transform-origin: 50% 100%;
       animation: scurtain-slide linear both;
       animation-timeline: --sheet;
-      animation-range: entry 10% cover 62%;
+      animation-range: entry 14% cover 60%;
     }
     .scurtain__paper--under {
-      animation-range: entry 0% cover 56%;
+      --from-y: 78%;
+      animation-range: entry 6% cover 56%;
+    }
+    .scurtain__paper--far {
+      --from-y: 60%;
+      animation-range: entry 0% cover 52%;
     }
 
     .scurtain--dimmer {
@@ -190,6 +259,26 @@
       animation: scurtain-out linear both;
       animation-timeline: --house;
       animation-range: cover calc(32% + var(--turn) * 5.5%) cover calc(37% + var(--turn) * 5.5%);
+    }
+    .scurtain__lamps > i:not([data-stays]) u {
+      animation: scurtain-ember linear both;
+      animation-timeline: --house;
+      animation-range: cover calc(33% + var(--turn) * 5.5%) cover calc(44% + var(--turn) * 5.5%);
+    }
+    .scurtain__room {
+      animation: scurtain-room linear both;
+      animation-timeline: --house;
+      animation-range: cover 18% cover 72%;
+    }
+    /* The cords still move a little from whoever walked past. */
+    .scurtain__lamps > i {
+      transform-origin: 50% 0;
+      animation: scurtain-sway linear both;
+      animation-timeline: --house;
+      animation-range: cover 0% cover 100%;
+    }
+    .scurtain__lamps > i:nth-of-type(even) {
+      animation-direction: reverse;
     }
   }
 }
@@ -223,6 +312,34 @@
   100% { opacity: 0; }
 }
 @keyframes scurtain-slide {
-  from { transform: translate3d(0, 92%, 0); }
+  from { transform: translate3d(0, var(--from-y, 92%), 0) rotateX(52deg); }
+  70% { transform: translate3d(0, 0, 0) rotateX(10deg); }
   to { transform: none; }
+}
+@keyframes scurtain-turn {
+  from { transform: rotate(-26deg); }
+  to { transform: none; }
+}
+@keyframes scurtain-dusk {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scurtain-near {
+  from { transform: scale(0.86); }
+  to { transform: scale(1.06); }
+}
+@keyframes scurtain-ember {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes scurtain-room {
+  from { opacity: 1; }
+  to { opacity: 0.14; }
+}
+@keyframes scurtain-sway {
+  0% { transform: rotate(1.6deg); }
+  34% { transform: rotate(-1.1deg); }
+  67% { transform: rotate(0.6deg); }
+  100% { transform: rotate(-0.4deg); }
 }

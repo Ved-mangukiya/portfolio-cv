@@ -104,3 +104,24 @@ html[data-lang="gu"] .craft-say__ticks {
     transform: scale(1.11);
   }
 }
+
+/* The page is lifted towards the reader while it comes up, lies flat to be read, and tips away again. All of it by hand of the scroll. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .craft-say {
+      perspective: 1500px;
+      perspective-origin: 50% 30%;
+      view-timeline: --say block;
+    }
+    .craft-say__line {
+      transform-origin: 50% 100%;
+      animation: craft-say-lift linear both;
+      animation-timeline: --say;
+      animation-range: entry 0% entry 92%;
+    }
+  }
+}
+@keyframes craft-say-lift {
+  from { transform: rotateX(24deg) translate3d(0, 46px, -90px); }
+  to { transform: none; }
+}

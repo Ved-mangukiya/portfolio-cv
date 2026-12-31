@@ -222,10 +222,11 @@ export const videos = [
 
 /* ------------------------------------------------------------------ *
  * Designs. Records live in tools/design-studio/meta/*.json and are built into config/designs/.
- * The 15 on the main stage load with the page. All 50, with case studies, credits and
+ * What hangs on the main page loads with it. All 50, with case studies, credits and
  * frameworks, load when a visitor opens the vault or a design.
  * ------------------------------------------------------------------ */
 export { designCounts, flagshipPosts } from "./designs/flagship";
+export { homePosts } from "./designs/home";
 export const loadAllPosts = () => import("./designs/all").then((m) => m.posts);
 
 /** What a record says in English only, in Gujarati: { [id]: { caseStudy, framework, gallery } }. Null when it does not load. */

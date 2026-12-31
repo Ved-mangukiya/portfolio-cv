@@ -142,3 +142,24 @@ html[data-lang="gu"] .craft-fan__label b {
     font-size: 17px;
   }
 }
+
+/* The fan is held in a hand: it turns towards you as it comes up, and a little further as it goes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .craft-fan {
+      view-timeline: --fan block;
+    }
+    html.js .craft-fan__stack[data-reveal] {
+      transform-origin: 82% 50%;
+      animation: craft-fan-turn linear both;
+      animation-timeline: --fan;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes craft-fan-turn {
+  0% { transform: perspective(1500px) rotateX(34deg) rotateY(-16deg) rotate(9deg); }
+  46% { transform: perspective(1500px) rotateX(0deg) rotateY(0deg) rotate(0deg); }
+  62% { transform: perspective(1500px) rotateX(0deg) rotateY(0deg) rotate(0deg); }
+  100% { transform: perspective(1500px) rotateX(-16deg) rotateY(10deg) rotate(-7deg); }
+}

@@ -39,9 +39,8 @@ export const ROWS = {
 
 /** White on black: how deep the cutter went. The shader fills it with paint. One ring after the other, with a pause between them. */
 export async function drawEngraving(width, breathe) {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = width / 8;
+  // The worker that draws the lens on the processor has no document.
+  const canvas = globalThis.document ? Object.assign(document.createElement("canvas"), { width, height: width / 8 }) : new OffscreenCanvas(width, width / 8);
   const c = canvas.getContext("2d");
   c.fillRect(0, 0, canvas.width, canvas.height);
   c.strokeStyle = "#fff";

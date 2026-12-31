@@ -15,6 +15,13 @@
   -webkit-mask-image: radial-gradient(circle 1500px at var(--lamp), #000 14%, rgba(0, 0, 0, 0.52) 34%, rgba(0, 0, 0, 0.26) 58%, transparent);
   mask-image: radial-gradient(circle 1500px at var(--lamp), #000 14%, rgba(0, 0, 0, 0.52) 34%, rgba(0, 0, 0, 0.26) 58%, transparent);
 }
+.lab__veil {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(1700px, 100%);
+  background: var(--bg);
+  opacity: 0;
+}
 /* The floor the chest stands on. */
 .lab::after {
   content: "";

@@ -178,7 +178,9 @@ html[data-lang="gu"] .roll :is(h3, dl) {
   letter-spacing: 0;
 }
 
-/* Credits climb a little slower than the page, and come to rest with it. */
+/* The credits are printed on a drum. Every line comes round from below, faces you, and goes over the top;
+   the block itself climbs a little slower than the page and comes to rest with it. The axis of the drum lies 90px behind
+   the paper: a line that faces you is in its own place and has its own size. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .roll__credits {
@@ -189,6 +191,33 @@ html[data-lang="gu"] .roll :is(h3, dl) {
     @keyframes roll-drift {
       from {
         transform: translateY(var(--drift));
+      }
+    }
+    .roll__lead,
+    .roll dl > div {
+      animation: roll-round linear both, roll-over linear both;
+      animation-timeline: view(), view();
+      animation-range: cover 0% cover 21%, exit -90px exit 60%;
+      animation-composition: replace, add;
+    }
+    @keyframes roll-round {
+      from {
+        opacity: 0;
+        transform: perspective(900px) translate3d(0, 34px, -90px) rotateX(-52deg) translateZ(90px);
+      }
+      70% {
+        opacity: 1;
+      }
+      to {
+        transform: perspective(900px) translate3d(0, 0, -90px) rotateX(0deg) translateZ(90px);
+      }
+    }
+    @keyframes roll-over {
+      from {
+        transform: translateZ(-90px) rotateX(0deg) translateZ(90px);
+      }
+      to {
+        transform: translateZ(-90px) rotateX(46deg) translateZ(90px);
       }
     }
   }

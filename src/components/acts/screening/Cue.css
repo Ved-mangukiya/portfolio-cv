@@ -23,7 +23,12 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
+.cue__reel {
+  display: inline-block;
+  font-weight: inherit;
+}
 .cue__name span {
+  display: inline-block;
   font-size: 16px;
   font-weight: 400;
   font-stretch: 100%;
@@ -44,6 +49,29 @@ html[data-lang="gu"] .cue__name {
       animation-timeline: view();
       animation-range: cover 12% cover 88%;
     }
+  }
+}
+/* The title of the reel runs in from the side, as film does, and settles. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cue__name > * {
+      animation: cue-run linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes cue-run {
+  from {
+    translate: 34vw 0;
+    opacity: 0;
+  }
+  38%, 62% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  to {
+    translate: -5vw 0;
   }
 }
 @keyframes cue-flash {

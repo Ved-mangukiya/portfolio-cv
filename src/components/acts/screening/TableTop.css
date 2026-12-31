@@ -1,19 +1,25 @@
 .ttop {
   position: relative;
-  height: 67vw;
-  min-height: 720px;
+  display: grid;
+  grid-template-columns: 36vw 29vw;
+  justify-content: space-between;
+  align-items: start;
   margin-top: clamp(150px, 15vw, 250px);
+  padding-inline: 7.5vw 10.5vw;
 }
 /* One lamp somewhere above the table. */
 .ttop::before {
   content: "";
   position: absolute;
   inset: -12vw 0 -4vw;
-  background: radial-gradient(56% 50% at 50% 48%, rgba(236, 231, 220, 0.085), rgba(236, 231, 220, 0.045) 45%, transparent);
+  background: radial-gradient(56% 50% at 50% 48%, rgba(236, 231, 220, 0.105), rgba(236, 231, 220, 0.05) 45%, transparent);
   pointer-events: none;
 }
 .ttop__spot {
-  position: absolute;
+  position: relative;
+}
+.ttop__spot--2 {
+  margin-top: 9vw;
 }
 .ttop__print {
   width: 100%;
@@ -21,130 +27,132 @@
   transition: rotate 0.6s var(--ease-paper), translate 0.6s var(--ease-paper);
 }
 .ttop__print > img {
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 1px 2px 2px rgba(0, 0, 0, 0.55), 7px 11px 16px -4px rgba(0, 0, 0, 0.62);
+  box-shadow: 0 0 0 0.5px rgba(236, 231, 220, 0.1), 1px 2px 2px rgba(0, 0, 0, 0.55), 9px 15px 22px -4px rgba(0, 0, 0, 0.66);
 }
 .ttop__print:is(:hover, :focus-visible) {
   rotate: 0deg;
   translate: 0 -6px;
 }
 .ttop__spot--1 {
-  --lie: -3deg;
-  top: 5vw;
-  left: 4.6vw;
-  width: 37vw;
+  --lie: -2.6deg;
 }
 .ttop__spot--2 {
-  --lie: 2.2deg;
-  top: 0;
-  left: 48.5vw;
-  width: 45vw;
-}
-.ttop__spot--3 {
-  --lie: -6deg;
-  top: 37.5vw;
-  left: 45vw;
-  width: 23vw;
+  --lie: 3.4deg;
 }
 .ttop__label {
-  margin-top: 44px;
+  margin-top: 46px;
 }
 .ttop__spot--1 .ttop__label {
-  margin-left: 15vw;
-}
-.ttop__spot--2 .ttop__label {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  width: 18vw;
-  margin-top: 40px;
-}
-.ttop__spot--3 .ttop__label {
-  position: absolute;
-  bottom: 0;
-  left: calc(100% + 3vw);
-  width: 300px;
+  margin-left: 13vw;
 }
 .ttop__note {
   position: absolute;
 }
 .ttop__spot--1 .ttop__note {
   bottom: 0;
-  left: 1vw;
-  width: 11vw;
+  left: 0;
+  width: 10.5vw;
   rotate: -7deg;
 }
 .ttop__spot--1 .ttop__note .scr-note__mark {
   bottom: calc(100% + 6px);
   left: 46%;
   width: 40px;
-  height: 58px;
+  height: 54px;
 }
 .ttop__spot--2 .ttop__note {
-  bottom: calc(100% + 32px);
-  left: 9%;
-  rotate: -4deg;
-}
-.ttop__spot--3 .ttop__note {
-  top: calc(100% + 3.6vw);
-  left: 6%;
+  right: calc(100% + 3vw);
+  bottom: 27%;
+  width: max-content;
+  max-width: 150px;
 }
 .ttop__pencil {
   position: absolute;
-  bottom: calc(-6px - 0.6vw);
-  left: calc(100% + 3px);
-  width: 26.5vw;
+  top: calc(100% + 40px);
+  right: -2.8vw;
+  width: 15.5vw;
   max-width: none;
   overflow: visible;
-  rotate: -8deg;
-  transform-origin: 0 50%;
+  rotate: -17deg;
   filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, 0.6));
 }
 
-/* No room for two labels side by side: the last one goes under its note. */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .ttop {
-    height: calc(60.5vw + 310px);
-    min-height: 0;
+/* Somebody lets go of them just above the table: the scroll brings them down, turning, one after the other. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ttop__print {
+      view-timeline: --drop block;
+    }
+    .ttop__print > img {
+      animation: ttop-drop linear both;
+      animation-timeline: --drop;
+      animation-range: entry 0% cover 44%;
+    }
+    .ttop__spot--2 .ttop__print > img {
+      animation-name: ttop-drop-2;
+      animation-range: entry 8% cover 48%;
+    }
   }
-  .ttop__spot--2 .ttop__label {
-    width: 23vw;
-    margin-top: 34px;
+}
+@keyframes ttop-drop {
+  from {
+    transform: perspective(1500px) translate(-13%, -26%) rotateX(38deg) rotate(-17deg) scale(1.3);
   }
-  .ttop__spot--3 .ttop__label {
-    top: calc(100% + 3.6vw + 90px);
+  70% {
+    transform: perspective(1500px) translate(-1.6%, -3%) rotateX(5deg) rotate(-2.4deg) scale(1.035);
+  }
+  to {
+    transform: perspective(1500px);
+  }
+}
+@keyframes ttop-drop-2 {
+  from {
+    transform: perspective(1500px) translate(17%, -30%) rotateX(40deg) rotate(21deg) scale(1.34);
+  }
+  70% {
+    transform: perspective(1500px) translate(2%, -3.4%) rotateX(5deg) rotate(3deg) scale(1.04);
+  }
+  to {
+    transform: perspective(1500px);
+  }
+}
+
+/* No room between the two: the last note goes under its label. */
+@media (max-width: 1199px) {
+  .ttop__spot--2 .ttop__note {
+    position: relative;
+    right: auto;
     bottom: auto;
-    left: 6%;
-    margin-top: 0;
+    max-width: 200px;
+    margin-top: 28px;
+  }
+  .ttop__pencil {
+    top: calc(100% + 34px);
+    right: auto;
+    left: 30%;
+    width: 23vw;
   }
 }
 @media (max-width: 767px) {
   .ttop {
-    height: auto;
-    min-height: 0;
+    display: block;
     margin-top: 120px;
+    padding-inline: 0;
   }
-  .ttop__spot,
-  .ttop__spot .ttop__label,
+  .ttop__label,
+  .ttop__spot--1 .ttop__label {
+    margin: 36px 0 0;
+  }
   .ttop__spot .ttop__note {
     position: relative;
-    top: auto;
     right: auto;
     bottom: auto;
     left: auto;
-  }
-  .ttop__spot .ttop__label {
-    width: auto;
-    margin: 34px 0 0;
-  }
-  .ttop__spot .ttop__note {
-    margin: 26px 0 0;
+    margin: 28px 0 0;
   }
   .ttop__spot--1 {
     width: 84vw;
-    margin-left: 5vw;
-  }
-  .ttop__spot--1 .ttop__label {
-    margin-left: 0;
+    margin-left: 6vw;
   }
   .ttop__spot--1 .ttop__note {
     width: 150px;
@@ -159,18 +167,26 @@
     scale: -1 1;
   }
   .ttop__spot--2 {
-    width: 91vw;
-    margin: 84px 0 0 7vw;
-  }
-  .ttop__spot--2 .ttop__note {
-    margin-left: 10px;
-  }
-  .ttop__spot--3 {
-    width: 66vw;
-    margin: 84px 0 0 8vw;
+    width: 76vw;
+    margin: 92px 0 0 14vw;
   }
   .ttop__pencil {
-    bottom: calc(-6px - 1.2vw);
-    width: 54vw;
+    top: calc(100% + 30px);
+    left: 24%;
+    width: 52vw;
+  }
+  /* The page is one column here, so they fall from less high and stay clear of the words above. */
+  .ttop__print > img,
+  .ttop__spot--2 .ttop__print > img {
+    animation-name: ttop-drop-low;
+    animation-range: entry 0% cover 36%;
+  }
+}
+@keyframes ttop-drop-low {
+  from {
+    transform: perspective(900px) translate(6%, -5%) rotateX(30deg) rotate(9deg) scale(1.12);
+  }
+  to {
+    transform: perspective(900px);
   }
 }

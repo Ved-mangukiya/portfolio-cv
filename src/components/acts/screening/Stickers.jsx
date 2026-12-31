@@ -8,7 +8,7 @@ export function Stickers({ post }) {
   return (
     <article id={anchorOf(post)} className="stick">
       <Open post={post} className="stick__sheet">
-        <Plate post={post} sizes="(min-width: 900px) 78vw, 128vw" data-reveal="throw" />
+        <Plate post={post} sizes="(min-width: 900px) 78vw, 128vw" />
         <Marks post={post} />
       </Open>
       <Label post={post} className="stick__label" />

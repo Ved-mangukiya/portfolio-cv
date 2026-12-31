@@ -3,6 +3,8 @@ import { useStage } from "../../../stage/StageContext";
 import "./Gate.css";
 
 const PEEK = asset("portfolio/archive-peek.webp");
+/** What is not on the wall. */
+const REST = designCounts.total - designCounts.home;
 const count = (...disciplines) => disciplines.reduce((sum, name) => sum + (designCounts.byDiscipline[name] || 0), 0);
 
 const DOORS = [
@@ -36,19 +38,19 @@ export function Gate() {
               <mask id="gate-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
                 <rect width="100%" height="100%" fill="#fff" />
                 <text className="gate__number" fill="#000">
-                  {designCounts.vault}
+                  {REST}
                 </text>
               </mask>
             </defs>
             <rect className="gate__smoke" width="100%" height="100%" mask="url(#gate-cut)" />
-            <text className="gate__number gate__number--edge">{designCounts.vault}</text>
+            <text className="gate__number gate__number--edge">{REST}</text>
           </svg>
           <i className="gate__pull" />
         </div>
 
         <div className="gate__words">
           <h3 className="gate__title">
-            <span className="sr-only">{designCounts.vault} </span>
+            <span className="sr-only">{REST} </span>
             {t("more are in the dark.", "હજી અંધારામાં છે.")}
           </h3>
           <button type="button" className="btn btn--solid gate__open" onClick={() => openVault("all")}>

@@ -7,15 +7,13 @@ import { anchorOf, pageOf } from "./works";
 import "./LightTable.css";
 
 const TABS = [
-  ["Cover", "કવર"],
-  ["About", "પરિચય"],
-  ["Products", "પ્રોડક્ટ"],
-  ["QA workflow", "QA વર્કફ્લો"],
-  ["Storage", "સ્ટોરેજ"],
-  ["Back cover", "છેલ્લું પેજ"],
+  ["Opening page", "પહેલું પાનું"],
+  ["The year", "આખું વર્ષ"],
+  ["Sun and wind", "સૂરજ અને પવન"],
+  ["The ledger", "હિસાબ"],
 ];
 
-/** Six loose A4 sheets on a lit opal table. A tab pulls its sheet out of the fan and lays it on top. */
+/** Four loose pages on a lit opal table. A tab pulls its page out of the fan and lays it on top. */
 export function LightTable({ post }) {
   const { t, tier } = useStage();
   const [front, setFront] = useState(0);
@@ -53,7 +51,7 @@ export function LightTable({ post }) {
               data-front={(front === i && i > 0) || undefined}
               style={{ "--i": i }}
             >
-              <Plate post={post} page={pageOf(post, i + 1, t(en, gu))} sizes="(min-width: 768px) 25vw, 75vw" />
+              <Plate post={post} page={pageOf(post, i + 1, t(en, gu))} sizes="(min-width: 768px) 29vw, 75vw" />
               <button
                 type="button"
                 className="ltable__tab"

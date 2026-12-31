@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
  */
 export function useSteps() {
   const root = useRef(null);
-  const [state, setState] = useState({ step: 0, seen: 0, checked: false, gone: false });
+  const [state, setState] = useState({ step: 0, seen: 0, checked: false });
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
@@ -21,7 +21,6 @@ export function useSteps() {
           step,
           seen: Math.max(was.seen, step),
           checked: was.checked || passed.has("check"),
-          gone: passed.has("gone"),
         }));
       },
       { rootMargin: "99999px 0px -50% 0px" }

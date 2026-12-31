@@ -86,6 +86,68 @@
   margin: 26px 0 0 auto;
 }
 
+.cue + .pair {
+  margin-top: 0;
+}
+
+/* The scroll picks the comic up and lets its cover fall open a hand's width. The taped print swings in after it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .comic__book {
+      view-timeline: --comic block;
+    }
+    .comic__page,
+    .comic__cover {
+      animation: comic-near linear both;
+      animation-timeline: --comic;
+      animation-range: entry 0% cover 40%;
+    }
+    .comic__cover {
+      animation: comic-near linear both, comic-open linear both;
+      animation-timeline: --comic, --comic;
+      animation-range: entry 0% cover 40%, cover 30% exit 46%;
+    }
+    .look__print {
+      view-timeline: --look block;
+    }
+    /* The tape stays on the wall. Only the paper under it swings. */
+    .look__print > img {
+      transform-origin: 50% 0;
+      animation: look-swing linear both;
+      animation-timeline: --look;
+      animation-range: entry 0% cover 62%;
+    }
+  }
+}
+@keyframes comic-near {
+  from {
+    scale: 0.82;
+    transform-origin: 0 50%;
+  }
+}
+@keyframes comic-open {
+  0%, 100% {
+    rotate: 0 1 0 0deg;
+  }
+  32%, 66% {
+    rotate: 0 1 0 -28deg;
+  }
+}
+@keyframes look-swing {
+  from {
+    transform: rotate(11deg) scale(0.9);
+  }
+  46% {
+    transform: rotate(-3.4deg) scale(0.98);
+  }
+  74% {
+    transform: rotate(1.2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @media (max-width: 1100px) {
   .comic__label {
     position: relative;
@@ -95,6 +157,8 @@
   }
   .comic__note {
     top: 8%;
+    left: calc(86% + 34px);
+    max-width: 112px;
   }
 }
 @media (max-width: 767px) {
@@ -115,6 +179,7 @@
     position: relative;
     top: auto;
     left: auto;
+    max-width: 200px;
     margin: 32px 0 0 40%;
   }
   .comic__note .scr-note__mark {

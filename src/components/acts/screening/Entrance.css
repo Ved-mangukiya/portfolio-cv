@@ -1,11 +1,22 @@
 /* Two lines cut to the same width. The second is a sign that has slipped off its right-hand nail. */
 .entrance {
-  --nail: 25.84cqi;
+  --nail: 25.4cqi;
   container-type: inline-size;
   position: relative;
   z-index: 3;
   width: min(100% - var(--gutter) * 2, 1720px);
   margin: 0 auto clamp(110px, 13vw, 210px);
+}
+/* The pool of light on the wall. It crosses the title as you pass, so the letters are not all lit at once. */
+.entrance__light {
+  position: absolute;
+  z-index: -1;
+  top: -16cqi;
+  left: 8cqi;
+  width: 84cqi;
+  height: 72cqi;
+  background: radial-gradient(closest-side, rgba(255, 233, 198, 0.13), rgba(255, 233, 198, 0.06) 46%, transparent);
+  pointer-events: none;
 }
 .entrance__title {
   position: relative;
@@ -25,12 +36,8 @@
   word-spacing: 0.055em;
 }
 .entrance__count {
-  font-size: 35.1cqi;
-  margin-left: -0.04em;
-}
-/* At this size F and T almost touch while I and F stand apart. */
-.entrance__kern {
-  margin: 0 0.028em 0 -0.012em;
+  font-size: 34.46cqi;
+  margin-left: -0.014em;
 }
 .entrance__sign {
   margin-top: 0.125em;
@@ -43,18 +50,70 @@ html[data-lang="gu"] .entrance__count,
 html[data-lang="gu"] .entrance__sign {
   letter-spacing: 0;
 }
-/* Gujarati letters have no capitals: the vowel signs reach 0.86 and 0.9em above the line they stand on. */
+/* Gujarati letters have no capitals. The signs of the second line reach 0.9em above the line they stand on, the first has none. */
+html[data-lang="gu"] .entrance {
+  --nail: 19.65cqi;
+}
 html[data-lang="gu"] .entrance__count {
-  margin: 0 0 -0.19em -0.01em;
-  font-size: 28.5cqi;
+  margin: -0.256em 0 -0.19em -0.023em;
+  font-size: 30.3cqi;
   line-height: 1.052;
-  word-spacing: 0.184em;
+  word-spacing: 0.02em;
 }
 html[data-lang="gu"] .entrance__sign {
   margin: 0.13em 0 -0.22em -0.028em;
   font-size: 24.65cqi;
   line-height: 1.124;
   word-spacing: 0.12em;
+}
+
+/* The words stand up from the wall as you come closer, and lie down again behind you. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .entrance {
+      view-timeline: --entrance block;
+    }
+    .entrance__light {
+      animation: entrance-light linear both;
+      animation-timeline: --entrance;
+      animation-range: entry 0% exit 100%;
+    }
+    .entrance__count {
+      transform-origin: 50% 100%;
+      animation: entrance-count linear both;
+      animation-timeline: --entrance;
+      animation-range: entry 6% entry 82%;
+    }
+    .entrance__sign {
+      animation: entrance-sign linear both;
+      animation-timeline: --entrance;
+      animation-range: entry 22% entry 100%;
+    }
+  }
+}
+@keyframes entrance-light {
+  from {
+    transform: translate(-40cqi, -10cqi) scale(0.7);
+  }
+  to {
+    transform: translate(34cqi, 12cqi) scale(1.1);
+  }
+}
+@keyframes entrance-count {
+  from {
+    transform: perspective(120cqi) translateY(16%) rotateX(-58deg);
+  }
+  to {
+    transform: perspective(120cqi);
+  }
+}
+@keyframes entrance-sign {
+  from {
+    transform: perspective(120cqi) translateY(60%) rotateX(-64deg);
+  }
+  to {
+    transform: perspective(120cqi);
+  }
 }
 
 /* The true level, drawn from nail to nail in red pencil, and the gap at the loose end. */
@@ -187,7 +246,7 @@ html[data-lang="gu"] .entrance__intro {
   }
   /* A phone gets the sign on two lines, so it stays as big as a sign. */
   html:not([data-lang="gu"]) .entrance {
-    --nail: 25.9cqi;
+    --nail: 25.46cqi;
   }
   html:not([data-lang="gu"]) .entrance__sign {
     margin-top: 0.09em;

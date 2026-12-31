@@ -1,5 +1,5 @@
 import { REST, createLens } from "./model";
-import { SHUT, openingAt } from "./optics";
+import { FOCUS_TRAVEL, SHUT, openingAt } from "./optics";
 import { SHUTTER_MS, placeOf, shutterTravel } from "./shutter";
 
 /** Share of the first screen after which the lens is no longer drawn. */
@@ -44,6 +44,8 @@ export async function startLens(host, { photograph, force = false, onReady, onLo
   let request = 0;
   let last = 0;
   let slow = 0;
+  let dial = 0;
+  let twist = 0;
 
   const mayDraw = () => on && visible && !document.hidden && scroll < screen * PAST;
   const wake = () => {
@@ -66,8 +68,9 @@ export async function startLens(host, { photograph, force = false, onReady, onLo
       lens.resize(size, ratio());
     }
     // The iris goes from f/1.4 to f/22, and the focus from near to far, while the glass leaves the screen.
-    goal.focus = within(scroll / place.gone, 0, 1);
-    goal.stop = goal.focus * 8;
+    const share = within(scroll / place.gone, 0, 1);
+    goal.focus = within(share + twist, 0, 1);
+    goal.stop = within(share * 8 + dial, 0, 8);
     let moving = false;
     for (const key in FOLLOW) {
       const [speed, enough] = FOLLOW[key];
@@ -182,5 +185,14 @@ export async function startLens(host, { photograph, force = false, onReady, onLo
       fired = true;
       wake();
     },
+    dial(next) {
+      dial = next;
+      wake();
+    },
+    twist(by) {
+      twist = within(twist + Math.abs(by) / FOCUS_TRAVEL, 0, 1);
+      wake();
+    },
+    share: () => within(scroll / place.gone, 0, 1) * 8,
   };
 }

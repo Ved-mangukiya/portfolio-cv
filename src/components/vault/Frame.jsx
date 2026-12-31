@@ -10,7 +10,7 @@ import { PencilNumber } from "./PencilNumber";
 /** Asks for the 600px file only, whatever the pixel density of the screen. */
 const small = (w) => `${Math.floor(Math.min(w, 590 / (globalThis.devicePixelRatio || 1)))}px`;
 
-const chosen = (post) => post.archiveTier === "flagship";
+const chosen = (post) => post.onPage;
 
 export const cellStyle = (box, [top, right, bottom, left]) => ({
   left: box.x - left,

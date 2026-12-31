@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useStage } from "../../../stage/StageContext";
-import { playProjectorClick } from "../../../utils/feedbackEngine";
+import { playPaperSlide, playProjectorClick } from "../../../utils/feedbackEngine";
+import { Crew } from "../../stage/Crew";
 import { PushPin } from "../../stage/DeskBits";
 import { REELS, anchorOf, nameOf } from "./works";
 import "./Entrance.css";
@@ -22,7 +23,7 @@ function swing(el, from, to) {
 }
 
 export function Entrance() {
-  const { t, lang, tier } = useStage();
+  const { t, lang, tier, openVault } = useStage();
   const sign = useRef(null);
   const [low, setLow] = useState(0);
   const [level, setLevel] = useState(false);
@@ -42,14 +43,13 @@ export function Entrance() {
 
   return (
     <header className="entrance" style={{ "--tilt": `${level ? 0 : TILT}deg`, "--low": `${level ? 0 : low}px` }}>
+      <span className="entrance__light" aria-hidden="true" />
       <h2 className="entrance__title">
         <span className="entrance__count">
           {lang === "gu" ? (
-            "પંદર કામ"
+            "બાર કામ"
           ) : (
-            <>
-              Fi<span className="entrance__kern">f</span>teen
-            </>
+            "Twelve"
           )}
         </span>{" "}
         <span ref={sign} className="entrance__sign">
@@ -63,6 +63,7 @@ export function Entrance() {
         </span>
       </h2>
 
+      <Crew at="entrance" />
       <div className="entrance__level" aria-hidden="true">
         <PushPin className="entrance__pin" />
         <PushPin className="entrance__pin entrance__pin--right" />
@@ -73,10 +74,18 @@ export function Entrance() {
 
       <div className="entrance__foot">
         <p className="entrance__intro">
-          {t(
-            "Thirteen are for clients I made up. Two are for a real one. Each label says which.",
-            "તેર કામ એવા ક્લાયન્ટ માટે છે, જે મેં જાતે વિચાર્યા. બે કામ એક અસલી ક્લાયન્ટનાં છે. કયું કોનું છે એ લેબલ પર લખ્યું છે."
-          )}
+          {t("All twelve are for clients I made up, and every label says so. The work for a real one is ", "બારેય કામ મેં જાતે વિચારેલા ક્લાયન્ટ માટે છે, અને દરેક લેબલ પર એ લખ્યું છે. અસલી ક્લાયન્ટનું કામ ")}
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              playPaperSlide();
+              openVault("client");
+            }}
+          >
+            {t("in the vault", "વોલ્ટમાં")}
+          </button>
+          {t(".", " છે.")}
         </p>
         <nav className="entrance__list" aria-label={t("List of works", "કામનું લિસ્ટ")}>
           {REELS.map((posts, i) => (

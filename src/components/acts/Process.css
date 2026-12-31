@@ -32,6 +32,8 @@
 
 @media (min-width: 900px) {
   .process__table {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
     column-gap: clamp(36px, 5vw, 80px);
@@ -79,10 +81,9 @@
   .is-now > .process__words {
     color: var(--ink);
   }
-  .process__exit {
-    position: absolute;
-    inset: 66% 0 0;
-    pointer-events: none;
+  /* ShipScene.jsx has taken the parcel off the board. */
+  .process__board[data-taken] .process__numeral:last-child {
+    visibility: hidden;
   }
 }
 
@@ -99,6 +100,68 @@
   }
 }
 
+/* The words come up from below the table and tip away over its far edge; the drawing turns a little under the eye while
+   its step is read. Both hang on the scroll, so they run backwards as well. */
+@supports (animation-timeline: view()) and (timeline-scope: --a) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .process__words {
+      transform-origin: 0 50%;
+      animation: process-words linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes process-words {
+      0% { transform: perspective(1100px) translate3d(0, 90px, -190px) rotateX(-24deg); opacity: 0; }
+      24%, 78% { transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg); opacity: 1; }
+      100% { transform: perspective(1100px) translate3d(0, -70px, -150px) rotateX(22deg); opacity: 0; }
+    }
+    .process__open > :is(h2, p) {
+      transform-origin: 0 50%;
+      animation: process-leave linear both;
+      animation-timeline: view();
+      animation-range: exit -60% exit 100%;
+    }
+    @keyframes process-leave {
+      to { transform: perspective(1100px) translate3d(0, -60px, -160px) rotateX(24deg); opacity: 0; }
+    }
+    .process__table {
+      timeline-scope: --step-1, --step-2, --step-3, --step-4, --step-5;
+    }
+    .process__step--1 { view-timeline-name: --step-1; }
+    .process__step--2 { view-timeline-name: --step-2; }
+    .process__step--3 { view-timeline-name: --step-3; }
+    .process__step--4 { view-timeline-name: --step-4; }
+    .process__step--5 { view-timeline-name: --step-5; }
+    .process__board {
+      perspective: 1700px;
+    }
+    /* From the moment the step takes the board until the next one does. `translate` centres the drawing and `transform`
+       is the gate, so the turn has the other two to itself. */
+    .process__numeral.is-now {
+      animation: process-gate 0.2s step-end, process-turn linear both;
+      animation-range: normal, entry 67% exit 33%;
+    }
+    .process__numeral--1.is-now { animation-timeline: auto, --step-1; }
+    .process__numeral--2.is-now { animation-timeline: auto, --step-2; }
+    .process__numeral--3.is-now { animation-timeline: auto, --step-3; }
+    .process__numeral--4.is-now { animation-timeline: auto, --step-4; }
+    /* The parcel lies still before the camera comes for it (ShipScene.jsx). */
+    .process__numeral--5.is-now {
+      animation-name: process-gate, process-land;
+      animation-timeline: auto, --step-5;
+      animation-range: normal, entry 50% entry 74%;
+    }
+    @keyframes process-turn {
+      from { rotate: 0.35 1 0 -7deg; scale: 0.975; }
+      to { rotate: 0.35 1 0 7deg; scale: 1.02; }
+    }
+    @keyframes process-land {
+      from { rotate: 1 0.2 0 -9deg; scale: 1.05; }
+      to { rotate: 1 0.2 0 0deg; scale: 1; }
+    }
+  }
+}
+
 @media (max-width: 899px) {
   .process__open {
     padding-top: 72px;
@@ -111,6 +174,20 @@
   }
   .process__words {
     margin-top: 22px;
+  }
+}
+/* On a small screen every drawing lies flat in the middle of it, and leans back towards the edges. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .process__step .numeral {
+      animation: process-lean linear both;
+      animation-timeline: view();
+    }
+    @keyframes process-lean {
+      0% { transform: perspective(1000px) translate3d(0, 40px, -120px) rotateX(-20deg); }
+      36%, 64% { transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg); }
+      100% { transform: perspective(1000px) translate3d(0, -30px, -110px) rotateX(18deg); }
+    }
   }
 }
 

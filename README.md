@@ -4,7 +4,11 @@ The portfolio of **Ved Mangukiya**: QA tester at Invica Infotech, FY BBA student
 
 Live: **https://portfolio-cv-ved-mangukiya.vercel.app**
 
-It plays like a three-minute film. A curtain opens on a dark room, a torch follows the pointer, and seven scenes move from lamplight to drafting paper to a screening room and back to one last desk lamp. Fifty designs hang in it: fifteen on the main page, all fifty in the vault. Any of them can be opened, zoomed to full size, and laid under tracing paper that draws the grid and proportions it was built on.
+It plays like a three-minute film. A film leader counts down inside a camera lens, a velvet curtain opens on a dark room, and seven scenes move from lamplight to drafting paper to a screening room and back to one last desk lamp. On the way a mountain is carved, a torch falls on its cable and plugs itself in, a parcel is unpacked from the inside, and small workers keep repairing the page. One brass loupe travels through all of it. Scroll back and everything runs backwards.
+
+**Play Experience** (or `M`) lets the site play itself, with play, pause, speed and exit.
+
+Fifty designs hang on the site: twelve on the main page, all fifty in the vault. Any of them can be opened, zoomed to full size, and laid under tracing paper that draws the grid and proportions it was built on.
 
 | Key | What it does | Key | What it does |
 | --- | --- | --- | --- |
@@ -12,6 +16,7 @@ It plays like a three-minute film. A curtain opens on a dark room, a torch follo
 | `L` | torch, or room lights on | `G` | English / ગુજરાતી |
 | `S` | sound on or off | `P` | print the four-page CV |
 | `X` | draw the framework (inside a design) | `Z` | zoom (inside a design) |
+| `M` | play the film (movie mode) | `Space`, `Esc` | pause and leave the film |
 
 ## Run it
 
@@ -31,8 +36,11 @@ React, Three.js and one icon set. No CSS framework, no animation library, no tra
 ```
 src/App.jsx                    the running order of the scenes
 src/components/acts/           one component per scene
-src/components/stage/          curtains, torch, dust, lamp, ruler, stamp, pencil marks
+src/components/stage/          curtains, torch, dust, lamp, ruler, stamp, pencil marks, the loupe, the workers
 src/components/scene/          the 3D lens
+src/components/shell/          navigation and movie mode
+src/stage/scrub.js             one clock for every scene that is moved by the scroll
+src/stage/film.js              plays pictures that were rendered beforehand, forwards and backwards
 src/components/vault/, viewer/ the light table, the design viewer, zoom and framework overlay
 src/components/sections/PrintCV.jsx, src/styles/print.css   the printed CV
 src/config/portfolioData.js    every fact: job, study, films, tools, links, repos
@@ -42,6 +50,7 @@ public/portfolio/              pictures
 
 tools/                         never shipped to visitors
 tools/design-studio/           the designs: templates, records, photo credits, renderer, checks
+tools/render3d/                the photo studio for the 3D props: models, light, materials, many exposures a frame
 tools/qa/, tools/perf/         checks of the finished site, speed tests
 tools/desk/, tools/numerals/   how the desk at the end and the five big numerals were made
 tools/fonts.sh, tools/lettering.py, tools/lens-drawing.mjs, tools/og.mjs
@@ -61,6 +70,17 @@ node tools/design-studio/verify.mjs <id>               # check pictures, copy an
 node tools/design-studio/build-data.mjs                # update the site's data
 ```
 
+The strongest pieces hang on the main page. Which ones, and in what order, is the `REELS` list in `src/components/acts/screening/works.js`. Everything is in the vault.
+
+**A 3D prop.** The loupe, the torch, the mountain and the workers are modelled in `tools/render3d/scenes/`. They are photographed once and the site only plays the pictures, so they look the same on a phone and on a computer without a graphics chip. The loupe and the torch are Three.js scenes, taken in a browser. The workers and the mountain have a small renderer of their own, which is much faster:
+
+```bash
+node tools/render3d/render.mjs loupe --look 0,10,20             # a quick contact sheet
+node tools/render3d/render.mjs loupe --write                    # every frame, into public/portfolio/stage/
+node tools/render3d/scenes/crew-print.mjs rope,paint            # the sheets of two workers
+node tools/render3d/scenes/mountain.mjs --write                 # the mountain, wide and tall
+```
+
 `tools/design-studio/README.md` explains the studio, including how photos are found and credited. Six pieces are client work and are marked so. Everything else is a self-initiated concept, and the brands in it are invented.
 
 ## Check it
@@ -68,7 +88,7 @@ node tools/design-studio/build-data.mjs                # update the site's data
 Build and serve the site (`npm run build && npm run preview`), then in a second terminal:
 
 ```bash
-node tools/qa/flows.mjs                 # vault, viewer, links, keys, language, print, phone, reduced motion
+node tools/qa/flows.mjs                 # vault, viewer, links, keys, language, print, cards, movie mode, pinned scenes, phone, reduced motion
 node tools/qa/print.mjs --lang en       # the CV as a PDF: page count, overflow, missing pictures
 node tools/perf/scroll-bench.mjs --url http://localhost:4173/
 ```

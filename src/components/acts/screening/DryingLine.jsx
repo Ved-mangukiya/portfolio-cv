@@ -1,5 +1,6 @@
 import { useId, useRef } from "react";
 import { useStage } from "../../../stage/StageContext";
+import { mix, span, useScrub } from "../../../stage/scrub";
 import { playPaperSlide } from "../../../utils/feedbackEngine";
 import { Plate } from "../../Plate";
 import { Label, Marks, Note, Open } from "./parts";
@@ -20,10 +21,27 @@ function swing(el, angle, delay = 0) {
   el.animate(frames, { duration: 3200, delay, easing: "linear" });
 }
 
-/** Three prints on one wire. Push one and the others feel it, because it is the same wire. */
+/**
+ * Three prints on one wire. Push one and the others feel it, because it is the same wire. The page itself is the wind:
+ * they lean against it as it moves, each by its own weight, and come forward from the far end of the room.
+ */
 export function DryingLine({ posts }) {
   const { tier } = useStage();
+  const root = useRef(null);
   const prints = useRef([]);
+
+  useScrub(
+    root,
+    (at, speed) =>
+      prints.current.forEach((el, i) => {
+        if (!el) return;
+        const near = span(at, 0.06 + i * 0.05, 0.42 + i * 0.05);
+        const lean = Math.max(-11, Math.min(11, speed * [3.4, 2.3, 4.2][i]));
+        const sway = Math.max(-5, Math.min(5, speed * [1.1, -0.7, 1.4][i]));
+        el.style.transform = `perspective(1300px) rotateX(${(mix(-24, 0, near) - lean).toFixed(2)}deg) rotateZ(${sway.toFixed(2)}deg) scale(${mix(0.8, 1, near).toFixed(4)})`;
+      }),
+    { range: "pass", lean: true, on: !tier.reduceMotion }
+  );
 
   const push = (i, direction, sound) => {
     if (tier.reduceMotion) return;
@@ -33,7 +51,7 @@ export function DryingLine({ posts }) {
   };
 
   return (
-    <div className="dry">
+    <div ref={root} className="dry">
       <svg className="dry__wire" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-10 18Q90 82 190 120Q350 166 510 178Q672 146 825 96Q920 56 1010 0" />
         <path d="M-10 18Q90 82 190 120Q350 166 510 178Q672 146 825 96Q920 56 1010 0" />

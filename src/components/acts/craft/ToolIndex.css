@@ -167,3 +167,45 @@
     height: 19px;
   }
 }
+
+/* An index drawer pulled out: the columns arrive one behind the other, and every mark turns to face you. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .craft-tools {
+      view-timeline: --drawer block;
+    }
+    .craft-tools__group {
+      --late: 0;
+      animation: craft-drawer linear both;
+      animation-timeline: --drawer;
+      animation-range: entry calc(var(--late) * 7%) entry calc(62% + var(--late) * 12%);
+    }
+    .craft-tools__group:nth-child(2) {
+      --late: 1;
+    }
+    .craft-tools__group:nth-child(3) {
+      --late: 2;
+    }
+    .craft-tools__logos {
+      view-timeline: --mark block;
+    }
+    .craft-tools__logos > span {
+      animation: craft-mark linear both;
+      animation-timeline: --mark;
+      animation-range: entry 0% cover 16%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+    .craft-tools__group {
+      animation: none;
+    }
+  }
+}
+@keyframes craft-drawer {
+  from { transform: translate3d(0, 110px, 0); }
+  to { transform: none; }
+}
+@keyframes craft-mark {
+  from { opacity: 0; transform: perspective(260px) rotateY(-84deg) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}

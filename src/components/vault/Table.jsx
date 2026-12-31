@@ -1,5 +1,6 @@
 import { useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { playPaperSlide } from "../../utils/feedbackEngine";
+import { takeOff } from "../viewer/flight";
 import { cellStyle, FrameFace } from "./Frame";
 import { board, filmAcross, filmDown } from "./layout";
 import Loupe from "./Loupe";
@@ -115,7 +116,7 @@ export default function Table({ ref, shown, view, lang, t, tier, scroller, onOpe
     const spot = Math.min(width * 0.7, layout.strips[0].w * 0.8);
     const away = (p) => {
       const b = layout.boxes.get(p.id);
-      return b.strip ? Infinity : Math.abs(b.x + b.w / 2 - spot) + (p.archiveTier === "flagship" ? 0 : 160);
+      return b.strip ? Infinity : Math.abs(b.x + b.w / 2 - spot) + (p.onPage ? 0 : 160);
     };
     const pick = shown.reduce((best, p) => (away(p) < away(best) ? p : best));
     const b = layout.boxes.get(pick.id);
@@ -170,7 +171,13 @@ export default function Table({ ref, shown, view, lang, t, tier, scroller, onOpe
             const box = layout.boxes.get(post.id);
             return (
               <li key={post.id} data-id={post.id} className="exp" style={cellStyle(box, layout.pad)}>
-                <button type="button" onClick={() => onOpen(post.id)}>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    takeOff(e.currentTarget, post.id);
+                    onOpen(post.id);
+                  }}
+                >
                   <FrameFace post={post} box={box} view={view} lang={lang} titled={titled} />
                 </button>
               </li>

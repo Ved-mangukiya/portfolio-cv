@@ -3,10 +3,10 @@ import { Label, Marks, Note, Open } from "./parts";
 import { anchorOf } from "./works";
 import "./TableTop.css";
 
-const NOTES = ["arrow", "bracket", "underline"];
-const SIZES = ["(min-width: 768px) 37vw, 84vw", "(min-width: 768px) 45vw, 92vw", "(min-width: 768px) 23vw, 64vw"];
+const NOTES = ["arrow", "underline"];
+const SIZES = ["(min-width: 768px) 36vw, 84vw", "(min-width: 768px) 29vw, 76vw"];
 
-/** The last three were never put up. They lie on the table as they were left, with the pencil that wrote the notes. */
+/** The last two were never put up. They lie on the table as they were left, with the pencil that wrote the notes. */
 export function TableTop({ posts }) {
   return (
     <div className="ttop">
@@ -18,14 +18,13 @@ export function TableTop({ posts }) {
           </Open>
           <Label post={post} className="ttop__label" />
           <Note post={post} shape={NOTES[i]} seed={i * 5 + 3} className="ttop__note">
-            {i === 2 && <ChinaMarker />}
+            {i === 1 && <ChinaMarker />}
           </Note>
         </article>
       ))}
     </div>
   );
 }
-
 /** A paper-wrapped grease pencil, 175 by 9 mm at the scale of the A4 certificate, left where the last line ends. */
 function ChinaMarker() {
   return (

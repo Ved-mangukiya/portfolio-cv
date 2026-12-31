@@ -56,8 +56,10 @@
 /* ---------- The light box ---------- */
 .viewer__stage {
   grid-area: stage;
+  position: relative;
   display: grid;
   place-items: center;
+  perspective: 1500px;
   padding: clamp(18px, 2.4vw, 36px) clamp(18px, 3vw, 48px) 14px;
   touch-action: pan-y pinch-zoom;
 }
@@ -74,6 +76,17 @@
 }
 .viewer__art:focus-visible {
   outline-offset: 6px;
+}
+/* The picture that is just leaving. */
+.viewer__copy {
+  position: absolute;
+  z-index: 1;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.viewer__copy img {
+  width: 100%;
+  height: 100%;
 }
 
 .viewer__dock {

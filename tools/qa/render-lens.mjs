@@ -7,8 +7,10 @@
  *   node tools/qa/render-lens.mjs                a quick draft to look at (tools/.cache/shots/lens.jpg)
  *   node tools/qa/render-lens.mjs --final        public/portfolio/stage/lens.webp and lens-600.webp
  *   node tools/qa/render-lens.mjs --shutter      public/portfolio/stage/lens-shutter.webp
+ *   node tools/qa/render-lens.mjs --layers       public/portfolio/stage/lens-soft-*.webp: the lens taken apart, for the
+ *                                                processor to put together again (src/components/scene/lens/soft.worker.js)
  *   node tools/qa/render-lens.mjs --bench        what one frame of the live model costs, while scrolling
- *   After a change to the model run --final, --shutter and tools/lens-drawing.mjs: all three lie on top of each other.
+ *   After a change to the model run --final, --shutter, --layers and tools/lens-drawing.mjs: all lie on top of each other.
  *
  *   --gpu            draw with Safari's engine instead of Chrome. On a Mac it reaches the real graphics card even
  *                    where Chrome only has software graphics. No window opens.
@@ -41,8 +43,9 @@ const opt = (name, fallback) => {
 };
 const final = Boolean(opt("final", false));
 const shutter = Boolean(opt("shutter", false));
+const layers = opt("layers", false);
 const size = Number(opt("size", final ? 1400 : shutter ? 460 : 700));
-const frames = Number(opt("frames", final || shutter ? 48 : 6));
+const frames = Number(opt("frames", final || shutter ? 48 : layers ? 24 : 6));
 const poses = JSON.parse(opt("poses", "[{}]"));
 const crop = opt("crop", null)?.split(",").map((v) => Number(v) * 100);
 const bg = opt("bg", "#161513");
@@ -56,17 +59,52 @@ async function photograph({ size, frames, pose, crop }) {
   const { SHUT, openingAt } = await import("/src/components/scene/lens/optics.js");
   const { lensShutter } = await import("/src/components/scene/lens/still.js");
   const { step } = pose;
+  const { FOCUS_TRAVEL, NEAREST, RING_PER_MM } = await import("/src/components/scene/lens/optics.js");
+  /** The distance at which the focus ring has turned by so many radians. */
+  const focusAt = (turn) => 1 - NEAREST / ((2500 / ((FOCUS_TRAVEL - turn) / RING_PER_MM) + 50) / 1000);
   const { left, top, width: across, height: down } = step ? lensShutter.at : { left: crop?.[0] ?? 0, top: crop?.[1] ?? 0, width: crop?.[2] ?? 100, height: crop?.[3] ?? 100 };
   const width = size;
   const height = Math.round((size * down) / across);
   const full = (size * 100) / across;
   const look = { ...REST, ...pose };
-  if (step) look.opening = openingAt(0) + ((SHUT - openingAt(0)) * step) / lensShutter.frames;
+  if (step) look.opening = openingAt(0) + ((SHUT - openingAt(0)) * step) / (pose.of || lensShutter.frames);
 
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, preserveDrawingBuffer: true });
   const lens = await createLens(canvas, { context: gl, size: 16 });
   const { camera, renderer } = lens;
+  if (pose.layer) takeApart(pose.layer);
+
+  /* One layer of the lens on its own. `bare` has no glass, no grip and no numbers on the two rings that turn, `inked` has
+     them painted all over, `iris` is the bare lens behind its glass, `grip` is the knurled ring with a hole where something
+     stands in front of it, `depth` is how far towards us each point lies, from 64 mm behind the pivot to 40 mm before it. */
+  function takeApart(layer) {
+    const [metal, grip, lamp, blade, dome] = lens.scene.children.find((c) => c.isGroup).children[0].children;
+    const ground = lens.scene.children.find((c) => c.isMesh);
+    const engraving = metal.material.uniforms.uInk.value;
+    const c = engraving.image.getContext("2d");
+    const row = engraving.image.height / 4;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = layer === "inked" ? "#fff" : "#000";
+    for (const n of [0, 2]) c.fillRect(0, engraving.image.height - row * (n + 1), engraving.image.width, row);
+    engraving.needsUpdate = true;
+    // The red 22 travels with its ring, so it is coloured when the ring is painted.
+    metal.material.fragmentShader = metal.material.fragmentShader.replace("ink = vec3(.86, .13, .07)", "ink = vec3(.8, .75, .64)");
+    metal.material.needsUpdate = true;
+    dome.visible = false;
+    grip.visible = layer === "grip" || layer === "depth";
+    ground.visible = layer === "bare" || layer === "inked";
+    const rewrite = (mesh, fragmentShader, blending) => {
+      mesh.material.fragmentShader = fragmentShader;
+      if (blending !== undefined) mesh.material.blending = blending;
+      mesh.material.needsUpdate = true;
+    };
+    if (layer === "grip") for (const mesh of [metal, lamp, blade]) rewrite(mesh, "void main() { gl_FragColor = vec4(0.); }", 0);
+    if (layer === "depth") {
+      for (const mesh of [metal, grip, blade]) rewrite(mesh, "varying vec3 vW; void main() { gl_FragColor = vec4(vec3((vW.z + 64.) / 104.), 1.); }");
+      rewrite(lamp, "void main() { gl_FragColor = vec4(vec3((-11. + 64.) / 104.), 1.); }");
+    }
+  }
   renderer.setSize(width, height, false);
 
   // The average is taken on the graphics card, in linear light: every frame is copied and added to a finer buffer.
@@ -129,6 +167,8 @@ async function photograph({ size, frames, pose, crop }) {
     camera.position.set(eye.x + ex, eye.y + ey, eye.z);
     camera.setViewOffset(full, full, (left / 100) * full + dx - ex * perMm, (top / 100) * full + dy + ey * perMm, width, height);
     renderer.resetState();
+    // The grip repeats every hill, so one hill of turning is a whole film. Every picture of it is blurred by its own step.
+    if (pose.turn !== undefined) look.focus = focusAt(pose.turn + (pose.smear || 0) * (halton(i + 1, 11) - 0.5));
     lens.render(look);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.activeTexture(gl.TEXTURE0);
@@ -270,6 +310,64 @@ async function draw(run) {
   }
 }
 
+/** The lens taken apart. `--layers iris,grip` draws only some of them, so that several browsers can share the work. */
+async function takeLayers(run) {
+  const { SOFT } = await import(join(HERE, "../../src/components/scene/lens/layers.js"));
+  const { size: wide, iris, grip } = SOFT;
+  const wanted = layers === true ? ["bare", "inked", "depth", "iris", "grip"] : layers.split(",");
+  const shoot = async (pose, exposures = frames, cut) => {
+    const { data, width, height, edge } = await run(photograph, { size: pose.step ? Math.round((wide * SOFT.at.width) / 100) : wide, frames: exposures, pose, crop: cut });
+    return { width, height, edge, picture: () => sharp(Buffer.from(data, "base64"), { raw: { width, height, channels: 4 } }).flip() };
+  };
+  const save = async (name, picture, options) => {
+    const { size: bytes, width, height } = await picture.webp({ quality: 80, alphaQuality: 88, effort: 6, smartSubsample: true, ...options }).toFile(join(STAGE, `lens-soft-${name}.webp`));
+    console.log(`  public/portfolio/stage/lens-soft-${name}.webp  ${width}x${height}, ${Math.round(bytes / 1024)}KB, ${((Date.now() - began) / 1000).toFixed(0)}s`);
+  };
+  const began = Date.now();
+  const strip = async (name, cells, options) => {
+    const { width, height } = cells[0];
+    const across = Math.ceil(Math.sqrt((cells.length * height) / width));
+    const down = Math.ceil(cells.length / across);
+    await save(
+      name,
+      sharp({ create: { width: width * across, height: height * down, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(
+        cells.map(({ input }, i) => ({ input, left: (i % across) * width, top: Math.floor(i / across) * height }))
+      ),
+      options
+    );
+    console.log(`    ${across} across, ${down} down, a cell is ${width}x${height}`);
+  };
+  for (const layer of wanted) {
+    if (layer === "bare" || layer === "inked") await save(layer, (await shoot({ layer })).picture());
+    if (layer === "depth") {
+      const { picture } = await shoot({ layer }, 1);
+      const half = await picture().flatten({ background: "#000" }).resize(wide / 2, wide / 2, { kernel: "nearest" }).toColourspace("b-w").raw().toBuffer();
+      await save("depth", sharp(half, { raw: { width: wide / 2, height: wide / 2, channels: 1 } }), { lossless: true });
+    }
+    if (layer === "iris") {
+      const cells = [];
+      for (let k = 1; k <= iris.frames; k += 1) {
+        const { width, height, edge, picture } = await shoot({ layer, step: k, of: iris.frames }, 12);
+        const cut = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><polygon points="${edge.map((p) => p.map((v) => v.toFixed(1))).join(" ")}"/></svg>`;
+        const mask = await sharp(Buffer.from(cut)).blur(0.8).png().toBuffer();
+        cells.push({ width, height, input: await picture().flatten({ background: "#000" }).ensureAlpha().composite([{ input: mask, blend: "dest-in" }]).png().toBuffer() });
+      }
+      await strip("iris", cells, { quality: 70 });
+    }
+    if (layer === "grip") {
+      const cells = [];
+      const hill = Math.PI / 6;
+      const { left, top, width, height } = grip.at;
+      const box = { left: Math.round((left / 100) * wide), top: Math.round((top / 100) * wide), width: Math.round((width / 100) * wide), height: Math.round((height / 100) * wide) };
+      for (let k = 0; k < grip.frames; k += 1) {
+        const { picture } = await shoot({ layer, turn: (hill * k) / grip.frames, smear: k ? hill / grip.frames : 0 }, 12);
+        cells.push({ ...box, input: await sharp(await picture().png().toBuffer()).extract(box).png().toBuffer() });
+      }
+      await strip("grip", cells, { quality: 66, alphaQuality: 80 });
+    }
+  }
+}
+
 async function time(run) {
   const { card, build, first, rows, info } = await run(bench, { sizes: [[300, 1], [480, 1], [640, 1], [640, 1.5]] });
   const ms = (v) => `${v.toFixed(1)} ms`.padStart(9);
@@ -280,4 +378,4 @@ async function time(run) {
 
 const gpu = Boolean(opt("gpu", false));
 // Real graphics hardly need the processor, so they do not queue with the browsers that draw in software.
-await withSlot(gpu ? "gpu" : "render", gpu ? 1 : 2, () => (gpu ? withWebKit : withChrome)(opt("bench", false) ? time : draw), { timeoutMs: 1800000 });
+await withSlot(gpu ? "gpu" : "photo", gpu ? 1 : 2, () => (gpu ? withWebKit : withChrome)(opt("bench", false) ? time : layers ? takeLayers : draw), { timeoutMs: 1800000 });

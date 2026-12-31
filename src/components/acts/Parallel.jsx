@@ -1,5 +1,5 @@
 import { Slate, useStage } from "../../stage/StageContext";
-import { CourseFilm } from "./parallel/CourseFilm";
+import { Crew } from "../stage/Crew";
 import { Folio } from "./parallel/Folio";
 import "./Parallel.css";
 
@@ -15,7 +15,7 @@ export default function Parallel() {
           <span>{t("In class I learn what it costs.", "ક્લાસમાં શીખું છું કે એ કેટલામાં પડે છે.")}</span>
         </h2>
         <Folio />
-        <CourseFilm />
+        <Crew at="journey" />
       </div>
     </section>
   );

@@ -82,8 +82,17 @@
 }
 .opening__actions .link {
   position: relative;
-  margin-left: 4px;
   font-size: 16px;
+}
+.opening__links {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 6px;
+}
+.opening__links svg {
+  margin-right: 1px;
 }
 /* A finger gets 44px, the eye sees a line of text. */
 .opening__actions .link::after {
@@ -259,6 +268,61 @@
   stroke-dasharray: 10 5 2 5;
 }
 
+/* Whoever reaches for the lens wants the lens and not its drawing: the light goes into the glass then. */
+.blueprint {
+  transition: opacity 0.5s;
+}
+@media (hover: hover) {
+  .opening:has(.opening__lens:is(:hover, :active)) .blueprint {
+    opacity: 0;
+    transition-duration: 0.28s;
+  }
+}
+
+/* The way out. The page slides over a pinned opening, and meanwhile the camera goes towards the glass: what is near moves
+   more than what is far. Every step belongs to a place of the scroll, so it runs backwards just as well. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .blueprint__sheet {
+      animation: opening-dim linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 24svh;
+    }
+    .opening__lens {
+      animation: opening-near ease-in both;
+      animation-timeline: scroll(root);
+      animation-range: 0 92svh;
+    }
+    .word--ved {
+      animation: opening-far linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+      --by: -7svh;
+    }
+    .word--mangukiya {
+      animation: opening-far linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+      --by: -2.4svh;
+    }
+    .opening__thesis {
+      animation: opening-far linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+      --by: -3svh;
+    }
+  }
+}
+@keyframes opening-dim {
+  to { opacity: 0; }
+}
+@keyframes opening-near {
+  to { scale: 1.34; translate: -57% -44%; }
+}
+@keyframes opening-far {
+  to { transform: translate3d(0, var(--by), 0); }
+}
+
 /* The dock covers the last 54px of the screen from here down. */
 @media (max-width: 1023px) {
   .opening__measure {
@@ -266,6 +330,16 @@
     min-width: 0;
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
+}
+/* Nothing is pinned here: the lens hangs back a little while the words leave, and comes nearer. */
+@media (max-width: 1023px), (max-height: 639px) {
+  .opening__lens {
+    animation-name: opening-hang;
+    animation-range: 0 70svh;
+  }
+}
+@keyframes opening-hang {
+  to { scale: 1.16; translate: -52% -34%; }
 }
 /* Upright screens: both words take the whole width, and the lens hangs above them. */
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {

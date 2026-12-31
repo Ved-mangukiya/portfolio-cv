@@ -64,6 +64,196 @@
       html {
         background: #0d0c0b;
       }
+
+      /* ---------- The leader ----------
+         The film starts at 00:08. These are its first eight seconds: a countdown, seen through a lens that opens as the
+         page arrives. Everything that moves is a layer of its own, so it keeps moving while the scripts are being read. */
+      #leader {
+        --u: calc(min(84vmin, 720px) / 1000);
+        --k: 0;
+        --r: 0.27;
+        --grow: 1;
+        position: fixed;
+        z-index: 460;
+        inset: 0;
+        overflow: hidden;
+        contain: strict;
+        pointer-events: none;
+        /* If no script ever takes it away, it goes by itself. */
+        animation: ld-gone 0.3s 6s forwards;
+      }
+      .ld-rig {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        will-change: transform;
+      }
+      .ld-rig > * {
+        position: absolute;
+      }
+      .ld-rig svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ld-room {
+        inset: -75vmax;
+        background: radial-gradient(circle, transparent calc(300 * var(--u)), #2a2219 calc(300 * var(--u) + 1px), #17130f calc(640 * var(--u)), #0d0c0b calc(980 * var(--u)));
+      }
+      .ld-field,
+      .ld-hand,
+      .ld-glass {
+        inset: calc(-264 * var(--u));
+        border-radius: 50%;
+      }
+      .ld-field {
+        background: radial-gradient(circle at 42% 38%, #fffaf0, #efe6d0 46%, #b8a681);
+        color: #171613;
+      }
+      .ld-field b {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font: 800 calc(330 * var(--u)) / 1 Archivo, "Helvetica Neue", Arial, sans-serif;
+        font-stretch: 100%;
+        letter-spacing: -0.04em;
+        opacity: 0;
+      }
+      .ld-field b[data-on] {
+        opacity: 1;
+      }
+      .ld-hand {
+        background: conic-gradient(rgba(23, 22, 19, 0) 30%, rgba(23, 22, 19, 0.36) 99.6%, #171613 99.7%);
+        animation: ld-hand 0.9s linear infinite;
+      }
+      .ld-blades {
+        transform: rotate(calc(var(--r) * 46deg));
+        transition: transform 0.26s cubic-bezier(0.3, 1.2, 0.5, 1);
+      }
+      .ld-blades i {
+        position: absolute;
+        top: calc(-101 * var(--u));
+        left: 0;
+        width: calc(330 * var(--u));
+        height: calc(202 * var(--u));
+        clip-path: polygon(0 50%, 100% 0, 100% 100%);
+        background: conic-gradient(
+          from 73deg at 0 50%,
+          #030303,
+          rgb(calc(9 + 24 * var(--s)) calc(8 + 22 * var(--s)) calc(8 + 20 * var(--s))) 9deg,
+          rgb(calc(17 + 58 * var(--s)) calc(16 + 54 * var(--s)) calc(15 + 48 * var(--s))) 26deg,
+          rgb(calc(26 + 84 * var(--s)) calc(24 + 78 * var(--s)) calc(21 + 68 * var(--s))) 32.4deg,
+          rgb(calc(60 + 180 * var(--s)) calc(54 + 164 * var(--s)) calc(46 + 138 * var(--s))) 33deg
+        );
+        transform-origin: 0 50%;
+        transform: rotate(calc(var(--b) * 32.7273deg)) translateY(calc(var(--r) * -264 * var(--u)));
+        transition: transform 0.26s cubic-bezier(0.3, 1.2, 0.5, 1);
+        will-change: transform;
+      }
+      .ld-rings,
+      .ld-sheen,
+      .ld-scale,
+      .ld-name {
+        inset: calc(-500 * var(--u));
+      }
+      .ld-rings,
+      .ld-sheen {
+        clip-path: polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50.00% 25.00%,52.61% 25.14%,55.20% 25.55%,57.73% 26.22%,60.17% 27.16%,62.50% 28.35%,64.69% 29.77%,66.73% 31.42%,68.58% 33.27%,70.23% 35.31%,71.65% 37.50%,72.84% 39.83%,73.78% 42.27%,74.45% 44.80%,74.86% 47.39%,75.00% 50.00%,74.86% 52.61%,74.45% 55.20%,73.78% 57.73%,72.84% 60.17%,71.65% 62.50%,70.23% 64.69%,68.58% 66.73%,66.73% 68.58%,64.69% 70.23%,62.50% 71.65%,60.17% 72.84%,57.73% 73.78%,55.20% 74.45%,52.61% 74.86%,50.00% 75.00%,47.39% 74.86%,44.80% 74.45%,42.27% 73.78%,39.83% 72.84%,37.50% 71.65%,35.31% 70.23%,33.27% 68.58%,31.42% 66.73%,29.77% 64.69%,28.35% 62.50%,27.16% 60.17%,26.22% 57.73%,25.55% 55.20%,25.14% 52.61%,25.00% 50.00%,25.14% 47.39%,25.55% 44.80%,26.22% 42.27%,27.16% 39.83%,28.35% 37.50%,29.77% 35.31%,31.42% 33.27%,33.27% 31.42%,35.31% 29.77%,37.50% 28.35%,39.83% 27.16%,42.27% 26.22%,44.80% 25.55%,47.39% 25.14%,50.00% 25.00%,0 0);
+      }
+      .ld-rings i {
+        position: absolute;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px rgba(255, 236, 200, 0.2), 0 0 0 1px #000;
+      }
+      /* Turned metal: the lamp stands top left, and the other side of the ring answers it. */
+      .ld-rings i:nth-child(odd) {
+        background: conic-gradient(from 315deg, #5a5550, #1b1917 12%, #0b0a0a 30%, #211f1c 45%, #3a3632 50%, #191715 57%, #080808 76%, #1d1b18 91%, #5a5550);
+      }
+      .ld-rings i:nth-child(1) {
+        inset: 0;
+      }
+      .ld-rings i:nth-child(2) {
+        inset: 9.5%;
+        background: conic-gradient(from 315deg, #f8e6bf, #cfa669 9%, #8f6a38 20%, #5f431f 33%, #94703c 43%, #dcb879 50%, #8f6a38 58%, #573c1b 70%, #80602f 84%, #cfa669 93%, #f8e6bf);
+      }
+      .ld-rings i:nth-child(3) {
+        inset: 16.5%;
+      }
+      .ld-rings i:nth-child(4) {
+        inset: 22.9%;
+        background: conic-gradient(from 135deg, #6b6459, #1a1816 16%, #050505 40%, #050505 60%, #1a1816 84%, #6b6459);
+      }
+      .ld-scale {
+        transform: rotate(calc(var(--k) * -18deg));
+        transition: transform 0.26s cubic-bezier(0.3, 1.35, 0.5, 1);
+        will-change: transform;
+      }
+      .ld-sheen {
+        border-radius: 50%;
+        background: conic-gradient(from 296deg, transparent, rgba(255, 246, 226, 0.5) 5%, transparent 12%, transparent 48%, rgba(255, 246, 226, 0.22) 54%, transparent 60%);
+        animation: ld-sheen 1.7s ease-in-out infinite alternate;
+      }
+      .ld-glass {
+        background: radial-gradient(52% 34% at 32% 22%, rgba(255, 252, 240, 0.42), transparent 72%), radial-gradient(44% 24% at 68% 84%, rgba(160, 188, 255, 0.2), transparent 74%);
+        box-shadow: inset 0 0 calc(70 * var(--u)) rgba(0, 0, 0, 0.62);
+      }
+      .ld-slate {
+        position: absolute;
+        right: 0;
+        bottom: max(20px, calc(50vh - 590 * var(--u)));
+        left: 0;
+        display: flex;
+        justify-content: center;
+        gap: 1.6em;
+        color: #6f6a60;
+        font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+      }
+      .ld-slate b,
+      .ld-slate [data-on] {
+        color: #d4b483;
+        font-weight: 400;
+      }
+      /* The blades are out of the way: the camera goes through the lens. */
+      .ld-open .ld-rig {
+        transform: scale(var(--grow));
+        transition: transform 0.62s 0.1s cubic-bezier(0.7, 0, 0.3, 1);
+      }
+      .ld-open :is(.ld-field, .ld-hand, .ld-glass, .ld-slate) {
+        opacity: 0;
+        transition: opacity 0.2s 0.12s;
+      }
+      @keyframes ld-hand {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @keyframes ld-sheen {
+        from {
+          transform: rotate(-14deg);
+        }
+        to {
+          transform: rotate(26deg);
+        }
+      }
+      @keyframes ld-gone {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+      @media (prefers-reduced-motion: reduce), print {
+        #leader {
+          display: none;
+        }
+      }
+
     </style>
     <noscript>
       <style>
@@ -82,6 +272,115 @@
   </head>
 
   <body>
+    <div id="leader" aria-hidden="true">
+      <div class="ld-rig">
+        <div class="ld-field">
+          <svg viewBox="-264 -264 528 528" stroke="#171613" stroke-width="2.5"><path d="M-264 0H264M0-264V264" /><circle r="196" /><circle r="214" /></svg>
+          <b data-on>8</b><b>7</b><b>6</b><b>5</b><b>4</b><b>3</b>
+        </div>
+        <div class="ld-hand"></div>
+        <div class="ld-blades"><i style="--b:0;--s:0.77"></i><i style="--b:1;--s:0.47"></i><i style="--b:2;--s:0.19"></i><i style="--b:3;--s:0.03"></i><i style="--b:4;--s:0.00"></i><i style="--b:5;--s:0.05"></i><i style="--b:6;--s:0.24"></i><i style="--b:7;--s:0.52"></i><i style="--b:8;--s:0.81"></i><i style="--b:9;--s:0.98"></i><i style="--b:10;--s:0.97"></i></div>
+        <div class="ld-room"></div>
+        <div class="ld-glass"></div>
+        <div class="ld-rings"><i></i><i></i><i></i><i></i></div>
+        <div class="ld-scale">
+          <svg viewBox="-500 -500 1000 1000">
+            <defs><path id="ld49" d="M2 20L24 0V100"/><path id="ld54" d="M48 3C24 16 0 40 0 69 0 88 12 100 29 100S58 87 58 69 46 40 30 40C16 40 5 48 1 60"/><path id="ld56" d="M29 46C13 46 4 37 4 23S14 0 29 0 54 9 54 23 45 46 29 46C11 46 0 57 0 73S12 100 29 100 58 90 58 73 47 46 29 46Z"/><path id="ld53" d="M53 0H10L5 45C11 39 19 36 28 36 46 36 58 49 58 67S46 100 27 100C13 100 4 94 0 84"/><path id="ld46" d="M2 100V100.1"/><path id="ld52" d="M44 100V0L0 70H60"/><path id="ld50" d="M2 27C2 9 13 0 29 0S56 10 56 27C56 41 48 50 35 62L1 100H58"/><path id="ld51" d="M4 14C10 4 18 0 29 0 45 0 54 9 54 24S45 46 28 46M28 46C47 46 58 56 58 73S46 100 28 100C14 100 5 94 0 83"/><path id="ld48" d="M29 0C10 0 0 18 0 50S10 100 29 100 58 82 58 50 48 0 29 0Z"/><path id="ld8734" d="M56 50C45 30 35 21 24 21 9 21 0 33 0 50S9 79 24 79C35 79 45 70 56 50 67 30 77 21 88 21 103 21 112 33 112 50S103 79 88 79C77 79 67 70 56 50Z"/><path id="ld109" d="M0 100V40M0 58C5 45 13 39 21 39 32 39 37 47 37 60V100M37 60C41 46 49 39 58 39 69 39 74 47 74 60V100"/><path id="ld86" d="M0 0L33 100 66 0"/><path id="ld77" d="M0 100V0L37 64 74 0V100"/><path id="ld58" d="M2 38V38.1M2 92V92.1"/><path id="ld83" d="M55 16C49 5 41 0 29 0 13 0 3 9 3 24 3 40 15 45 30 49 47 53 58 59 58 75S46 100 29 100C14 100 4 94 0 82"/><path id="ld85" d="M0 0V66C0 88 11 100 31 100S62 88 62 66V0"/><path id="ld82" d="M0 100V0H31C49 0 59 10 59 27S49 54 31 54H0M34 54L62 100"/><path id="ld65" d="M0 100L35 0 70 100M12 67H58"/><path id="ld84" d="M0 0H62M31 0V100"/></defs>
+            <circle r="450" stroke="#050505" stroke-width="62" stroke-dasharray="7 5.85" stroke-linecap="butt" opacity=".78" />
+            <circle r="450" stroke="#8d8578" stroke-width="62" stroke-dasharray="1.2 11.65" stroke-dashoffset="1" stroke-linecap="butt" opacity=".42" />
+            <g stroke="#2b1c09" stroke-width="2.6" stroke-linecap="butt"><path d="M0 -386L0 -400M41 -389.9L41.8 -397.8M81.5 -383.4L83.2 -391.3M119.3 -367.1L123.6 -380.4M159.4 -358.1L162.7 -365.4M196 -339.5L200 -346.4M226.9 -312.3L235.1 -323.6M262.3 -291.3L267.7 -297.3M291.3 -262.3L297.3 -267.7M312.3 -226.9L323.6 -235.1M339.5 -196L346.4 -200M358.1 -159.4L365.4 -162.7M367.1 -119.3L380.4 -123.6M383.4 -81.5L391.3 -83.2M389.9 -41L397.8 -41.8M386 -0L400 -0M389.9 41L397.8 41.8M383.4 81.5L391.3 83.2M367.1 119.3L380.4 123.6M358.1 159.4L365.4 162.7M339.5 196L346.4 200M312.3 226.9L323.6 235.1M291.3 262.3L297.3 267.7M262.3 291.3L267.7 297.3M226.9 312.3L235.1 323.6M196 339.5L200 346.4M159.4 358.1L162.7 365.4M119.3 367.1L123.6 380.4M81.5 383.4L83.2 391.3M41 389.9L41.8 397.8M0 386L0 400M-41 389.9L-41.8 397.8M-81.5 383.4L-83.2 391.3M-119.3 367.1L-123.6 380.4M-159.4 358.1L-162.7 365.4M-196 339.5L-200 346.4M-226.9 312.3L-235.1 323.6M-262.3 291.3L-267.7 297.3M-291.3 262.3L-297.3 267.7M-312.3 226.9L-323.6 235.1M-339.5 196L-346.4 200M-358.1 159.4L-365.4 162.7M-367.1 119.3L-380.4 123.6M-383.4 81.5L-391.3 83.2M-389.9 41L-397.8 41.8M-386 0L-400 0M-389.9 -41L-397.8 -41.8M-383.4 -81.5L-391.3 -83.2M-367.1 -119.3L-380.4 -123.6M-358.1 -159.4L-365.4 -162.7M-339.5 -196L-346.4 -200M-312.3 -226.9L-323.6 -235.1M-291.3 -262.3L-297.3 -267.7M-262.3 -291.3L-267.7 -297.3M-226.9 -312.3L-235.1 -323.6M-196 -339.5L-200 -346.4M-159.4 -358.1L-162.7 -365.4M-119.3 -367.1L-123.6 -380.4M-81.5 -383.4L-83.2 -391.3M-41 -389.9L-41.8 -397.8"/></g>
+            <g stroke="#1d1206" stroke-width="13"><use href="#ld49" transform="rotate(-38.2)translate(-4.4 -383)scale(.34)"/><use href="#ld54" transform="rotate(-34.7)translate(-9.9 -383)scale(.34)"/><use href="#ld49" transform="rotate(-19.3)translate(-4.4 -383)scale(.34)"/><use href="#ld49" transform="rotate(-16.7)translate(-4.4 -383)scale(.34)"/><use href="#ld56" transform="rotate(0)translate(-9.9 -383)scale(.34)"/><use href="#ld53" transform="rotate(15.1)translate(-9.9 -383)scale(.34)"/><use href="#ld46" transform="rotate(18)translate(-0.7 -383)scale(.34)"/><use href="#ld54" transform="rotate(20.9)translate(-9.9 -383)scale(.34)"/><use href="#ld52" transform="rotate(36)translate(-10.2 -383)scale(.34)"/><use href="#ld50" transform="rotate(51.1)translate(-9.9 -383)scale(.34)"/><use href="#ld46" transform="rotate(54)translate(-0.7 -383)scale(.34)"/><use href="#ld56" transform="rotate(56.9)translate(-9.9 -383)scale(.34)"/><use href="#ld50" transform="rotate(72)translate(-9.9 -383)scale(.34)"/><use href="#ld49" transform="rotate(87)translate(-4.4 -383)scale(.34)"/><use href="#ld46" transform="rotate(89.1)translate(-0.7 -383)scale(.34)"/><use href="#ld52" transform="rotate(92.1)translate(-10.2 -383)scale(.34)"/></g>
+            <g stroke="#8a2519" stroke-width="13"><use href="#ld49" transform="rotate(125)translate(-3.9 -381)scale(.30)"/><use href="#ld49" transform="rotate(143.4)translate(-3.9 -381)scale(.30)"/><use href="#ld46" transform="rotate(145.2)translate(-0.6 -381)scale(.30)"/><use href="#ld50" transform="rotate(147.8)translate(-8.7 -381)scale(.30)"/><use href="#ld49" transform="rotate(164.4)translate(-3.9 -381)scale(.30)"/><use href="#ld46" transform="rotate(166.2)translate(-0.6 -381)scale(.30)"/><use href="#ld53" transform="rotate(168.8)translate(-8.7 -381)scale(.30)"/><use href="#ld50" transform="rotate(188)translate(-8.7 -381)scale(.30)"/><use href="#ld51" transform="rotate(209)translate(-8.7 -381)scale(.30)"/><use href="#ld53" transform="rotate(230)translate(-8.7 -381)scale(.30)"/><use href="#ld49" transform="rotate(249.1)translate(-3.9 -381)scale(.30)"/><use href="#ld48" transform="rotate(252.2)translate(-8.7 -381)scale(.30)"/><use href="#ld8734" transform="rotate(272)translate(-16.8 -381)scale(.30)"/><use href="#ld109" transform="rotate(107)translate(-11.1 -381)scale(.30)"/></g>
+          </svg>
+        </div>
+        <div class="ld-name">
+          <svg viewBox="-500 -500 1000 1000">
+            <g stroke="#cfc8b9" stroke-width="10"><use href="#ld86" transform="rotate(30.6)translate(-6.6 -294)scale(.20)"/><use href="#ld77" transform="rotate(34.8)translate(-7.4 -294)scale(.20)"/><use href="#ld53" transform="rotate(41.4)translate(-5.8 -294)scale(.20)"/><use href="#ld48" transform="rotate(45)translate(-5.8 -294)scale(.20)"/><use href="#ld109" transform="rotate(49)translate(-7.4 -294)scale(.20)"/><use href="#ld109" transform="rotate(53.2)translate(-7.4 -294)scale(.20)"/><use href="#ld49" transform="rotate(59.2)translate(-2.6 -294)scale(.20)"/><use href="#ld58" transform="rotate(61.1)translate(-0.4 -294)scale(.20)"/><use href="#ld49" transform="rotate(63)translate(-2.6 -294)scale(.20)"/><use href="#ld46" transform="rotate(64.9)translate(-0.4 -294)scale(.20)"/><use href="#ld52" transform="rotate(67.5)translate(-6 -294)scale(.20)"/><use href="#ld83" transform="rotate(210.8)translate(-5.8 -294)scale(.20)"/><use href="#ld85" transform="rotate(215.2)translate(-6.2 -294)scale(.20)"/><use href="#ld82" transform="rotate(219.8)translate(-6.2 -294)scale(.20)"/><use href="#ld65" transform="rotate(224.4)translate(-7 -294)scale(.20)"/><use href="#ld84" transform="rotate(229.1)translate(-6.2 -294)scale(.20)"/></g>
+            <path fill="#e0725f" d="M-9-321H9L0-334Z" />
+          </svg>
+        </div>
+        <div class="ld-sheen"></div>
+      </div>
+      <p class="ld-slate"><b>00:00</b><span>letters</span><span>lens</span><span>stage</span><span>film</span></p>
+    </div>
+    <script>
+      // Runs the leader. It counts what really arrives (see src/stage/leader.js), one click stop of the ring at a time, and
+      // never keeps a page waiting that could be seen. Whoever has seen it, follows a link or prefers calm does not get it.
+      (function () {
+        var el = document.getElementById("leader");
+        var seen = null;
+        try {
+          seen = sessionStorage.getItem("vm-leader");
+          sessionStorage.setItem("vm-leader", "1");
+        } catch (e) {}
+        if (seen || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return el.remove();
+
+        var OPENING = [0.27, 0.36, 0.47, 0.61, 0.79, 0.98, 1.12];
+        var names = ["letters", "lens", "stage", "film"];
+        var words = el.querySelectorAll(".ld-slate span");
+        var digits = el.querySelectorAll("b");
+        var clock = el.querySelector(".ld-slate b");
+        var here = {};
+        var step = 0;
+        var since = 0;
+        var go;
+        var done = new Promise(function (resolve) {
+          go = resolve;
+        });
+        if (document.documentElement.lang === "gu") ["અક્ષર", "લેન્સ", "સ્ટેજ", "ફિલ્મ"].forEach(function (word, i) {
+          words[i].textContent = word;
+        });
+
+        function arrived(name) {
+          here[name] = 1;
+          words[names.indexOf(name)].dataset.on = "";
+        }
+        function open() {
+          var box = Math.min(0.84 * Math.min(innerWidth, innerHeight), 720);
+          el.style.setProperty("--grow", (Math.hypot(innerWidth, innerHeight) / 2 / (box * 0.25)) * 1.06);
+          clock.textContent = "00:08";
+          el.classList.add("ld-open");
+          setTimeout(go, 430);
+          setTimeout(function () {
+            el.remove();
+          }, 760);
+        }
+        function turn() {
+          var time = performance.now() - since;
+          var parts = Object.keys(here).length;
+          // It hurries from 1.6 s on, so that it is gone soon after two, whatever is still on its way behind it. It only
+          // waits longer when there is nothing to show yet, and never past four.
+          var hurry = (time > 1600 && here.stage) || time > 3600;
+          var may = hurry ? 6 : Math.floor(parts * 1.5);
+          if (step < may) {
+            step += 1;
+            el.style.setProperty("--k", Math.min(step, 5));
+            el.style.setProperty("--r", OPENING[step]);
+            if (step === 6) return open();
+            digits[step - 1].removeAttribute("data-on");
+            digits[step].dataset.on = "";
+            clock.textContent = "00:0" + step;
+          }
+          setTimeout(turn, hurry ? 60 : 150);
+        }
+        window.__leader = { done: done, arrived: arrived };
+
+        // The photograph of the lens is the first picture of the site, and already on its way.
+        var ahead = document.querySelector("link[rel=preload][as=image]");
+        var photo = new Image();
+        photo.onload = photo.onerror = function () {
+          arrived("lens");
+        };
+        photo.sizes = ahead.getAttribute("imagesizes");
+        photo.srcset = ahead.getAttribute("imagesrcset");
+        photo.src = ahead.href;
+
+        requestAnimationFrame(function (now) {
+          since = now;
+          setTimeout(turn, 150);
+        });
+      })();
+    </script>
     <div id="root"></div>
     <noscript>
       <p class="no-js">

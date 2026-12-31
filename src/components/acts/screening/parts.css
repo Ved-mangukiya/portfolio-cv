@@ -46,6 +46,28 @@ html[data-lang="gu"] .scr-label__line {
   line-height: 1.6;
 }
 
+/* A label is uncovered from the left as it comes up, line after line, and covered again on the way back. All of it happens in
+   the lowest tenth of the screen: a label that can be read is never cut off. Each line is its own subject, because a label
+   that moved as a whole would drag its words under the dark of the torch. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scr-label:not(.proj__label) > :is(.scr-label__name, .scr-label__line, .scr-label__kind) {
+      animation: scr-uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 9%;
+    }
+  }
+}
+@keyframes scr-uncover {
+  from {
+    clip-path: inset(-0.2em 100% -0.35em -0.1em);
+    translate: -18px 0;
+  }
+  to {
+    clip-path: inset(-0.2em -0.4em -0.35em -0.1em);
+  }
+}
+
 /* ---------- Pencil note ---------- */
 .scr-note {
   position: relative;

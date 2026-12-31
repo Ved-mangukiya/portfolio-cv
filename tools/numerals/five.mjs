@@ -2,7 +2,11 @@
  * The 5 as a parcel: board cut to the numeral, wrapped in kraft paper, tied with cotton string, with an empty
  * label. Seen straight from above with one lamp up on the left; its right and lower sides show a little.
  *
- *   node tools/numerals/five.mjs       writes five.webp (takes about 20 seconds)
+ *   node tools/numerals/five.mjs          writes five.webp (takes about 20 seconds)
+ *   node tools/numerals/five.mjs --open   writes the same parcel in parts, for the scene where it is opened:
+ *                                         five-top.webp, the paper without string and label,
+ *                                         five-back.webp, the inner side of that paper, and
+ *                                         five-tray.webp, the box under it with its sides, its shadow and its inside
  *
  * The 5 comes from src/components/acts/process/shapes.js. Paper, creases and string are a height field that is
  * lit pixel by pixel; the words on the label belong to the page, not to the picture.
@@ -15,6 +19,7 @@ const K = 1.7;
 const W = Math.round(VIEW.w * K);
 const H = Math.round(VIEW.h * K);
 const DEPTH = [13, 30]; // how far the sides show, to the right and down
+const OPEN = process.argv.includes("--open");
 
 const px = (x) => (x - VIEW.x0) * K;
 const py = (y) => (y - VIEW.y0) * K;
@@ -117,6 +122,7 @@ const onFlap = (x, y, flap) => {
 /* ---------- The label. Negative inside. ---------- */
 const LABEL = { x: 268, y: 34, w: 286, h: 122, turn: -0.026 };
 const label = (x, y) => {
+  if (OPEN) return 1e3;
   const dx = x - (LABEL.x + LABEL.w / 2), dy = y - (LABEL.y + LABEL.h / 2);
   const c = Math.cos(-LABEL.turn), s = Math.sin(-LABEL.turn);
   return Math.max(Math.abs(dx * c - dy * s) - LABEL.w / 2, Math.abs(dx * s + dy * c) - LABEL.h / 2);
@@ -166,7 +172,7 @@ const bow = [
 ].map((points) => points.map(([x, y]) => [KX + x, KY + y]));
 
 /** z says which one lies on top. */
-const ropes = [
+const ropes = OPEN ? [] : [
   { line: spline(down, 14), r: THICK, z: 0 },
   { line: spline(across, 14), r: THICK, z: 1 },
   { line: overTheEdge(bottom), r: THICK, z: 0, side: true },
@@ -303,7 +309,64 @@ const onString = (x, y) => {
   return { color: COTTON.map((c) => c * light), cover: clamp((rope.r - d) * K + 0.5) };
 };
 
+/** Looking into the open box: the cut edge of the board, the near walls in the shade, and the floor where the lamp reaches it. */
+const INSIDE = [34, 74];
+const BOARD = [206, 176, 131].map((v) => (v / 255) ** 2.2);
+const inBox = (x, y, d) => {
+  if (d < 6.5) {
+    const flute = 0.8 + 0.2 * Math.sin((x + y) * 0.9 + n2(x * 0.1, y * 0.1) * 3);
+    return BOARD.map((c) => c * mix(0.72, 1.02, smooth(0.4, 3, d)) * mix(1, 0.55, smooth(5, 6.5, d)) * flute);
+  }
+  for (let t = 0.02; t <= 1.0001; t += 1 / 40) {
+    if (inTop(x - INSIDE[0] * t, y - INSIDE[1] * t) > 6) continue;
+    const light = mix(0.3, 0.1, t ** 0.7) * fibre(x * 0.7, y + t * 60);
+    return KRAFT.map((c) => c * light);
+  }
+  // How far this spot of the floor lies from the wall that keeps the lamp off it.
+  let free = 0;
+  while (free < 1 && inTop(x - INSIDE[0] - 70 * free, y - INSIDE[1] - 80 * free) > 6) free += 0.05;
+  return KRAFT.map((c) => c * mix(0.09, 0.34, smooth(0, 1, free)) * fibre(x, y));
+};
+
 const rgba = Buffer.alloc(W * H * 4);
+const save = (to, o, color, alpha) => to.set([...color.map((c) => clamp(c) ** (1 / 2.2) * 255), clamp(alpha) * 255], o * 4);
+if (OPEN) {
+  const paper = Buffer.alloc(W * H * 4);
+  for (let j = 0; j < H; j += 1) {
+    for (let i = 0; i < W; i += 1) {
+      const x = VIEW.x0 + (i + 0.5) / K;
+      const y = VIEW.y0 + (j + 0.5) / K;
+      const d = inTop(x, y);
+      const cover = clamp(d * K + 0.5);
+      if (cover) save(paper, j * W + i, onTop(x, y, i, j, d), cover);
+      let [color, alpha] = [SHADOW, onDesk(x, y, d)];
+      const side = d < 0.5 && onSide(x, y);
+      if (side) [color, alpha] = [side, 1];
+      if (cover) {
+        const inner = inBox(x, y, d);
+        const share = alpha > 0.98 ? cover : cover / Math.max(cover, alpha, 0.001);
+        color = color.map((c, k) => mix(alpha > 0 ? c : 0, inner[k], share));
+        alpha = Math.max(alpha, cover);
+      }
+      save(rgba, j * W + i, color, alpha);
+    }
+  }
+  await write("five-top", paper, W, H, { quality: 78, alphaQuality: 80 });
+  // The other side of the same paper: smooth, a little paler, with the creases pressed through.
+  for (let j = 0; j < H; j += 1) {
+    for (let i = 0; i < W; i += 1) {
+      const o = j * W + i;
+      if (!paper[o * 4 + 3]) continue;
+      const x = VIEW.x0 + (i + 0.5) / K;
+      const y = VIEW.y0 + (j + 0.5) / K;
+      const pressed = clamp(1 - crease(x, y) * 0.02, 0.86, 1.08);
+      save(paper, o, KRAFT.map((c) => c * 1.12 * pressed * fibre(x * 1.1, y * 1.1)), paper[o * 4 + 3] / 255);
+    }
+  }
+  await write("five-back", paper, W, H, { quality: 70, alphaQuality: 80 });
+  await write("five-tray", rgba, W, H, { quality: 78, alphaQuality: 80 });
+  process.exit();
+}
 for (let j = 0; j < H; j += 1) {
   for (let i = 0; i < W; i += 1) {
     const x = VIEW.x0 + (i + 0.5) / K;
@@ -325,7 +388,7 @@ for (let j = 0; j < H; j += 1) {
       color = color.map((c, k) => mix(c, string.color[k], string.cover));
       alpha = Math.max(alpha, string.cover);
     }
-    rgba.set([...color.map((c) => clamp(c) ** (1 / 2.2) * 255), clamp(alpha) * 255], (j * W + i) * 4);
+    save(rgba, j * W + i, color, alpha);
   }
 }
 await write("five", rgba, W, H, { quality: 80, alphaQuality: 80 });

@@ -220,7 +220,8 @@ export const posts = [
     ],
     "tone": "#8c6643",
     "number": 13,
-    "wallIndex": 0
+    "wallIndex": 0,
+    "onPage": true
   },
   {
     "id": "aura-campaign",
@@ -1237,7 +1238,8 @@ export const posts = [
     ],
     "tone": "#8a5c97",
     "number": 18,
-    "wallIndex": 5
+    "wallIndex": 5,
+    "onPage": true
   },
   {
     "id": "ledger-fintech-carousel",
@@ -1627,7 +1629,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#bfaa97",
     "number": 19,
-    "wallIndex": 6
+    "wallIndex": 6,
+    "onPage": true
   },
   {
     "id": "soundwave-podcast-cover",
@@ -2950,7 +2953,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#1f2123",
     "number": 22,
-    "wallIndex": 11
+    "wallIndex": 11,
+    "onPage": true
   },
   {
     "id": "aurex-brochure",
@@ -4358,7 +4362,8 @@ export const posts = [
     ],
     "tone": "#1d1912",
     "number": 12,
-    "wallIndex": 15
+    "wallIndex": 15,
+    "onPage": true
   },
   {
     "id": "nails-3",
@@ -7737,7 +7742,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#665a53",
     "number": 15,
-    "wallIndex": 29
+    "wallIndex": 29,
+    "onPage": true
   },
   {
     "id": "nails-4",
@@ -8278,7 +8284,8 @@ export const posts = [
     ],
     "tone": "#47494a",
     "number": 34,
-    "wallIndex": 31
+    "wallIndex": 31,
+    "onPage": true
   },
   {
     "id": "inkpress-zine-cover",
@@ -11319,7 +11326,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#747261",
     "number": 45,
-    "wallIndex": 43
+    "wallIndex": 43,
+    "onPage": true
   },
   {
     "id": "kaveri-spice-tins",
@@ -11565,7 +11573,8 @@ export const posts = [
     ],
     "tone": "#d49634",
     "number": 46,
-    "wallIndex": 44
+    "wallIndex": 44,
+    "onPage": true
   },
   {
     "id": "surat-sticker-sheet",
@@ -11800,7 +11809,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#68756a",
     "number": 14,
-    "wallIndex": 45
+    "wallIndex": 45,
+    "onPage": true
   },
   {
     "id": "kite-uttarayan-poster",
@@ -12101,7 +12111,8 @@ export const posts = [
     "stockCredit": [],
     "tone": "#987571",
     "number": 47,
-    "wallIndex": 46
+    "wallIndex": 46,
+    "onPage": true
   },
   {
     "id": "helios-solar-report",
@@ -12327,7 +12338,8 @@ export const posts = [
     ],
     "tone": "#989649",
     "number": 48,
-    "wallIndex": 47
+    "wallIndex": 47,
+    "onPage": true
   },
   {
     "id": "bauhaus-architecture-poster",

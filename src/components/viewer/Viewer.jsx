@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { asset } from "../../config/portfolioData";
 import { useStage } from "../../stage/StageContext";
 import { playModalClose, playModalOpen, playPaperSlide, playProjectorClick, playTap } from "../../utils/feedbackEngine";
@@ -7,7 +7,9 @@ import { Plate, smallOf } from "../Plate";
 import CaseNotes from "./CaseNotes";
 import FrameworkNotes from "./FrameworkNotes";
 import FrameworkOverlay from "./FrameworkOverlay";
+import { arrive, canFly, expecting, moveIn, moveOut } from "./flight";
 import LayerBar from "./LayerBar";
+import { leaf, passBy } from "./passing";
 import Sheet from "./Sheet";
 import { splitTitle } from "./title";
 import { useSize } from "./useSize";
@@ -18,6 +20,8 @@ const OPEN = [
   { opacity: 0, transform: "scale(1.02)" },
   { opacity: 1, transform: "none" },
 ];
+/** Behind a picture that is flying in, the dark only has to come down over the wall, from as dark as it is already. */
+const darken = (from) => [{ opacity: from }, { opacity: 1 }];
 
 /**
  * One design on a light box, with its case study, its framework and a way to look closer.
@@ -29,8 +33,11 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
   const sheet = useRef(null);
   const stage = useRef(null);
   const gate = useRef(null);
-  const leaving = useRef(null);
+  const way = useRef(null);
   const swipe = useRef(null);
+  const showing = useRef(id);
+  const [flown] = useState(() => expecting(id));
+  const enter = useMemo(() => (flown ? darken(flown.dark) : OPEN), [flown]);
   const [width, height] = useSize(stage);
   const [seen, setSeen] = useState(id);
   const [page, setPage] = useState(0);
@@ -57,45 +64,35 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
   const unit = drawn ? size[0] / drawn : 1;
   const [name, kind] = splitTitle(post.title[lang]);
 
-  useEffect(() => playModalOpen(), []);
+  useLayoutEffect(() => {
+    showing.current = id;
+  }, [id]);
 
-  /** The slide lifts out of the gate, a moment of dark, the next one drops in. */
+  // The picture that was clicked is still in the air. It lands as soon as its place here has a size.
+  useLayoutEffect(() => {
+    if (drawn) moveIn({ id, art: gate.current, dialog: sheet.current.node });
+  }, [drawn > 0]);
+  useEffect(() => {
+    if (!flown) playModalOpen();
+  }, []);
+  // However the viewer is closed (the button, Esc, Back), the picture goes back to where it hangs.
+  useLayoutEffect(() => {
+    const [dialog, art] = [sheet.current.node, gate.current];
+    return () => moveOut({ id: showing.current, art, dialog });
+  }, []);
+
+  /** The next one comes from the side it lies on, and this one leaves to the other. */
   const go = (by) => {
-    const from = leaving.current?.to ?? at;
-    const to = (from + by + order.length) % order.length;
-    if (to === at && !leaving.current) return;
+    if (order.length < 2) return;
+    arrive(false);
     playProjectorClick();
-    if (tier.reduceMotion) {
-      onChange(order[to]);
-      return;
-    }
-    if (leaving.current) {
-      leaving.current.to = to;
-      return;
-    }
-    const way = gate.current.animate([{ transform: "none", opacity: 1 }, { transform: "translate3d(0, -7%, 0)", opacity: 0 }], { duration: 120, easing: "cubic-bezier(0.5, 0, 0.9, 0.5)", fill: "forwards" });
-    leaving.current = { to, way };
-    way.onfinish = () => {
-      const next = order[leaving.current.to];
-      if (next === id) {
-        leaving.current = null;
-        way.cancel();
-      } else onChange(next);
-    };
+    if (!tier.reduceMotion) way.current = passBy(gate.current, by);
+    onChange(order[(at + by + order.length) % order.length]);
   };
   useLayoutEffect(() => {
     sheet.current.node.scrollTop = 0;
-    if (!leaving.current) return;
-    leaving.current.way.cancel();
-    leaving.current = null;
-    gate.current.animate(
-      [
-        { transform: "translate3d(0, -9%, 0)", opacity: 0 },
-        { transform: "translate3d(0, 0.5%, 0)", opacity: 1, offset: 0.62 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: 250, easing: "cubic-bezier(0.4, 0, 0.6, 1)" }
-    );
+    way.current?.(gate.current, sheet.current.node.querySelector(".viewer__panel"));
+    way.current = null;
   }, [id]);
 
   // The neighbours are fetched once this one has settled, so the next slide is already in the tray.
@@ -111,9 +108,15 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
   }, [id]);
 
   const turn = (to) => {
+    arrive(false);
     playPaperSlide();
+    if (!tier.reduceMotion && to !== page) way.current = leaf(gate.current, to > page ? 1 : -1);
     setPage(to);
   };
+  useLayoutEffect(() => {
+    way.current?.(gate.current);
+    way.current = null;
+  }, [page]);
   const toggle = () => {
     playPaperSlide();
     setXray((on) => !on);
@@ -134,7 +137,7 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
     }
   };
   const close = () => {
-    playModalClose();
+    if (!canFly()) playModalClose();
     sheet.current.close();
   };
   const onKey = (e) => {
@@ -159,7 +162,7 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
   };
 
   return (
-    <Sheet ref={sheet} className="viewer" labelledBy="viewer-title" enter={OPEN} time={300} onClose={onClose} onKey={onKey}>
+    <Sheet ref={sheet} className="viewer" labelledBy="viewer-title" enter={enter} exit={canFly() ? null : undefined} time={flown ? 560 : 300} onClose={onClose} onKey={onKey}>
       <div className="viewer__bar">
         <button type="button" onClick={() => go(-1)} disabled={order.length < 2} aria-label={t("Previous design", "પાછલી ડિઝાઇન")}>
           <ActionIcon name="chevronLeft" size={22} />
@@ -176,7 +179,7 @@ export default function Viewer({ posts, ids, id, onChange, onClose }) {
         </button>
       </div>
 
-      <div ref={stage} className="viewer__stage" style={{ "--ratio": ratio }} onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })} onPointerUp={onSwipe} onClick={(e) => e.target === e.currentTarget && !tier.isTouch && close()}>
+      <div ref={stage} className="viewer__stage" style={{ "--ratio": ratio }} onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })} onPointerUp={onSwipe} onClick={(e) => e.target === e.currentTarget && e.detail < 2 && !tier.isTouch && close()}>
         <button ref={gate} type="button" className="viewer__art" style={{ width: drawn, height: Math.round(drawn / ratio), backgroundColor: post.tone, backgroundImage: `url("${smallOf(post, sheetOf)}")` }} onClick={(e) => e.detail < 2 && setZoom(true)} aria-label={t(`Zoom into ${name}`, `${name} ઝૂમ કરો`)}>
           {/* The small file is there at once, behind. Small print deserves the large one, whatever size it is drawn at. */}
           {drawn > 0 && <Plate key={sheetOf?.image || post.image} post={post} page={sheetOf} eager sizes={`${size[0]}px`} style={{ backgroundColor: "transparent" }} />}

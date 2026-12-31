@@ -21,12 +21,47 @@
 .stick__sheet:is(:hover, :focus-visible) {
   transform: translateX(-13%) rotate(3.4deg);
 }
-@media (prefers-reduced-motion: no-preference) {
-  html.js .stick__sheet > img[data-reveal] {
-    transition: transform 1.15s var(--ease-paper);
+/* The scroll throws it: it slides in from the far corner, turning, and keeps drifting a little under your hand. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stick {
+      view-timeline: --stick block;
+    }
+    .stick__sheet > img {
+      animation: stick-throw linear both;
+      animation-timeline: --stick;
+      animation-range: entry 0% exit 60%;
+    }
+    .stick__label {
+      animation: stick-label linear both;
+      animation-timeline: --stick;
+      animation-range: entry 40% exit 60%;
+    }
   }
-  html.js .stick__sheet > img[data-reveal]:not([data-in]) {
-    transform: translate(34%, -7%) rotate(10deg);
+}
+@keyframes stick-throw {
+  from {
+    transform: translate(38%, -16%) rotate(17deg) scale(1.16);
+  }
+  22% {
+    transform: translate(15%, -5%) rotate(6deg) scale(1.06);
+  }
+  42% {
+    transform: none;
+  }
+  to {
+    transform: translate(-4%, 2%) rotate(-1.4deg) scale(1.03);
+  }
+}
+@keyframes stick-label {
+  from {
+    translate: 0 70px;
+  }
+  45% {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -46px;
   }
 }
 .stick__label {

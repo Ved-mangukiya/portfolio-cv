@@ -17,10 +17,12 @@ const cy = (row) => TOP + (row + (row > 2 ? 1.5 : 0.5)) * ROW;
 const size = (count) => 2.6 + 0.92 * Math.sqrt(count);
 const hole = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
 const f = (n) => Number(n.toFixed(2));
+/** How much of the tape runs in while its drawer comes out, in pixels: about thirty weeks. */
+const RUN = 690;
 /** How fast the tape is read when it is played: milliseconds per day. */
 const BEAT = 44;
 
-export function PunchedTape({ log, picked, onPick, onYear, goTo, playing, onStop, label, valueText }) {
+export function PunchedTape({ feed, log, picked, onPick, onYear, goTo, playing, onStop, label, valueText }) {
   const { lang, tier } = useStage();
   const scroller = useRef(null);
   const reader = useRef(null);
@@ -60,6 +62,28 @@ export function PunchedTape({ log, picked, onPick, onYear, goTo, playing, onStop
     return () => io.disconnect();
   }, []);
 
+  // The scroll of the page feeds the tape in, until somebody takes hold of it.
+  const held = useRef(false);
+  const rest = useRef(null);
+  rest.current = { width, home: rest.current?.home ?? cx(picked.week) - 64 };
+  useEffect(() => {
+    if (!feed) return undefined;
+    const el = scroller.current;
+    feed.current = (at) => {
+      if (!held.current) el.scrollLeft = Math.min(rest.current.width - el.clientWidth, rest.current.home) - RUN * (1 - at);
+    };
+    const hold = () => (held.current = true);
+    const hands = ["pointerdown", "keydown", "touchstart"];
+    const wheel = (e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && hold();
+    hands.forEach((type) => el.addEventListener(type, hold, { passive: true }));
+    el.addEventListener("wheel", wheel, { passive: true });
+    return () => {
+      feed.current = null;
+      hands.forEach((type) => el.removeEventListener(type, hold));
+      el.removeEventListener("wheel", wheel);
+    };
+  }, []);
+
   // Which year is in the middle of the window decides which tab is up.
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -72,7 +96,9 @@ export function PunchedTape({ log, picked, onPick, onYear, goTo, playing, onStop
 
   const slide = (left) => scroller.current.scrollTo({ left, behavior: tier.reduceMotion ? "auto" : "smooth" });
   useEffect(() => {
-    if (goTo) slide(LEAD + goTo.week * COL - 18);
+    if (!goTo) return;
+    held.current = true;
+    slide(LEAD + goTo.week * COL - 18);
   }, [goTo]);
 
   const follow = (day) => {
@@ -84,6 +110,7 @@ export function PunchedTape({ log, picked, onPick, onYear, goTo, playing, onStop
   // Punched tape is what music boxes read. One year, from its first hole to its last; the busier the day, the higher the note.
   useEffect(() => {
     if (!playing) return undefined;
+    held.current = true;
     const notes = log.punched.filter((d) => d.date.startsWith(playing));
     if (!notes.length) return onStop();
     const [first, last] = [notes[0], notes.at(-1)];

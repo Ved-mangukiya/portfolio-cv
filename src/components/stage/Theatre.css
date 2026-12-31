@@ -1,0 +1,73 @@
+/* A tall track with the stage held still in it. The cloth, the screen and the footlights are one picture. */
+.theatre {
+  position: relative;
+  height: 230svh;
+  background: linear-gradient(var(--graphite), #100708 6%, var(--projector) 92%);
+}
+.theatre__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  contain: strict;
+}
+.theatre__stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Cut from brass and pinned to the velvet. */
+.theatre__title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  padding: 6svh var(--gutter) 0;
+  color: var(--brass);
+  text-align: center;
+  font-size: clamp(38px, 7.4vw, 124px);
+  font-weight: 640;
+  font-stretch: 122%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.theatre__title > * {
+  background: linear-gradient(168deg, #fff0cf 8%, #e2bf85 30%, #a87c42 54%, #dcb67c 72%, #7c5828 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 240, 208, 0.35)) drop-shadow(5px 9px 7px rgba(10, 2, 2, 0.72));
+}
+.theatre__title b {
+  font-size: 0.27em;
+  font-weight: 600;
+  font-stretch: 100%;
+  letter-spacing: 0.01em;
+}
+html[data-lang="gu"] .theatre__title {
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .theatre {
+    height: 175svh;
+  }
+}
+/* Less motion: the curtain is already open and the page simply goes past it. */
+.theatre[data-calm] {
+  height: auto;
+}
+.theatre[data-calm] .theatre__stage {
+  position: relative;
+  height: min(72svh, 62vw);
+  min-height: 340px;
+}
+.theatre[data-calm] .theatre__title {
+  display: none;
+}

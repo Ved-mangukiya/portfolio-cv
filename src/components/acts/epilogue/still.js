@@ -188,7 +188,7 @@ function photograph(canvas, desk) {
  * while the pointer or the keyboard is on the desk. It is back as soon as the page is about to move.
  */
 export function keepStill(desk, lean, rest) {
-  const [set, dark, canvas, tilt, lit] = [".desk__set", ".desk__dark", ".desk__still", ".card__tilt", ".card__lit"].map((s) => desk.querySelector(s));
+  const [set, dark, canvas, ...leaning] = [".desk__set", ".desk__dark", ".desk__still", ".card__tilt", ".card__lit", ".env__tilt", ".env__shadow"].map((s) => desk.querySelector(s));
   const images = [...desk.querySelectorAll("img")];
   let [fresh, awake, ringed] = [false, false, false]; // the picture is up to date, the pointer is here, the focus is here
   let [turn, dwell, last] = [0, 0, null];
@@ -200,7 +200,7 @@ export function keepStill(desk, lean, rest) {
 
   /* The picture shows the desk untouched, whatever the pointer is doing to it just now. */
   const take = () => {
-    const held = [tilt, lit].map((el) => [el, el.style.cssText]);
+    const held = leaning.map((el) => [el, el.style.cssText]);
     const jump = () => busy().forEach((a) => a.finish());
     desk.dataset.posing = "";
     held.forEach(([el]) => (el.style.cssText = ""));

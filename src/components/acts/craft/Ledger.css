@@ -123,3 +123,32 @@
     margin-left: 0.07em;
   }
 }
+
+/* The account is entered line by line: the rule is drawn, and the figure stands up on it like a number on a till. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .craft-ledger tbody tr {
+      view-timeline: --entry block;
+    }
+    .craft-ledger tbody td,
+    .craft-ledger tbody th {
+      animation: craft-entry-word linear both;
+      animation-timeline: --entry;
+      animation-range: entry 10% cover 26%;
+    }
+    .craft-ledger tbody td {
+      transform-origin: 50% 100%;
+      animation-name: craft-entry-figure;
+      animation-range: entry 20% cover 34%;
+    }
+  }
+}
+@keyframes craft-entry-word {
+  from { opacity: 0.12; transform: translate3d(-22px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes craft-entry-figure {
+  from { opacity: 0; transform: perspective(900px) rotateX(-78deg); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
