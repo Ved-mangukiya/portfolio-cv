@@ -16,6 +16,10 @@ function askGpu() {
   return gl ? "hardware" : "software";
 }
 
+let known;
+/** True where the processor paints the page. The large canvases then get fewer pixels and fewer steps, so the scroll stays smooth. */
+export const onProcessor = () => (known ??= askGpu()) === "software";
+
 /**
  * What this machine is and what its owner asked for: { isTouch, isMobile, reduceMotion, gpu }. `gpu` is null until it is known.
  * The same object comes back until one of the answers changes, so a phone's address bar sliding in and out renders nothing.
@@ -43,7 +47,7 @@ export function usePerformanceTier() {
   useEffect(() => {
     const [ask, forget] = window.requestIdleCallback ? [requestIdleCallback, cancelIdleCallback] : [(run) => setTimeout(run, 200), clearTimeout];
     const id = ask(() => {
-      const found = askGpu();
+      const found = (known ??= askGpu());
       document.documentElement.dataset.gpu = found; // for styles that leave out a costly layer: html[data-gpu="software"]
       setGpu(found);
     });

@@ -1,3 +1,4 @@
+import { onProcessor } from "../../../hooks/usePerformanceTier";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { asset, designCounts } from "../../../config/portfolioData";
 import { createFilm } from "../../../stage/film";
@@ -56,7 +57,7 @@ function arrange(W, H) {
   const left = wide ? Math.round(ring[0] + unit * 0.7) : 0;
   const top = wide ? 0 : Math.round(ring[1] + unit * 0.2);
   const [w, h] = [W - left, Math.round(H * 1.36) - top];
-  room.lit = { left, top, w, h, k: Math.min(wide ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 1.7), Math.sqrt(1.15e6 / (w * h))) };
+  room.lit = { left, top, w, h, k: Math.min(wide ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 1.7), Math.sqrt((onProcessor() ? 4.2e5 : 1.15e6) / (w * h))) };
   // Long enough to hang loose, also when the torch looks down and its tail goes up. On a phone it hangs out of the way of the plan.
   const reach = ([x, y]) => Math.hypot(plugged[0] - x, plugged[1] - y);
   room.length = Math.max(reach(tail) * (wide ? 1.13 : 1.36), reach(at(PARTS.tail, { ...REST, turn: 80 })) * 1.05);
@@ -498,7 +499,7 @@ function dress(p, room) {
   const long = H * 2.4;
   Object.assign(p.line.style, { width: `${flex.width}px`, height: `${long}px`, left: `${-flex.width / 2}px`, top: `${-long}px`, background: `url(${flex.url}) 50% 100% / ${flex.width}px ${flex.height}px repeat-y` });
   Object.assign(p.lineshade.style, { width: `${unit * 0.34}px`, height: `${long}px`, left: `${-unit * 0.17}px`, top: `${-long}px` });
-  const k = Math.min(devicePixelRatio, 1.5);
+  const k = onProcessor() ? 1 : Math.min(devicePixelRatio, 1.5);
   const top = Math.round(H * -0.35);
   place(p.cable, 0, top, W, H - top);
   p.cable.width = W * k;
@@ -554,6 +555,11 @@ function drawCable(canvas, { W, H, unit, cable: { k, top } }, points, turn, far,
   ctx.clearRect(0, top, W, H - top);
   const w = unit * 0.115;
   const [ex, ey] = points.at(-1);
+  // Only the part of the canvas with the cable in it has to be put on the screen. All of it, on every frame, is what makes a scroll stutter.
+  const pad = unit * 1.3;
+  const [xs, ys] = [0, 1].map((i) => points.map((p) => p[i]));
+  const edge = (v) => `${Math.max(0, Math.floor(v / 16) * 16)}px`;
+  canvas.style.clipPath = `inset(${edge(Math.min(...ys) - pad - top)} ${edge(W - Math.max(...xs) - pad)} ${edge(H - Math.max(...ys) - pad)} ${edge(Math.min(...xs) - pad)})`;
   // The plug throws its shadow in the same stroke.
   const path = pathOf(points);
   const under = pathOf([...points, [ex + Math.cos(turn) * unit * 0.9, ey + Math.sin(turn) * unit * 0.9]]);

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { asset } from "../config/portfolioData";
+import { onProcessor } from "../hooks/usePerformanceTier";
 
 /**
  * Pictures rendered beforehand and played by hand: the scroll or the pointer says which frame is up. It looks the same
@@ -15,6 +16,7 @@ export function createFilm(canvas, { sheet, files, frames, blend = false, ahead 
   const held = new Map();
   const asked = new Set();
   const gone = new AbortController();
+  const steps = onProcessor() ? 2 : 8;
   let at = -1;
   let drawn = "";
   let ready = false;
@@ -42,7 +44,7 @@ export function createFilm(canvas, { sheet, files, frames, blend = false, ahead 
   const draw = () => {
     if (at < 0) return;
     const low = Math.min(frames - 1, Math.floor(at));
-    const part = blend && low < frames - 1 ? Math.round((at - low) * 8) / 8 : 0;
+    const part = blend && low < frames - 1 ? Math.round((at - low) * steps) / steps : 0;
     let a = blend ? low : Math.min(frames - 1, Math.round(at));
     // Not here yet: the nearest one that is, so there is never a hole.
     if (!sheet && !held.has(a)) {

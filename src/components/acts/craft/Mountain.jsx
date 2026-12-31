@@ -1,3 +1,4 @@
+import { onProcessor } from "../../../hooks/usePerformanceTier";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "../../../config/portfolioData";
 import { useStage } from "../../../stage/StageContext";
@@ -38,8 +39,10 @@ const CHIPS = (() => {
 function drawChips(canvas, at) {
   const ctx = canvas.getContext("2d");
   const { width: w, height: h } = canvas;
+  const falling = at >= 0.2 && at <= 0.66;
+  canvas.style.visibility = falling ? "" : "hidden";
+  if (!falling) return;
   ctx.clearRect(0, 0, w, h);
-  if (at < 0.2 || at > 0.66) return;
   for (const { x, from, fall, drift, size, top, near } of CHIPS) {
     const t = (at - from) / fall;
     if (t < 0 || t > 1) continue;
@@ -74,7 +77,7 @@ function Carving({ set }) {
       const frame = at * (FRAMES - 1);
       const still = Math.round(frame);
       reel.current?.show(still + (frame - still) * Math.min(1, Math.abs(speed) * 2.5));
-      drawChips(chips.current, at);
+      if (chips.current) drawChips(chips.current, at);
       stage.current.style.setProperty("--at", at.toFixed(4));
       stage.current.style.setProperty("--mist", (1 - span(at, 0.1, 0.42)).toFixed(3));
       LINES.forEach(({ at: [a, b, c, d] }, i) => {
@@ -113,7 +116,8 @@ function Carving({ set }) {
           <canvas ref={film} className="mount__film" width={set.size[0]} height={set.size[1]} />
         </div>
         <i className="mount__mist" aria-hidden="true" />
-        <canvas ref={chips} className="mount__chips" width={set.size[0]} height={set.size[1]} aria-hidden="true" />
+        {/* A second layer as large as the screen: too much where the processor paints the page. */}
+        {!onProcessor() && <canvas ref={chips} className="mount__chips" width={set.size[0]} height={set.size[1]} aria-hidden="true" />}
         <i className="mount__sky" aria-hidden="true" />
         <div className="mount__words">
           {LINES.map((line, i) => (

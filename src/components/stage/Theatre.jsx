@@ -1,3 +1,4 @@
+import { onProcessor } from "../../hooks/usePerformanceTier";
 import { useEffect, useRef, useState } from "react";
 import { asset, videos } from "../../config/portfolioData";
 import { ACTS, useStage } from "../../stage/StageContext";
@@ -252,7 +253,7 @@ export function Theatre() {
       if (!clientWidth || (clientWidth === width && Math.abs(clientHeight - height) < 120)) return;
       width = clientWidth;
       height = clientHeight;
-      velvet.size(width, height);
+      velvet.size(width, height, onProcessor() ? 0.6 : 1);
       set.current = { velvet, strip, lamps: footlights(canvas.current.width, canvas.current.width / width) };
       again();
     });

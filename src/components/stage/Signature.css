@@ -88,3 +88,8 @@
     display: none;
   }
 }
+
+/* Where the processor paints the page, every extra layer costs a frame. */
+html[data-gpu="software"] .sig__cast {
+  display: none;
+}

@@ -1,3 +1,4 @@
+import { onProcessor } from "../../hooks/usePerformanceTier";
 import { useEffect, useRef } from "react";
 import { asset } from "../../config/portfolioData";
 import { useStage } from "../../stage/StageContext";
@@ -216,7 +217,7 @@ function travel(home, picture) {
     }
 
     // Drifting, for as long as somebody has just been here.
-    const idle = now - awake > 3500 ? 0 : 1;
+    const idle = now - awake > 3500 || onProcessor() ? 0 : 1;
     drift += (idle - drift) * (1 - Math.exp(-step / 500));
     if (drift < 0.01 && !idle) drift = 0;
     clock += (step / 1000) * (drift > 0 ? 1 : 0);

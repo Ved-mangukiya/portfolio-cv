@@ -71,3 +71,8 @@ html[data-lang="gu"] .theatre__title {
 .theatre[data-calm] .theatre__title {
   display: none;
 }
+
+/* Where the processor paints the page, a filter this size costs a frame. */
+html[data-gpu="software"] .theatre * {
+  filter: none;
+}
